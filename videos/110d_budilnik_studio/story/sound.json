@@ -1,0 +1,157 @@
+{
+ "_": "Звуки рилса 110d (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  59
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 0,
+   "word_text": "Я"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 5,
+   "word_text": "будильника."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.76
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 4.713
+  },
+  {
+   "name": "oof",
+   "why": "провал: дверь закрыта",
+   "word": 14,
+   "word_text": "пары,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s05",
+   "t": 5.9
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 20,
+   "word_text": "разбитым."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s06",
+   "t": 7.6
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 28,
+   "word_text": "двери,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 36,
+   "word_text": "встать."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 14.16
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 38,
+   "word_text": "открыты"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 15.58
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 42,
+   "word_text": "свет"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "fly",
+   "t": 17.7
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 51,
+   "word_text": "подушку,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 56,
+   "word_text": "некуда."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s13",
+   "t": 20.98
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "text",
+   "word": 59,
+   "word_text": "«КОТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 22.78
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 69,
+   "word_text": "первой"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s15",
+   "t": 25.58
+  },
+  {
+   "name": "level_up",
+   "why": "итог: восемь и кофе",
+   "word": 73,
+   "gain_db": -3,
+   "word_text": "восемь"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "fly",
+   "t": 28.0
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 28.8
+  }
+ ]
+}
