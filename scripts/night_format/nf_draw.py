@@ -1,0 +1,499 @@
+"""Формат «ночь» (тест 137, владелец 29.11: «пробуем новый формат… фон тёмный депрессивный, субтитры — цвет, размер,
+расположение, музыка на заднем фоне, сохрани наши звуки SFX»). Плоская векторная рисовка кодом: SVG 1080×1920.
+
+Пропорции сняты с образца (464×848, масштаб 2,264 по высоте): субтитры — Onest 900 заглавными, кегль 80 (высота
+прописной 57 px), строки с шагом 86 px, центр блока на 1496 px (78 % кадра); сказанное слово белое, несказанное —
+#6b6f7a, ключевое — оранжевое / красное / зелёное, когда сказано. Шапка: «ЧАСТЬ 1» и оранжевое «НОЧЬ · 01:47» слева,
+счётчики справа. Комната: окно с ночным городом, луна, свечение экрана телефона на герое.
+
+Персонажи — наши: Дима (тёмные взъерошенные волосы, жёлтое худи) и кот (чёрный, зелёные глаза, огонёк на хвосте).
+"""
+import math
+import random
+
+from PIL import ImageFont
+
+W, H = 1080, 1920
+FONT = "Onest"
+BG_TOP, BG_BOT = "#151a33", "#090a14"
+GREY = "#6b6f7a"
+ORANGE, RED, GREEN = "#ff8a1f", "#ff3b3b", "#3ddc84"
+CREAM = "#efe6d2"
+
+SUB_SIZE = 80
+SUB_PITCH = 86
+SUB_CENTER = 1496
+SUB_MAXW = 0.9 * W
+
+_font = None
+
+
+def font(size):
+    global _font
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "fonts", "reels", "Onest[wght].ttf")
+    f = ImageFont.truetype(p, size)
+    f.set_variation_by_axes([900])
+    return f
+
+
+# ---------------------------------------------------------------- время и кривые
+def clamp(x, a=0.0, b=1.0):
+    return a if x < a else b if x > b else x
+
+
+def prog(t, t0, dur):
+    return clamp((t - t0) / dur) if dur > 0 else float(t >= t0)
+
+
+def ease_out(x):
+    return 1 - (1 - x) ** 3
+
+
+def ease_io(x):
+    return x * x * (3 - 2 * x)
+
+
+def back(x, k=1.9):
+    x = clamp(x)
+    return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
+
+
+def pop(t, t0, dur=0.28):
+    """0 → 1 с перелётом (для появления), до t0 — 0."""
+    return 0.0 if t < t0 else back(prog(t, t0, dur))
+
+
+def bump(t, t0, dur=0.35):
+    """Удар: 0 → 1 → 0 (для наезда камеры на событии)."""
+    if t < t0 or t > t0 + dur:
+        return 0.0
+    x = (t - t0) / dur
+    return math.sin(math.pi * x) * (1 - x) ** 0.5
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def txt(x, y, s, size, fill="#fff", weight=900, anchor="middle", extra=""):
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-weight="{weight}" font-size="{size}" fill="{fill}" '
+            f'text-anchor="{anchor}" {extra}>{esc(s)}</text>')
+
+
+# ---------------------------------------------------------------- фон
+def defs():
+    return f'''<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG_TOP}"/><stop offset="1" stop-color="{BG_BOT}"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2350"/><stop offset=".7" stop-color="#34366f"/><stop offset="1" stop-color="#3d3a72"/></linearGradient>
+<radialGradient id="moonglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="phoneglow"><stop offset="0" stop-color="#9cc0ff" stop-opacity=".62"/><stop offset=".45" stop-color="#6f93f0" stop-opacity=".25"/><stop offset="1" stop-color="#5b7be0" stop-opacity="0"/></radialGradient>
+<radialGradient id="faceglow"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".40"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="redvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#ff1e2e" stop-opacity="0"/><stop offset="1" stop-color="#ff1e2e" stop-opacity=".75"/></radialGradient>
+<radialGradient id="greenglow"><stop offset="0" stop-color="{GREEN}" stop-opacity=".55"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></radialGradient>
+<radialGradient id="orangeglow"><stop offset="0" stop-color="{ORANGE}" stop-opacity=".55"/><stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/></radialGradient>
+<radialGradient id="flame"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#ffb43a"/><stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/></radialGradient>
+<radialGradient id="vign" cx=".5" cy=".45" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="soft6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<clipPath id="win"><rect x="100" y="130" width="880" height="820"/></clipPath>
+</defs>'''
+
+
+def base_bg():
+    return f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'
+
+
+_CITY = None
+
+
+def _city():
+    global _CITY
+    if _CITY is None:
+        r = random.Random(137)
+        blds, x = [], 90
+        while x < 990:
+            w = r.randint(70, 150)
+            top = r.randint(430, 760)
+            shade = r.choice(["#1d2147", "#23285a", "#191c3d", "#272c5e"])
+            wins = []
+            for wy in range(top + 26, 950, 46):
+                for wx in range(x + 16, x + w - 20, 34):
+                    if r.random() < 0.27:
+                        wins.append((wx, wy, r.random()))
+            blds.append((x, w, top, shade, wins))
+            x += w + r.randint(-10, 14)
+        stars = [(r.randint(110, 970), r.randint(140, 520), r.random()) for _ in range(28)]
+        _CITY = (blds, stars)
+    return _CITY
+
+
+def room(t):
+    """Окно с ночным городом, луна, подоконник, тёмная стена и стол (по образцу: окно 105–978 × 125–950)."""
+    blds, stars = _city()
+    o = [f'<rect x="100" y="130" width="880" height="820" fill="url(#sky)"/>', '<g clip-path="url(#win)">']
+    for sx, sy, ph in stars:
+        a = 0.35 + 0.35 * math.sin(t * 1.3 + ph * 9)
+        o.append(f'<circle cx="{sx}" cy="{sy}" r="2.4" fill="#cfd6ff" opacity="{a:.2f}"/>')
+    o.append('<circle cx="220" cy="275" r="130" fill="url(#moonglow)"/><circle cx="220" cy="275" r="50" fill="#e8e0c6"/>'
+             '<circle cx="204" cy="262" r="9" fill="#d6cdb0"/><circle cx="236" cy="292" r="6" fill="#d6cdb0"/>')
+    for x, w, top, shade, wins in blds:
+        o.append(f'<rect x="{x}" y="{top}" width="{w}" height="{960 - top}" fill="{shade}"/>')
+        for wx, wy, ph in wins:
+            on = 0.75 + 0.25 * math.sin(t * 0.7 + ph * 20)
+            if ph > 0.93 and math.sin(t * 0.9 + ph * 50) < -0.6:
+                on = 0.15
+            o.append(f'<rect x="{wx}" y="{wy}" width="13" height="13" fill="#e9c25a" opacity="{on:.2f}"/>')
+    o.append('</g>')
+    # рама окна
+    o.append('<rect x="100" y="130" width="880" height="820" fill="none" stroke="#141731" stroke-width="18"/>'
+             '<rect x="532" y="130" width="16" height="820" fill="#141731"/><rect x="100" y="560" width="880" height="12" fill="#141731" opacity=".8"/>'
+             '<rect x="70" y="945" width="940" height="30" rx="6" fill="#262948"/><rect x="0" y="975" width="1080" height="400" fill="#0f1120" opacity=".55"/>')
+    # стол
+    o.append('<rect x="0" y="1358" width="1080" height="562" fill="#0a0b14"/><rect x="0" y="1356" width="1080" height="6" fill="#1b1e33"/>')
+    return "".join(o)
+
+
+def grid(t, dim=1.0, lines=True):
+    """Тёмная сцена с сеткой плиток и светящимися линиями (перебивка между частями, как в образце)."""
+    o = []
+    off = (t * 14) % 150
+    r = random.Random(7)
+    for gy in range(-150, 1500, 150):
+        for gx in range(-30, 1100, 150):
+            x, y = gx - off * 0.3, gy + off
+            o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="118" height="118" rx="14" fill="#1a1f40" stroke="#242a55" stroke-width="2" opacity="{dim:.2f}"/>'
+                     f'<rect x="{x + 18:.0f}" y="{y + 26:.0f}" width="{r.randint(30, 70)}" height="16" rx="4" fill="#232a55" opacity="{dim:.2f}"/>')
+    for k in range(12):
+        x = (r.randint(0, 1080) + t * 8 * (k % 3 - 1)) % 1080
+        y = (r.randint(80, 1400) + t * 20) % 1500
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#8a90b8" opacity="{0.6 * dim:.2f}"/>')
+    if lines:
+        for k, (y0, amp, sp, col) in enumerate([(700, 60, 0.8, "#3c63d6"), (1180, 40, 1.1, "#2f55c9")]):
+            pts = []
+            for i in range(0, 13):
+                x = -60 + i * 100
+                y = y0 - i * 22 * (1 - k) + amp * math.sin(i * 0.7 + t * sp + k)
+                pts.append(f"{x:.0f},{y:.0f}")
+            d = "M" + " L".join(pts)
+            o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="44" opacity=".14" stroke-linejoin="round"/>'
+                     f'<path d="{d}" fill="none" stroke="{col}" stroke-width="12" opacity=".55" stroke-linejoin="round"/>')
+    # затемнение низа под субтитры
+    o.append('<rect x="0" y="1330" width="1080" height="590" fill="#090a14" opacity=".9"/>')
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- герои
+def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_to=1358, blink_seed=0.0):
+    """Дима в плоском стиле: голова — круг (r 125·s), взъерошенные тёмные волосы, жёлтое худи, телефон в поднятой руке."""
+    R = 125 * s
+    br = 3 * s * math.sin(t * 2.1)                    # дыхание
+    cy = cy + br
+    o = []
+    hood, hood_d, hood_l = "#d9ab35", "#a97f20", "#f0c650"
+    skin, skin_d = "#efc7a9", "#d9a98a"
+    hair = "#272130"
+    # тело-худи
+    sh = cy + R * 0.92
+    bot = body_to
+    o.append(f'<path d="M{cx - 260 * s:.0f},{bot} L{cx - 215 * s:.0f},{sh + 70 * s:.0f} Q{cx - 200 * s:.0f},{sh + 5 * s:.0f} {cx - 120 * s:.0f},{sh:.0f} '
+             f'L{cx + 120 * s:.0f},{sh:.0f} Q{cx + 200 * s:.0f},{sh + 5 * s:.0f} {cx + 215 * s:.0f},{sh + 70 * s:.0f} L{cx + 260 * s:.0f},{bot} Z" fill="{hood}"/>')
+    o.append(f'<path d="M{cx - 260 * s:.0f},{bot} L{cx - 215 * s:.0f},{sh + 70 * s:.0f} Q{cx - 200 * s:.0f},{sh + 5 * s:.0f} {cx - 120 * s:.0f},{sh:.0f} '
+             f'L{cx - 150 * s:.0f},{bot} Z" fill="{hood_d}" opacity=".55"/>')
+    # карман-кенгуру
+    o.append(f'<path d="M{cx - 120 * s:.0f},{bot} L{cx - 95 * s:.0f},{sh + 190 * s:.0f} L{cx + 95 * s:.0f},{sh + 190 * s:.0f} L{cx + 120 * s:.0f},{bot}" '
+             f'fill="none" stroke="{hood_d}" stroke-width="{6 * s:.1f}" opacity=".7"/>')
+    # капюшон за шеей
+    o.append(f'<path d="M{cx - 130 * s:.0f},{sh + 10 * s:.0f} Q{cx},{sh + 120 * s:.0f} {cx + 130 * s:.0f},{sh + 10 * s:.0f} '
+             f'Q{cx},{sh - 50 * s:.0f} {cx - 130 * s:.0f},{sh + 10 * s:.0f} Z" fill="{hood_d}"/>')
+    # шея
+    o.append(f'<rect x="{cx - 34 * s:.0f}" y="{cy + R * 0.7:.0f}" width="{68 * s:.0f}" height="{60 * s:.0f}" fill="{skin_d}"/>')
+    o.append(f'<path d="M{cx - 70 * s:.0f},{sh + 6 * s:.0f} Q{cx},{sh + 70 * s:.0f} {cx + 70 * s:.0f},{sh + 6 * s:.0f}" fill="none" stroke="{hood_l}" stroke-width="{14 * s:.1f}" stroke-linecap="round"/>')
+    # шнурки
+    for dx in (-36, 36):
+        o.append(f'<path d="M{cx + dx * s:.0f},{sh + 40 * s:.0f} l{dx * 0.08 * s:.1f},{90 * s:.0f}" stroke="#f5efe0" stroke-width="{7 * s:.1f}" stroke-linecap="round"/>'
+                 f'<circle cx="{cx + dx * 1.08 * s:.0f}" cy="{sh + 134 * s:.0f}" r="{6 * s:.1f}" fill="#f5efe0"/>')
+    # рука с телефоном
+    if phone:
+        hx, hy = cx + 268 * s, cy + 205 * s + 4 * s * math.sin(t * 1.7)
+        o.append(f'<path d="M{cx + 175 * s:.0f},{sh + 90 * s:.0f} Q{cx + 250 * s:.0f},{sh + 40 * s:.0f} {hx:.0f},{hy + 20 * s:.0f}" fill="none" '
+                 f'stroke="{hood}" stroke-width="{74 * s:.0f}" stroke-linecap="round"/>')
+        px, py = hx - 40 * s, hy - 175 * s
+        o.append(f'<g transform="rotate(7 {hx:.0f} {hy:.0f})"><rect x="{px:.0f}" y="{py:.0f}" width="{82 * s:.0f}" height="{150 * s:.0f}" rx="{14 * s:.0f}" fill="#a9d4ff" '
+                 f'stroke="#e6f3ff" stroke-width="{4 * s:.1f}"/><rect x="{px + 10 * s:.0f}" y="{py + 18 * s:.0f}" width="{62 * s:.0f}" height="{10 * s:.0f}" rx="4" fill="#ffffff" opacity=".6"/>'
+                 f'<rect x="{px + 10 * s:.0f}" y="{py + 38 * s:.0f}" width="{44 * s:.0f}" height="{8 * s:.0f}" rx="4" fill="#ffffff" opacity=".45"/></g>')
+        o.append(f'<circle cx="{hx:.0f}" cy="{hy:.0f}" r="{34 * s:.0f}" fill="{skin}"/>')
+    # голова
+    o.append(f'<circle cx="{cx - R * 0.98:.0f}" cy="{cy + R * 0.08:.0f}" r="{R * 0.17:.0f}" fill="{skin_d}"/>'
+             f'<circle cx="{cx + R * 0.98:.0f}" cy="{cy + R * 0.08:.0f}" r="{R * 0.17:.0f}" fill="{skin_d}"/>')
+    o.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{R:.0f}" fill="{skin}"/>')
+    # волосы: шапка с торчащими прядями и чёлкой
+    pts = []
+    n = 15
+    for i in range(n + 1):
+        a = math.pi * (1.06 + 0.88 * i / n)
+        rr = R * (1.20 if i % 2 else 1.05) * (1 + 0.03 * math.sin(i * 2.3))
+        if i in (0, n):
+            rr = R * 1.0
+        pts.append((cx + rr * math.cos(a), cy - R * 0.05 + rr * math.sin(a)))
+    fr = []
+    for i in range(9):
+        fx = cx + R * (0.92 - 1.84 * i / 8)
+        fy = cy - R * (0.28 if i % 2 else 0.46) - R * 0.1 * math.cos((i / 8) * math.pi - math.pi / 2) * 0
+        fr.append((fx, fy))
+    d = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in pts + fr) + " Z"
+    o.append(f'<path d="{d}" fill="{hair}" stroke="{hair}" stroke-width="{6 * s:.1f}" stroke-linejoin="round"/>')
+    # брови
+    worried = mood in ("sad", "worried")
+    for sgn in (-1, 1):
+        x1, x2 = cx + sgn * R * 0.52, cx + sgn * R * 0.16
+        y1 = cy - R * (0.20 if worried else 0.27)
+        y2 = cy - R * (0.32 if worried else 0.27)
+        o.append(f'<path d="M{x1:.0f},{y1:.0f} L{x2:.0f},{y2:.0f}" stroke="{hair}" stroke-width="{R * 0.07:.1f}" stroke-linecap="round"/>')
+    # глаза (моргание раз в ~3,3 с)
+    ph = (t + blink_seed) % 3.3
+    closed = 3.15 < ph < 3.27
+    lx, ly = look
+    for sgn in (-1, 1):
+        ex, ey = cx + sgn * R * 0.33, cy + R * 0.07
+        if closed:
+            o.append(f'<path d="M{ex - R * 0.18:.0f},{ey:.0f} Q{ex:.0f},{ey + R * 0.08:.0f} {ex + R * 0.18:.0f},{ey:.0f}" stroke="{hair}" stroke-width="{R * 0.05:.1f}" fill="none" stroke-linecap="round"/>')
+        else:
+            o.append(f'<circle cx="{ex:.0f}" cy="{ey:.0f}" r="{R * 0.2:.0f}" fill="#ffffff"/>'
+                     f'<circle cx="{ex + lx * R:.0f}" cy="{ey + ly * R:.0f}" r="{R * 0.125:.0f}" fill="#5b3d28"/>'
+                     f'<circle cx="{ex + lx * R:.0f}" cy="{ey + ly * R:.0f}" r="{R * 0.07:.0f}" fill="#16121a"/>'
+                     f'<circle cx="{ex + lx * R + R * 0.05:.0f}" cy="{ey + ly * R - R * 0.05:.0f}" r="{R * 0.035:.1f}" fill="#fff"/>')
+            if worried:
+                o.append(f'<path d="M{ex - R * 0.2:.0f},{ey - R * 0.12:.0f} Q{ex:.0f},{ey - R * 0.25:.0f} {ex + R * 0.2:.0f},{ey - R * 0.12:.0f}" fill="none" stroke="{skin_d}" stroke-width="{R * 0.04:.1f}"/>')
+    # румянец
+    for sgn in (-1, 1):
+        o.append(f'<ellipse cx="{cx + sgn * R * 0.56:.0f}" cy="{cy + R * 0.38:.0f}" rx="{R * 0.15:.0f}" ry="{R * 0.09:.0f}" fill="#f2909f" opacity=".75"/>')
+    # рот
+    my = cy + R * 0.5
+    if mood == "smile":
+        o.append(f'<path d="M{cx - R * 0.2:.0f},{my - R * 0.03:.0f} Q{cx:.0f},{my + R * 0.18:.0f} {cx + R * 0.2:.0f},{my - R * 0.03:.0f}" stroke="#7a3b3b" stroke-width="{R * 0.055:.1f}" fill="none" stroke-linecap="round"/>')
+    elif mood == "shock":
+        o.append(f'<ellipse cx="{cx:.0f}" cy="{my + R * 0.02:.0f}" rx="{R * 0.08:.0f}" ry="{R * 0.11:.0f}" fill="#7a3b3b"/>')
+    else:
+        o.append(f'<path d="M{cx - R * 0.14:.0f},{my:.0f} q{R * 0.07:.1f},{-R * 0.05:.1f} {R * 0.14:.1f},0 t{R * 0.14:.1f},0" stroke="#7a3b3b" stroke-width="{R * 0.05:.1f}" fill="none" stroke-linecap="round"/>')
+    return "".join(o)
+
+
+def cat(cx, cy, s=1.0, t=0.0, look=0.0):
+    """Наш кот в плоском стиле: чёрный, зелёные глаза, огонёк на кончике хвоста; голубая кромка — чтобы читался на ночи."""
+    rim = "#4a5b9a"
+    o = []
+    sway = math.sin(t * 2.0) * 10 * s
+    tx, ty = cx + 150 * s + sway, cy - 140 * s
+    o.append(f'<path d="M{cx + 70 * s:.0f},{cy + 110 * s:.0f} C{cx + 190 * s:.0f},{cy + 110 * s:.0f} {cx + 170 * s:.0f},{cy - 40 * s:.0f} {tx:.0f},{ty:.0f}" '
+             f'fill="none" stroke="{rim}" stroke-width="{30 * s:.0f}" stroke-linecap="round"/>'
+             f'<path d="M{cx + 70 * s:.0f},{cy + 110 * s:.0f} C{cx + 190 * s:.0f},{cy + 110 * s:.0f} {cx + 170 * s:.0f},{cy - 40 * s:.0f} {tx:.0f},{ty:.0f}" '
+             f'fill="none" stroke="#14141b" stroke-width="{22 * s:.0f}" stroke-linecap="round"/>')
+    fl = 1 + 0.12 * math.sin(t * 9) + 0.06 * math.sin(t * 23)
+    o.append(f'<circle cx="{tx:.0f}" cy="{ty - 22 * s:.0f}" r="{70 * s * fl:.0f}" fill="url(#orangeglow)"/>'
+             f'<path d="M{tx - 20 * s:.0f},{ty:.0f} Q{tx - 24 * s:.0f},{ty - 40 * s * fl:.0f} {tx + 3 * s * math.sin(t * 7):.0f},{ty - 70 * s * fl:.0f} '
+             f'Q{tx + 26 * s:.0f},{ty - 36 * s * fl:.0f} {tx + 20 * s:.0f},{ty:.0f} Z" fill="{ORANGE}"/>'
+             f'<path d="M{tx - 9 * s:.0f},{ty:.0f} Q{tx - 10 * s:.0f},{ty - 22 * s * fl:.0f} {tx:.0f},{ty - 38 * s * fl:.0f} Q{tx + 11 * s:.0f},{ty - 20 * s * fl:.0f} {tx + 9 * s:.0f},{ty:.0f} Z" fill="#ffe08a"/>')
+    # тело
+    o.append(f'<path d="M{cx - 95 * s:.0f},{cy + 125 * s:.0f} Q{cx - 110 * s:.0f},{cy - 10 * s:.0f} {cx - 40 * s:.0f},{cy - 40 * s:.0f} L{cx + 40 * s:.0f},{cy - 40 * s:.0f} '
+             f'Q{cx + 110 * s:.0f},{cy - 10 * s:.0f} {cx + 95 * s:.0f},{cy + 125 * s:.0f} Z" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}"/>')
+    o.append(f'<ellipse cx="{cx - 40 * s:.0f}" cy="{cy + 122 * s:.0f}" rx="{30 * s:.0f}" ry="{14 * s:.0f}" fill="#1d1d26"/>'
+             f'<ellipse cx="{cx + 40 * s:.0f}" cy="{cy + 122 * s:.0f}" rx="{30 * s:.0f}" ry="{14 * s:.0f}" fill="#1d1d26"/>')
+    # голова
+    hy = cy - 95 * s
+    o.append(f'<path d="M{cx - 82 * s:.0f},{hy - 20 * s:.0f} L{cx - 70 * s:.0f},{hy - 112 * s:.0f} L{cx - 18 * s:.0f},{hy - 70 * s:.0f} Z" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
+             f'<path d="M{cx + 82 * s:.0f},{hy - 20 * s:.0f} L{cx + 70 * s:.0f},{hy - 112 * s:.0f} L{cx + 18 * s:.0f},{hy - 70 * s:.0f} Z" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
+             f'<path d="M{cx - 66 * s:.0f},{hy - 38 * s:.0f} L{cx - 62 * s:.0f},{hy - 88 * s:.0f} L{cx - 32 * s:.0f},{hy - 64 * s:.0f} Z" fill="#3a2f45"/>'
+             f'<path d="M{cx + 66 * s:.0f},{hy - 38 * s:.0f} L{cx + 62 * s:.0f},{hy - 88 * s:.0f} L{cx + 32 * s:.0f},{hy - 64 * s:.0f} Z" fill="#3a2f45"/>')
+    o.append(f'<ellipse cx="{cx:.0f}" cy="{hy:.0f}" rx="{92 * s:.0f}" ry="{80 * s:.0f}" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}"/>')
+    blink = (t % 3.7) > 3.58
+    for sgn in (-1, 1):
+        ex, ey = cx + sgn * 36 * s, hy - 4 * s
+        if blink:
+            o.append(f'<path d="M{ex - 18 * s:.0f},{ey:.0f} Q{ex:.0f},{ey + 8 * s:.0f} {ex + 18 * s:.0f},{ey:.0f}" stroke="{GREEN}" stroke-width="{5 * s:.1f}" fill="none"/>')
+        else:
+            o.append(f'<ellipse cx="{ex:.0f}" cy="{ey:.0f}" rx="{20 * s:.0f}" ry="{23 * s:.0f}" fill="{GREEN}"/>'
+                     f'<ellipse cx="{ex + look * 8 * s:.0f}" cy="{ey:.0f}" rx="{6 * s:.0f}" ry="{17 * s:.0f}" fill="#0d0d12"/>'
+                     f'<circle cx="{ex + 7 * s:.0f}" cy="{ey - 8 * s:.0f}" r="{4.5 * s:.1f}" fill="#fff"/>')
+    o.append(f'<path d="M{cx - 9 * s:.0f},{hy + 26 * s:.0f} L{cx + 9 * s:.0f},{hy + 26 * s:.0f} L{cx:.0f},{hy + 36 * s:.0f} Z" fill="#ff8fa3"/>'
+             f'<path d="M{cx:.0f},{hy + 36 * s:.0f} q{-10 * s:.1f},{12 * s:.1f} {-22 * s:.1f},{4 * s:.1f} M{cx:.0f},{hy + 36 * s:.0f} q{10 * s:.1f},{12 * s:.1f} {22 * s:.1f},{4 * s:.1f}" '
+             f'stroke="{rim}" stroke-width="{4 * s:.1f}" fill="none" stroke-linecap="round"/>')
+    return "".join(o)
+
+
+# ---------------------------------------------------------------- интерфейс
+def header(t, tabs=None, done=None, done_col=RED, done_pop=0.0, tabs_pop=0.0, time_str="НОЧЬ · 01:47", part="ЧАСТЬ 1"):
+    o = [txt(40, 72, part, 30, "#ffffff", 800, "start")]
+    if time_str:
+        o.append(txt(40, 110, time_str, 28, ORANGE, 700, "start"))
+    if tabs is not None:
+        sc = 1 + 0.25 * tabs_pop
+        o.append(txt(1040, 70, "ВКЛАДОК", 25, "#aab0c4", 700, "end"))
+        o.append(f'<g transform="translate(1040 140) scale({sc:.3f}) translate(-1040 -140)">{txt(1040, 140, str(tabs), 64, "#ffffff", 900, "end")}</g>')
+    if done is not None:
+        sc = 1 + 0.35 * done_pop
+        o.append(txt(1040, 186, "СДЕЛАНО", 25, "#aab0c4", 700, "end"))
+        glow = ""
+        if done_col == GREEN:
+            glow = f'<circle cx="1018" cy="232" r="60" fill="url(#greenglow)"/>'
+        o.append(f'{glow}<g transform="translate(1040 256) scale({sc:.3f}) translate(-1040 -256)">{txt(1040, 256, str(done), 64, done_col, 900, "end")}</g>')
+    return "".join(o)
+
+
+def chip(x, y, w, label, alpha=1.0, col="#3d5fe0"):
+    """Вкладка браузера синей плашкой (вместо пузырей сообщений образца): значок слева, крестик справа."""
+    return (f'<g opacity="{alpha:.2f}"><rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="66" rx="22" fill="{col}"/>'
+            f'<circle cx="{x + 36:.0f}" cy="{y + 33:.0f}" r="13" fill="#ffffff" opacity=".85"/>'
+            + txt(x + 62, y + 43, label, 27, "#ffffff", 600, "start") +
+            f'<path d="M{x + w - 40:.0f},{y + 24:.0f} l18,18 m0,-18 l-18,18" stroke="#ffffff" stroke-width="4" opacity=".7" stroke-linecap="round"/></g>')
+
+
+def plate(cx, y, label, num, num_col=RED, a=1.0, sc=1.0):
+    """Кремовая плашка «ПРАВИЛО №1»: «№1» красным."""
+    f = font(40)
+    w = f.getlength(label + " " + num) * 1.0 + 56
+    return (f'<g opacity="{a:.2f}" transform="translate({cx} {y}) scale({sc:.3f})"><rect x="{-w / 2:.0f}" y="-36" width="{w:.0f}" height="72" rx="6" fill="{CREAM}"/>'
+            f'<text x="0" y="15" font-family="{FONT}" font-weight="900" font-size="40" fill="#1a1c28" text-anchor="middle">{esc(label)} '
+            f'<tspan fill="{num_col}">{esc(num)}</tspan></text></g>')
+
+
+def card(x, y, w, label, kind, a=1.0, strike=0.0, glow=0.0, sc=1.0, h=104):
+    """Белая скруглённая карточка: kind 'x' — красный кружок-крест и зачёркнутый текст, 'ok' — зелёная галочка и свечение."""
+    o = [f'<g opacity="{a:.2f}" transform="translate({x + w / 2:.0f} {y + h / 2:.0f}) scale({sc:.3f}) translate({-(x + w / 2):.0f} {-(y + h / 2):.0f})">']
+    if glow > 0:
+        o.append(f'<rect x="{x - 14}" y="{y - 14}" width="{w + 28}" height="{h + 28}" rx="30" fill="{GREEN}" opacity="{0.55 * glow:.2f}" filter="url(#soft)"/>')
+    o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#ffffff"/>')
+    cxx, cyy = x + 56, y + h / 2
+    if kind == "x":
+        o.append(f'<circle cx="{cxx}" cy="{cyy}" r="25" fill="{RED}"/><path d="M{cxx - 10},{cyy - 10} l20,20 m0,-20 l-20,20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
+        col = "#2a2c38"
+    else:
+        o.append(f'<circle cx="{cxx}" cy="{cyy}" r="25" fill="{GREEN}"/><path d="M{cxx - 11},{cyy + 1} l8,9 l15,-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+        col = "#14161f"
+    o.append(txt(x + 102, y + h / 2 + 13, label, 38, col, 800, "start"))
+    if strike > 0:
+        tw = font(38).getlength(label) * 0.93
+        o.append(f'<rect x="{x + 100}" y="{y + h / 2 - 2:.0f}" width="{tw * strike:.0f}" height="6" rx="3" fill="{RED}"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def stamp(cx, cy, label, t, t0, col=RED, rot=-12, size=110):
+    """Красный штамп: влетает крупным и встаёт с ударом."""
+    if t < t0:
+        return ""
+    p = prog(t, t0, 0.16)
+    sc = 1.9 - 0.9 * ease_out(p) + 0.06 * bump(t, t0 + 0.16, 0.2)
+    a = clamp(p * 2.5)
+    f = font(size)
+    w = f.getlength(label) + 70
+    h = size * 1.15
+    return (f'<g opacity="{a:.2f}" transform="translate({cx} {cy}) rotate({rot}) scale({sc:.3f})">'
+            f'<rect x="{-w / 2:.0f}" y="{-h / 2:.0f}" width="{w:.0f}" height="{h:.0f}" rx="16" fill="none" stroke="{col}" stroke-width="12"/>'
+            f'<rect x="{-w / 2 + 14:.0f}" y="{-h / 2 + 14:.0f}" width="{w - 28:.0f}" height="{h - 28:.0f}" rx="10" fill="none" stroke="{col}" stroke-width="4" opacity=".7"/>'
+            f'<text x="0" y="{size * 0.36:.0f}" font-family="{FONT}" font-weight="900" font-size="{size}" fill="{col}" text-anchor="middle">{esc(label)}</text></g>')
+
+
+def name_tag(x, y, label, tx, ty, a=1.0):
+    """Метка-плашка «ДИМА, 20» со стрелкой к герою."""
+    w = font(40).getlength(label) + 40
+    return (f'<g opacity="{a:.2f}"><path d="M{x + w / 2:.0f},{y + 36} L{tx:.0f},{ty:.0f}" stroke="#ffffff" stroke-width="5"/>'
+            f'<circle cx="{tx:.0f}" cy="{ty:.0f}" r="8" fill="#ffffff"/>'
+            f'<rect x="{x}" y="{y - 30}" width="{w:.0f}" height="66" rx="6" fill="{CREAM}"/>' + txt(x + w / 2, y + 15, label, 40, "#1a1c28", 900) + '</g>')
+
+
+def week(x, y, day_i, dots, a=1.0):
+    """Листок недели: красная шапка «НЕДЕЛЯ», крупный день, точки — прожитые вечера."""
+    days = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"]
+    o = [f'<g opacity="{a:.2f}"><rect x="{x}" y="{y}" width="190" height="200" rx="16" fill="#f4f1ea"/>'
+         f'<path d="M{x},{y + 16} a16,16 0 0 1 16,-16 h158 a16,16 0 0 1 16,16 v34 h-190 Z" fill="{RED}"/>',
+         txt(x + 95, y + 37, "НЕДЕЛЯ", 24, "#ffffff", 800), txt(x + 95, y + 138, days[day_i], 76, "#1a1c28", 900)]
+    for k in range(7):
+        o.append(f'<circle cx="{x + 32 + k * 21}" cy="{y + 176}" r="6" fill="{"#1a1c28" if k < dots else "#c9c5bb"}"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def phone_frame(x, y, w, h, title="", sub=""):
+    o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="44" fill="#24262f" stroke="#3a3d4a" stroke-width="6"/>',
+         f'<rect x="{x + 6}" y="{y + 6}" width="{w - 12}" height="110" rx="38" fill="#2c2f3a"/>']
+    if title:
+        o.append(f'<circle cx="{x + 70}" cy="{y + 62}" r="26" fill="#4a4e5e"/>')
+        o.append(txt(x + 112, y + 58, title, 32, "#ffffff", 800, "start"))
+        if sub:
+            o.append(txt(x + 112, y + 92, sub, 24, "#8a8fa0", 600, "start"))
+    return "".join(o)
+
+
+def desk_and_top():
+    """Неподвижные зоны поверх камеры: тёмный стол под субтитрами (от 1358 px — герой не заезжает под буквы при наезде)
+    и тень под шапкой (луна не ложится под «НОЧЬ · 01:47»)."""
+    return ('<linearGradient id="topshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0d1c" stop-opacity=".85"/>'
+            '<stop offset="1" stop-color="#0b0d1c" stop-opacity="0"/></linearGradient>'
+            '<rect x="0" y="0" width="1080" height="190" fill="url(#topshade)"/>'
+            '<rect x="0" y="1358" width="1080" height="562" fill="#0a0b14"/><rect x="0" y="1356" width="1080" height="5" fill="#1b1e33"/>')
+
+
+def red_flash(a):
+    return f'<rect width="{W}" height="{H}" fill="url(#redvig)" opacity="{a:.2f}"/>' if a > 0.01 else ""
+
+
+# ---------------------------------------------------------------- субтитры
+def wrap(words, size=SUB_SIZE, maxw=SUB_MAXW):
+    f = font(size)
+    lines, cur = [], []
+    for i, w in enumerate(words):
+        test = " ".join(x for _, x in cur + [(i, w)])
+        if cur and f.getlength(test) > maxw:
+            lines.append(cur)
+            cur = []
+        cur.append((i, w))
+    if cur:
+        lines.append(cur)
+    # ровнее: если 2 строки и вторая — одно короткое слово, перенести одно слово вниз
+    if len(lines) == 2 and len(lines[1]) == 1 and len(lines[0]) > 2:
+        lines = [lines[0][:-1], lines[0][-1:] + lines[1]]
+    return lines
+
+
+def subtitle(t, chunk):
+    """chunk: {words: [(text, start)], key: {индекс: цвет}}. Сказанное — белым (ключевое — своим цветом), несказанное — серым."""
+    words = [w.upper() for w, _ in chunk["words"]]
+    size = SUB_SIZE
+    lines = wrap(words, size)
+    while len(lines) > 2 and size > 60:
+        size -= 4
+        lines = wrap(words, size)
+    n = len(lines)
+    cap = size * 0.707
+    pitch = SUB_PITCH * size / SUB_SIZE
+    o = []
+    for li, line in enumerate(lines):
+        y = SUB_CENTER + cap / 2 + (li - (n - 1) / 2) * pitch
+        spans = []
+        for i, w in line:
+            st = chunk["words"][i][1]
+            said = t >= st - 0.02
+            col = chunk["key"].get(i, "#ffffff") if said else GREY
+            spans.append(f'<tspan fill="{col}">{esc(w)}</tspan>')
+        body = " ".join(spans)
+        o.append(f'<text x="540" y="{y + 5:.0f}" font-family="{FONT}" font-weight="900" font-size="{size}" fill="#000" opacity=".45" text-anchor="middle">{" ".join(esc(w) for _, w in line)}</text>')
+        o.append(f'<text x="540" y="{y:.0f}" font-family="{FONT}" font-weight="900" font-size="{size}" text-anchor="middle">{body}</text>')
+    return "".join(o)
+
+
+def svg(body):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{defs()}{body}</svg>'
+
+
+def cam(content, t, t0, t1, z0=1.0, z1=1.06, cx=540, cy=820, dx=0.0, punches=(), enter=True, extra_rot=0.0):
+    """Живая камера: медленный наезд z0→z1 за план с дрейфом dx, удары-наезды на событиях, влёт плана (1,10→1 за 0,2 с)."""
+    u = clamp((t - t0) / max(0.01, t1 - t0))
+    z = z0 + (z1 - z0) * ease_io(u)
+    for pt, amp in punches:
+        z += amp * bump(t, pt, 0.4)
+    if enter:
+        e = prog(t, t0, 0.22)
+        z *= 1 + 0.10 * (1 - ease_out(e))
+    x = dx * (u - 0.5)
+    return (f'<g transform="translate({cx + x:.1f} {cy:.1f}) rotate({extra_rot:.2f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})">{content}</g>')
