@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 LUFS_LO, LUFS_HI, PEAK_MAX = -18.0, -15.0, -1.0
-GITIGNORE = "clips/\nclips_preview/\n.qc_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.make.log\n.make.status\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
+GITIGNORE = "clips/\nclips_preview/\n.qc_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.sheet_frames.jpg\n.make.log\n.make.status\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
 
 
 def sh(cmd, **kw):
@@ -188,6 +188,15 @@ def step_must(story, args):
     if err:
         raise SystemExit("план без обязательных элементов: исправь plan.py (extra) или reel.json и запусти снова")
     print("обязательные элементы плана: на месте")
+
+
+def step_frames(story, args):
+    """Кадр с середины каждого плана без клипов (~10 с) — по нему решать, нужен ли черновик: если лист и must чистые,
+    сразу чистовой (ТЗ §3а). Лист — story/.sheet_frames.jpg."""
+    import render
+    t = time.time()
+    render.frames_sheet(story)
+    print(f"лист кадров: {time.time() - t:.0f} с")
 
 
 def step_render(story, args):
@@ -363,7 +372,7 @@ def step_commit(story, args):
     print("коммит:", subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip())
 
 
-STEPS = ["voice", "plan", "must", "render", "build", "loud", "qc", "sheet"]
+STEPS = ["voice", "plan", "must", "frames", "render", "build", "loud", "qc", "sheet"]
 
 
 def report(story, args):
@@ -475,6 +484,7 @@ def main():
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--only", choices=STEPS + ["queue", "commit"])
     ap.add_argument("--from", dest="start", choices=STEPS)
+    ap.add_argument("--until", dest="stop", choices=STEPS, help="остановиться после этого шага (например, frames)")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--ship", action="store_true", help="после проверок: строка очереди, коммит своих путей, push")
@@ -488,7 +498,7 @@ def main():
     if a.frame:
         step_frame(story, a)
         return
-    steps = [a.only] if a.only else STEPS[STEPS.index(a.start) if a.start else 0:]
+    steps = [a.only] if a.only else STEPS[STEPS.index(a.start) if a.start else 0:(STEPS.index(a.stop) + 1 if a.stop else None)]
     if a.ship and not a.only:
         steps += ["queue", "commit"]
     t0 = time.time()

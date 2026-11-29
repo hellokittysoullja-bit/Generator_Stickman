@@ -144,6 +144,10 @@ def render_one(story, sid, preview=False, nproc=1):
     t_start = time.time()
     B = 30
     segs = []
+    rjs = os.path.join(common, "render.js")
+    srv = None
+    if nproc == 1 and "--serve" in open(rjs, encoding="utf8").read() and not os.environ.get("STUDIO_COLD"):
+        srv = subprocess.Popen(["node", rjs, "--serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)   # тёплый Chromium
     try:
         for bi in range(0, n, B):
             lst = []
@@ -167,7 +171,13 @@ def render_one(story, sid, preview=False, nproc=1):
             lf = os.path.join(tmp, "list.txt")
             open(lf, "w").write("\n".join(lst))
             pre = os.path.join(tmp, f"seg{bi // B:04d}")
-            subprocess.check_call(["node", os.path.join(common, "render.js"), lf, "mp4", str(nproc), pre])
+            if srv:
+                srv.stdin.write(f"{lf}\tmp4\t{pre}\n")
+                srv.stdin.flush()
+                if srv.stdout.readline().strip() != "ok":
+                    raise RuntimeError(f"render.js --serve не ответил на {sid}")
+            else:
+                subprocess.check_call(["node", rjs, lf, "mp4", str(nproc), pre])
             segs += sorted(os.path.join(tmp, x) for x in os.listdir(tmp) if x.startswith(os.path.basename(pre) + "_") and x.endswith(".mp4"))
             for p in set(lst):
                 os.remove(p)
@@ -178,6 +188,9 @@ def render_one(story, sid, preview=False, nproc=1):
                                "-movflags", "+faststart", out + ".tmp.mp4"])
         os.replace(out + ".tmp.mp4", out)
     finally:
+        if srv:
+            srv.stdin.close()
+            srv.wait(timeout=60)
         shutil.rmtree(tmp, ignore_errors=True)
     json.dump({"id": sid, "t0": shot["t0"], "t1": shot["t1"], "texts": texts, "samples": snaps},
               open(os.path.join(cdir, f"{sid}.boxes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
@@ -223,6 +236,52 @@ def frame_png(story, sid, t=None, out=None):
     for b in bs:
         if b["kind"] in ("hero", "face", "cat", "prop", "text"):
             print(f"  {b['kind']:5s} {b['label'][:24]:24s} {[round(v) for v in b['box']]}" + (f" pose={b['pose']}" if b.get("pose") else ""))
+    return out
+
+
+def frames_sheet(story, out=None, width=360, cols=6):
+    """Лист «кадр с середины каждого плана» без клипов: SVG всех середин → один запуск render.js → лист .sheet_frames.jpg.
+    ~5–15 с на рилс вместо черновика (~2,5 мин). Рамки и замечания layout.check печатаются по каждому плану."""
+    from PIL import Image, ImageDraw
+    story = os.path.abspath(story)
+    common = os.path.join(story, "common")
+    tmp = tempfile.mkdtemp(prefix="frames_")
+    code = (f"import sys, json\nsys.path.insert(0, {common!r})\nfrom engine import layout\nmods = {{}}\nout = []\n"
+            f"sh = json.load(open({os.path.join(story, 'shots.json')!r}))\n"
+            "for s in sh['shots']:\n"
+            "    g = s.get('group', 'ext_a')\n"
+            f"    sys.path.insert(0, {story!r} + '/' + g)\n"
+            "    import importlib\n"
+            "    if g not in mods:\n"
+            "        mods[g] = importlib.import_module('scenes')\n"
+            "    t = (s['t0'] + s['t1']) / 2\n"
+            "    layout.begin()\n"
+            "    svg = mods[g].frame(s['id'], t)\n"
+            f"    p = {tmp!r} + '/' + s['id'] + '.svg'\n"
+            "    open(p, 'w').write(svg)\n"
+            "    bs = [b for b in layout.screen_boxes() if b['kind'] != 'text_local']\n"
+            "    out.append({'id': s['id'], 't': t, 'issues': layout.check(bs, closeup=s.get('closeup'))})\n"
+            "print(json.dumps(out, ensure_ascii=False))\n")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    info = json.loads(r.stdout.strip().split("\n")[-1])
+    lf = os.path.join(tmp, "l.txt")
+    open(lf, "w").write("\n".join(f"{tmp}/{x['id']}.svg\t{tmp}/{x['id']}.png" for x in info))
+    subprocess.check_call(["node", os.path.join(common, "render.js"), lf, "png", "3", os.path.join(tmp, "x")])
+    h = width * 16 // 9
+    rows = (len(info) + cols - 1) // cols
+    sheet = Image.new("RGB", (width * cols, h * rows), "#222")
+    for k, x in enumerate(info):
+        im = Image.open(f"{tmp}/{x['id']}.png").convert("RGB").resize((width, h))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, width, 24), fill="#000")
+        d.text((6, 5), f"{x['id']} {x['t']:.1f}s", fill="#fff")
+        sheet.paste(im, ((k % cols) * width, (k // cols) * h))
+        for code_, msg in x["issues"]:
+            print(f"  {x['id']}: {code_} {msg}")
+    out = out or os.path.join(story, ".sheet_frames.jpg")
+    sheet.save(out, quality=85)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print("лист кадров без клипов:", out)
     return out
 
 

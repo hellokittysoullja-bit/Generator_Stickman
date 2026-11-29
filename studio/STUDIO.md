@@ -10,7 +10,9 @@
 studio/worktree.sh NNN                                       # своя рабочая копия (параллельные агенты не мешают в git)
 python3 studio/story_make.py init NNN_имя                    # папка, кит, шаблоны scenes.py и plan.py
 # пишешь: reel.json (сценарий и голос) → plan.py (P, extra, sfx) → ext_a/scenes.py (frame_sNN)
-python3 studio/story_make.py videos/NNN_имя/story --preview --bg   # черновик в фоне (~2 мин на 26 с), сразу отдаёт консоль
+python3 studio/story_make.py videos/NNN_имя/story --until frames   # голос, план, must, лист кадров середин планов (~30 с)
+# смотришь .sheet_frames.jpg; must и лист чистые → черновик НЕ нужен, сразу чистовой (ниже, с --bg). Нет — правишь, повторяешь.
+python3 studio/story_make.py videos/NNN_имя/story --preview --bg   # черновик — только если нужен звук/движение глазами (~2 мин)
 python3 studio/story_make.py videos/NNN_имя/story --status   # шаг, прогресс клипов, хвост лога; «готово» / «ошибка»
 python3 studio/story_make.py videos/NNN_имя/story --frame s05 [12.3]   # один кадр в PNG за ~1 с, без клипов
 # всё дольше ~100 с (полный черновик, чистовой, --ship) — только с --bg: Bash обрывает команду через 120 с

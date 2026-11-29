@@ -249,3 +249,12 @@ def test_patterns_and_examples_exist():
         assert k in txt, k
     ex = os.listdir(os.path.join(STUDIO, "examples"))
     assert {"hook_129.py", "insert_pain_110.py", "final_detail_110.py", "reach_studio.py"} <= set(ex)
+
+
+def test_warm_chromium_and_frames_step_are_wired():
+    js = open(os.path.join(STUDIO, "kit", "render.js"), encoding="utf8").read()
+    assert "--serve" in js and "renderList" in js
+    import story_make
+    assert story_make.STEPS.index("frames") == story_make.STEPS.index("must") + 1 < story_make.STEPS.index("render")
+    src = open(os.path.join(STUDIO, "render.py"), encoding="utf8").read()
+    assert "STUDIO_COLD" in src and "def frames_sheet" in src
