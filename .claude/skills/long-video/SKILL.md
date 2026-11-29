@@ -16,7 +16,8 @@ description: Сделать или переделать длинный роли�
 1. **Обязательное чтение, целиком, до любой строки:**
    `docs/LONG_PLAYBOOK.md` → `docs/long_knowledge/01_notes.md` → `docs/long_knowledge/checklist.json` →
    `docs/long_knowledge/sources.txt` (что уже изучено) →
-   CLAUDE.md, разделы «ДЛИННЫЙ РОЛИК YOUTUBE — ОБЯЗАТЕЛЬНО» и «ХУК — ОБЯЗАТЕЛЬНО» (правила хука действуют и здесь) →
+   CLAUDE.md, разделы «ДЛИННЫЙ РОЛИК YOUTUBE — ОБЯЗАТЕЛЬНО» и «ХУК — ОБЯЗАТЕЛЬНО» (правила хука действуют и здесь) и их
+   полный текст — `docs/claude_history/07_long_video.md`, `docs/claude_history/08_hook.md` (CLAUDE.md держит суть) →
    для аудитории и её слов — `docs/reels_knowledge/09_hooks_funnels_audience.md` §8–§9.
 2. **Порядок (не переставлять):**
    1. Тема — от владельца. Название — 10+ вариантов по §2 плейбука (петля, BENS, ≤ 55 знаков, суть вперёд); выбирает
