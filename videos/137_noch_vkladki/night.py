@@ -77,6 +77,7 @@ def _chunks():
 
 
 SUBS = _chunks()
+PLATE_T = [round(S(11) - 0.02, 3), round(S(11) + 0.42, 3), round(S(11) + 0.86, 3)]   # «Три» · «правила,» · «и вкладка»
 HOOK_HIT = round(S(1) + 0.1, 3)            # ударный слог «вклАдок»: второй удар камерой (правило 28)
 
 LABELS = ["Курсовая: черновик", "как начать курсовую", "10 фактов о котах", "Новости", "почему я не могу начать",
@@ -177,12 +178,12 @@ def p_three(t, t0, t1):
     if t >= S(16) - 0.05:                       # «одна» — осталась одна вкладка
         a = pop(t, S(16) - 0.05 + 0.3, 0.3)
         o += f'<g transform="translate(540 1030) scale({0.5 + 0.5 * a:.3f})" opacity="{clamp(a * 2):.2f}">{chip(-200, -33, 400, "Курсовая: черновик")}</g>'
-    for k, (num, wi) in enumerate([("№1", 11), ("№2", 12), ("№3", 12)]):
-        ti = S(wi) + (0.0 if k == 0 else 0.12 * k)
-        a = pop(t, ti, 0.3)
+    for k, ti in enumerate(PLATE_T):                 # плашки влетают по одной, с боков, и встают с просветом 40 px
         if t >= ti:
-            y = 330 + k * 120 - 260 * (1 - ease_out(prog(t, ti, 0.3)))
-            o += plate(540, y, "ПРАВИЛО", num, a=clamp(a * 2), sc=1.25)
+            a = pop(t, ti, 0.32)
+            side = -1 if k % 2 else 1
+            x = 540 + side * 700 * (1 - ease_out(prog(t, ti, 0.26)))
+            o += plate(x, 330 + k * 130, "ПРАВИЛО", f"№{k + 1}", a=clamp(a * 2), sc=1.25 * (0.85 + 0.15 * a))
     return cam(o, t, t0, t1, 1.0, 1.06, cy=700, dx=-14, punches=[(S(16), 0.05)]), dict(time=False)
 
 
@@ -199,8 +200,12 @@ def p_note(t, t0, t1):
     o += (f'<rect x="120" y="330" width="840" height="760" rx="28" fill="#22242d" stroke="#3a3d4a" stroke-width="5"/>'
           f'<path d="M150,330 h300 a20,20 0 0 1 20,20 v50 h-320 v-50 a20,20 0 0 1 20,-20 Z" fill="#33364a"/>'
           + txt(175, 388, "Курсовая.docx", 30, "#ffffff", 700, "start") + '<rect x="120" y="400" width="840" height="6" fill="#33364a"/>')
-    for k in range(7):
-        o += f'<rect x="180" y="{470 + k * 70}" width="{620 - (k * 53) % 220}" height="22" rx="8" fill="#3a3d4c"/>'
+    scroll = (t * 110) % 70                              # документ листается: строки едут вверх
+    o += '<clipPath id="doc"><rect x="125" y="410" width="830" height="675"/></clipPath><g clip-path="url(#doc)">'
+    for k in range(-1, 11):
+        kk = k + int(t * 110 // 70)
+        o += f'<rect x="180" y="{470 + k * 70 - scroll:.0f}" width="{620 - (kk * 53) % 220}" height="22" rx="8" fill="#4a4e62"/>'
+    o += '</g>'
     items = ["10 фактов о котах", "Новости", "кроссовки скидки"]
     t_note = S(25) - 0.05
     flying, lines = "", ""
@@ -302,11 +307,34 @@ def p_kot(t, t0, t1):
 
 
 def p_merge(t, t0, t1):
-    o = grid(t, 0.5) + mini_tabs(t, t0 + 0.02, S(57) - 0.1, shake=0.6, cx=440, cy=760)
-    if t >= S(58) - 0.1:
-        a = pop(t, S(58) - 0.1, 0.32)
-        o += card(130, 700, 820, "Одно закрытое дело", "ok", a=clamp(a), sc=0.5 + 0.5 * a, glow=prog(t, S(58), 0.3), h=120)
-    return cam(o, t, t0, t1, 1.0, 1.08, cx=540, cy=760, dx=-18, punches=[(S(58), 0.06)]), dict(time=False)
+    """«стали одним делом»: 40 вкладок высыпали, на «стали» слетаются в центр (видно до конца полёта), на «одним» пружиной
+    входит карточка ✓ «Одно закрытое дело» с зелёным свечением и держится до склейки; сетка за ней притемнена."""
+    o = grid(t, 0.5)
+    tf, tc = S(56) - 0.2, S(57)
+    f = ease_out(prog(t, tf, tc - tf))
+    tx, ty = 465, 1229 - 500                          # центр карточки (540, 760) минус половина вкладки
+    tabs = ""
+    for k in range(40):
+        a = pop(t, t0 + 0.02 + k * 0.01, 0.25)
+        if a <= 0:
+            continue
+        gx, gy = 120 + (k % 5) * 175, 360 + (k // 5) * 92
+        jx = 0.6 * 6 * math.sin(t * 37 + k * 1.7) * (1 - f)
+        jy = 0.6 * 5 * math.cos(t * 41 + k * 2.3) * (1 - f)
+        x, y = gx + (tx - gx) * f + jx, gy + (ty - gy) * f + jy
+        op = clamp(a) * (1 - clamp((f - 0.8) / 0.2))
+        sc = (0.6 + 0.4 * a) * (1 - 0.35 * f)
+        if op > 0.01:
+            tabs += (f'<g opacity="{op:.2f}" transform="translate({x:.0f} {y:.0f}) scale({sc:.3f})">'
+                     f'<rect width="150" height="62" rx="20" fill="#3d5fe0"/><circle cx="30" cy="31" r="11" fill="#fff" opacity=".85"/>'
+                     f'<rect x="52" y="24" width="70" height="14" rx="6" fill="#fff" opacity=".6"/></g>')
+    o += tabs
+    if t >= tc:
+        a = pop(t, tc, 0.34)
+        o += f'<rect x="-200" y="-200" width="1480" height="1800" fill="#090a14" opacity="{0.3 * clamp(a * 1.5):.2f}"/>'
+        o += f'<circle cx="540" cy="760" r="{420 + 30 * math.sin(t * 5):.0f}" fill="url(#greenglow)" opacity="{0.7 * clamp(a):.2f}"/>'
+        o += card(200, 690, 680, "Одно закрытое дело", "ok", a=clamp(a * 1.6), sc=(0.4 + 0.6 * a) * (1 + 0.03 * math.sin(t * 7)), glow=clamp(prog(t, tc, 0.25)) * (0.8 + 0.2 * math.sin(t * 9)), h=140)
+    return cam(o, t, t0, t1, 1.0, 1.08, cx=540, cy=760, dx=-4, punches=[(tc, 0.07)]), dict(time=False)
 
 
 def p_final(t, t0, t1, zoom=(1.08, 1.0), c=(540, 860), tag=1.0):
@@ -315,7 +343,7 @@ def p_final(t, t0, t1, zoom=(1.08, 1.0), c=(540, 860), tag=1.0):
     body = room_dima(t, "smile" if done else "sad", chips(t, 1, show=1) if one else chips(t, 40), tag=tag) + cat(860, 1235, 0.55, t, look=-1)
     return (cam(body, t, t0, t1, zoom[0], zoom[1], cx=c[0], cy=c[1], dx=-20, punches=[(S(61), 0.05)]),
             dict(tabs=tabs_at(t), done=1 if done else 0, done_col=GREEN if done else RED, done_pop=bump(t, S(61), 0.45),
-                 tabs_pop=bump(t, S(59) + 0.15, 0.35)))
+                 tabs_pop=bump(t, S(59) + 0.15, 0.35), part2=S(66)))
 
 
 def _plan():
@@ -339,6 +367,11 @@ def frame(t):
     if hd.get("plate"):
         num, tn = hd["plate"]
         out.append(plate(540, 215, "ПРАВИЛО", num, sc=1 + 0.12 * bump(t, tn, 0.3)))
+    if hd.get("part2") is not None and t >= hd["part2"]:      # «второй части» — плашка «ЧАСТЬ 2 →» встаёт с ударом
+        a = pop(t, hd["part2"], 0.3)
+        out.append(f'<g transform="translate({540 + 8 * math.sin(t * 6):.1f} 1200) rotate({-4 + 2.5 * math.sin(t * 5):.2f}) scale({0.4 + 0.6 * a:.3f})" opacity="{clamp(a * 2):.2f}">'
+                   f'<rect x="-230" y="-58" width="460" height="116" rx="10" fill="#efe6d2"/>'
+                   + txt(-30, 26, "ЧАСТЬ 2", 70, "#1a1c28", 900) + txt(170, 28, "→", 80, RED, 900) + '</g>')
     out.append(header(t, hd.get("tabs"), hd.get("done"), hd.get("done_col", RED), hd.get("done_pop", 0.0), hd.get("tabs_pop", 0.0),
                       time_str="НОЧЬ · 01:47" if hd.get("time", True) else None))
     for ch in SUBS:
@@ -355,7 +388,8 @@ def _sounds():
          ("keyboard_soft", S(1), "«вкладок» — вкладки сыплются, счётчик бежит"), ("fast_whoosh", 0.45, "метка «ДИМА, 20» влетает"),
          ("fast_whoosh", c[0], "склейка ближе к лицу, «а сделано»"), ("oof", S(5), "«ноль» — красный 0 и вспышка"),
          ("swoosh", c[1], "склейка на сетку, карточка «ленивый»"), ("fast_glitch", S(10), "«лени» — карточка зачёркнута"),
-         ("swoosh_deep", c[2], "три правила: влетают плашки"), ("fast_whoosh", S(12) + 0.12, "плашки №2 и №3"),
+         ("swoosh_deep", PLATE_T[0] + 0.12, "склейка и плашка «ПРАВИЛО №1» влетает справа"),
+         ("fast_whoosh", PLATE_T[1] + 0.12, "плашка №2 влетает слева"), ("swoosh", PLATE_T[2] + 0.12, "плашка №3 влетает справа"),
          ("level_up", S(16), "«одна» — осталась одна вкладка"),
          ("swoosh", c[3], "склейка на «№1»"), ("fast_whoosh", S(18), "карточка ✗ «Сорок вкладок»"), ("level_up", S(21) - 0.05, "✓ «одно дело»"),
          ("swoosh", c[4], "склейка на курсовую"), ("keyboard_soft", S(22), "лишние вкладки лезут"), ("typing", S(25), "«Запиши» — пишется на стикер"),
@@ -364,9 +398,10 @@ def _sounds():
          ("swoosh", c[8], "склейка на «№3», Дима один"), ("oof", S(45), "«одиночку» — красный крест"),
          ("swoosh_deep", S(46) + 0.12, "кот запрыгивает рядом"), ("level_up", S(50), "«проще» — зелёная галочка"),
          ("swoosh", c[10], "склейка на комментарии"), ("typing", S(52) - 0.12, "«КОТ» печатается в поле"),
-         ("fast_whoosh", c[11], "сорок вкладок высыпали"), ("swoosh", S(57) - 0.1, "вкладки слетаются в одну"), ("level_up", S(58), "«делом» — зелёная карточка"),
+         ("fast_whoosh", c[11], "сорок вкладок высыпали"), ("swoosh", S(56) - 0.05, "«стали» — вкладки слетаются в одну"), ("level_up", S(57) + 0.04, "«одним» — карточка ✓ «Одно закрытое дело»"),
          ("swoosh", c[12], "склейка в комнату, анонс второй части"), ("fast_whoosh", S(59) + 0.15, "вкладок стало 1"),
-         ("level_up", S(61), "«сделал» — СДЕЛАНО 1 зелёным"), ("fast_whoosh", c[13], "склейка ближе, «покажу во второй части»")]
+         ("level_up", S(61), "«сделал» — СДЕЛАНО 1 зелёным"), ("fast_whoosh", c[13], "склейка ближе, «покажу во второй части»"),
+         ("riser", S(66), "нарастание к анонсу: пик на «второй»"), ("fast_glitch", S(66) + 0.02, "плашка «ЧАСТЬ 2 →» встаёт с ударом")]
     return [dict(sound=n, at=round(a, 3), why=w) for n, a, w in s]
 
 

@@ -6,8 +6,8 @@
  "music_lufs_in_mix": -35.9,
  "final": {
   "I": -16.0,
-  "LRA": 1.7,
-  "true_peak": -1.5
+  "LRA": 1.6,
+  "true_peak": -1.6
  },
  "sounds": [
   {
@@ -76,18 +76,26 @@
   },
   {
    "sound": "swoosh_deep",
-   "at": 4.12,
-   "why": "три правила: влетают плашки",
+   "at": 4.28,
+   "why": "склейка и плашка «ПРАВИЛО №1» влетает справа",
    "file": "swoosh_deep_low.wav",
-   "start": 3.42,
+   "start": 3.58,
    "gain_db": -5.0
   },
   {
    "sound": "fast_whoosh",
-   "at": 4.35,
-   "why": "плашки №2 и №3",
+   "at": 4.72,
+   "why": "плашка №2 влетает слева",
    "file": "fast_whoosh.mp3",
-   "start": 4.22,
+   "start": 4.59,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 5.16,
+   "why": "плашка №3 влетает справа",
+   "file": "swoosh.mp3",
+   "start": 4.81,
    "gain_db": -4.0
   },
   {
@@ -252,18 +260,18 @@
   },
   {
    "sound": "swoosh",
-   "at": 21.2,
-   "why": "вкладки слетаются в одну",
+   "at": 21.01,
+   "why": "«стали» — вкладки слетаются в одну",
    "file": "swoosh.mp3",
-   "start": 20.85,
+   "start": 20.66,
    "gain_db": -4.0
   },
   {
    "sound": "level_up",
-   "at": 21.56,
-   "why": "«делом» — зелёная карточка",
+   "at": 21.34,
+   "why": "«одним» — карточка ✓ «Одно закрытое дело»",
    "file": "level_up.mp3",
-   "start": 21.38,
+   "start": 21.16,
    "gain_db": -4.0
   },
   {
@@ -297,6 +305,22 @@
    "file": "fast_whoosh.mp3",
    "start": 23.38,
    "gain_db": -4.0
+  },
+  {
+   "sound": "riser",
+   "at": 23.976,
+   "why": "нарастание к анонсу: пик на «второй»",
+   "file": "riser_metallic.mp3",
+   "start": 22.326,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 23.996,
+   "why": "плашка «ЧАСТЬ 2 →» встаёт с ударом",
+   "file": "fast_glitch.mp3",
+   "start": 23.516,
+   "gain_db": -6.0
   }
  ]
 }
