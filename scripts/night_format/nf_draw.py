@@ -154,26 +154,26 @@ def room(t):
     return "".join(o)
 
 
-def grid(t, dim=1.0, lines=True):
-    """Тёмная сцена с сеткой плиток и светящимися линиями (перебивка между частями, как в образце)."""
+def grid(t, dim=1.0, lines=True, speed=14.0, stroke="#242a55", dots=12):
+    """Тёмная сцена с сеткой плиток и светящимися линиями (перебивка между частями, как в образце); speed — px/с плиток."""
     o = []
-    off = (t * 14) % 150
+    off = (t * speed) % 150
     r = random.Random(7)
     for gy in range(-150, 1500, 150):
         for gx in range(-30, 1100, 150):
             x, y = gx - off * 0.3, gy + off
-            o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="118" height="118" rx="14" fill="#1a1f40" stroke="#242a55" stroke-width="2" opacity="{dim:.2f}"/>'
+            o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="118" height="118" rx="14" fill="#1a1f40" stroke="{stroke}" stroke-width="{2 if dots <= 12 else 4}" opacity="{dim:.2f}"/>'
                      f'<rect x="{x + 18:.0f}" y="{y + 26:.0f}" width="{r.randint(30, 70)}" height="16" rx="4" fill="#232a55" opacity="{dim:.2f}"/>')
-    for k in range(12):
-        x = (r.randint(0, 1080) + t * 8 * (k % 3 - 1)) % 1080
-        y = (r.randint(80, 1400) + t * 20) % 1500
+    for k in range(dots):
+        x = (r.randint(0, 1080) + t * 8 * (k % 3 - 1) * speed / 14) % 1080
+        y = (r.randint(80, 1400) + t * 20 * speed / 14) % 1500
         o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#8a90b8" opacity="{0.6 * dim:.2f}"/>')
     if lines:
         for k, (y0, amp, sp, col) in enumerate([(700, 60, 0.8, "#3c63d6"), (1180, 40, 1.1, "#2f55c9")]):
             pts = []
             for i in range(0, 13):
                 x = -60 + i * 100
-                y = y0 - i * 22 * (1 - k) + amp * math.sin(i * 0.7 + t * sp + k)
+                y = y0 - i * 22 * (1 - k) + amp * math.sin(i * 0.7 + t * sp * speed / 14 + k)
                 pts.append(f"{x:.0f},{y:.0f}")
             d = "M" + " L".join(pts)
             o.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="44" opacity=".14" stroke-linejoin="round"/>'
@@ -184,10 +184,12 @@ def grid(t, dim=1.0, lines=True):
 
 
 # ---------------------------------------------------------------- герои
-def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_to=1358, blink_seed=0.0):
-    """Дима в плоском стиле: голова — круг (r 125·s), взъерошенные тёмные волосы, жёлтое худи, телефон в поднятой руке."""
+def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_to=1358, blink_seed=0.0, live=False):
+    """Дима в плоском стиле: голова — круг (r 125·s), взъерошенные тёмные волосы, жёлтое худи, телефон в поднятой руке.
+    live — постоянная жизнь (рилс 137 v2, замер динамики): дыхание глубже, голова покачивается и наклоняется, рука с
+    телефоном ходит, палец листает ленту на экране."""
     R = 125 * s
-    br = 3 * s * math.sin(t * 2.1)                    # дыхание
+    br = (5 if live else 3) * s * math.sin(t * 2.1)   # дыхание
     cy = cy + br
     o = []
     hood, hood_d, hood_l = "#d9ab35", "#a97f20", "#f0c650"
@@ -215,14 +217,23 @@ def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_t
                  f'<circle cx="{cx + dx * 1.08 * s:.0f}" cy="{sh + 134 * s:.0f}" r="{6 * s:.1f}" fill="#f5efe0"/>')
     # рука с телефоном
     if phone:
-        hx, hy = cx + 268 * s, cy + 205 * s + 4 * s * math.sin(t * 1.7)
+        hx, hy = cx + 268 * s, cy + 205 * s + (10 * math.sin(t * 2.3) + 4 * math.sin(t * 5.1) if live else 4 * math.sin(t * 1.7)) * s
         o.append(f'<path d="M{cx + 175 * s:.0f},{sh + 90 * s:.0f} Q{cx + 250 * s:.0f},{sh + 40 * s:.0f} {hx:.0f},{hy + 20 * s:.0f}" fill="none" '
                  f'stroke="{hood}" stroke-width="{74 * s:.0f}" stroke-linecap="round"/>')
         px, py = hx - 40 * s, hy - 175 * s
         o.append(f'<g transform="rotate(7 {hx:.0f} {hy:.0f})"><rect x="{px:.0f}" y="{py:.0f}" width="{82 * s:.0f}" height="{150 * s:.0f}" rx="{14 * s:.0f}" fill="#a9d4ff" '
                  f'stroke="#e6f3ff" stroke-width="{4 * s:.1f}"/><rect x="{px + 10 * s:.0f}" y="{py + 18 * s:.0f}" width="{62 * s:.0f}" height="{10 * s:.0f}" rx="4" fill="#ffffff" opacity=".6"/>'
                  f'<rect x="{px + 10 * s:.0f}" y="{py + 38 * s:.0f}" width="{44 * s:.0f}" height="{8 * s:.0f}" rx="4" fill="#ffffff" opacity=".45"/></g>')
+        if live:                                      # лента на экране едет, большой палец листает
+            sc_ = (t * 70) % 34
+            for k in range(5):
+                yy = py + 50 * s + k * 34 * s - sc_ * s
+                if py + 30 * s < yy < py + 135 * s:
+                    o.append(f'<g transform="rotate(7 {hx:.0f} {hy:.0f})"><rect x="{px + 12 * s:.0f}" y="{yy:.0f}" width="{(58 - (k * 13) % 24) * s:.0f}" height="{9 * s:.0f}" rx="4" fill="#ffffff" opacity=".55"/></g>')
+            th = 30 * math.sin(t * 6.0)
+            o.append(f'<ellipse cx="{hx - 6 * s:.0f}" cy="{hy - 60 * s + th * s:.0f}" rx="{15 * s:.0f}" ry="{24 * s:.0f}" fill="{skin_d}"/>')
         o.append(f'<circle cx="{hx:.0f}" cy="{hy:.0f}" r="{34 * s:.0f}" fill="{skin}"/>')
+    head_i = len(o)
     # голова
     o.append(f'<circle cx="{cx - R * 0.98:.0f}" cy="{cy + R * 0.08:.0f}" r="{R * 0.17:.0f}" fill="{skin_d}"/>'
              f'<circle cx="{cx + R * 0.98:.0f}" cy="{cy + R * 0.08:.0f}" r="{R * 0.17:.0f}" fill="{skin_d}"/>')
@@ -276,6 +287,10 @@ def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_t
         o.append(f'<ellipse cx="{cx:.0f}" cy="{my + R * 0.02:.0f}" rx="{R * 0.08:.0f}" ry="{R * 0.11:.0f}" fill="#7a3b3b"/>')
     else:
         o.append(f'<path d="M{cx - R * 0.14:.0f},{my:.0f} q{R * 0.07:.1f},{-R * 0.05:.1f} {R * 0.14:.1f},0 t{R * 0.14:.1f},0" stroke="#7a3b3b" stroke-width="{R * 0.05:.1f}" fill="none" stroke-linecap="round"/>')
+    if live:
+        ang = 3.0 * math.sin(t * 1.3) + 1.2 * math.sin(t * 3.7)
+        hx_ = 6 * s * math.sin(t * 0.9)
+        o[head_i:] = [f'<g transform="translate({hx_:.1f} 0) rotate({ang:.2f} {cx:.0f} {cy + R * 0.9:.0f})">'] + o[head_i:] + ['</g>']
     return "".join(o)
 
 

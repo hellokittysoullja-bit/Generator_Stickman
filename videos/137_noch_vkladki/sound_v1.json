@@ -1,0 +1,382 @@
+{
+ "duration": 42.93,
+ "voice_lufs": -16.2,
+ "music_gain_db": -15.6,
+ "music_below_voice_lu": 20.0,
+ "music_lufs_in_mix": -36.2,
+ "final": {
+  "I": -16.1,
+  "LRA": 2.5,
+  "true_peak": -1.3
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры в комнату на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "riser",
+   "at": 1.72,
+   "why": "интрига с 0 с: пик перед «и не закончил»",
+   "file": "riser_metallic.mp3",
+   "start": 0.07,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.618,
+   "why": "«открыл» — вкладки сыплются",
+   "file": "keyboard_soft.mp3",
+   "start": 0.528,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 0.958,
+   "why": "«сорок» — удар камерой по счётчику",
+   "file": "fast_whoosh.mp3",
+   "start": 0.828,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 2.631,
+   "why": "«ни одной» — красная вспышка, СДЕЛАНО 0",
+   "file": "fast_glitch.mp3",
+   "start": 2.151,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 4.02,
+   "why": "склейка на сетку «не в лени»",
+   "file": "swoosh.mp3",
+   "start": 3.67,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 4.618,
+   "why": "«лени» — карточка зачёркнута",
+   "file": "oof.mp3",
+   "start": 4.518,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 5.95,
+   "why": "склейка в комнату, «Это Дима»",
+   "file": "swoosh.mp3",
+   "start": 5.6,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 6.138,
+   "why": "метка «ДИМА, 20» со стрелкой",
+   "file": "fast_whoosh.mp3",
+   "start": 6.008,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 8.07,
+   "why": "склейка, листок недели",
+   "file": "swoosh.mp3",
+   "start": 7.72,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 9.25,
+   "why": "«за курсовую» — садится печатать",
+   "file": "keyboard_soft.mp3",
+   "start": 9.16,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 9.838,
+   "why": "склейка ближе к вкладкам",
+   "file": "fast_whoosh.mp3",
+   "start": 9.708,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 9.898,
+   "why": "«открывает вкладку за вкладкой»",
+   "file": "typing_mech.mp3",
+   "start": 9.798,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 12.07,
+   "why": "склейка, «к двум ночам»",
+   "file": "swoosh.mp3",
+   "start": 11.72,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 13.038,
+   "why": "«сорок» — счётчик 40",
+   "file": "shock.mp3",
+   "start": 12.838,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 13.79,
+   "why": "склейка на лицо",
+   "file": "fast_whoosh.mp3",
+   "start": 13.66,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 14.77,
+   "why": "«ноль» — красная вспышка",
+   "file": "oof.mp3",
+   "start": 14.67,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 16.04,
+   "why": "новая часть: правило №1",
+   "file": "swoosh_deep_low.wav",
+   "start": 15.34,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 16.642,
+   "why": "«один» — №1 встаёт",
+   "file": "fast_glitch.mp3",
+   "start": 16.162,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 17.58,
+   "why": "карточка ✗ «Сорок вкладок»",
+   "file": "fast_whoosh.mp3",
+   "start": 17.45,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 17.881,
+   "why": "карточка ✗ «Всё сразу»",
+   "file": "fast_whoosh.mp3",
+   "start": 17.751,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 18.882,
+   "why": "«одно дело» — зелёная галочка",
+   "file": "level_up.mp3",
+   "start": 18.702,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.13,
+   "why": "склейка на браузер",
+   "file": "swoosh.mp3",
+   "start": 19.78,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 20.458,
+   "why": "лишние вкладки лезут",
+   "file": "keyboard_soft.mp3",
+   "start": 20.368,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "typing",
+   "at": 21.611,
+   "why": "«записывай» — пишется на бумажку",
+   "file": "typing_mech.mp3",
+   "start": 21.511,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 23.07,
+   "why": "правило №2",
+   "file": "swoosh_deep_low.wav",
+   "start": 22.37,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 23.678,
+   "why": "«два» — №2",
+   "file": "fast_glitch.mp3",
+   "start": 23.198,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 24.32,
+   "why": "карточка ✗ «весь вечер»",
+   "file": "fast_whoosh.mp3",
+   "start": 24.19,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 25.286,
+   "why": "✓ «Две минуты прямо сейчас»",
+   "file": "level_up.mp3",
+   "start": 25.106,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 26.27,
+   "why": "склейка на таймер",
+   "file": "swoosh.mp3",
+   "start": 25.92,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 26.698,
+   "why": "«таймер» — запуск",
+   "file": "keyboard_soft.mp3",
+   "start": 26.608,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 27.564,
+   "why": "штамп «НАЧАЛ»",
+   "file": "fast_glitch.mp3",
+   "start": 27.084,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 29.34,
+   "why": "правило №3",
+   "file": "swoosh_deep_low.wav",
+   "start": 28.64,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 29.998,
+   "why": "«три» — №3",
+   "file": "fast_glitch.mp3",
+   "start": 29.518,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 30.62,
+   "why": "склейка, Дима один",
+   "file": "swoosh.mp3",
+   "start": 30.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 31.418,
+   "why": "«в одиночку» — красный крест",
+   "file": "oof.mp3",
+   "start": 31.318,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 32.85,
+   "why": "кот запрыгивает рядом",
+   "file": "swoosh_deep_low.wav",
+   "start": 32.15,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 33.758,
+   "why": "«проще» — зелёная галочка",
+   "file": "level_up.mp3",
+   "start": 33.578,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 34.9,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 34.55,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 35.578,
+   "why": "«КОТ» печатается в поле",
+   "file": "typing_mech.mp3",
+   "start": 35.478,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 36.478,
+   "why": "сорок вкладок высыпали",
+   "file": "fast_whoosh.mp3",
+   "start": 36.348,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 37.445,
+   "why": "вкладки слетаются в одну",
+   "file": "swoosh.mp3",
+   "start": 37.095,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 37.831,
+   "why": "«закрытым делом» — зелёная карточка",
+   "file": "level_up.mp3",
+   "start": 37.651,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 39.71,
+   "why": "склейка в комнату, вторая часть",
+   "file": "swoosh.mp3",
+   "start": 39.36,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 40.938,
+   "why": "вкладок стало 1",
+   "file": "fast_whoosh.mp3",
+   "start": 40.808,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 41.41,
+   "why": "«сделал» — СДЕЛАНО 1 зелёным",
+   "file": "level_up.mp3",
+   "start": 41.23,
+   "gain_db": -4.0
+  }
+ ]
+}
