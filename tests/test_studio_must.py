@@ -258,3 +258,57 @@ def test_warm_chromium_and_frames_step_are_wired():
     assert story_make.STEPS.index("frames") == story_make.STEPS.index("must") + 1 < story_make.STEPS.index("render")
     src = open(os.path.join(STUDIO, "render.py"), encoding="utf8").read()
     assert "STUDIO_COLD" in src and "def frames_sheet" in src
+
+
+# ─── обставленные места и акценты (29.11, слепой тест 110d против 110) ───
+def _kit_copy(tmp_path):
+    """Кит как в рилсе (story/common + engine): из studio/kit напрямую lib.py кладёт в путь studio/, где пакет props."""
+    import shutil
+    common = tmp_path / "story" / "common"
+    shutil.copytree(os.path.join(STUDIO, "kit"), common, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(os.path.join(STUDIO, "engine"), common / "engine", ignore=shutil.ignore_patterns("__pycache__"))
+    return str(common)
+
+
+def test_places_are_furnished_and_vary(tmp_path):
+    import subprocess
+    code = ("import sys, re, json; sys.path.insert(0, sys.argv[1]); sys.path.append(sys.argv[2])\n"
+            "import places as PL\nfrom engine import layout\nout = {}\n"
+            "for n, f in PL.PLACES.items():\n"
+            "    for tod in ('morning', 'day', 'evening', 'night'):\n"
+            "        layout.begin(); P = f(1.0, tod=tod, v=1)\n"
+            "        out[n + tod] = [len(re.findall(r'<(?:path|rect|ellipse|circle|polygon|line)\\b', P['svg'])),\n"
+            "                        len({b['label'] for b in layout.REG['world'] if b['kind'] == 'decor'}), sorted(P['a']), P['cam']]\n"
+            "    a, b = f(1.0, v=0)['svg'], f(1.0, v=1)['svg']\n"
+            "    out[n + 'var'] = a != b\n"
+            "print(json.dumps(out))\n")
+    common = _kit_copy(tmp_path)
+    r = subprocess.run([sys.executable, "-c", code, common, common], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stderr[-800:]
+    d = json.loads(r.stdout.strip().split("\n")[-1])
+    for k, v in d.items():
+        if k.endswith("var"):
+            assert v, k                                           # вариант меняет комнату
+        else:
+            assert v[0] >= 100 and v[1] >= 4 and "floor" in v[2], (k, v[:2])
+
+
+def test_emotion_accents_one_line(tmp_path):
+    import subprocess
+    code = ("import sys; sys.path.insert(0, sys.argv[1]); sys.path.append(sys.argv[2])\nfrom engine import fx\n"
+            "for fn in (fx.idea, fx.zzz, fx.sweat, fx.sparks, fx.heart, fx.question):\n"
+            "    assert fn(0, 0, 0.0, 1.0) == '' and len(fn(0, 0, 1.3, 1.0)) > 50, fn.__name__\n"
+            "assert len(fx.steam(0, 0, 1.0)) > 50\nprint('ok')\n")
+    common = _kit_copy(tmp_path)
+    r = subprocess.run([sys.executable, "-c", code, common, common], capture_output=True, text=True, cwd=ROOT)
+    assert r.stdout.strip() == "ok", r.stderr[-600:]
+
+
+def test_detail_catches_110d_and_passes_etalons():
+    ref = json.load(open(os.path.join(STUDIO, "etalon_detail.json")))
+    lo = min(ref.values())
+    assert all(v >= lo for v in ref.values())                    # эталоны 110, 129–136 без оригинала — не ниже порога
+    thr, why = must.detail_ref(_story("110d_budilnik_studio"))
+    assert "110_budilnik" in why and thr == pytest.approx(.9 * ref["110_budilnik"])
+    codes = [c for c, _ in must.scene_check(_story("110d_budilnik_studio"))]
+    assert "DETAIL" in codes

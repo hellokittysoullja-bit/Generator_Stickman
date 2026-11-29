@@ -301,6 +301,40 @@ TEXT_ON_PROP = 0.5       # надпись больше чем наполовин
 INSERT_H = 0.35          # вставка с предметом боли: предмет ≥ 35 % высоты кадра или план "closeup"
 
 
+DETAIL_ETALONS = ["110_budilnik", "129_detektiv", "130_navigator", "131_otzyvy", "132_novosti", "133_instrukciya", "134_igra",
+                  "135_kvest", "136_trener"]
+DETAIL_ORIG = 0.9        # рилс по сценарию готового (110b/c/d → 110): обстановки не меньше 90 % оригинала
+DETAIL_CACHE = os.path.join(HERE, "etalon_detail.json")
+
+
+def detail_median(boxes):
+    """Медиана «деталей обстановки» по планам с Димой (не крупно): элементы SVG мира без героев и надписей поверх."""
+    import statistics
+    v = [d["detail"] for d in boxes.values() if "detail" in d and not d.get("closeup")
+         and any(b["kind"] == "hero" for b in d["samples"][len(d["samples"]) // 2]["boxes"])]
+    return statistics.median(v) if v else None
+
+
+def detail_ref(story, recompute=False):
+    """(порог, откуда): оригинал того же рилса (номер без буквы), иначе наименьшая медиана эталонов 110, 129–136."""
+    cache = json.load(open(DETAIL_CACHE, encoding="utf8")) if os.path.exists(DETAIL_CACHE) and not recompute else {}
+    if recompute or not cache:
+        cache = {n: detail_median(scene_boxes(os.path.join(REPO, "videos", n, "story"))) for n in DETAIL_ETALONS}
+        json.dump(cache, open(DETAIL_CACHE, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    folder = os.path.basename(os.path.dirname(os.path.abspath(story)))
+    num = folder.split("_")[0]
+    base = re.sub(r"[a-z]+$", "", num)
+    if base != num:
+        orig = next((d for d in sorted(os.listdir(os.path.join(REPO, "videos"))) if d.startswith(base + "_")), None)
+        if orig:
+            med = cache.get(orig)
+            if med is None:
+                med = detail_median(scene_boxes(os.path.join(REPO, "videos", orig, "story")))
+            return DETAIL_ORIG * med, f"оригинал {orig}: {med:g} × {DETAIL_ORIG:g}"
+    lo = min((v, k) for k, v in cache.items() if v)
+    return lo[0], f"наименьшая медиана эталонов ({lo[1]}: {lo[0]:g})"
+
+
 def scene_boxes(story):
     import subprocess
     import tempfile
@@ -360,6 +394,14 @@ def scene_check(story, boxes=None):
         if "world_moves" in d and not d["world_moves"]:
             err.append(("STILL", f"{s['id']}: в плане движется только камера — нужен хотя бы один ход рисунка (рука, предмет, кот, "
                                  "пружинка fx.spring_in…)"))
+    # DETAIL: обстановки и декора в планах с Димой не меньше, чем у оригинала того же рилса (или эталонов)
+    med = detail_median(boxes)
+    if med is not None and is_studio(story):
+        ref, why = detail_ref(story)
+        if med < ref:
+            err.append(("DETAIL", f"обстановки в планах с Димой {med:g} элементов (медиана) — меньше, чем нужно ({ref:g}: {why}); "
+                                  "строй интерьер на обставленном месте кита (import places as PL: bedroom, kitchen, hall, study, "
+                                  "corridor, street) и ставь акценты эмоций (fx.idea, fx.zzz, fx.sweat …)"))
     # PAIN: на каждую боль — план или вставка с крупным предметом
     bs = beats(story)
     has_change = any("ВОТ ЧТО Я ПОМЕНЯЛ" in norm(b[0]) for b in bs)

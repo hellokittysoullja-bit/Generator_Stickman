@@ -78,6 +78,24 @@ def collect(story, sids=None):
             layout.set_cam(cx, cy, s, rot)
             return cam0(cx, cy, s, rot)
         lib.cam = _cam
+    if not getattr(people, "_studio_marks", False):         # метки героев: «детали обстановки» считаются без них
+        def _mark(fn, key):
+            def w(*a, **kw):
+                r = fn(*a, **kw)
+                if isinstance(r, dict) and isinstance(r.get(key), str):
+                    r = dict(r)
+                    r[key] = "<!--CH-->" + r[key] + "<!--/CH-->"
+                elif isinstance(r, str):
+                    r = "<!--CH-->" + r + "<!--/CH-->"
+                return r
+            return w
+        people.dima82 = _mark(people.dima82, "svg")
+        if hasattr(people, "dima_bed"):
+            people.dima_bed = _mark(people.dima_bed, "svg")
+        CT.draw = _mark(CT.draw, "svg")
+        if hasattr(CT, "curl"):
+            CT.curl = _mark(CT.curl, "svg")
+        people._studio_marks = True
     if not getattr(lib, "_studio_cam_rec", False):          # запись строк камеры кадра: без них сравнивается только мир
         cam1 = lib.cam
 
@@ -115,8 +133,9 @@ def collect(story, sids=None):
             worlds.append(re.sub(r'<g transform="translate\([^"]*\) rotate\([^"]*\) scale\([^"]*\) translate\([^"]*\)"', "<g HOOK", svg)
                           if s is sh["shots"][0] else svg)
             smp.append({"t": round(t, 3), "boxes": boxes, "world": world})
+        mid = re.sub(r"<!--CH-->.*?<!--/CH-->", "", worlds[len(worlds) // 2], flags=re.S)
         out[s["id"]] = {"t0": s["t0"], "t1": s["t1"], "closeup": bool(s.get("closeup")), "samples": smp,
-                        "world_moves": len(set(worlds)) > 1}
+                        "world_moves": len(set(worlds)) > 1, "detail": len(re.findall(r"<(?:path|rect|ellipse|circle|polygon|line)\b", mid))}
     return out
 
 

@@ -100,6 +100,8 @@ def frame_s03(t):
     layout.prop("будильник", (700, 900, 980, 1250))           # главный предмет плана — для проверок
     return view("".join(o), 540, 1040, 1.05 + .05 * ease_io(ramp(t, a, b - a)), 0, t=t)
 ```
+- **Интерьер — только обставленное место кита:** `import places as PL; P = PL.bedroom(t, tod="morning", v=2)` (kitchen, hall,
+  study, corridor, street) → `P["svg"]`, якоря `P["a"]`, свет `P["fg"]`, общий план `P["cam"]`; слово эмоции — `fx.idea/zzz/sweat/…`.
 - Хук — `hook_view(body, t, HIT, cx, cy, s)` (влёт `anim.hook_cam`), петля — `loop_view(body, t, a, b, HIT, cx, cy, s)`.
 - Дима: `stand(...)`, сидя `people.dima82(..., "sit_desk", feet=people.sit_kw(...)["feet"])`, в кровати
   `people.dima_bed(x, y, k, …)` ((x, y) — таз, голова слева), ходьба `people.dima82_walk`; руки к цели — `pose.reach`.

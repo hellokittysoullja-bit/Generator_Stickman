@@ -110,3 +110,58 @@ def card_in(svg, t, t0, x, y, side="right", d=.35, dist=900.0, rot=12.0):
     sx = {"right": 1, "left": -1}.get(side, 0)
     sy = -1 if side == "top" else 0
     return _tf(svg, x + sx * dist * (1 - e), y + sy * dist * (1 - e), 1.0, sx * rot * (1 - e) or rot * (1 - e))
+
+
+# ─── акцентные предметы-эмоции: на смысловое слово эмоции, одной строкой (появляются пружинкой на t0, живут dur с) ───
+def _accent(svg_fn, x, y, t, t0, dur, k):
+    if t < t0 or (dur and t > t0 + dur + .25):
+        return ""
+    s = spring(t, t0, .28) * (1.0 - clamp((t - t0 - dur) / .25) if dur else 1.0)
+    return _tf(svg_fn(), x, y, k * s) if s > 1e-3 else ""
+
+
+def idea(x, y, t, t0, dur=1.4, k=1.0):
+    """Лампочка-идея над головой («я поменял», «понял», «придумал»): загорается и светит лучами."""
+    import props as PR
+    return _accent(lambda: PR.idea_bulb(0, 0, 1.0, on=clamp((t - t0) / .2), t=t), x, y, t, t0, dur, k)
+
+
+def zzz(x, y, t, t0, dur=0.0, k=1.0):
+    """Сон: три Z поднимаются над головой («спал», «разбитым», «клюю носом»)."""
+    import props as PR
+    return _accent(lambda: PR.zzz(0, 0, 1.0, t=t), x, y, t, t0, dur, k)
+
+
+def sweat(x, y, t, t0, dur=1.2, k=1.0):
+    """Капля пота у виска («опоздал», «паника», «страшно»): скатывается вниз."""
+    import props as PR
+    return _accent(lambda: PR.sweat(0, 18 * clamp((t - t0) / max(dur, .5)), 1.4), x, y, t, t0, dur, k)
+
+
+def sparks(x, y, t, t0, dur=0.8, k=1.0, seed=0):
+    """Искры удачи вокруг точки («получилось», «вовремя», итог)."""
+    import props as PR
+    return _accent(lambda: PR.sparkles(0, 0, 1.6, 1.0, t, seed=seed, n=6, r=140), x, y, t, t0, dur, k)
+
+
+def heart(x, y, t, t0, dur=1.2, k=1.0):
+    """Сердечко («люблю», «нравится», кот рад): толчок на слове."""
+    import props as PR
+    return _accent(lambda: PR.heart(0, 0, 1.0, beat=max(0.0, 1 - (t - t0) / .4)), x, y, t, t0, dur, k)
+
+
+def exclaim(x, y, t, t0, dur=1.0, k=1.0, col="#e2453a"):
+    """«!» — испуг, внезапность («опять!», «звонок!»)."""
+    return _accent(lambda: _text("!", 0, 40, 170, fill=col), x, y, t, t0, dur, k)
+
+
+def question(x, y, t, t0, dur=1.2, k=1.0):
+    """«?» — недоумение («почему?», «как?»): дорисовывается."""
+    import props as PR
+    return _accent(lambda: PR.question_mark(0, 0, 1.2, u=clamp((t - t0) / .4)), x, y, t, t0, dur, k)
+
+
+def steam(x, y, t, t0=0.0, dur=0.0, k=1.0):
+    """Пар над кружкой или чайником: завитки поднимаются и колышутся."""
+    import props as PR
+    return _accent(lambda: PR.smoke_curls(0, 0, .6, 1.0, t, col="#e8ecf2"), x, y, t, t0, dur, k)
