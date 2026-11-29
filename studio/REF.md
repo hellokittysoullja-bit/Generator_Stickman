@@ -29,7 +29,9 @@ def frame_s03(t):
   (x, y), -1)})` — рука к точке. Позы: d82_rest, d82_one, d82_hold, d82_press, d82_shrug, d82_mug, d82_look_up, d82_pocket,
   x82_point, x82_show, x82_talk, sit_desk, d81_phone, d81_cup. Мимика: calm82, proud82, laugh82, wow82, panic82, rush82,
   strain, relief, puzzled82, squint82, sure82, look82, focus, scared, sleepy, surprise, upset, calm_smile.
-  Ходьба/бег — `people.dima82_walk(x, y, k, phase, t=t)`, `people.dima82_run(...)`; в кровати — `people.dima_bed(...)`.
+  Ходьба/бег — `people.dima82_walk(x, y, k, phase, t=t)`, `people.dima82_run(...)`: **y — таз, не пол** (на полу мест кита
+  `y = PL.FLOOR - (people.LEG_LEN - 12) * k - 6`); в кровати — `people.dima_bed(...)`. На местах кита пол 1500, а `stand()`
+  по умолчанию ставит на `RFL` 1560 — передавай `stand(..., fl=PL.FLOOR)`.
 - **Кот:** `cat(x, y, k, t, st)` — (x, y) низ лап. st: `look=(dx, dy)` −1…1, `smile` 0…1, `perk` (уши), `tilt` (°),
   `blink`, `squint`, `paw`/`paw_dx` (правая лапа вверх), `paw_l`/`paw_l_dx` (левая), `legs` (прыжок), `walk` (фаза),
   `sleep`, `cross` (лапы на груди), `tail` (°), `flame_e`, `sx`/`sy`/`rot`. Клубком — `CT.curl(x, y, k, st, t)`.
@@ -87,7 +89,7 @@ def frame_s03(t):
 
 ## 3. Надписи плана — `extra()` в plan.py
 ```python
-def extra(W, WE, T, T1, end):
+def extra(W, WE, T, T1, end):            # T, T1 — словари {id: секунды}: T["s14"], T1["s14"] (не функции)
     return {
         "title": {"text": "С ПЕРВОГО\nРАЗА", "t_in": 0.0, "t_out": T["s03"], "hits": [1, 2, 5], "why": "хук с кадра 0"},
         "label": {"text": "ВОТ ЧТО Я ПОМЕНЯЛ", "t_in": W(21), "t_out": W(57), "why": "фраза решения и решение"},
