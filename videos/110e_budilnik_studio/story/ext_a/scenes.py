@@ -38,6 +38,17 @@ def HIPY(k):
     return FLR - (people.LEG_LEN - 12) * k - 6
 
 
+SHELF_Y = 1000.0              # полка над тумбой: будильник стоит выше плашки субтитров
+
+
+def wall_shelf(x, y):
+    """Настенная полка над тумбой на двух кронштейнах (на ней будильник в начале истории)."""
+    o = shape(lib.rect_pts(x - 160, y, x + 160, y + 20), "#a8774a", "", w=3.4, seed=150)
+    for s_ in (-1, 1):
+        o += shape([(x + s_ * 110, y + 20, 1), (x + s_ * 110 + 8 * s_, y + 20, 1), (x + s_ * 110, y + 80, 1)], "#6e4a2c", "", w=3, seed=151 + s_)
+    return o
+
+
 def hero_box():
     return next(b["box"] for b in reversed(layout.REG["world"]) if b["kind"] == "hero")
 
@@ -54,8 +65,9 @@ def hook_body(t, mark=True):
     o = [P["svg"], P["fg"]]
     sx, sy = a["stand"]
     ring = 1.0
-    o.append(AL.alarm(sx, sy - 150, 150, hh=7, mm=0, ring=ring, t=t, rot=5 * math.sin(t * 31), uid="alh"))
-    o.append(ring_lines(sx, sy - 150, 150, t))
+    o.append(wall_shelf(sx, SHELF_Y))
+    o.append(AL.alarm(sx, SHELF_Y - 118, 150, hh=7, mm=0, ring=ring, t=t, rot=5 * math.sin(t * 31), uid="alh"))
+    o.append(ring_lines(sx, SHELF_Y - 118, 150, t))
     o.append(cat(a["pillow"][0] + 70, a["mattress"] - 18, .5, t, dict(look=(.9, -.3), perk=1.0, smile=.6, tilt=6 * math.sin(t * 4))))
     u = ease_out(clamp((t + .3) / .55))                         # уже летит из кровати в кадре 0
     x = 560 + 160 * u
@@ -64,7 +76,7 @@ def hook_body(t, mark=True):
     o.append(f["svg"])
     o.append(fx.exclaim(f["head"][0] + 150, f["head"][1] - 120, t, -1.0, dur=9.0, k=.8))
     if mark:
-        layout.prop("Дима с будильником", camera.union([hero_box(), (sx - 150, sy - 330, sx + 130, sy)]))
+        layout.prop("Дима с будильником", camera.union([hero_box(), (sx - 150, SHELF_Y - 300, sx + 130, SHELF_Y)]))
     return "".join(o)
 
 
@@ -90,17 +102,19 @@ def frame_s02(t):
     hit = bump(t, W(5) + .1, .06, .25)
     size = 120
     off = t > W(5) + .12
-    o.append(AL.alarm(sx, sy - 120, size, hh=7, mm=0, ring=0.0 if off else 1.0, t=t, press=hit, uid="al2"))
+    acy = SHELF_Y - .79 * size
+    o.append(wall_shelf(sx, SHELF_Y))
+    o.append(AL.alarm(sx, acy, size, hh=7, mm=0, ring=0.0 if off else 1.0, t=t, press=hit, uid="al2"))
     if not off:
-        o.append(ring_lines(sx, sy - 120, size, t))
-    btn = (sx, sy - 120 - size + 12 * hit * size / 200)
+        o.append(ring_lines(sx, acy, size, t))
+    btn = (sx, acy - size + 12 * hit * size / 200)
     reach = ease_out(ramp(t, a - .1, W(5) + .1 - a + .1))
     tgt = (btn[0] - 160 * (1 - reach), btn[1] - 60 * (1 - reach))
     f = pose.reach(lambda arms: dstand(sx - 250, t, "proud82" if off else "rush82", "d82_rest", k=.84, arms=arms), n=tgt)
     o.append(f["svg"])
     if off:
-        o.append(fx.sparks(sx, sy - 260, t, W(5) + .12, dur=.8, k=.8, seed=2))
-    layout.prop("будильник", (sx - 150, sy - 290, sx + 150, sy))
+        o.append(fx.sparks(sx, acy - 140, t, W(5) + .12, dur=.8, k=.8, seed=2))
+    layout.prop("будильник", (sx - 150, acy - 1.12 * size - 20, sx + 150, SHELF_Y + 20))
     u = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, W(5) + .1, 7)
     return view("".join(o), 820 + dx, 800 + dy, 1.0 + .05 * u, 0, t=t)
@@ -459,13 +473,14 @@ def frame_s14(t):
     o = [P["svg"], P["fg"], corridor_extra(P, t)]
     dx_ = A["door"][0]
     u = ease_io(ramp(t, a, b - a))
-    x = dx_ + 480 - 330 * u
+    x = dx_ + 310 - 220 * u
     f = people.dima82_walk(x, HIPY(.82), .82, (t * 1.4) % 1, t=t, expr="proud82", mug=False, flip=True)
     o.append(f["svg"])
-    o.append(cat(x - 320, FLR, .45, t, dict(walk=(t * 1.4) % 1, look=(-.8, -.2), smile=1.0, tail=12 * math.sin(t * 4))))
+    o.append(cat(A["bench"][0], FLR - 160 * .9 - 40 * bump(t, W(64), .1, .3), .45, t, dict(look=(-.9 + .5 * u, -.2), smile=1.0, perk=bump(t, W(64), .1, .4),
+                                                                tail=16 * math.sin(t * 5))))
     o.append(fx.sparks(dx_, FLR - 700, t, W(69), dur=.9, k=1.1, seed=8))
     layout.prop("дверь аудитории открыта", (dx_ - 236, FLR - 1110, dx_ + 236, FLR))
-    return view("".join(o), dx_ + 190 + 30 * u, 1000, 1.0 + .08 * u, 0, t=t)
+    return view("".join(o), dx_ + 150 + 70 * u, 1000, 1.0 + .1 * u, 0, t=t)
 
 
 def frame_s07b(t):
@@ -540,51 +555,64 @@ def frame_s14b(t):
 KV = 0                       # кухня: окно слева (x 280), стол справа, табурет у окна
 
 
+def big_window(t, A, bus_u):
+    """Окно кухни крупнее, с автобусом у остановки (на «остановку» он в кадре)."""
+    wx, wy = A["window"]
+    o = PL.street_view(wx, wy + 10, 540, 560, "morning", t, bus_u=bus_u, seed=0)
+    o += PL.curtains(wx, wy + 10, 540, 560, 1.0, PL._pick(PL.CURTS, KV, 1), seed=20)
+    return o
+
+
 def frame_s15(t):
-    """«Сегодня в восемь я уже пил кофе»: кухня утром, Дима на табурете с кружкой кофе в руке (пар), часы 8:00 вспыхивают; кот на подоконнике."""
+    """«Сегодня в восемь я уже пил кофе»: кухня утром, за большим окном подъезжает автобус; Дима сидит у стола с кружкой
+    кофе (пар), часы 8:00 вспыхивают; кот на табурете у окна."""
     a, b = T0("s15"), T1("s15")
     P = PL.kitchen(t, tod="morning", v=KV)
     A = P["a"]
-    o = [P["svg"], P["fg"], kitchen_extra(P, t)]
+    bu = .55 * (1 - ease_out(ramp(t, a, b - a)))
+    o = [P["svg"], P["fg"], kitchen_extra(P, t), big_window(t, A, bu)]
     clx, cly = A["clock"]
     o.append(PR.glow(clx, cly, 200, .5 * bump(t, W(73), .05, .6), "#ffe9a8"))
     ah, am = PR.clock_hm(8, 0)
     o.append(PR.clock(clx, cly, 80 * (1 + .18 * bump(t, W(73), .05, .3)), ah, am, seed=3))
     o.append(fx.sparks(clx, cly, t, W(73), dur=.9, k=.9, seed=5))
-    wx, wy = A["window"]
-    o.append(cat(wx + 120, wy, .45, t, dict(look=(.6, .3), smile=.9, tail=10 * math.sin(t * 3))))
-    stx, sty = A["stool"]
+    stx0, sty = A["stool"]
+    o.append(cat(stx0, sty, .45, t, dict(look=(.6, -.3), smile=.9, tail=10 * math.sin(t * 3))))
+    stx = 930
+    o.append(PR.stool(stx, sty, .9, seed=14))
     k = .7
     hip = sty - 40
-    f = people.dima82(stx, hip, k, "proud82", "d82_mug", t=t, feet=people.sit_kw(stx, hip, k)["feet"], head_add=-.04 + .04 * math.sin(t * 2))
+    f = people.dima82(stx, hip, k, "proud82", "d82_mug", t=t, feet=people.sit_kw(stx, hip, k, )["feet"], flip=True,
+                      head_add=-.04 + .04 * math.sin(t * 2))
     o.append(f["svg"])
     mx, my = f["hold"]
-    o.append(PR.mug(mx + 10, my + 30, 1.3, col="red", coffee=True, steam=1.0, t=t))
-    o.append(fx.steam(mx + 10, my - 40, t, a))
-    layout.item("кофе", (mx - 60, my - 40, mx + 90, my + 110))
+    o.append(PR.mug(mx - 10, my + 30, 1.3, col="red", coffee=True, steam=1.0, t=t))
+    o.append(fx.steam(mx - 10, my - 40, t, a))
+    layout.item("кофе", (mx - 90, my - 40, mx + 60, my + 110))
+    wx, wy = A["window"]
+    layout.prop("окно с автобусом", (wx - 270, wy - 550, wx + 270, wy + 36))
     uu = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, W(73), 8)
-    return view("".join(o), 520 + 80 * uu + dx, 1060 + dy, 1.02 + .13 * uu, 0, t=t)
+    return view("".join(o), 570 + 10 * uu + dx, 1000 + dy, .88 + .04 * uu, 0, t=t)
 
 
 def frame_s16(t):
     """«а не бежал на остановку»: Дима с кружкой стоит у окна, за окном уезжает автобус; Дима улыбается, искры."""
     a, b = T0("s16"), T1("s16")
-    bu = ease_io(ramp(t, W(80) - .4, 1.3))
-    P = PL.kitchen(t, tod="morning", v=KV, bus_u=bu)
+    bu = .18 * ease_io(ramp(t, W(80), 1.2))
+    P = PL.kitchen(t, tod="morning", v=KV)
     A = P["a"]
-    o = [P["svg"], P["fg"], kitchen_extra(P, t)]
+    o = [P["svg"], P["fg"], kitchen_extra(P, t), big_window(t, A, bu)]
     wx, wy = A["window"]
-    f = dstand(wx + 330, t, "laugh82", "d82_mug", k=.84, flip=True)
+    f = dstand(wx + 390, t, "laugh82", "d82_mug", k=.84, flip=True)
     o.append(f["svg"])
     mx, my = f["hold"]
     o.append(PR.mug(mx - 10, my + 30, 1.3, col="red", coffee=True, steam=1.0, t=t))
     o.append(fx.sparks(wx, wy - 250, t, W(80), dur=.9, k=1.0, seed=9))
-    o.append(cat(wx - 130, wy, .45, t, dict(look=(.8, -.1), smile=1.0, tail=12 * math.sin(t * 3))))
-    layout.prop("окно с автобусом", (wx - 295, wy - 520, wx + 295, wy + 26))
+    layout.prop("окно с автобусом", (wx - 270, wy - 550, wx + 270, wy + 36))
     uu = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, W(80), 7)
-    return view("".join(o), wx + 160 + dx, 980 + dy, 1.0 + .06 * uu, 0, t=t)
+    return view("".join(o), wx + 200 + 30 * uu + dx, 960 + dy, .98 + .06 * uu, 0, t=t)
 
 
 def frame(sid, t):
