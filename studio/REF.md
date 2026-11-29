@@ -4,6 +4,60 @@
 Любой кадр проверить за ~1 с без клипов: `python3 studio/story_make.py videos/NNN/story --frame s05 [12.3]` →
 `story/.frame_s05.png` + рамки (hero/face/cat/prop/text) и замечания `layout.check`.
 
+## 0. Шпаргалка сцены `ext_a/scenes.py` (полная)
+```python
+from h4 import *                     # W(i), WE(i) — начало/конец слова i; T0(id), T1(id) — план; stress(i, u); ramp(t, a, d);
+                                     # bump(t, a); pop(t, a); shake(t, a, amp); ease_io/ease_out/clamp; tf(svg, x, y, k, rot);
+                                     # text(s, x, y, size, fill, stroke, sw) — жирная надпись; plain(...) — без обводки;
+                                     # word_print(t, t0, x, y, size, word) — печатное жёлтое слово; RFL = 1560 — пол
+from h4 import CT, PR, lib, people   # кот, предметы кита (PR.*), геометрия (lib.rrect, lib.rect_pts…), люди
+from engine import camera, layout, motion, pose
+from studio_props import timer, calendar, screen, badges     # предметы из рилсов 101–136 (CATALOG.md)
+
+def frame_s03(t):
+    a, b = T0("s03"), T1("s03")
+    o = [plain_room(t)]                                       # комната: стена в полоску, плинтус, пол (wall=цвет)
+    f = stand(300, t, "proud82", "d82_one", k=.78)            # Дима стоя; f["head"], f["wrist"], f["scale"]
+    o.append(f["svg"])
+    o.append(cat(800, RFL, 1.1, t, dict(look=(-.7, -.2), smile=1.0, paw=.6)))
+    u = ease_io(ramp(t, a, b - a))
+    return view("".join(o), 540, 1040, 1.05 + .05 * u, 0, t=t)   # камера: точка мира в центр кадра, масштаб; надписи сверху сами
+```
+- **Хук:** `return hook_view(body, t, HIT, cx, cy, s, dx=dx, dy=dy)` (HIT = `stress(0, .3)`), петля — `loop_view(body, t, a, b, HIT, cx, cy, s)`.
+- **Дима:** `stand(x, t, expr, pose, k=.78, flip=False, head_add=…)`; сидя — `people.dima82(x, hip, k, expr, "sit_desk", t=t,
+  feet=people.sit_kw(x, hip, k)["feet"], arms=…)`; `people.dima82(x, hip, k, expr, pose, t=t, feet="stand", arms={"n": ("ik",
+  (x, y), -1)})` — рука к точке. Позы: d82_rest, d82_one, d82_hold, d82_press, d82_shrug, d82_mug, d82_look_up, d82_pocket,
+  x82_point, x82_show, x82_talk, sit_desk, d81_phone, d81_cup. Мимика: calm82, proud82, laugh82, wow82, panic82, rush82,
+  strain, relief, puzzled82, squint82, sure82, look82, focus, scared, sleepy, surprise, upset, calm_smile.
+  Ходьба/бег — `people.dima82_walk(x, y, k, phase, t=t)`, `people.dima82_run(...)`; в кровати — `people.dima_bed(...)`.
+- **Кот:** `cat(x, y, k, t, st)` — (x, y) низ лап. st: `look=(dx, dy)` −1…1, `smile` 0…1, `perk` (уши), `tilt` (°),
+  `blink`, `squint`, `paw`/`paw_dx` (правая лапа вверх), `paw_l`/`paw_l_dx` (левая), `legs` (прыжок), `walk` (фаза),
+  `sleep`, `cross` (лапы на груди), `tail` (°), `flame_e`, `sx`/`sy`/`rot`. Клубком — `CT.curl(x, y, k, st, t)`.
+- **Руки и лапы по цели:** `f = pose.reach(lambda arms: people.dima82(x, hip, k, "calm82", "d82_rest", t=t, feet="stand",
+  arms=arms), n=(720, 980))` — локоть согнут, цель дальше руки подтягивается (`f["reach"]["n"]["clamped"]`).
+  `st.update(pose.paw(x, y, k, (900, 1300)))` — лапа кота к точке; `pose.paw_tip(x, y, k, st)` — где подушечка.
+- **Костюмы кота** (рисуются внутри групп кота — дышат, прыгают, наклоняются с ним, в призыве тоже):
+  `import costume; costume.use("sport" | "overalls" | "host" | "forecast" | "detective" | "driver" | "anchor")` один раз
+  в начале scenes.py. Свои костюмы: тело — `CT.WEAR["body"] = fn` или `st["wear_body"] = svg`; голова —
+  `CT.WEAR["head"]` / `st["wear_head"]` (выше глаз, y < 1034 рисунка кота); предмет в лапе — `CT.WEAR["hold"] = fn(tip,
+  raised)` (правая) / `st["paw_item"] = svg` (левая, хват в (0, 0)); рукава — `CT.WEAR["sleeve"]` / `st["sleeve"] = (цвет,
+  тень)`. Координаты — рисунка кота: CX 836, низ 1306, шея (836, 1150), туловище 744…928 × 1142…1296, глаза 1072 ± 38.
+  Образцы: `common/costume.py` (sport, overalls), `common/costume129.py` (detective).
+- **Надписи:** заголовок хука — `extra()["title"]` в plan.py (рисуется сам, `big_title`), плашки — `"label"`, `"label2"`
+  (`t_in`, `t_out`, `text`); кодовое слово — `"kot"` (`t_in`, `t_small`, `t_out`); рукописное — `hand_text` (мало букв).
+  Сдвинуть надпись с лиц: `x, y = layout.place_text(x, y, w, h)` (после того как герои нарисованы).
+- **Автокамера:** `cx, cy, s = camera.frame([hero_box, cat_box, prop_box], hero=hero_box)` — всё в полосе 140…1300,
+  герой ≥ 45 %. Рамки — `layout.REG["world"]` после рисования или свои числа.
+- **Вторичная анимация:** `motion.secondary(svg, x, y, t, breath=.02, sway=2, hit=W(5), pop=.15)`,
+  `motion.windup(t, W(5))` (замах → удар), `motion.spring(t, W(5))`, `motion.shadow(x, RFL, w, lift)`, `motion.bob(t)`.
+- **Главный предмет плана** отметь для проверки: `layout.prop("будильник", (x0, y0, x1, y1))`; предмет у лица — `layout.item`.
+- **Будильник:** `import alarm; alarm.alarm(cx, cy, size, hh, mm, ring, t)`. **Призыв кодом:** `cta_code(t, a, b)`.
+  **TG-карточка:** `import story_cta_tg as tg` (scripts/ уже в пути) → `return tg.frame(t, t0=W(i), press=W(j))`
+  (press ≥ t0 + 1 с; всё главное выше 1300); слоем — `tg.prepare()`, `body, (cx, cy, s, rot) = tg.layer(t, t0, press)`.
+- Предметы: `PR.*` (300+: mug, laptop, window, desk, clock, heart, sparkles, check_mark, phone_flat, calendar, door, bed,
+  pillow, sweat, speed_arcs, glow …) — полный список `python3 studio/props/catalog.py --pr`; вынутые из рилсов —
+  `studio/props/CATALOG.md` и `catalog.jpg`. Рисовать своё свободным кодом — можно и нужно: рилсы не одинаковые.
+
 ## 1. Размеры фигур
 | что | вызов | (x, y) — это | замер |
 |---|---|---|---|

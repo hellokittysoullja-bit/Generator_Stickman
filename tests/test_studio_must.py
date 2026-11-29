@@ -152,3 +152,17 @@ def test_fx_helpers_are_one_liners_and_quiet_before_time():
     assert fx.strike(0.0, 1.0, 0, 0, 10, 0) == "" and fx.stamp(0.0, 1.0, "OK", 0, 0) == "" and fx.shake(0.0, 1.0) == (0.0, 0.0)
     assert fx.card_in("<g/>", 0.0, 1.0, 0, 0) == "" and fx.count_to(0.0, 1.0, 5, 0, 0, 90) == ""
     assert "AB"[:1] in fx.type_text(1.01, 1.0, "AB", 0, 0, 50) and fx.spring(1.2, 1.0) > .9
+
+
+def test_background_run_status(tmp_path, capsys):
+    import story_make
+    st = tmp_path / "story"
+    st.mkdir()
+    (st / ".make.log").write_text("══ render ══\ns01: 40 кадров за 13 с\ns02: 66 кадров за 18 с\n")
+    (st / ".make.status").write_text(json.dumps({"pid": os.getpid(), "cmd": "x", "state": "running", "step": "render",
+                                                 "started": 0, "clips": 18}))
+    assert story_make.show_status(str(st)) == 0
+    out = capsys.readouterr().out
+    assert "клипы: 2 из 18" in out and "running" in out
+    (st / ".make.status").write_text(json.dumps({"pid": 999999999, "state": "running", "step": "build", "started": 0}))
+    assert story_make.show_status(str(st)) == 1 and "оборвался" in capsys.readouterr().out

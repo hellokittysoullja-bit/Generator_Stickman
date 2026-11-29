@@ -8,7 +8,7 @@
     python3 studio/story_make.py videos/NNN_имя/story --only render s05 s06 -P 3
     python3 studio/story_make.py videos/NNN_имя/story --ship       # + строка очереди + коммит своих путей + push
 
-Шаги (--only <шаг>): voice, plan, must, render, build, loud, qc, sheet, queue, commit. --frame sNN [t] — один кадр в PNG.
+--bg — тот же запуск в фоне (лог story/.make.log), --status — шаг, клипы, хвост лога. Шаги (--only <шаг>): voice, plan, must, render, build, loud, qc, sheet, queue, commit. --frame sNN [t] — один кадр в PNG.
 must (studio/must.py) не пускает к клипам план без обязательных элементов; после клипов — проверка их в кадре.
 Голос платный только при новом тексте (кэш по подписи reel_voice). Клипы — studio/render.py (кэш по коду своего плана).
 """
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 LUFS_LO, LUFS_HI, PEAK_MAX = -18.0, -15.0, -1.0
-GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
+GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.make.log\n.make.status\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
 
 
 def sh(cmd, **kw):
@@ -369,7 +369,70 @@ def report(story, args):
     print("Недостатки: " + txt + "; глазами по листу: …")
 
 
+# ─── фон: --bg и --status (Bash обрывает команду через 120 с, чистовой рилс идёт 3–6 мин) ───
+def _status_path(story):
+    return os.path.join(story, ".make.status")
+
+
+def set_status(story, **kw):
+    p = _status_path(story)
+    st = {}
+    if os.path.exists(p):
+        try:
+            st = json.load(open(p))
+        except ValueError:
+            st = {}
+    st.update(kw, updated=time.strftime("%H:%M:%S"))
+    json.dump(st, open(p + ".tmp", "w"), ensure_ascii=False)
+    os.replace(p + ".tmp", p)
+
+
+def run_bg(story, argv):
+    """Запустить тот же story_make без --bg отдельным процессом (не умирает с консолью), лог — story/.make.log."""
+    log = os.path.join(story, ".make.log")
+    args = [a for a in argv if a != "--bg"]
+    pr = subprocess.Popen([sys.executable, os.path.abspath(__file__)] + args, stdout=open(log, "w"), stderr=subprocess.STDOUT,
+                          stdin=subprocess.DEVNULL, start_new_session=True, env=dict(os.environ, PYTHONUNBUFFERED="1", STORY_MAKE_BG="1"))
+    json.dump({"pid": pr.pid, "cmd": " ".join(args), "state": "running", "step": "start", "started": time.time(),
+               "updated": time.strftime("%H:%M:%S")}, open(_status_path(story), "w"), ensure_ascii=False)
+    print(f"запущено в фоне (pid {pr.pid}), лог {os.path.relpath(log, REPO)}")
+    print(f"смотреть: python3 studio/story_make.py {os.path.relpath(story, REPO)} --status")
+
+
+def show_status(story):
+    p = _status_path(story)
+    if not os.path.exists(p):
+        print("фоновых запусков не было")
+        return 1
+    st = json.load(open(p))
+    alive = False
+    try:
+        os.kill(st.get("pid", 0), 0)
+        alive = True
+    except (OSError, TypeError):
+        pass
+    state = st.get("state")
+    if state == "running" and not alive:
+        state = "оборвался (процесса нет)"
+    el = time.time() - st.get("started", time.time())
+    print(f"состояние: {state}, шаг: {st.get('step')}, прошло {el:.0f} с, команда: {st.get('cmd')}")
+    log = os.path.join(story, ".make.log")
+    if os.path.exists(log):
+        txt = open(log, encoding="utf8", errors="replace").read().split("\n")
+        done = [x for x in txt if re.match(r"s\w+: \d+ кадров за", x)]
+        if st.get("clips"):
+            print(f"клипы: {len(done)} из {st['clips']} нарисовано")
+        print("── хвост лога ──")
+        print("\n".join(x for x in txt[-12:] if x.strip()))
+    return 0 if state in ("running", "done") else 1
+
+
 def main():
+    if "--status" in sys.argv[1:] and len(sys.argv) > 1:
+        sys.exit(show_status(os.path.abspath(sys.argv[1])))
+    if "--bg" in sys.argv[1:] and len(sys.argv) > 1 and sys.argv[1] != "init":
+        run_bg(os.path.abspath(sys.argv[1]), sys.argv[1:])
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "init":
         ap = argparse.ArgumentParser()
         ap.add_argument("cmd")
@@ -389,6 +452,8 @@ def main():
     ap.add_argument("--ship", action="store_true", help="после проверок: строка очереди, коммит своих путей, push")
     ap.add_argument("-P", type=int, default=3)
     ap.add_argument("-m", "--message")
+    ap.add_argument("--bg", action="store_true", help="в фоне: лог story/.make.log, ход — --status")
+    ap.add_argument("--status", action="store_true", help="состояние фонового запуска")
     ap.add_argument("--frame", nargs="+", metavar=("ID", "T"), help="один кадр плана в PNG без клипов: --frame s05 [12.3]")
     a = ap.parse_args()
     story = os.path.abspath(a.story)
@@ -400,13 +465,26 @@ def main():
         steps += ["queue", "commit"]
     t0 = time.time()
     rc = 0
-    for s in steps:
-        print(f"\n══ {s} ══", flush=True)
-        r = globals()["step_" + s](story, a)
-        if s == "qc" and r:
-            rc = r
+    bg = os.environ.get("STORY_MAKE_BG") == "1"
+    try:
+        for s in steps:
+            print(f"\n══ {s} ══  ({time.time() - t0:.0f} с)", flush=True)
+            if bg:
+                kw = {"step": s}
+                if s == "render":
+                    kw["clips"] = len(json.load(open(os.path.join(story, "shots.json")))["shots"])
+                set_status(story, **kw)
+            r = globals()["step_" + s](story, a)
+            if s == "qc" and r:
+                rc = r
+    except BaseException as e:
+        if bg:
+            set_status(story, state="error", error=str(e)[:300])
+        raise
     print(f"\nвсё за {time.time() - t0:.0f} с")
     report(story, a)
+    if bg:
+        set_status(story, state="done" if rc == 0 else "done, story_qc: ошибки", rc=rc)
     sys.exit(rc)
 
 
