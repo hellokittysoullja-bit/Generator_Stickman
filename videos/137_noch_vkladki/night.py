@@ -94,8 +94,12 @@ def tabs_at(t):
     return 1
 
 
-def chips(t, n, x_right=1010, y_bottom=700, show=5):
+def chips(t, n, x_right=810, y_bottom=590, show=5, sc=0.75):
+    """Стопка вкладок над головой Димы (правка 29.11): масштаб 0,75, правый край 810, низ стопки 640 — так стопка
+    не заходит на героя (просвет ≥ 40 px) и не касается краёв кадра (≥ 40 px) при любом наезде и качке камеры;
+    проверка — nf_check_tabs.py по маскам (NF_MASK)."""
     o = []
+    pitch = 92 * sc
     for k in range(show):
         idx = n - 1 - k
         if idx < 0:
@@ -103,11 +107,22 @@ def chips(t, n, x_right=1010, y_bottom=700, show=5):
         lab = LABELS[idx % len(LABELS)]
         w = 300 + len(lab) * 13
         jx, jy = 4 * math.sin(t * 9 + k * 1.3), 3 * math.cos(t * 11 + k * 2.1)      # вкладки слегка дрожат
-        o.append(f'<g transform="translate({jx:.1f} {jy:.1f})">' + chip(x_right - w - (k % 2) * 26, y_bottom - k * 92, w, lab, 1.0 - k * 0.17) + '</g>')
+        x = x_right - (w + (k % 2) * 26) * sc
+        y = y_bottom - k * pitch
+        o.append(f'<g transform="translate({x + jx:.1f} {y + jy:.1f}) scale({sc})">' + chip(0, 0, w, lab, 1.0 - k * 0.17) + '</g>')
     return "".join(o)
 
 
+MASK = os.environ.get("NF_MASK")        # "chips" | "dima": кадр-маска для проверки вкладок кодом (белым на чёрном)
+WHITE = ('<defs><filter id="wh"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/>'
+         '</filter></defs>')
+
+
 def room_dima(t, mood="sad", extra="", tag=0.0, moon=(220, 275)):
+    if MASK == "chips":
+        return f'<g filter="url(#wh)">{extra}</g>'
+    if MASK == "dima":
+        return f'<g filter="url(#wh)">{dima(477, 872, 1.0, t, mood)}</g>'
     pul = 0.7 + 0.3 * math.sin(t * 6.1) * (0.6 + 0.4 * math.sin(t * 1.9 + 1))       # свечение экрана пульсирует при листании
     g = f'<circle cx="745" cy="1000" r="{560 + 40 * pul:.0f}" fill="url(#phoneglow)" opacity="{pul:.2f}"/>'
     face = '<circle cx="560" cy="900" r="260" fill="url(#faceglow)"/>'
@@ -347,10 +362,10 @@ def p_final(t, t0, t1, zoom=(1.08, 1.0), c=(540, 860), tag=1.0, closeup=False):
         # крупный план (правка 29.11): луна правее шапки, вкладка уменьшена и поднята над головой — целиком в кадре с запасом
         # ≥ 40 px при любой качке; наезд без усиления (1,18 → 1,32), чтобы края не уходили за кадр
         tab = f'<g transform="translate(300 400) scale(0.75)">{chip(0, 0, 534, "Курсовая: черновик")}</g>'
-        body = room_dima(t, "smile" if done else "sad", tab, tag=0.0, moon=(430, 300)) + cat(860, 1235, 0.55, t, look=-1)
+        body = room_dima(t, "smile" if done else "sad", tab, tag=0.0, moon=(430, 300)) + ("" if MASK else cat(860, 1235, 0.55, t, look=-1))
         view = cam(body, t, t0, t1, 1.18, 1.32, cx=c[0], cy=c[1], dx=-20, raw=True)
     else:
-        body = room_dima(t, "smile" if done else "sad", chips(t, 1, x_right=900, show=1) if one else chips(t, 40), tag=tag) + cat(860, 1235, 0.55, t, look=-1)
+        body = room_dima(t, "smile" if done else "sad", chips(t, 1, show=1) if one else chips(t, 40), tag=tag) + ("" if MASK else cat(860, 1235, 0.55, t, look=-1))
         view = cam(body, t, t0, t1, zoom[0], zoom[1], cx=c[0], cy=c[1], dx=-20, punches=[(S(61), 0.05)])
     return (view, dict(tabs=tabs_at(t), done=1 if done else 0, done_col=GREEN if done else RED, done_pop=bump(t, S(61), 0.45),
                        tabs_pop=bump(t, S(59) + 0.15, 0.35), part2=S(66)))
@@ -373,6 +388,8 @@ def frame(t):
         if a <= t < b or b == DURATION:
             body, hd = fn(t, a, b)
             break
+    if MASK:
+        return svg(WHITE + '<rect width="1080" height="1920" fill="#000"/>' + body)
     out = [base_bg(), body, red_flash(clamp(hd.get("flash", 0.0))), desk_and_top(), '<rect width="1080" height="1920" fill="url(#vign)"/>']
     if hd.get("plate"):
         num, tn = hd["plate"]
