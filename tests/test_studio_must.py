@@ -166,3 +166,86 @@ def test_background_run_status(tmp_path, capsys):
     assert "клипы: 2 из 18" in out and "running" in out
     (st / ".make.status").write_text(json.dumps({"pid": 999999999, "state": "running", "step": "build", "started": 0}))
     assert story_make.show_status(str(st)) == 1 and "оборвался" in capsys.readouterr().out
+
+
+# ─── визуал как у эталонов (29.11, пилот 110c): EDGE, TEXT_ON_PROP, STILL, PAIN, CHANGE до призыва, богатство ───
+def _fake_boxes(shots, **kw):
+    out = {}
+    for sid, (boxes, moves) in shots.items():
+        out[sid] = {"t0": 0, "t1": 1, "closeup": kw.get("closeup", False), "world_moves": moves,
+                    "samples": [{"t": .5, "boxes": boxes, "world": boxes}] * 5}
+    return out
+
+
+@pytest.mark.parametrize("n", ETALONS)
+def test_scene_checks_are_clean_on_etalons(n):
+    assert must.scene_check(_story(n)) == []
+
+
+def test_pilot_110c_is_caught_edge_and_change():
+    codes = [c for c, _ in must.plan_check(_story("110c_budilnik_studio")) + must.scene_check(_story("110c_budilnik_studio"))]
+    assert "EDGE" in codes and "CHANGE" in codes and "PAIN" in codes
+
+
+def test_edge_text_on_prop_and_still_on_fake_frames(tmp_path):
+    st = _mini_story(tmp_path, {})
+    hero_cut = {"kind": "hero", "box": [700, 300, 1060, 1500], "label": "Дима", "pose": "stand"}   # кисть за правым краем
+    hero_ok = {"kind": "hero", "box": [300, 300, 700, 1500], "label": "Дима", "pose": "stand"}
+    prop = {"kind": "prop", "box": [200, 500, 900, 1300], "label": "будильник"}
+    txt = {"kind": "text", "box": [400, 1220, 700, 1340], "label": "5 РАЗ"}
+    b = _fake_boxes({"s02": ([hero_cut], True), "s03": ([hero_ok, prop, txt], True), "s04": ([hero_ok], False)})
+    codes = {(c, m.split(":")[0]) for c, m in must.scene_check(st, b)}
+    assert ("EDGE", "s02") in codes and ("TEXT_ON_PROP", "s03") in codes and ("STILL", "s04") in codes
+    prop_ok = dict(prop, text_ok=True)
+    b = _fake_boxes({"s03": ([hero_ok, prop_ok, txt], True)})
+    assert not [c for c, _ in must.scene_check(st, b) if c == "TEXT_ON_PROP"]
+
+
+def test_each_pain_needs_an_insert(tmp_path):
+    st = _mini_story(tmp_path, {})
+    rp = os.path.join(st, "reel.json")
+    spec = json.load(open(rp))
+    spec["pains"] = ["Будильник у двери"]
+    json.dump(spec, open(rp, "w"), ensure_ascii=False)
+    small = {"kind": "prop", "box": [300, 600, 600, 900], "label": "будильник"}
+    big = {"kind": "prop", "box": [100, 300, 1000, 1300], "label": "будильник"}
+    b = _fake_boxes({"s03": ([small], True)})
+    assert any(c == "PAIN" for c, _ in must.scene_check(st, b))
+    b = _fake_boxes({"s03": ([big], True)})
+    assert not any(c == "PAIN" for c, _ in must.scene_check(st, b))
+
+
+def test_change_plate_must_last_until_cta():
+    errs = [m for c, m in must.plan_check(_story("110c_budilnik_studio")) if c == "CHANGE"]
+    assert errs and "до начала призыва" in errs[0]
+    assert not [c for c, _ in must.plan_check(_story("110_budilnik")) if c == "CHANGE"]
+
+
+def test_reach_leaves_one_hero_box():
+    from engine import layout as L
+    from engine import pose
+
+    def draw(arms):
+        L.add("hero", (0, 0, 10, 10), "Дима")
+        return {"scale": .5, "head": (0, -300), "wrist": {"n": (0, -100), "f": (5, -100)}, "elbow": {"n": (0, -200), "f": (5, -200)},
+                "svg": ""}
+    L.begin()
+    pose.reach(draw, n=(100, -100))
+    assert len([b for b in L.REG["world"] if b["kind"] == "hero"]) == 1          # было 2: пробная фигура тоже записывалась
+
+
+def test_richness_median_from_etalons_and_110c_not_below():
+    import richness
+    med = richness.etalons()["median"]
+    assert set(med) == set(richness.KEYS) and med["labels"] >= 2
+    err, m = richness.check(_story("110c_budilnik_studio"))
+    assert err == [] and m["inserts"] >= med["inserts"]
+
+
+def test_patterns_and_examples_exist():
+    txt = open(os.path.join(STUDIO, "PATTERNS.md"), encoding="utf8").read()
+    assert len(txt.encode()) <= 10 * 1024
+    for k in ("pose.reach", '"pains"', "ВОТ ЧТО Я ПОМЕНЯЛ", "TEXT_ON_PROP", "STILL", "f[\"hold\"]"):
+        assert k in txt, k
+    ex = os.listdir(os.path.join(STUDIO, "examples"))
+    assert {"hook_129.py", "insert_pain_110.py", "final_detail_110.py", "reach_studio.py"} <= set(ex)

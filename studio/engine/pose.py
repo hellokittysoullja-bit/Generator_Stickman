@@ -32,7 +32,10 @@ def reach(draw, n=None, f=None, ext=EXT, flip=False, base=None, bend="down"):
     probe = dict(arms)
     for s in targets:
         probe[s] = ("ang", 0.0, 0.0)
+    from . import layout as _L
+    nw, ns = len(_L.REG["world"]), len(_L.REG["screen"])
     fig0 = draw(probe)
+    del _L.REG["world"][nw:], _L.REG["screen"][ns:]        # пробная фигура не рисуется: её рамки — не в кадре
     sc = fig0.get("scale", .5)
     info = {}
     for s, tgt in targets.items():

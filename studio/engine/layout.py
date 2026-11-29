@@ -46,8 +46,12 @@ class screen:
         REG["screen_mode"] -= 1
 
 
-def prop(label, box):
-    return add("prop", box, label)
+def prop(label, box, text_ok=False):
+    """Главный предмет плана. text_ok=True — надпись на нём намеренная (подпись к предмету), TEXT_ON_PROP не ругает."""
+    b = add("prop", box, label)
+    if text_ok:
+        b["text_ok"] = True
+    return b
 
 
 def item(label, box):

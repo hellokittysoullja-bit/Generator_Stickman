@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 LUFS_LO, LUFS_HI, PEAK_MAX = -18.0, -15.0, -1.0
-GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.make.log\n.make.status\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
+GITIGNORE = "clips/\nclips_preview/\n.qc_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.make.log\n.make.status\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
 
 
 def sh(cmd, **kw):
@@ -154,6 +154,7 @@ def init(name, voice_from=None, from_reel=None):
                 shutil.copytree(s_, d_)
     if not os.path.exists(os.path.join(story, "reel.json")):
         json.dump({"_": f"рилс {num}, формат 4 (студия)", "title": "", "kind": "Х", "voice": "male2", "hook_screen": "", "cta": "",
+                   "pains": [], "result_screen": "",
                    "beats": [{"text": "…", "voice": "[energetic] [enthusiastic] [fast] …!"}]},
                   open(os.path.join(story, "reel.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print("готово:", story)
@@ -175,6 +176,13 @@ def step_must(story, args):
     """Обязательные элементы по плану (studio/must.py): нет — клипы не рисуются. Флага обхода нет."""
     import must
     err = must.plan_check(story)
+    import richness
+    t = time.time()
+    boxes = must.scene_boxes(story)
+    err += must.scene_check(story, boxes)
+    rich, m = richness.check(story, boxes)
+    err += rich
+    print(f"рамки кадров сцены: {time.time() - t:.0f} с; богатство {m} (медиана эталонов {richness.etalons()['median']})")
     for c, m in err:
         print(f"ОБЯЗАТЕЛЬНО {c}: {m}")
     if err:
@@ -260,12 +268,22 @@ def step_loud(story, args):
 
 
 def step_qc(story, args):
+    """story_qc по чистовому рилсу; с --preview — по черновику (reel_preview.mp4 и clips_preview, временная папка)."""
+    target = story
+    tmp = None
     if args.preview:
-        print("проверки — по чистовому рендеру (без --preview)")
-        return 0
-    r = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "story_qc.py"), story], capture_output=True, text=True)
-    print(r.stdout.strip())
+        tmp = os.path.join(story, ".qc_preview")
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        for src, dst in (("shots.json", "shots.json"), ("voice", "voice"), ("reel_preview.mp4", "reel.mp4"), ("clips_preview", "clips")):
+            if os.path.exists(os.path.join(story, src)):
+                os.symlink(os.path.join(story, src), os.path.join(tmp, dst))
+        target = tmp
+    r = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "story_qc.py"), target], capture_output=True, text=True)
+    print(r.stdout.strip() + (" (по черновику)" if tmp else ""))
     open(os.path.join(story, ".qc.txt"), "w").write(r.stdout)
+    if tmp:
+        shutil.rmtree(tmp, ignore_errors=True)
     return r.returncode
 
 
@@ -422,6 +440,16 @@ def show_status(story):
         done = [x for x in txt if re.match(r"s\w+: \d+ кадров за", x)]
         if st.get("clips"):
             print(f"клипы: {len(done)} из {st['clips']} нарисовано")
+        qc = os.path.join(story, ".qc.txt")
+        if os.path.exists(qc) and os.path.getmtime(qc) >= st.get("started", 0):
+            q = [x for x in open(qc, encoding="utf8").read().split("\n") if x.strip()]
+            errs = [x for x in q if not x.startswith("замечание") and "чисто" not in x]
+            print(f"story_qc: {'чисто' if not errs else 'ошибок ' + str(len(errs))}; замечаний {sum(x.startswith('замечание') for x in q)}")
+            for x in errs:
+                print("  ОШИБКА", x)
+        must_err = [x for x in txt if x.startswith("ОБЯЗАТЕЛЬНО")]
+        for x in must_err:
+            print(" ", x)
         print("── хвост лога ──")
         print("\n".join(x for x in txt[-12:] if x.strip()))
     return 0 if state in ("running", "done") else 1

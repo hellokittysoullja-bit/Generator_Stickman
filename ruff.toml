@@ -11,6 +11,7 @@ ignore = [
 ]
 
 [lint.per-file-ignores]
+"studio/examples/*.py" = ["F405", "F821", "F403", "E501"]   # учебные выдержки из сцен рилсов: помощники сцены — в их ext_a/common
 "scripts/frame_planner.py" = ["E501"]
 "scripts/frame_preflight.py" = ["E501"]
 "scripts/shot_judge.py" = ["E501"]

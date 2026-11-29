@@ -30,6 +30,7 @@ TITLE_MIN = 103          # кегль big_title: минимум эталонов
 SPLIT_GAIN = 1.25        # во сколько раз две строки крупнее одной, чтобы одна строка считалась ошибкой
 CHANGE_TEXT = "ВОТ ЧТО Я ПОМЕНЯЛ"
 CHANGE_LAG = 0.6         # плашка решения не позже начала фразы + 0,6 с
+CHANGE_TO_CTA = 0.15     # и держится на всех планах решения — до начала фразы призыва (эталон 110)
 CHANGE_HOLD = 1.2        # и видна не меньше 1,2 с (эталон 110 — 13,4 с; самый короткий из готовых 108 — 1,38 с)
 RESULT_MIN = 0.7         # плашка итога видна не меньше
 FRAME = 1 / 30
@@ -176,6 +177,10 @@ def plan_check(story):
                     err.append(("CHANGE", f"плашка «{CHANGE_TEXT}» с {ti_:.2f} с, фраза с {a:.2f} с (норма ≤ +{CHANGE_LAG} с)"))
                 if to_ - ti_ < CHANGE_HOLD:
                     err.append(("CHANGE", f"плашка «{CHANGE_TEXT}» видна {to_ - ti_:.2f} с (норма ≥ {CHANGE_HOLD} с: фраза и начало решения)"))
+                cta_b = next((x for x in bs[j + 1:] if CTA_RE.search(x[0])), None)
+                if cta_b and to_ < W(cta_b[1]) - CHANGE_TO_CTA:
+                    err.append(("CHANGE", f"плашка «{CHANGE_TEXT}» уходит в {to_:.2f} с, а держится на всех планах решения — до "
+                                          f"начала призыва {W(cta_b[1]):.2f} с (как в эталоне 110: t_out = W(начало призыва))"))
     # RESULT
     rt = result_text(story, spec)
     if rt:
@@ -286,6 +291,114 @@ def yellow_word(video, t):
     im = np.frombuffer(raw, np.uint8).reshape(480, 270, 3)[:288].astype(int)
     m = (abs(im[..., 0] - 255) < 40) & (abs(im[..., 1] - 210) < 40) & (im[..., 2] < 110)
     return float(m.mean())
+
+
+# ─── проверки по рамкам кадров сцены (studio/scene_boxes.py: без рендера, ~10 с; сверены с эталонами 110, 129–136) ───
+EDGE_PAD = 0.05          # рамка героя у кита — по запястьям и голове; кисть и рукав шире: + 5 % высоты фигуры с боков
+EDGE_MAX = 0.02          # выход за левый/правый край больше 2 % ширины фигуры — герой обрезан (эталоны: 0; 110c s13: 9 %)
+PROP_EDGE_MAX = 0.15     # главный предмет плана за краем больше чем на 15 % ширины
+TEXT_ON_PROP = 0.5       # надпись больше чем наполовину внутри рамки главного предмета (если не prop(..., text_ok=True))
+INSERT_H = 0.35          # вставка с предметом боли: предмет ≥ 35 % высоты кадра или план "closeup"
+
+
+def scene_boxes(story):
+    import subprocess
+    import tempfile
+    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as f:
+        out = f.name
+    subprocess.run([sys.executable, os.path.join(HERE, "scene_boxes.py"), story, "-o", out], check=True, stdout=subprocess.DEVNULL)
+    d = json.load(open(out, encoding="utf8"))
+    os.remove(out)
+    return d
+
+
+def is_studio(story):
+    return os.path.isdir(os.path.join(story, "common", "engine"))
+
+
+def scene_check(story, boxes=None):
+    """Ошибки по рамкам кадров: EDGE (герой или главный предмет обрезан краем), TEXT_ON_PROP (надпись на предмете),
+    STILL (в плане движется только камера — мир на 5 моментах плана одинаковый), PAIN (на каждую боль из reel.json
+    "pains" — план или вставка с крупным предметом), CHANGE (плашка решения в кадре на каждом плане до призыва)."""
+    story = os.path.abspath(story)
+    boxes = boxes if boxes is not None else scene_boxes(story)
+    sh = json.load(open(os.path.join(story, "shots.json"), encoding="utf8"))
+    words = json.load(open(os.path.join(story, "voice", "words.json"), encoding="utf8"))
+    rp = os.path.join(story, "reel.json")
+    spec = json.load(open(rp, encoding="utf8")) if os.path.exists(rp) else {}
+    err = []
+    for s in sh["shots"]:
+        d = boxes.get(s["id"])
+        if not d:
+            continue
+        hero_cut = prop_cut = on_prop = 0.0
+        for sm in d["samples"]:
+            bs_ = sm["boxes"]
+            for b in bs_:
+                x0, y0, x1, y1 = b["box"]
+                if b["kind"] == "hero" and b.get("pose", "stand") == "stand":
+                    p = EDGE_PAD * (y1 - y0)
+                    hero_cut = max(hero_cut, max(p - x0, x1 + p - 1080, 0) / max(1.0, x1 - x0 + 2 * p))
+                if b["kind"] == "prop":
+                    prop_cut = max(prop_cut, max(-x0, x1 - 1080, 0) / max(1.0, x1 - x0))
+            for tb in (b for b in bs_ if b["kind"] == "text"):
+                for pb in (b for b in bs_ if b["kind"] == "prop" and not b.get("text_ok")):
+                    tx = tb["box"]
+                    ar = max(1.0, (tx[2] - tx[0]) * (tx[3] - tx[1]))
+                    ix = max(0.0, min(tx[2], pb["box"][2]) - max(tx[0], pb["box"][0])) * max(0.0, min(tx[3], pb["box"][3]) - max(tx[1], pb["box"][1]))
+                    if ix / ar > TEXT_ON_PROP:
+                        on_prop = max(on_prop, ix / ar)
+                        lab = (tb["label"], pb["label"])
+        if hero_cut > EDGE_MAX and not d.get("closeup"):
+            err.append(("EDGE", f"{s['id']}: Диму режет боковой край кадра на {hero_cut:.0%} (рамка с кистями; эталоны — 0 %); "
+                                "сдвинь камеру или героя, или \"closeup\": True для осознанного крупного плана"))
+        if prop_cut > PROP_EDGE_MAX and not d.get("closeup"):
+            err.append(("EDGE", f"{s['id']}: главный предмет за краем кадра на {prop_cut:.0%}"))
+        if on_prop:
+            err.append(("TEXT_ON_PROP", f"{s['id']}: надпись «{lab[0]}» на {on_prop:.0%} лежит на предмете «{lab[1]}» — подвинь "
+                                        "(layout.place_text) или, если это подпись к нему, layout.prop(..., text_ok=True)"))
+        if "world_moves" in d and not d["world_moves"]:
+            err.append(("STILL", f"{s['id']}: в плане движется только камера — нужен хотя бы один ход рисунка (рука, предмет, кот, "
+                                 "пружинка fx.spring_in…)"))
+    # PAIN: на каждую боль — план или вставка с крупным предметом
+    bs = beats(story)
+    has_change = any("ВОТ ЧТО Я ПОМЕНЯЛ" in norm(b[0]) for b in bs)
+    pains = spec.get("pains")
+    if is_studio(story) and has_change and not pains:
+        err.append(("PAIN", "reel.json без \"pains\": перечисли боли словами сценария (\"pains\": [\"переставлял его пять раз\", …]) — "
+                            "на каждую нужен план или вставка с крупным предметом"))
+    ws = [norm(w["word"]) for w in words]
+    for pain in pains or []:
+        pw = norm(pain).split()
+        i = next((k for k in range(len(ws) - len(pw) + 1) if ws[k:k + len(pw)] == pw), None)
+        if i is None:
+            err.append(("PAIN", f"боль «{pain}» не найдена в словах озвучки"))
+            continue
+        a, b = words[i]["start"], words[i + len(pw) - 1]["end"]
+        ok = False
+        for s in sh["shots"]:
+            if s["t1"] <= a - .3 or s["t0"] >= b + .8:
+                continue
+            d = boxes.get(s["id"], {})
+            big = any(bx["kind"] == "prop" and (bx["box"][3] - bx["box"][1]) >= INSERT_H * 1920
+                      for sm in d.get("samples", []) for bx in sm["boxes"])
+            if s.get("closeup") or big:
+                ok = True
+        if not ok:
+            err.append(("PAIN", f"боль «{pain}» ({a:.2f}–{b:.2f} с) без вставки с крупным предметом: нужен план \"closeup\" или "
+                                f"layout.prop ≥ {INSERT_H:.0%} высоты кадра (как «×1» у будильника в 110)"))
+    # CHANGE в кадре на каждом плане решения
+    lab = next((v for k, v in sh.items() if isinstance(v, dict) and norm(v.get("text", "")).startswith(norm(CHANGE_TEXT))), None)
+    if lab and boxes and is_studio(story):
+        cta_b = next((x for x in bs if CTA_RE.search(x[0])), None)
+        end = words[cta_b[1]]["start"] if cta_b else lab.get("t_out", 0)
+        for s in sh["shots"]:
+            if s["t0"] < lab["t_in"] - .05 or s["t0"] >= end - .05 or s["id"] not in boxes:
+                continue
+            seen = any(norm(b["label"]).startswith(norm(CHANGE_TEXT)) for sm in boxes[s["id"]]["samples"] for b in sm["boxes"])
+            if not seen:
+                err.append(("CHANGE", f"{s['id']}: план решения без плашки «{CHANGE_TEXT}» (держать до призыва)"))
+    return err
 
 
 def check(story, preview=False):

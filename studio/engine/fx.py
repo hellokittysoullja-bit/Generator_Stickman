@@ -25,6 +25,17 @@ def _text(s, x, y, size, fill="#fff", stroke="#111", sw=10.0, anchor="middle", o
     return text(s, x, y, size, fill=fill, stroke=stroke, sw=sw, anchor=anchor, op=op)
 
 
+def _reg(s, x, y, size, k=1.0):
+    """Рамка надписи, нарисованной внутри _tf (там h4.text видит только свои координаты): в мире сцены, для проверок."""
+    try:
+        import big_title
+        from engine import layout
+        w = big_title.text_w(str(s), size) * k
+        layout.add("text", (x - w / 2, y - .74 * size * k, x + w / 2, y + .1 * size * k), str(s))
+    except (ImportError, OSError, TypeError):
+        pass
+
+
 def _tf(svg, x, y, k=1.0, rot=0.0, op=1.0):
     o = f' opacity="{op:.3f}"' if op < 1 else ""
     return f'<g transform="translate({x:.2f} {y:.2f}) rotate({rot:.2f}) scale({k:.4f})"{o}>{svg}</g>'
@@ -63,6 +74,8 @@ def strike(t, t0, x0, y0, x1, y1, d=.25, w=12.0, col="#e2453a", seed=1):
 def count_to(t, t0, n, x, y, size, unit="", fill="#FFD23F"):
     """Конечное число из текста фразы: выскакивает сразу целым (правило 7/11 STUDIO: бегущих счётчиков нет)."""
     s = spring(t, t0, .24)
+    if s > .3:
+        _reg(f"{n}{unit}", x, y, size, s)
     return _tf(_text(f"{n}{unit}", 0, 0, size, fill=fill, sw=size * .11), x, y, s) if s > 1e-3 else ""
 
 
@@ -72,6 +85,7 @@ def stamp(t, t0, word, x, y, size=90, col="#d23a2f", rot=-8.0):
         return ""
     u = clamp((t - t0) / .12)
     k = 1.6 - .6 * u * u if u < 1 else 1.0 + .06 * math.exp(-(t - t0 - .12) / .06) * math.cos(40 * (t - t0 - .12))
+    _reg(word, x, y + size * .1, size, k)
     w = size * .62 * len(word) + size * .7
     box = (f'<rect x="{-w / 2:.1f}" y="{-size * .9:.1f}" width="{w:.1f}" height="{size * 1.3:.1f}" rx="{size * .15:.1f}" '
            f'fill="none" stroke="{col}" stroke-width="{size * .1:.1f}"/>')

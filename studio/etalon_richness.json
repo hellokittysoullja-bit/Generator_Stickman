@@ -1,0 +1,37 @@
+{
+ "110_budilnik": {
+  "moving": 0.562,
+  "inserts": 0.062,
+  "acting": 0.5,
+  "labels": 4,
+  "hero_ok": 1.0
+ },
+ "129_detektiv": {
+  "moving": 0.048,
+  "inserts": 0.143,
+  "acting": 0.0,
+  "labels": 2,
+  "hero_ok": 1.0
+ },
+ "132_novosti": {
+  "moving": 0.286,
+  "inserts": 0.333,
+  "acting": 0.095,
+  "labels": 2,
+  "hero_ok": 1.0
+ },
+ "136_trener": {
+  "moving": 0.375,
+  "inserts": 0.0,
+  "acting": 0.062,
+  "labels": 2,
+  "hero_ok": 1.0
+ },
+ "median": {
+  "moving": 0.3305,
+  "inserts": 0.1025,
+  "acting": 0.0785,
+  "labels": 2.0,
+  "hero_ok": 1.0
+ }
+}
