@@ -11,7 +11,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = os.path.join(ROOT, "docs", "claude_history", "CLAUDE_full_2026-11-29.md")
 NEW = os.path.join(ROOT, "CLAUDE.md")
-LIMIT = 40 * 1024
+LIMIT = 100 * 1024        # владелец 29.11: «полнота важнее» — цель 40 КБ снята, держим меньше 100 КБ
 
 UNIT = r"(?:%|с|мс|мин|px|LUFS|дБ|dBFS|КБ|МБ|ГБ|к/с|Мбит/с|LU)"
 RE_NUM = re.compile(r"(?<![\w.,])[−-]?\d+(?:[.,]\d+)?\s?" + UNIT + r"(?![\wА-Яа-яЁё])")
@@ -116,7 +116,7 @@ def test_history_files_rebuild_the_old_claude_md_verbatim():
     hd = os.path.dirname(OLD)
     old = open(OLD, encoding="utf8").read()
     parts = []
-    for k, (head, text) in enumerate(sections(old)):
+    for k, (_head, text) in enumerate(sections(old)):
         hist = next((f for f in os.listdir(hd) if f.startswith(f"{k:02d}_")), None)
         if hist is None:
             parts.append(text)
@@ -140,19 +140,109 @@ def test_iron_and_obligatory_sections_stay_first_in_old_order():
 
 
 # пороги железных правил и «ОБЯЗАТЕЛЬНО», которые обязаны стоять в самом CLAUDE.md, а не только по ссылке
-INLINE = ["≥ 5 звуков на 10 с", "≥ 5 разных", "≤ 3,5 с", "HOOK28_MIN", "HOOK28_MAX", "до 50 %", "0,18 с", "до 7 %", "3–4,2°",
-          "+11 %", "60/40 px", "40 %", "0,22 с", "перелёт 5 %", "−3°", "+8 %", "≥ 65 %", "HOOK_FILL_MIN", "15 %", "1,15", "0,5",
-          "0,35 с", "≥ 1,8", "NICHE_RE", "≥ 3 крючков", "≥ 12 %", "≥ 6,5 %", "< 3 %", "≥ 3 смен плана", "≥ 10 %", "≥ 5 %", "< 2 %",
-          "EXPLAIN_RE", "--force", "66 правилами", "≤ 55 знаков", "≥ 40 с", "0,7–3 с", "≤ 2 с", "≤ 2,2 с", "раза в 7 с",
-          "≥ 2,5 на 10 с", "≤ 3,5 с", "≤ 6 с", "≥ 60 %", "90–180 с", "0,15 с", "кегль ≥ 100", "≤ 30 знаков", "≥ 80", "4,5 с",
-          "≥ 0,35 с", "55–70 %", "520 знаков", "35–45 с", "≥ 0,3 %", "≥ 0,5 с", "≥ 20 кандидатов", "4–10", "md5 клипа",
-          "300 слов", "1360 px", "SAFE_BOTTOM", "1560", "76 px", "≤ 3", "1024×1536"]
+INLINE = ["≥ 5 звуков на 10 с", "≥ 5 разных", "HOOK28_MIN", "HOOK28_MAX", "влёт до 50 %", "быстрее до 0,18 с", "перелёт до 7 %",
+          "поворот 3–4,2°", "удар до +11 %", "60/40 px", "с 40 % дальше за 0,22 с", "перелёт 5 %", "поворот −3°", "+8 % на ударном",
+          "≥ 65 % высоты", "HOOK_FILL_MIN", "ANCHOR_SCALE", "HOOK_CAP_SPEED", "проявлен к 0,35 с", "≥ 1,8", "NICHE_RE",
+          "≥ 3 крючков", "за 0,1 с ≥ 12 %", "≥ 6,5 % на кадр", "≥ 3 смен плана", "0,1 с ≥ 10 %", "первой секунды ≥ 5 %",
+          "первой секунды < 2 %", "EXPLAIN_RE", "--force", "66 правил", "≤ 55 знаков", "не короче 40 с", "планы 0,7–3 с",
+          "первая склейка ≤ 2 с", "средний план ≤ 2,2 с", "раза в 7 с", "≥ 2,5 на 10 с", "тишина ≤ 6 с", "рукописных ≥ 60 %",
+          "90–180 с", "в 0,15 с от склейки", "кегль ≥ 100", "≤ 30 знаков", "к 4,5 с", "≥ 0,35 с тишины", "55–70 %",
+          "520 знаков", "35–45 с", "≥ 0,3 % пикселей", "≥ 0,5 с до склейки", "≥ 20 кандидатов", "4–10 сильнейших",
+          "md5 клипа", "300 слов", "< 1360 px", "SAFE_BOTTOM", "76 px", "1024×1536", "BOLD_AFTER_NARRATOR", "BOLD_EXIT_SEC",
+          "обводка чёрная 6 px", "кегль 172", "generic_whys", "long_sfx.snap", "dark_why", "1024×1792"]
 
 
 def test_key_thresholds_stay_inline():
     new = norm(open(NEW, encoding="utf8").read())
     miss = [x for x in INLINE if norm(x) not in new]
     assert not miss, miss
+
+
+# ─── строгая проверка: решения владельца, «никогда / нельзя / всегда / не берём / навсегда», исключения ───
+# В этих разделах ссылка на архив НЕ засчитывается: правило обязано стоять в самом CLAUDE.md (по сути — по ключевой
+# фразе или идентификатору). Номер — порядковый номер раздела старого файла (как у docs/claude_history/NN_*.md).
+STRICT = {0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 16, 17, 18, 19, 23, 29, 30}
+RE_STRICT = re.compile(r"никогда|нельзя|всегда|не бер[её]м|навсегда|⛔|владел|решени", re.I)
+# история, а не правило: замеры, живые промахи, прогоны — уходят в архив (список печатается в docs/claude_rules_parity.md)
+RE_HISTORY = re.compile(r"замер|\bбыло\b|было/стало|промах|живой случай|живые|пилот|прогон|раньше |первая версия|"
+                        r"нашёл тест|потрачено|токенов|сдвинуто|до 22\.10|прежнее|\bL0[123]\b|эп\.0[12]|v1[0-5]\b|v[5-9]\b", re.I)
+RE_HARD = re.compile(r"никогда|нельзя|всегда|не бер[её]м|навсегда|⛔|обнулен|не предлагать", re.I)   # такое историей не бывает
+RE_ANCHOR = re.compile(r"`([^`]{2,60})`|«([^»]{2,50})»")
+STOP = set("который которые которая потому только больше меньше теперь всегда никогда нельзя владелец владельца "
+           "решение решения рилсов рилса рилсе ролика ролике каждый каждой каждом".split())
+
+
+def stems(text):
+    return {w[:6] for w in re.findall(r"[а-яёa-z]{6,}", norm(text)) if w not in STOP}
+
+
+def strict_sentences(text):
+    body = re.sub(r"^#+ .*$", "", text, flags=re.M)
+    body = re.sub(r"^\|.*$", "", body, flags=re.M)          # строки таблиц замеров — история
+    flat = re.sub(r"\s*\n\s*", " ", body)
+    out = []
+    for sent in re.split(r"(?<=[.!?;])\s+(?=[А-ЯЁA-Z«*`⛔(\d])|(?<=\))\s+(?=\d+\. )|\s(?=\d+\. \*\*)|\s(?=- \*\*)", flat):
+        if RE_STRICT.search(sent) and len(sent) > 20:
+            out.append(sent.strip())
+    return out
+
+
+def strict_parity(new=None):
+    """[(раздел, предложение)] — чего нет в самом CLAUDE.md; и список предложений-историй (ушли в архив)."""
+    old = open(OLD, encoding="utf8").read()
+    new = new if new is not None else open(NEW, encoding="utf8").read()
+    new_secs = sections(new)
+    miss, hist = [], []
+    for k, (head, text) in enumerate(sections(old)):
+        if k not in STRICT:
+            continue
+        hname = next(f for f in os.listdir(os.path.dirname(OLD)) if f.startswith(f"{k:02d}_"))
+        inline = " ".join(t for _, t in new_secs if f"docs/claude_history/{hname}" in t)
+        ninl, sinl = norm(inline), stems(inline)
+        for sent in strict_sentences(text):
+            if RE_HISTORY.search(sent) and not RE_HARD.search(sent):
+                hist.append((head[:40], sent))
+                continue
+            anchors = [norm(a or b) for a, b in RE_ANCHOR.findall(sent)]
+            anchors = [a for a in anchors if len(a) >= 3]
+            if anchors:
+                ok = sum(a in ninl for a in anchors) >= max(1, (len(anchors) + 2) // 3)
+            else:
+                st = stems(sent)
+                ok = not st or len(st & sinl) >= .6 * len(st)
+            if not ok:
+                miss.append((head[:40], sent))
+    return miss, hist
+
+
+def test_owner_decisions_and_never_rules_stay_in_claude_md_itself():
+    miss, _ = strict_parity()
+    assert not miss, "\n".join(" | ".join(m) for m in miss[:60]) + f"\n… всего {len(miss)}"
+
+
+def test_cutting_any_strict_section_body_is_caught():
+    """Опыт рецензента 29.11: вырезать тело раздела, оставив заголовок и ссылку на архив, — тест обязан упасть."""
+    new = open(NEW, encoding="utf8").read()
+    secs = sections(new)
+    for k in sorted(STRICT):
+        hname = next(f for f in os.listdir(os.path.dirname(OLD)) if f.startswith(f"{k:02d}_"))
+        head, text = next((h, t) for h, t in secs if f"docs/claude_history/{hname}" in t)
+        cut = new.replace(text, head + f"\n→ [дословно](docs/claude_history/{hname})\n", 1)
+        miss, _ = strict_parity(cut)
+        assert miss, f"вырезал «{head[:40]}» — строгая проверка не заметила"
+
+
+def test_sections_keep_old_order():
+    old = open(OLD, encoding="utf8").read()
+    new = open(NEW, encoding="utf8").read()
+    pos = []
+    for k, (_head, _) in enumerate(sections(old)):
+        h = next((f for f in os.listdir(os.path.dirname(OLD)) if f.startswith(f"{k:02d}_")), None)
+        if h:
+            pos.append(new.index(f"docs/claude_history/{h}"))
+    assert pos == sorted(pos)
+    assert new.index("## ОБЯЗАТЕЛЬНО В КАЖДОМ РИЛСЕ") > new.index("## Библиотека оригиналов")       # как было: перед волной 9
+    assert new.index("## ОБЯЗАТЕЛЬНО В КАЖДОМ РИЛСЕ") < new.index("## Рилсы: важнейшие правила волны 9")
 
 
 def write_doc():
@@ -167,8 +257,18 @@ def write_doc():
              "", "| раздел | полный текст | элементов | в CLAUDE.md | по ссылке |", "|---|---|---|---|---|"]
     for head, hist, n, a, b in rows:
         lines.append(f"| {head.lstrip('# ')[:70]} | `docs/claude_history/{hist}` | {n} | {a} | {b} |")
-    lines += ["", "«По ссылке» — правило есть в полном тексте раздела, а в CLAUDE.md стоит его сжатая суть или ссылка. "
-              "Разделы, ушедшие почти целиком (история замеров, разборы промахов), — ниже 30 % в CLAUDE.md."]
+    lines += ["", "«По ссылке» — правило есть в полном тексте раздела, а в CLAUDE.md стоит его сжатая суть или ссылка."]
+    smiss, hist = strict_parity()
+    old = open(OLD, encoding="utf8").read()
+    n_strict = sum(len(strict_sentences(t)) for k, (_, t) in enumerate(sections(old)) if k in STRICT)
+    lines += ["", "## Строгая проверка (рецензент 29.11)", "",
+              f"Разделы ⛔, «ОБЯЗАТЕЛЬНО», волна 9, «Рилс 9:16», «Что откуда», «Сборка», «Кадр», «Сценарий: стиль», «Модель», "
+              f"«Цвет», «Живая кукла», «Откаты эп.01»: каждое предложение с «никогда / нельзя / всегда / не берём / навсегда / ⛔ / "
+              f"владелец / решение» ({n_strict}) ищется в самом CLAUDE.md, ссылка на архив не засчитывается (по идентификатору "
+              f"или «цитате» из предложения, без них — по ≥ 60 % его слов). Не найдено: **{len(smiss)}**. Опыт «вырезал тело "
+              f"раздела — тест упал» — `test_cutting_any_strict_section_body_is_caught`, по каждому строгому разделу.",
+              "", f"Признаны историей и ушли только в архив ({len(hist)}; замеры, живые промахи, прежние версии) — проверить глазами:", ""]
+    lines += [f"- {h.lstrip('# ')[:30]} — {t[:200]}" for h, t in hist]
     open(os.path.join(ROOT, "docs", "claude_rules_parity.md"), "w", encoding="utf8").write("\n".join(lines) + "\n")
     return rows, missing
 
