@@ -84,6 +84,7 @@ def txt(x, y, s, size, fill="#fff", weight=900, anchor="middle", extra=""):
 # ---------------------------------------------------------------- фон
 def defs():
     return f'''<defs>
+<linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="-1100" x2="0" y2="3100"><stop offset="0" stop-color="{BG_TOP}"/><stop offset=".26" stop-color="{BG_TOP}"/><stop offset=".72" stop-color="{BG_BOT}"/><stop offset="1" stop-color="{BG_BOT}"/></linearGradient>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG_TOP}"/><stop offset="1" stop-color="{BG_BOT}"/></linearGradient>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2350"/><stop offset=".7" stop-color="#34366f"/><stop offset="1" stop-color="#3d3a72"/></linearGradient>
 <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
@@ -131,12 +132,14 @@ def _city():
 def room(t, moon=(220, 275)):
     """Окно с ночным городом, луна, подоконник, тёмная стена и стол (по образцу: окно 105–978 × 125–950)."""
     blds, stars = _city()
-    o = [f'<rect x="100" y="130" width="880" height="820" fill="url(#sky)"/>', '<g clip-path="url(#win)">']
+    # стена и стол шире кадра (правка 29.11): при отъезде и качке камеры края сцены не видно; data-ck="scene" — для проверки
+    o = ['<rect data-ck="scene" x="-900" y="-1100" width="2880" height="4200" fill="url(#wall)"/>',
+         f'<rect x="100" y="130" width="880" height="820" fill="url(#sky)"/>', '<g clip-path="url(#win)">']
     for sx, sy, ph in stars:
         a = 0.35 + 0.35 * math.sin(t * 1.3 + ph * 9)
         o.append(f'<circle cx="{sx}" cy="{sy}" r="2.4" fill="#cfd6ff" opacity="{a:.2f}"/>')
     mx, my = moon
-    o.append(f'<circle cx="{mx}" cy="{my}" r="130" fill="url(#moonglow)"/><circle cx="{mx}" cy="{my}" r="50" fill="#e8e0c6"/>'
+    o.append(f'<circle cx="{mx}" cy="{my}" r="130" fill="url(#moonglow)"/><circle data-ck="moon" cx="{mx}" cy="{my}" r="50" fill="#e8e0c6"/>'
              f'<circle cx="{mx - 16}" cy="{my - 13}" r="9" fill="#d6cdb0"/><circle cx="{mx + 16}" cy="{my + 17}" r="6" fill="#d6cdb0"/>')
     for x, w, top, shade, wins in blds:
         o.append(f'<rect x="{x}" y="{top}" width="{w}" height="{960 - top}" fill="{shade}"/>')
@@ -149,9 +152,9 @@ def room(t, moon=(220, 275)):
     # рама окна
     o.append('<rect x="100" y="130" width="880" height="820" fill="none" stroke="#141731" stroke-width="18"/>'
              '<rect x="532" y="130" width="16" height="820" fill="#141731"/><rect x="100" y="560" width="880" height="12" fill="#141731" opacity=".8"/>'
-             '<rect x="70" y="945" width="940" height="30" rx="6" fill="#262948"/><rect x="0" y="975" width="1080" height="400" fill="#0f1120" opacity=".55"/>')
+             '<rect x="70" y="945" width="940" height="30" rx="6" fill="#262948"/><rect x="-900" y="975" width="2880" height="400" fill="#0f1120" opacity=".55"/>')
     # стол
-    o.append('<rect x="0" y="1358" width="1080" height="562" fill="#0a0b14"/><rect x="0" y="1356" width="1080" height="6" fill="#1b1e33"/>')
+    o.append('<rect x="-900" y="1358" width="2880" height="1800" fill="#0a0b14"/><rect x="-900" y="1356" width="2880" height="6" fill="#1b1e33"/>')
     return "".join(o)
 
 
@@ -160,8 +163,9 @@ def grid(t, dim=1.0, lines=True, speed=14.0, stroke="#242a55", dots=12):
     o = []
     off = (t * speed) % 150
     r = random.Random(7)
-    for gy in range(-150, 1500, 150):
-        for gx in range(-30, 1100, 150):
+    o.append('<rect data-ck="scene" x="-650" y="-750" width="2380" height="3050" fill="none"/>')   # поле плиток шире кадра
+    for gy in range(-900, 2300, 150):
+        for gx in range(-630, 1800, 150):
             x, y = gx - off * 0.3, gy + off
             o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="118" height="118" rx="14" fill="#1a1f40" stroke="{stroke}" stroke-width="{2 if dots <= 12 else 4}" opacity="{dim:.2f}"/>'
                      f'<rect x="{x + 18:.0f}" y="{y + 26:.0f}" width="{r.randint(30, 70)}" height="16" rx="4" fill="#232a55" opacity="{dim:.2f}"/>')
@@ -199,7 +203,7 @@ def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_t
     # тело-худи
     sh = cy + R * 0.92
     bot = body_to
-    o.append(f'<path d="M{cx - 260 * s:.0f},{bot} L{cx - 215 * s:.0f},{sh + 70 * s:.0f} Q{cx - 200 * s:.0f},{sh + 5 * s:.0f} {cx - 120 * s:.0f},{sh:.0f} '
+    o.append(f'<path data-ck="dima" d="M{cx - 260 * s:.0f},{bot} L{cx - 215 * s:.0f},{sh + 70 * s:.0f} Q{cx - 200 * s:.0f},{sh + 5 * s:.0f} {cx - 120 * s:.0f},{sh:.0f} '
              f'L{cx + 120 * s:.0f},{sh:.0f} Q{cx + 200 * s:.0f},{sh + 5 * s:.0f} {cx + 215 * s:.0f},{sh + 70 * s:.0f} L{cx + 260 * s:.0f},{bot} Z" fill="{hood}"/>')
     o.append(f'<path d="M{cx - 260 * s:.0f},{bot} L{cx - 215 * s:.0f},{sh + 70 * s:.0f} Q{cx - 200 * s:.0f},{sh + 5 * s:.0f} {cx - 120 * s:.0f},{sh:.0f} '
              f'L{cx - 150 * s:.0f},{bot} Z" fill="{hood_d}" opacity=".55"/>')
@@ -222,7 +226,7 @@ def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_t
         o.append(f'<path d="M{cx + 175 * s:.0f},{sh + 90 * s:.0f} Q{cx + 250 * s:.0f},{sh + 40 * s:.0f} {hx:.0f},{hy + 20 * s:.0f}" fill="none" '
                  f'stroke="{hood}" stroke-width="{74 * s:.0f}" stroke-linecap="round"/>')
         px, py = hx - 40 * s, hy - 175 * s
-        o.append(f'<g transform="rotate(7 {hx:.0f} {hy:.0f})"><rect x="{px:.0f}" y="{py:.0f}" width="{82 * s:.0f}" height="{150 * s:.0f}" rx="{14 * s:.0f}" fill="#a9d4ff" '
+        o.append(f'<g transform="rotate(7 {hx:.0f} {hy:.0f})"><rect data-ck="dima" x="{px:.0f}" y="{py:.0f}" width="{82 * s:.0f}" height="{150 * s:.0f}" rx="{14 * s:.0f}" fill="#a9d4ff" '
                  f'stroke="#e6f3ff" stroke-width="{4 * s:.1f}"/><rect x="{px + 10 * s:.0f}" y="{py + 18 * s:.0f}" width="{62 * s:.0f}" height="{10 * s:.0f}" rx="4" fill="#ffffff" opacity=".6"/>'
                  f'<rect x="{px + 10 * s:.0f}" y="{py + 38 * s:.0f}" width="{44 * s:.0f}" height="{8 * s:.0f}" rx="4" fill="#ffffff" opacity=".45"/></g>')
         if live:                                      # лента на экране едет, большой палец листает
@@ -238,7 +242,7 @@ def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_t
     # голова
     o.append(f'<circle cx="{cx - R * 0.98:.0f}" cy="{cy + R * 0.08:.0f}" r="{R * 0.17:.0f}" fill="{skin_d}"/>'
              f'<circle cx="{cx + R * 0.98:.0f}" cy="{cy + R * 0.08:.0f}" r="{R * 0.17:.0f}" fill="{skin_d}"/>')
-    o.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{R:.0f}" fill="{skin}"/>')
+    o.append(f'<circle data-ck="dima" cx="{cx:.0f}" cy="{cy:.0f}" r="{R:.0f}" fill="{skin}"/>')
     # волосы: шапка с торчащими прядями и чёлкой
     pts = []
     n = 15
@@ -254,7 +258,7 @@ def dima(cx, cy, s=1.0, t=0.0, mood="sad", phone=True, look=(0.05, 0.02), body_t
         fy = cy - R * (0.28 if i % 2 else 0.46) - R * 0.1 * math.cos((i / 8) * math.pi - math.pi / 2) * 0
         fr.append((fx, fy))
     d = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y in pts + fr) + " Z"
-    o.append(f'<path d="{d}" fill="{hair}" stroke="{hair}" stroke-width="{6 * s:.1f}" stroke-linejoin="round"/>')
+    o.append(f'<path data-ck="dima" d="{d}" fill="{hair}" stroke="{hair}" stroke-width="{6 * s:.1f}" stroke-linejoin="round"/>')
     # брови
     worried = mood in ("sad", "worried")
     for sgn in (-1, 1):
@@ -312,7 +316,7 @@ def cat(cx, cy, s=1.0, t=0.0, look=0.0):
              f'<path d="M{tx - 9 * s:.0f},{ty:.0f} Q{tx - 10 * s:.0f},{ty - 22 * s * fl:.0f} {tx:.0f},{ty - 38 * s * fl:.0f} Q{tx + 11 * s:.0f},{ty - 20 * s * fl:.0f} {tx + 9 * s:.0f},{ty:.0f} Z" fill="#ffe08a"/>')
     # тело
     o.append(f'<path d="M{cx - 95 * s:.0f},{cy + 125 * s:.0f} Q{cx - 110 * s:.0f},{cy - 10 * s:.0f} {cx - 40 * s:.0f},{cy - 40 * s:.0f} L{cx + 40 * s:.0f},{cy - 40 * s:.0f} '
-             f'Q{cx + 110 * s:.0f},{cy - 10 * s:.0f} {cx + 95 * s:.0f},{cy + 125 * s:.0f} Z" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}"/>')
+             f'Q{cx + 110 * s:.0f},{cy - 10 * s:.0f} {cx + 95 * s:.0f},{cy + 125 * s:.0f} Z" data-ck="cat" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}"/>')
     o.append(f'<ellipse cx="{cx - 40 * s:.0f}" cy="{cy + 122 * s:.0f}" rx="{30 * s:.0f}" ry="{14 * s:.0f}" fill="#1d1d26"/>'
              f'<ellipse cx="{cx + 40 * s:.0f}" cy="{cy + 122 * s:.0f}" rx="{30 * s:.0f}" ry="{14 * s:.0f}" fill="#1d1d26"/>')
     # голова
@@ -321,7 +325,7 @@ def cat(cx, cy, s=1.0, t=0.0, look=0.0):
              f'<path d="M{cx + 82 * s:.0f},{hy - 20 * s:.0f} L{cx + 70 * s:.0f},{hy - 112 * s:.0f} L{cx + 18 * s:.0f},{hy - 70 * s:.0f} Z" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
              f'<path d="M{cx - 66 * s:.0f},{hy - 38 * s:.0f} L{cx - 62 * s:.0f},{hy - 88 * s:.0f} L{cx - 32 * s:.0f},{hy - 64 * s:.0f} Z" fill="#3a2f45"/>'
              f'<path d="M{cx + 66 * s:.0f},{hy - 38 * s:.0f} L{cx + 62 * s:.0f},{hy - 88 * s:.0f} L{cx + 32 * s:.0f},{hy - 64 * s:.0f} Z" fill="#3a2f45"/>')
-    o.append(f'<ellipse cx="{cx:.0f}" cy="{hy:.0f}" rx="{92 * s:.0f}" ry="{80 * s:.0f}" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}"/>')
+    o.append(f'<ellipse data-ck="cat" cx="{cx:.0f}" cy="{hy:.0f}" rx="{92 * s:.0f}" ry="{80 * s:.0f}" fill="#14141b" stroke="{rim}" stroke-width="{5 * s:.1f}"/>')
     blink = (t % 3.7) > 3.58
     for sgn in (-1, 1):
         ex, ey = cx + sgn * 36 * s, hy - 4 * s
@@ -339,26 +343,28 @@ def cat(cx, cy, s=1.0, t=0.0, look=0.0):
 
 # ---------------------------------------------------------------- интерфейс
 def header(t, tabs=None, done=None, done_col=RED, done_pop=0.0, tabs_pop=0.0, time_str="НОЧЬ · 01:47", part="ЧАСТЬ 1"):
-    o = [txt(40, 72, part, 30, "#ffffff", 800, "start")]
+    o = ['<g data-ck="label" data-n="header:left">', txt(46, 72, part, 30, "#ffffff", 800, "start")]
     if time_str:
-        o.append(txt(40, 110, time_str, 28, ORANGE, 700, "start"))
+        o.append(txt(46, 110, time_str, 28, ORANGE, 700, "start"))
+    o.append('</g>')
+    if done is not None and done_col == GREEN:                 # свечение — вне групп надписей (не раздувает их рамки)
+        o.append('<circle cx="1012" cy="232" r="60" fill="url(#greenglow)"/>')
+    o.append('<g data-ck="label" data-n="header:right">')
     if tabs is not None:
         sc = 1 + 0.25 * tabs_pop
-        o.append(txt(1040, 70, "ВКЛАДОК", 25, "#aab0c4", 700, "end"))
-        o.append(f'<g transform="translate(1040 140) scale({sc:.3f}) translate(-1040 -140)">{txt(1040, 140, str(tabs), 64, "#ffffff", 900, "end")}</g>')
+        o.append(txt(1034, 70, "ВКЛАДОК", 25, "#aab0c4", 700, "end"))
+        o.append(f'<g transform="translate(1034 140) scale({sc:.3f}) translate(-1034 -140)">{txt(1034, 140, str(tabs), 64, "#ffffff", 900, "end")}</g>')
     if done is not None:
         sc = 1 + 0.35 * done_pop
-        o.append(txt(1040, 186, "СДЕЛАНО", 25, "#aab0c4", 700, "end"))
-        glow = ""
-        if done_col == GREEN:
-            glow = f'<circle cx="1018" cy="232" r="60" fill="url(#greenglow)"/>'
-        o.append(f'{glow}<g transform="translate(1040 256) scale({sc:.3f}) translate(-1040 -256)">{txt(1040, 256, str(done), 64, done_col, 900, "end")}</g>')
+        o.append(txt(1034, 186, "СДЕЛАНО", 25, "#aab0c4", 700, "end"))
+        o.append(f'<g transform="translate(1034 256) scale({sc:.3f}) translate(-1034 -256)">{txt(1034, 256, str(done), 64, done_col, 900, "end")}</g>')
+    o.append('</g>')
     return "".join(o)
 
 
 def chip(x, y, w, label, alpha=1.0, col="#3d5fe0"):
     """Вкладка браузера синей плашкой (вместо пузырей сообщений образца): значок слева, крестик справа."""
-    return (f'<g opacity="{alpha:.2f}"><rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="66" rx="22" fill="{col}"/>'
+    return (f'<g data-ck="label" data-n="chip:{esc(label)}" opacity="{alpha:.2f}"><rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="66" rx="22" fill="{col}"/>'
             f'<circle cx="{x + 36:.0f}" cy="{y + 33:.0f}" r="13" fill="#ffffff" opacity=".85"/>'
             + txt(x + 62, y + 43, label, 27, "#ffffff", 600, "start") +
             f'<path d="M{x + w - 40:.0f},{y + 24:.0f} l18,18 m0,-18 l-18,18" stroke="#ffffff" stroke-width="4" opacity=".7" stroke-linecap="round"/></g>')
@@ -368,14 +374,14 @@ def plate(cx, y, label, num, num_col=RED, a=1.0, sc=1.0):
     """Кремовая плашка «ПРАВИЛО №1»: «№1» красным."""
     f = font(40)
     w = f.getlength(label + " " + num) * 1.0 + 56
-    return (f'<g opacity="{a:.2f}" transform="translate({cx} {y}) scale({sc:.3f})"><rect x="{-w / 2:.0f}" y="-36" width="{w:.0f}" height="72" rx="6" fill="{CREAM}"/>'
+    return (f'<g data-ck="label" data-n="plate:{esc(num)}" opacity="{a:.2f}" transform="translate({cx} {y}) scale({sc:.3f})"><rect x="{-w / 2:.0f}" y="-36" width="{w:.0f}" height="72" rx="6" fill="{CREAM}"/>'
             f'<text x="0" y="15" font-family="{FONT}" font-weight="900" font-size="40" fill="#1a1c28" text-anchor="middle">{esc(label)} '
             f'<tspan fill="{num_col}">{esc(num)}</tspan></text></g>')
 
 
 def card(x, y, w, label, kind, a=1.0, strike=0.0, glow=0.0, sc=1.0, h=104):
     """Белая скруглённая карточка: kind 'x' — красный кружок-крест и зачёркнутый текст, 'ok' — зелёная галочка и свечение."""
-    o = [f'<g opacity="{a:.2f}" transform="translate({x + w / 2:.0f} {y + h / 2:.0f}) scale({sc:.3f}) translate({-(x + w / 2):.0f} {-(y + h / 2):.0f})">']
+    o = [f'<g data-ck="label" data-n="card:{esc(label)}" opacity="{a:.2f}" transform="translate({x + w / 2:.0f} {y + h / 2:.0f}) scale({sc:.3f}) translate({-(x + w / 2):.0f} {-(y + h / 2):.0f})">']
     if glow > 0:
         o.append(f'<rect x="{x - 14}" y="{y - 14}" width="{w + 28}" height="{h + 28}" rx="30" fill="{GREEN}" opacity="{0.55 * glow:.2f}" filter="url(#soft)"/>')
     o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="#ffffff"/>')
@@ -404,7 +410,7 @@ def stamp(cx, cy, label, t, t0, col=RED, rot=-12, size=110):
     f = font(size)
     w = f.getlength(label) + 70
     h = size * 1.15
-    return (f'<g opacity="{a:.2f}" transform="translate({cx} {cy}) rotate({rot}) scale({sc:.3f})">'
+    return (f'<g data-ck="label" data-n="stamp:{esc(label)}" opacity="{a:.2f}" transform="translate({cx} {cy}) rotate({rot}) scale({sc:.3f})">'
             f'<rect x="{-w / 2:.0f}" y="{-h / 2:.0f}" width="{w:.0f}" height="{h:.0f}" rx="16" fill="none" stroke="{col}" stroke-width="12"/>'
             f'<rect x="{-w / 2 + 14:.0f}" y="{-h / 2 + 14:.0f}" width="{w - 28:.0f}" height="{h - 28:.0f}" rx="10" fill="none" stroke="{col}" stroke-width="4" opacity=".7"/>'
             f'<text x="0" y="{size * 0.36:.0f}" font-family="{FONT}" font-weight="900" font-size="{size}" fill="{col}" text-anchor="middle">{esc(label)}</text></g>')
@@ -415,7 +421,7 @@ def name_tag(x, y, label, tx, ty, a=1.0):
     w = font(40).getlength(label) + 40
     return (f'<g opacity="{a:.2f}"><path d="M{x + w / 2:.0f},{y + 36} L{tx:.0f},{ty:.0f}" stroke="#ffffff" stroke-width="5"/>'
             f'<circle cx="{tx:.0f}" cy="{ty:.0f}" r="8" fill="#ffffff"/>'
-            f'<rect x="{x}" y="{y - 30}" width="{w:.0f}" height="66" rx="6" fill="{CREAM}"/>' + txt(x + w / 2, y + 15, label, 40, "#1a1c28", 900) + '</g>')
+            f'<g data-ck="label" data-n="tag:{esc(label)}"><rect x="{x}" y="{y - 30}" width="{w:.0f}" height="66" rx="6" fill="{CREAM}"/>' + txt(x + w / 2, y + 15, label, 40, "#1a1c28", 900) + '</g></g>')
 
 
 def week(x, y, day_i, dots, a=1.0):
@@ -431,7 +437,7 @@ def week(x, y, day_i, dots, a=1.0):
 
 
 def phone_frame(x, y, w, h, title="", sub=""):
-    o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="44" fill="#24262f" stroke="#3a3d4a" stroke-width="6"/>',
+    o = [f'<rect data-ck="panel" data-n="phone:{esc(title)}" x="{x}" y="{y}" width="{w}" height="{h}" rx="44" fill="#24262f" stroke="#3a3d4a" stroke-width="6"/>',
          f'<rect x="{x + 6}" y="{y + 6}" width="{w - 12}" height="110" rx="38" fill="#2c2f3a"/>']
     if title:
         o.append(f'<circle cx="{x + 70}" cy="{y + 62}" r="26" fill="#4a4e5e"/>')

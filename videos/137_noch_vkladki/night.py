@@ -118,7 +118,7 @@ WHITE = ('<defs><filter id="wh"><feColorMatrix type="matrix" values="0 0 0 0 1  
          '</filter></defs>')
 
 
-def room_dima(t, mood="sad", extra="", tag=0.0, moon=(220, 275)):
+def room_dima(t, mood="sad", extra="", tag=0.0, moon=(268, 470)):   # луна ниже и правее шапки на любом наезде (правка 29.11)
     if MASK == "chips":
         return f'<g filter="url(#wh)">{extra}</g>'
     if MASK == "dima":
@@ -126,11 +126,11 @@ def room_dima(t, mood="sad", extra="", tag=0.0, moon=(220, 275)):
     pul = 0.7 + 0.3 * math.sin(t * 6.1) * (0.6 + 0.4 * math.sin(t * 1.9 + 1))       # свечение экрана пульсирует при листании
     g = f'<circle cx="745" cy="1000" r="{560 + 40 * pul:.0f}" fill="url(#phoneglow)" opacity="{pul:.2f}"/>'
     face = '<circle cx="560" cy="900" r="260" fill="url(#faceglow)"/>'
-    lab = name_tag(90, 690, "ДИМА, 20", 400, 800, a=clamp(tag)) if tag > 0 else ""
+    lab = name_tag(90, 660, "ДИМА, 20", 400, 800, a=clamp(tag)) if tag > 0 else ""
     return room(t, moon) + g + dima(477, 872, 1.0, t, mood) + face + extra + lab
 
 
-def mini_tabs(t, t_in, t_merge=None, shake=0.0, cx=440, cy=760):
+def mini_tabs(t, t_in, t_merge=None, shake=0.0, cx=440, cy=760, y0=360, pitch=92, sc=1.0):
     """40 маленьких вкладок сеткой 5×8; дрожат (shake) и слетаются в одну точку на t_merge."""
     o = ""
     f = ease_out(prog(t, t_merge, 0.45)) if t_merge is not None else 0.0
@@ -138,11 +138,11 @@ def mini_tabs(t, t_in, t_merge=None, shake=0.0, cx=440, cy=760):
         a = pop(t, t_in + k * 0.01, 0.25)
         if a <= 0:
             continue
-        gx, gy = 120 + (k % 5) * 175, 360 + (k // 5) * 92
+        gx, gy = 120 + (k % 5) * 175, y0 + (k // 5) * pitch
         jx = shake * 6 * math.sin(t * 37 + k * 1.7)
         jy = shake * 5 * math.cos(t * 41 + k * 2.3)
         x, y = gx + (cx - gx) * f + jx, gy + (cy - gy) * f + jy
-        o += (f'<g opacity="{clamp(a) * (1 - f):.2f}" transform="translate({x:.0f} {y:.0f}) scale({0.6 + 0.4 * a:.3f})">'
+        o += (f'<g data-ck="icon" data-n="mini:{k}" opacity="{clamp(a) * (1 - f):.2f}" transform="translate({x:.0f} {y:.0f}) scale({(0.6 + 0.4 * a) * sc:.3f})">'
               f'<rect width="150" height="62" rx="20" fill="#3d5fe0"/><circle cx="30" cy="31" r="11" fill="#fff" opacity=".85"/>'
               f'<rect x="52" y="24" width="70" height="14" rx="6" fill="#fff" opacity=".6"/></g>')
     return o
@@ -153,7 +153,8 @@ def big_num(t, num, t_in, y=560, size=210):
     if t < t_in:
         return ""
     return (f'<g transform="translate(540 {y}) scale({0.3 + 0.7 * a:.3f})" opacity="{clamp(a * 2):.2f}">'
-            f'<circle cx="0" cy="-60" r="{size * 1.1:.0f}" fill="url(#orangeglow)" opacity=".5"/>' + txt(0, size * 0.36, num, size, ORANGE, 900) + '</g>')
+            f'<circle cx="0" cy="-60" r="{size * 1.1:.0f}" fill="url(#orangeglow)" opacity=".5"/>'
+            f'<g data-ck="label" data-n="num:{num}">' + txt(0, size * 0.36, num, size, ORANGE, 900) + '</g></g>')
 
 
 # ---------------------------------------------------------------- планы
@@ -171,7 +172,7 @@ def p_hook(t, t0, t1):
                 f'translate(-540 -820)">{body}</g>')
     blur = c["zoom_blur"]
     if blur > 0.004:                                    # радиальное размытие: среднее 5 копий с растущим масштабом
-        layers = [f'<g opacity="{1 / (i + 1):.3f}">{view(z * (1 + blur * i / 4))}</g>' for i in range(5)]
+        layers = [f'<g opacity="{1 / (i + 1):.3f}"{" data-ghost=\"1\"" if i else ""}>{view(z * (1 + blur * i / 4))}</g>' for i in range(5)]
         inner = "".join(layers)
     else:
         inner = view(z)
@@ -179,20 +180,21 @@ def p_hook(t, t0, t1):
 
 
 def p_zero(t, t0, t1):
-    body = room_dima(t, "shock" if t >= S(5) else "worried", chips(t, 40, show=3))
+    body = room_dima(t, "shock" if t >= S(5) else "worried", chips(t, 40, show=3), moon=(300, 470))
     return (cam(body, t, t0, t1, 1.2, 1.28, cx=560, cy=880, dx=-24, punches=[(S(5), 0.08)]),
             dict(tabs=40, done=0, done_pop=bump(t, S(5), 0.45), flash=0.9 * bump(t, S(5), 0.6)))
 
 
 def p_lazy(t, t0, t1):
     a = pop(t, t0 + 0.02, 0.3)
-    body = grid(t) + card(140, 640, 800, "«Я просто ленивый»", "x", a=clamp(a), sc=0.6 + 0.4 * a, strike=prog(t, S(10) - 0.05, 0.25), h=120)
+    body = grid(t) + card(200, 640, 680, "«Я просто ленивый»", "x", a=clamp(a), sc=0.6 + 0.4 * a, strike=prog(t, S(10) - 0.05, 0.25), h=120)
     return cam(body, t, t0, t1, 1.0, 1.07, cy=700, dx=20, punches=[(S(10), 0.05)]), dict(time=False)
 
 
 def p_three(t, t0, t1):
     o = grid(t, 0.5)
-    o += mini_tabs(t, t0 + 0.02, S(16) - 0.05, shake=1.0 if t < S(16) else 0.0, cx=440, cy=1000)
+    # вкладки ниже плашек (правка 29.11: плашки лежали на вкладках)
+    o += mini_tabs(t, t0 + 0.02, S(16) - 0.05, shake=1.0 if t < S(16) else 0.0, cx=440, cy=1000, y0=680, pitch=66, sc=0.75)
     if t >= S(16) - 0.05:                       # «одна» — осталась одна вкладка
         a = pop(t, S(16) - 0.05 + 0.3, 0.3)
         o += f'<g transform="translate(540 1030) scale({0.5 + 0.5 * a:.3f})" opacity="{clamp(a * 2):.2f}">{chip(-200, -33, 400, "Курсовая: черновик")}</g>'
@@ -200,7 +202,7 @@ def p_three(t, t0, t1):
         if t >= ti:
             a = pop(t, ti, 0.32)
             side = -1 if k % 2 else 1
-            x = 540 + side * 700 * (1 - ease_out(prog(t, ti, 0.26)))
+            x = 540 + side * 250 * (1 - ease_out(prog(t, ti, 0.26)))
             o += plate(x, 330 + k * 130, "ПРАВИЛО", f"№{k + 1}", a=clamp(a * 2), sc=1.25 * (0.85 + 0.15 * a))
     return cam(o, t, t0, t1, 1.0, 1.06, cy=700, dx=-14, punches=[(S(16), 0.05)]), dict(time=False)
 
@@ -208,21 +210,21 @@ def p_three(t, t0, t1):
 def p_rule1(t, t0, t1):
     o = grid(t, 0.25, lines=False) + big_num(t, "№1", t0 + 0.02)
     a1, a2 = pop(t, S(18), 0.3), pop(t, S(20), 0.32)
-    o += card(130, 820, 820, "«Сорок вкладок»", "x", a=clamp(a1), sc=0.7 + 0.3 * a1, strike=prog(t, S(19), 0.3))
-    o += card(130, 960, 820, "Одна вкладка, одно дело", "ok", a=clamp(a2), sc=0.7 + 0.3 * a2, glow=prog(t, S(21), 0.3))
+    o += card(200, 820, 680, "«Сорок вкладок»", "x", a=clamp(a1), sc=0.7 + 0.3 * a1, strike=prog(t, S(19), 0.3))
+    o += card(200, 960, 680, "Одна вкладка, одно дело", "ok", a=clamp(a2), sc=0.7 + 0.3 * a2, glow=prog(t, S(21), 0.3))
     return cam(o, t, t0, t1, 1.0, 1.07, cy=760, dx=-16, punches=[(S(20), 0.04)]), dict(time=False, plate=("№1", t0 + 0.02))
 
 
 def p_note(t, t0, t1):
     o = grid(t, 0.25, lines=False)
-    o += (f'<rect x="120" y="330" width="840" height="760" rx="28" fill="#22242d" stroke="#3a3d4a" stroke-width="5"/>'
-          f'<path d="M150,330 h300 a20,20 0 0 1 20,20 v50 h-320 v-50 a20,20 0 0 1 20,-20 Z" fill="#33364a"/>'
-          + txt(175, 388, "Курсовая.docx", 30, "#ffffff", 700, "start") + '<rect x="120" y="400" width="840" height="6" fill="#33364a"/>')
+    o += (f'<rect data-ck="panel" data-n="doc" x="180" y="330" width="720" height="760" rx="28" fill="#22242d" stroke="#3a3d4a" stroke-width="5"/>'
+          f'<path d="M210,330 h300 a20,20 0 0 1 20,20 v50 h-320 v-50 a20,20 0 0 1 20,-20 Z" fill="#33364a"/>'
+          + txt(235, 388, "Курсовая.docx", 30, "#ffffff", 700, "start") + '<rect x="180" y="400" width="720" height="6" fill="#33364a"/>')
     scroll = (t * 110) % 70                              # документ листается: строки едут вверх
-    o += '<clipPath id="doc"><rect x="125" y="410" width="830" height="675"/></clipPath><g clip-path="url(#doc)">'
+    o += '<clipPath id="doc"><rect x="185" y="410" width="710" height="675"/></clipPath><g clip-path="url(#doc)">'
     for k in range(-1, 11):
         kk = k + int(t * 110 // 70)
-        o += f'<rect x="180" y="{470 + k * 70 - scroll:.0f}" width="{620 - (kk * 53) % 220}" height="22" rx="8" fill="#4a4e62"/>'
+        o += f'<rect x="240" y="{470 + k * 70 - scroll:.0f}" width="{560 - (kk * 53) % 200}" height="22" rx="8" fill="#4a4e62"/>'
     o += '</g>'
     items = ["10 фактов о котах", "Новости", "кроссовки скидки"]
     t_note = S(25) - 0.05
@@ -232,29 +234,29 @@ def p_note(t, t0, t1):
         if t < ta:
             continue
         ap = pop(t, ta, 0.25)
-        x0, y0 = 170 + k * 70, 450 + k * 96
-        tf = t_note + 0.15 + k * 0.15
+        x0, y0 = 220 + k * 50, 450 + k * 100
+        tf = t_note + 0.15                          # летят разом и параллельно: друг на друга не ложатся
         f = ease_out(prog(t, tf, 0.35))
-        x1, y1 = 640, 860 + k * 64
+        x1, y1 = 620, 860 + k * 72
         x, y = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
         if f < 1:
             w = 300 + len(lab) * 13
-            flying += f'<g transform="translate({x:.0f} {y:.0f}) scale({(0.6 + 0.4 * ap) * (1 - 0.6 * f):.3f})">{chip(0, 0, w, lab, clamp(ap) * (1 - f))}</g>'
+            flying += f'<g transform="translate({x:.0f} {y:.0f}) scale({(0.6 + 0.4 * ap) * (1 - 0.6 * f):.3f})">{chip(0, 0, w, lab, clamp(ap) * (1 - f) ** 2)}</g>'
         if f > 0.85:
-            lines += txt(625, y1 + 30, "• " + lab, 32, "#3a2e12", 700, "start")
+            lines += f'<g data-ck="label" data-n="note:{k}">' + txt(610, y1 + 30, "• " + lab, 29, "#3a2e12", 700, "start") + '</g>'
     o += flying                                         # вкладки под стикером: стикер их не закрывают
     na = pop(t, t_note, 0.32)
     if t >= t_note:
-        o += (f'<g transform="translate(780 900) rotate(4) scale({0.4 + 0.6 * na:.3f}) translate(-780 -900)" opacity="{clamp(na * 2):.2f}">'
-              f'<rect x="590" y="700" width="380" height="400" fill="#ffe27a"/><rect x="590" y="700" width="380" height="40" fill="#f2cf55"/>'
-              + txt(620, 800, "ПОТОМ:", 40, "#3a2e12", 900, "start") + f'</g><g transform="rotate(4 780 900)">{lines}</g>')
-    return cam(o, t, t0, t1, 1.0, 1.08, cx=600, cy=760, dx=18, punches=[(S(25), 0.04)]), dict(time=False, plate=("№1", -9))
+        o += (f'<g transform="translate(740 900) rotate(3) scale({0.4 + 0.6 * na:.3f}) translate(-740 -900)" opacity="{clamp(na * 2):.2f}">'
+              f'<rect data-ck="panel" data-n="sticker" x="585" y="700" width="310" height="400" fill="#ffe27a"/><rect x="585" y="700" width="310" height="40" fill="#f2cf55"/>'
+              + txt(610, 800, "ПОТОМ:", 40, "#3a2e12", 900, "start") + f'</g><g transform="rotate(3 740 900)">{lines}</g>')
+    return cam(o, t, t0, t1, 1.0, 1.08, cx=540, cy=760, dx=4, punches=[(S(25), 0.04)]), dict(time=False, plate=("№1", -9))
 
 
 def p_rule2(t, t0, t1):
     o = grid(t, 0.25, lines=False) + big_num(t, "№2", t0 + 0.02)
     a1 = pop(t, S(29), 0.3)
-    o += card(130, 860, 820, "«Сяду на весь вечер»", "x", a=clamp(a1), sc=0.7 + 0.3 * a1, strike=prog(t, S(32), 0.35), h=120)
+    o += card(200, 860, 680, "«Сяду на весь вечер»", "x", a=clamp(a1), sc=0.7 + 0.3 * a1, strike=prog(t, S(32), 0.35), h=120)
     return cam(o, t, t0, t1, 1.0, 1.07, cy=760, dx=16, punches=[(S(33), 0.05)]), dict(time=False, plate=("№2", t0 + 0.02))
 
 
@@ -273,19 +275,21 @@ def p_timer(t, t0, t1):
           f'stroke-dasharray="{circ * clamp(1 - frac) * (t >= ts):.1f} {circ:.1f}" transform="rotate(-90 540 760)"/>')
     sc = 1 + 0.1 * bump(t, ts, 0.3)
     label = f"{m}:{s:02d}" if t < ts else f"{m}:{s:02d}.{cs}"
-    o += f'<g transform="translate(540 800) scale({sc:.3f})">{txt(0, 0, label, 104, "#ffffff", 900)}</g>'
-    o += txt(540, 1080, "идёт" if t >= ts else "", 36, GREEN, 800)
-    o += stamp(560, 600, "НАЧАЛ", t, S(40) - 0.08, rot=-13, size=120)
+    o += f'<g data-ck="label" data-n="timer" transform="translate(540 800) scale({sc:.3f})">{txt(0, 0, label, 104, "#ffffff", 900)}</g>'
+    if ts <= t < S(40) - 0.08:
+        o += f'<g data-ck="label" data-n="going">' + txt(540, 1080, "идёт", 36, GREEN, 800) + '</g>'
+    # штамп — на свободном низе экрана таймера, не на цифрах (правка 29.11)
+    o += stamp(540, 1085, "НАЧАЛ", t, S(40) - 0.08, rot=-10, size=96)
     return cam(o, t, t0, t1, 1.0, 1.07, cy=760, dx=-14, punches=[(S(38), 0.04), (S(40), 0.07)]), dict(time=False, plate=("№2", -9))
 
 
 def p_alone(t, t0, t1):
-    o = grid(t, 0.45, lines=False) + big_num(t, "№3", t0 + 0.02, y=430, size=170)
+    o = grid(t, 0.45, lines=False) + big_num(t, "№3", t0 + 0.02, y=550, size=170)
     o += f'<circle cx="420" cy="980" r="420" fill="url(#phoneglow)" opacity="{0.45 + 0.25 * math.sin(t * 5.7):.2f}"/>'
     o += dima(420, 960, 0.9, t, "sad", phone=False, look=(0.0, 0.03), body_to=1360)
     a = pop(t, S(45), 0.3)
     if t >= S(45):
-        o += (f'<g transform="translate(720 760) scale({a:.3f})"><circle r="48" fill="{RED}"/>'
+        o += (f'<g data-ck="label" data-n="cross" transform="translate(720 760) scale({a:.3f})"><circle r="48" fill="{RED}"/>'
               f'<path d="M-18,-18 l36,36 m0,-36 l-36,36" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>')
     return cam(o, t, t0, t1, 1.0, 1.08, cx=420, cy=900, dx=-20, punches=[(S(45), 0.05)]), dict(time=False, plate=("№3", t0 + 0.02))
 
@@ -296,31 +300,31 @@ def p_cat(t, t0, t1):
     ta = S(46) - 0.03
     j = prog(t, ta, 0.42)
     jy = -260 * math.sin(math.pi * j) * (1 - j)
-    jx = 260 * (1 - ease_out(j))
-    o += f'<circle cx="790" cy="1080" r="{330 * clamp(j * 1.5):.0f}" fill="url(#greenglow)" opacity=".7"/>'
-    o += f'<g transform="translate({jx:.0f} {jy:.0f})">{cat(780, 1190, 0.95, t, look=-1)}</g>'
+    jx = 90 * (1 - ease_out(j))
+    o += f'<circle cx="750" cy="1080" r="{330 * clamp(j * 1.5):.0f}" fill="url(#greenglow)" opacity=".7"/>'
+    o += f'<g transform="translate({jx:.0f} {jy:.0f})">{cat(740, 1190, 0.95, t, look=-1)}</g>'
     a = pop(t, S(50), 0.3)
     if t >= S(50):
-        o += (f'<g transform="translate(560 560) scale({a:.3f})"><circle r="58" fill="url(#greenglow)"/><circle r="44" fill="{GREEN}"/>'
+        o += (f'<g data-ck="label" data-n="check" transform="translate(560 560) scale({a:.3f})"><circle r="58" fill="url(#greenglow)"/><circle r="44" fill="{GREEN}"/>'
               f'<path d="M-19,2 l13,14 l26,-30" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')
     return cam(o, t, t0, t1, 1.0, 1.08, cx=540, cy=900, dx=24, punches=[(S(48), 0.04), (S(50), 0.05)]), dict(time=False, plate=("№3", -9))
 
 
 def p_kot(t, t0, t1):
-    o = grid(t, 0.25, lines=False) + phone_frame(150, 300, 780, 940, "Комментарии", "")
+    o = grid(t, 0.25, lines=False) + phone_frame(195, 300, 690, 940, "Комментарии", "")
     for k in range(3):
         y = 470 + k * 140
-        o += (f'<circle cx="230" cy="{y}" r="34" fill="#3d4152"/><rect x="290" y="{y - 26}" width="{360 - k * 60}" height="20" rx="8" fill="#3d4152"/>'
-              f'<rect x="290" y="{y + 8}" width="{460 - k * 90}" height="18" rx="8" fill="#33364a"/>')
-    o += '<rect x="190" y="1060" width="700" height="130" rx="65" fill="#2f3240" stroke="#4a4e60" stroke-width="4"/>'
+        o += (f'<circle cx="270" cy="{y}" r="34" fill="#3d4152"/><rect x="330" y="{y - 26}" width="{340 - k * 60}" height="20" rx="8" fill="#3d4152"/>'
+              f'<rect x="330" y="{y + 8}" width="{430 - k * 90}" height="18" rx="8" fill="#33364a"/>')
+    o += '<rect x="225" y="1060" width="630" height="130" rx="65" fill="#2f3240" stroke="#4a4e60" stroke-width="4"/>'
     ts = S(52) - 0.12
     nshow = sum(1 for k in range(3) if t >= ts + k * 0.09)
     if nshow:
         sc = 1 + 0.18 * bump(t, ts + 0.18, 0.35)
-        o += f'<g transform="translate(260 1160) scale({sc:.3f}) translate(-260 -1160)">{txt(260, 1160, "КОТ"[:nshow], 96, ORANGE, 900, "start")}</g>'
+        o += f'<g data-ck="label" data-n="kot" transform="translate(260 1160) scale({sc:.3f}) translate(-260 -1160)">{txt(260, 1160, "КОТ"[:nshow], 96, ORANGE, 900, "start")}</g>'
     elif int(t * 2.5) % 2 == 0:
         o += '<rect x="262" y="1090" width="6" height="70" fill="#ffffff"/>'
-    o += '<circle cx="830" cy="1125" r="44" fill="#3d5fe0"/><path d="M812,1125 l36,0 m-14,-14 l14,14 l-14,14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    o += '<circle cx="800" cy="1125" r="44" fill="#3d5fe0"/><path d="M782,1125 l36,0 m-14,-14 l14,14 l-14,14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>'
     return cam(o, t, t0, t1, 1.0, 1.08, cx=540, cy=1000, dx=14, punches=[(S(52), 0.06)]), dict(time=False)
 
 
@@ -343,7 +347,7 @@ def p_merge(t, t0, t1):
         op = clamp(a) * (1 - clamp((f - 0.8) / 0.2))
         sc = (0.6 + 0.4 * a) * (1 - 0.35 * f)
         if op > 0.01:
-            tabs += (f'<g opacity="{op:.2f}" transform="translate({x:.0f} {y:.0f}) scale({sc:.3f})">'
+            tabs += (f'<g data-ck="icon" data-n="mini:{k}" opacity="{op:.2f}" transform="translate({x:.0f} {y:.0f}) scale({sc:.3f})">'
                      f'<rect width="150" height="62" rx="20" fill="#3d5fe0"/><circle cx="30" cy="31" r="11" fill="#fff" opacity=".85"/>'
                      f'<rect x="52" y="24" width="70" height="14" rx="6" fill="#fff" opacity=".6"/></g>')
     o += tabs
@@ -361,11 +365,11 @@ def p_final(t, t0, t1, zoom=(1.08, 1.0), c=(540, 860), tag=1.0, closeup=False):
     if closeup:
         # крупный план (правка 29.11): луна правее шапки, вкладка уменьшена и поднята над головой — целиком в кадре с запасом
         # ≥ 40 px при любой качке; наезд без усиления (1,18 → 1,32), чтобы края не уходили за кадр
-        tab = f'<g transform="translate(300 400) scale(0.75)">{chip(0, 0, 534, "Курсовая: черновик")}</g>'
-        body = room_dima(t, "smile" if done else "sad", tab, tag=0.0, moon=(430, 300)) + ("" if MASK else cat(860, 1235, 0.55, t, look=-1))
+        tab = f'<g transform="translate(420 380) scale(0.75)">{chip(0, 0, 534, "Курсовая: черновик")}</g>'
+        body = room_dima(t, "smile" if done else "sad", tab, tag=0.0) + ("" if MASK else cat(800, 1235, 0.55, t, look=-1))
         view = cam(body, t, t0, t1, 1.18, 1.32, cx=c[0], cy=c[1], dx=-20, raw=True)
     else:
-        body = room_dima(t, "smile" if done else "sad", chips(t, 1, show=1) if one else chips(t, 40), tag=tag) + ("" if MASK else cat(860, 1235, 0.55, t, look=-1))
+        body = room_dima(t, "smile" if done else "sad", chips(t, 1, show=1) if one else chips(t, 40, show=3), tag=tag) + ("" if MASK else cat(800, 1235, 0.55, t, look=-1))
         view = cam(body, t, t0, t1, zoom[0], zoom[1], cx=c[0], cy=c[1], dx=-20, punches=[(S(61), 0.05)])
     return (view, dict(tabs=tabs_at(t), done=1 if done else 0, done_col=GREEN if done else RED, done_pop=bump(t, S(61), 0.45),
                        tabs_pop=bump(t, S(59) + 0.15, 0.35), part2=S(66)))
@@ -396,7 +400,7 @@ def frame(t):
         out.append(plate(540, 215, "ПРАВИЛО", num, sc=1 + 0.12 * bump(t, tn, 0.3)))
     if hd.get("part2") is not None and t >= hd["part2"]:      # «второй части» — плашка «ЧАСТЬ 2 →» встаёт с ударом в небе над головой (не на рисунке героя)
         a = pop(t, hd["part2"], 0.3)
-        out.append(f'<g transform="translate({540 + 8 * math.sin(t * 6):.1f} 498) rotate({-4 + 2.5 * math.sin(t * 5):.2f}) scale({0.4 + 0.6 * a:.3f})" opacity="{clamp(a * 2):.2f}">'
+        out.append(f'<g data-ck="label" data-n="part2" transform="translate({540 + 8 * math.sin(t * 6):.1f} 498) rotate({-4 + 2.5 * math.sin(t * 5):.2f}) scale({0.4 + 0.6 * a:.3f})" opacity="{clamp(a * 2):.2f}">'
                    f'<rect x="-230" y="-58" width="460" height="116" rx="10" fill="#efe6d2"/>'
                    + txt(-30, 26, "ЧАСТЬ 2", 70, "#1a1c28", 900) + txt(170, 28, "→", 80, RED, 900) + '</g>')
     out.append(header(t, hd.get("tabs"), hd.get("done"), hd.get("done_col", RED), hd.get("done_pop", 0.0), hd.get("tabs_pop", 0.0),
