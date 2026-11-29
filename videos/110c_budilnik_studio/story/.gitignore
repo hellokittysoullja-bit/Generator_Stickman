@@ -1,0 +1,13 @@
+clips/
+clips_preview/
+*/tmp/
+.sheet*.jpg
+.frame_*.png
+.make.log
+.make.status
+.preview/
+reel_preview.mp4
+.build.key*
+.qc.txt
+.video.mp4
+.mix.f32
