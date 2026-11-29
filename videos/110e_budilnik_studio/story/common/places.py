@@ -293,15 +293,16 @@ def study(t, tod="evening", v=0, laptop=True, lamp=1.0):
 
 # ═════════════ коридор у аудитории ═════════════
 def corridor(t, tod="day", v=0, ajar=0.0, number="205"):
-    """Коридор у аудитории: дверь с табличкой номера, доска объявлений с листками, скамья, окно с небом, растение, плитка пола."""
+    """Коридор у аудитории: дверь с табличкой номера (number="" — без таблички; номер только из речи сценария), доска объявлений с листками, скамья, окно с небом, растение, плитка пола."""
     m = -1 if v % 2 else 1
     o = [wall(_pick(("#dfe6e9", "#e8e1d4", "#dfe9e0"), v), "#c9c4b8", stripes=False, seed=v * 100 + 4)]
     for i in range(-8, 18):                                         # плитка пола
         o.append(line([(i * 160, FLOOR), (i * 160 - 120, FLOOR + 400)], 2, "#b0aa9c", taper=0, wmin=1, seed=400 + i, op=.7))
     door_ = (540 + 260 * m, FLOOR)
     o.append(PR.door(door_[0], door_[1], 1.0, ajar=ajar, seed=4 + v, col=("#8fa7c9", "#c99a6b", "#9fb88f")[v % 3]))
-    o.append(shape(lib.rrect(door_[0] - 80, FLOOR - 1110, door_[0] + 80, FLOOR - 1010, 10), "#ffffff", "", w=4, seed=630))
-    o.append(f'<text x="{door_[0]}" y="{FLOOR - 1036}" font-family="IDB" font-size="70" text-anchor="middle" fill="#1d2448">{number}</text>')
+    if number:                                                       # пустой номер — без таблички (не пустой белый прямоугольник)
+        o.append(shape(lib.rrect(door_[0] - 80, FLOOR - 1110, door_[0] + 80, FLOOR - 1010, 10), "#ffffff", "", w=4, seed=630))
+        o.append(f'<text x="{door_[0]}" y="{FLOOR - 1036}" font-family="IDB" font-size="70" text-anchor="middle" fill="#1d2448">{number}</text>')
     _dec("дверь аудитории", (door_[0] - 236, FLOOR - 1110, door_[0] + 236, FLOOR))
     brd = (540 - 300 * m, 760.0)
     o.append(PR.cork_board(brd[0], brd[1], 360, 260, seed=v))
