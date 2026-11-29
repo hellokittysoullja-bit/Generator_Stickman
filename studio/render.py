@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Рендер клипов рилса-истории с кэшем (студия). Клип перерисовывается, только если изменилось то, что его рисует:
+код его frame_<id> (и функций frame_*, которые он зовёт), общий код сцены (всё в scenes.py, кроме чужих frame_*),
+common/, время слов, время планов, сам план. Контракт клипа — как у make.py рилсов 101–136: clips/<id>.mp4, 1080×1920,
+30 к/с, H.264 CRF 16 preset slow, yuv420p, клип = max(0, t0 − pad) … min(t1 + pad, end).
+
+    python3 studio/render.py videos/NNN/story [s01 s05 …] [-P 3] [--preview] [--force]
+
+--preview — черновик: каждый второй кадр повторяет SVG предыдущего (SVG-генерация — ~75 % времени), клипы в clips_preview/.
+Рядом с клипом — <id>.boxes.json: рамки лиц, героев, кота, надписей и предметов (studio/engine/layout.py) на 5 моментах
+плана и все надписи плана — по ним проверяет story_qc.py.
+"""
+import argparse
+import ast
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+FPS = 30
+
+
+def _h(*parts):
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(p if isinstance(p, bytes) else str(p).encode())
+        h.update(b"\0")
+    return h.hexdigest()[:20]
+
+
+def scene_file(story, group):
+    d = os.path.join(story, group)
+    for name in ("scenes.py",):
+        if os.path.exists(os.path.join(d, name)):
+            return os.path.join(d, name)
+    raise SystemExit(f"нет {group}/scenes.py в {story}")
+
+
+def scene_slices(path):
+    """{sid: исходник frame_<sid> и всех frame_*, которые он зовёт}, общий исходник (всё остальное)."""
+    src = open(path, encoding="utf8").read()
+    tree = ast.parse(src)
+    lines = src.split("\n")
+    frames, shared = {}, []
+    for node in tree.body:
+        seg = "\n".join(lines[node.lineno - 1 - len(getattr(node, "decorator_list", [])):node.end_lineno])
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("frame_"):
+            calls = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and n.id.startswith("frame_")}
+            frames[node.name[6:]] = (seg, calls - {node.name})
+        else:
+            shared.append(seg)
+    out = {}
+    for sid in frames:
+        seen, stack, parts = set(), [sid], []
+        while stack:
+            k = stack.pop()
+            if k in seen or k not in frames:
+                continue
+            seen.add(k)
+            parts.append(frames[k][0])
+            stack += [c[6:] for c in frames[k][1]]
+        out[sid] = "\n".join(sorted(parts))
+    return out, "\n".join(shared)
+
+
+def tree_hash(d, exts=(".py", ".js", ".html", ".json")):
+    h = hashlib.sha256()
+    for root, dirs, files in sorted(os.walk(d)):
+        dirs[:] = sorted(x for x in dirs if x not in ("__pycache__", "tmp"))
+        for f in sorted(files):
+            if f.endswith(exts):
+                p = os.path.join(root, f)
+                h.update(os.path.relpath(p, d).encode())
+                h.update(open(p, "rb").read())
+    return h.hexdigest()
+
+
+def keys(story, preview=False):
+    sh = json.load(open(os.path.join(story, "shots.json"), encoding="utf8"))
+    words = open(os.path.join(story, "voice", "words.json"), "rb").read()
+    glob = {k: v for k, v in sh.items() if k != "shots" and k != "_"}
+    times = [(s["id"], s["t0"], s["t1"]) for s in sh["shots"]]
+    common = tree_hash(os.path.join(story, "common"))
+    ext = _h(*[open(os.path.join(REPO, "scripts", f), "rb").read() for f in ("anim.py", "story_cta_tg.py", "story_cta_laptop.py")
+               if os.path.exists(os.path.join(REPO, "scripts", f))])
+    cache = {}
+    out = {}
+    for s in sh["shots"]:
+        g = s.get("group", "ext_a")
+        if g not in cache:
+            p = scene_file(story, g)
+            sl, shared = scene_slices(p)
+            side = _h(*[open(os.path.join(os.path.dirname(p), f), "rb").read() for f in sorted(os.listdir(os.path.dirname(p)))
+                        if f.endswith(".py") and f != "scenes.py"])     # прочие модули группы: свой костюм, помощники
+            cache[g] = (sl, shared, side)
+        sl, shared, side = cache[g]
+        plan = {k: v for k, v in s.items() if k not in ("what",)}
+        out[s["id"]] = _h("v1", preview, sl.get(s["id"], "?"), shared, side, common, words, json.dumps(glob, sort_keys=True, ensure_ascii=False),
+                          json.dumps(times), json.dumps(plan, sort_keys=True, ensure_ascii=False), ext)
+    return sh, out
+
+
+# ─── один клип (в своём процессе) ───
+def render_one(story, sid, preview=False, nproc=1):
+    sh = json.load(open(os.path.join(story, "shots.json"), encoding="utf8"))
+    shot = next(s for s in sh["shots"] if s["id"] == sid)
+    g = shot.get("group", "ext_a")
+    common = os.path.join(story, "common")
+    sys.path.insert(0, common)
+    sys.path.insert(0, os.path.join(story, g))
+    import scenes  # noqa: E402
+    from engine import layout  # noqa: E402
+    a = max(0.0, shot["t0"] - sh["pad"])
+    b = min(shot["t1"] + sh["pad"], sh["end"])
+    n = int(round((b - a) * FPS))
+    times = [a + k / FPS for k in range(n)]
+    samples = sorted({min(n - 1, max(0, int(round((shot["t0"] + (shot["t1"] - shot["t0"]) * u - a) * FPS)))) for u in (.03, .25, .5, .75, .97)})
+    cdir = os.path.join(story, "clips_preview" if preview else "clips")
+    os.makedirs(cdir, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix=sid + "_", dir=os.environ.get("STORY_TMP") or None)
+    texts, snaps = {}, []
+    t_start = time.time()
+    B = 30
+    segs = []
+    try:
+        for bi in range(0, n, B):
+            lst = []
+            for k in range(bi, min(n, bi + B)):
+                if preview and k % 2 == 1 and lst:
+                    lst.append(lst[-1])
+                    continue
+                layout.begin()
+                svg = scenes.frame(sid, times[k])
+                p = os.path.join(tmp, f"f{k:05d}.svg")
+                open(p, "w").write(svg)
+                lst.append(p)
+                for bx in layout.REG["world"] + layout.REG["screen"]:
+                    if bx["kind"] in ("text", "text_local") and bx["label"] not in texts:
+                        texts[bx["label"]] = round(times[k], 3)
+                if k in samples:
+                    bs = layout.screen_boxes()
+                    snaps.append({"t": round(times[k], 3), "boxes": [dict(b_, box=[round(v, 1) for v in b_["box"]]) for b_ in bs],
+                                  "issues": layout.check([b_ for b_ in bs if b_["kind"] != "text_local"], closeup=shot.get("closeup"))})
+            lf = os.path.join(tmp, "list.txt")
+            open(lf, "w").write("\n".join(lst))
+            pre = os.path.join(tmp, f"seg{bi // B:04d}")
+            subprocess.check_call(["node", os.path.join(common, "render.js"), lf, "mp4", str(nproc), pre])
+            segs += sorted(os.path.join(tmp, x) for x in os.listdir(tmp) if x.startswith(os.path.basename(pre) + "_") and x.endswith(".mp4"))
+            for p in set(lst):
+                os.remove(p)
+        cat = os.path.join(tmp, "concat.txt")
+        open(cat, "w").write("".join(f"file '{s}'\n" for s in segs))
+        out = os.path.join(cdir, f"{sid}.mp4")
+        subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", cat, "-c", "copy",
+                               "-movflags", "+faststart", out + ".tmp.mp4"])
+        os.replace(out + ".tmp.mp4", out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    json.dump({"id": sid, "t0": shot["t0"], "t1": shot["t1"], "texts": texts, "samples": snaps},
+              open(os.path.join(cdir, f"{sid}.boxes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    print(f"{sid}: {n} кадров за {time.time() - t_start:.0f} с", flush=True)
+
+
+def render(story, ids=None, P=3, preview=False, force=False):
+    """Перерисовать устаревшие клипы параллельно (P процессов). Возвращает (перерисованные, взятые из кэша)."""
+    story = os.path.abspath(story)
+    sh, ks = keys(story, preview)
+    cdir = os.path.join(story, "clips_preview" if preview else "clips")
+    os.makedirs(cdir, exist_ok=True)
+    todo, cached = [], []
+    for s in sh["shots"]:
+        sid = s["id"]
+        if ids and sid not in ids:
+            continue
+        kp = os.path.join(cdir, f"{sid}.key")
+        ok = os.path.exists(os.path.join(cdir, f"{sid}.mp4")) and os.path.exists(kp) and open(kp).read().strip() == ks[sid]
+        (cached if ok and not force else todo).append(sid)
+    if cached:
+        print("из кэша:", " ".join(cached))
+    run, fails = {}, []
+    queue = list(todo)
+    while queue or run:
+        while queue and len(run) < P:
+            sid = queue.pop(0)
+            cmd = [sys.executable, os.path.abspath(__file__), story, sid, "--one"] + (["--preview"] if preview else [])
+            run[sid] = subprocess.Popen(cmd)
+        for sid, pr in list(run.items()):
+            if pr.poll() is not None:
+                del run[sid]
+                if pr.returncode == 0:
+                    open(os.path.join(cdir, f"{sid}.key"), "w").write(ks[sid])
+                else:
+                    fails.append(sid)
+        time.sleep(.3)
+    if fails:
+        raise SystemExit(f"клипы не нарисованы: {' '.join(fails)}")
+    return todo, cached
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("story")
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("-P", type=int, default=3)
+    ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--one", action="store_true")
+    a = ap.parse_args()
+    if a.one:
+        render_one(os.path.abspath(a.story), a.ids[0], a.preview)
+    else:
+        render(a.story, a.ids or None, a.P, a.preview, a.force)
+
+
+if __name__ == "__main__":
+    main()

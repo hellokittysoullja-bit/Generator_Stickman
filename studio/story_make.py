@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Студия рилсов-историй (формат 4): одна команда на всю рутину. Шаги идемпотентны и с кэшем — повторный запуск делает
+только то, что изменилось.
+
+    python3 studio/story_make.py init NNN_имя [--voice-from videos/XXX/story] [--from-reel videos/XXX/story]
+    python3 studio/story_make.py videos/NNN_имя/story              # всё: голос → план → клипы → сборка → громкость → проверки → лист
+    python3 studio/story_make.py videos/NNN_имя/story --preview    # черновик: каждый 2-й кадр, сборка veryfast → reel_preview.mp4
+    python3 studio/story_make.py videos/NNN_имя/story --only render s05 s06 -P 3
+    python3 studio/story_make.py videos/NNN_имя/story --ship       # + строка очереди + коммит своих путей + push
+
+Шаги (--only <шаг>): voice, plan, render, build, loud, qc, sheet, queue, commit.
+Голос платный только при новом тексте (кэш по подписи reel_voice). Клипы — studio/render.py (кэш по коду своего плана).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+LUFS_LO, LUFS_HI, PEAK_MAX = -18.0, -15.0, -1.0
+GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.preview/\nreel_preview.mp4\n.build.key\n.video.mp4\n.mix.f32\n"
+
+
+def sh(cmd, **kw):
+    print("$", " ".join(cmd) if isinstance(cmd, list) else cmd, flush=True)
+    return subprocess.run(cmd, check=True, **kw)
+
+
+def repo_of(path):
+    r = subprocess.run(["git", "-C", path, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else REPO
+
+
+# ─── init ───
+SCENES_TEMPLATE = '''"""Рилс {num}: все планы. frame(sid, t) -> SVG 1080×1920, t — время ролика. Время — только из shots.json и
+voice/words.json (W(i) — начало слова i, WE(i) — конец, T0/T1 — границы плана). Справка — studio/STUDIO.md."""
+import math  # noqa: F401
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "common"))
+from h4 import *  # noqa: E402,F401,F403
+from h4 import CT, PR, lib, people  # noqa: E402,F401
+from engine import camera, layout, motion, pose  # noqa: E402,F401
+
+HIT = stress(0, .3)           # ударный слог хука
+
+
+def frame_s01(t):
+    """ХУК: …"""
+    o = [plain_room(t)]
+    f = stand(380, t, "proud82", "d82_rest", k=.8)
+    o.append(f["svg"])
+    o.append(cat(800, RFL, 1.0, t))
+    return hook_view("".join(o), t, HIT, 560, 1040, 1.0)
+
+
+def frame_s02(t):
+    """ПЕТЛЯ: кадр хука, камера разгоняется к его первому кадру."""
+    o = [plain_room(t)]
+    o.append(stand(380, t, "proud82", "d82_rest", k=.8)["svg"])
+    o.append(cat(800, RFL, 1.0, t))
+    return loop_view("".join(o), t, T0("s02"), T1("s02"), HIT, 560, 1040, 1.0)
+
+
+def frame(sid, t):
+    lib.DEFS.clear()
+    return globals()["frame_" + sid](t)
+'''
+
+PLAN_TEMPLATE = '''"""План рилса {num} по голосу: python3 plan.py (studio/story_make.py зовёт сам) → shots.json и sound.json."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "common"))
+import plan_studio  # noqa: E402
+
+# (id, сцена, начало: индекс слова | секунды | None — петля после последнего слова, хлёст, что в кадре[, опции])
+# опции: {{"events": [("hit", слово), ("fly", секунды), …], "closeup": True, "group": "ext_a"}}
+P = [
+    ("s01", "hook", 0.0, False, "ХУК с 0 с: …", {{"events": [("hit", 0)]}}),
+    ("s02", "loop", None, True, "ПЕТЛЯ: кадр хука"),
+]
+
+
+def extra(W, WE, T, T1, end):
+    return {{"title": {{"text": "ХУК НА ЭКРАНЕ", "t_in": 0.0, "t_out": T["s02"], "hits": [0], "why": "надпись хука с кадра 0"}}}}
+
+
+def sfx(W, T):
+    return []      # ручные звуки (главнее авто): ("level_up", "почему", {{"word": 12}})
+
+
+if __name__ == "__main__":
+    plan_studio.build(HERE, "{num}", P, extra, sfx)
+'''
+
+
+def init(name, voice_from=None, from_reel=None):
+    story = os.path.join(REPO, "videos", name, "story")
+    os.makedirs(story, exist_ok=True)
+    common = os.path.join(story, "common")
+    if os.path.exists(common):
+        print("common/ уже есть — кит не копирую (рилс заморожен на своей версии кита)")
+    else:
+        shutil.copytree(os.path.join(HERE, "kit"), common, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(os.path.join(HERE, "engine"), os.path.join(common, "engine"), ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(os.path.join(HERE, "props"), os.path.join(common, "studio_props"), ignore=shutil.ignore_patterns("__pycache__", "*.jpg", "*.md"))
+    num = name.split("_")[0]
+    os.makedirs(os.path.join(story, "ext_a"), exist_ok=True)
+    for p, txt in ((os.path.join(story, "ext_a", "scenes.py"), SCENES_TEMPLATE), (os.path.join(story, "plan.py"), PLAN_TEMPLATE)):
+        if not os.path.exists(p):
+            open(p, "w", encoding="utf8").write(txt.format(num=num))
+    gi = os.path.join(story, ".gitignore")
+    if not os.path.exists(gi):
+        open(gi, "w").write(GITIGNORE)
+    src = from_reel or voice_from
+    if src:
+        for f in ("reel.json", "script.txt", "dialog.json"):
+            if os.path.exists(os.path.join(src, f)) and not os.path.exists(os.path.join(story, f)):
+                shutil.copy(os.path.join(src, f), os.path.join(story, f))
+    if voice_from:
+        for d in ["voice"] + [x for x in os.listdir(voice_from) if x.startswith("v_")]:
+            s_, d_ = os.path.join(voice_from, d), os.path.join(story, d)
+            if os.path.isdir(s_) and not os.path.exists(d_):
+                shutil.copytree(s_, d_)
+    if not os.path.exists(os.path.join(story, "reel.json")):
+        json.dump({"_": f"рилс {num}, формат 4 (студия)", "title": "", "kind": "Х", "voice": "male2", "hook_screen": "", "cta": "",
+                   "beats": [{"text": "…", "voice": "[energetic] [enthusiastic] [fast] …!"}]},
+                  open(os.path.join(story, "reel.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    print("готово:", story)
+    return story
+
+
+# ─── шаги ───
+def step_voice(story, args):
+    import voice
+    for k, v in voice.run(story).items():
+        print(f"голос {k}:", "; ".join(v) if v else "все слова на месте")
+
+
+def step_plan(story, args):
+    sh([sys.executable, os.path.join(story, "plan.py")], cwd=story)
+
+
+def step_render(story, args):
+    import render
+    t = time.time()
+    todo, cached = render.render(story, args.ids or None, args.P, args.preview, args.force)
+    print(f"клипы: нарисовано {len(todo)}, из кэша {len(cached)}, {time.time() - t:.0f} с")
+
+
+def _build_key(story, preview):
+    h = hashlib.sha256()
+    d = os.path.join(story, "clips_preview" if preview else "clips")
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".key"):
+            h.update(open(os.path.join(d, f), "rb").read())
+    for f in ("shots.json", "sound.json", "voice/words.json", "voice/voice.wav"):
+        h.update(open(os.path.join(story, f), "rb").read())
+    h.update(open(os.path.join(REPO, "scripts", "story_reel.py"), "rb").read())
+    return h.hexdigest()
+
+
+def step_build(story, args):
+    out = os.path.join(story, "reel_preview.mp4" if args.preview else "reel.mp4")
+    kp = os.path.join(story, ".build.key" + (".preview" if args.preview else ""))
+    key = _build_key(story, args.preview)
+    if os.path.exists(out) and os.path.exists(kp) and open(kp).read() == key and not args.force:
+        print("сборка не нужна: ничего не менялось")
+        return
+    asm = os.path.join(HERE, "assemble.py")
+    if not args.preview:
+        sh([sys.executable, asm, story])
+    else:
+        tmp = os.path.join(story, ".preview")
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        for f in ("shots.json", "sound.json", "voice"):
+            os.symlink(os.path.join(story, f), os.path.join(tmp, f))
+        os.symlink(os.path.join(story, "clips_preview"), os.path.join(tmp, "clips"))
+        sh([sys.executable, asm, tmp, "--preview"])
+        shutil.move(os.path.join(tmp, "reel.mp4"), out)
+        shutil.rmtree(tmp, ignore_errors=True)
+    open(kp, "w").write(key)
+
+
+def loudness(path):
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    txt = r.stderr[r.stderr.rfind("Summary:"):]
+    i = float(re.search(r"I:\s+(-?[\d.]+) LUFS", txt).group(1))
+    pk = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", txt).group(1))
+    return i, pk
+
+
+def duration(path):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).decode())
+
+
+def step_loud(story, args):
+    out = os.path.join(story, "reel_preview.mp4" if args.preview else "reel.mp4")
+    i, pk = loudness(out)
+    print(f"громкость {i:.1f} LUFS, пик {pk:.1f} dBFS (норма {LUFS_LO:g}…{LUFS_HI:g}, пик < {PEAK_MAX:g})")
+    if LUFS_LO <= i <= LUFS_HI and pk < PEAK_MAX:
+        return i, pk
+    gain = min(max(-16.3 - i, -12.0), 12.0)
+    gain = min(gain, PEAK_MAX - 0.5 - pk) if gain > 0 else gain
+    tmp = out + ".loud.mp4"
+    sh(["ffmpeg", "-v", "error", "-y", "-i", out, "-c:v", "copy", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.85:level=false",
+        "-c:a", "aac", "-b:a", "256k", tmp])
+    os.replace(tmp, out)
+    i, pk = loudness(out)
+    print(f"после поправки {gain:+.1f} дБ: {i:.1f} LUFS, пик {pk:.1f} dBFS")
+    return i, pk
+
+
+def step_qc(story, args):
+    if args.preview:
+        print("проверки — по чистовому рендеру (без --preview)")
+        return 0
+    r = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "story_qc.py"), story], capture_output=True, text=True)
+    print(r.stdout.strip())
+    open(os.path.join(story, ".qc.txt"), "w").write(r.stdout)
+    return r.returncode
+
+
+def step_sheet(story, args):
+    """Один уменьшенный контактный лист: кадр раз в секунду, 135 px в ширину, 10 в ряд (~40 кадров ≈ 1350×960)."""
+    src = os.path.join(story, "reel_preview.mp4" if args.preview else "reel.mp4")
+    out = os.path.join(story, ".sheet_preview.jpg" if args.preview else ".sheet.jpg")
+    n = int(duration(src)) + 1
+    rows = (n + 9) // 10
+    vf = ("fps=1,scale=135:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=13:fontcolor=white:box=1:boxcolor=black@0.5,"
+          + f"tile=10x{rows}")
+    sh(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", vf, "-frames:v", "1", "-q:v", "5", out])
+    print("лист:", out)
+
+
+def step_queue(story, args):
+    num = os.path.basename(os.path.dirname(story)).split("_")[0]
+    folder = os.path.basename(os.path.dirname(story))
+    root = repo_of(story)
+    qp = os.path.join(root, "docs", "story_queue.md")
+    spec = json.load(open(os.path.join(story, "reel.json"), encoding="utf8"))
+    i, pk = loudness(os.path.join(story, "reel.mp4"))
+    dur = duration(os.path.join(story, "reel.mp4"))
+    qc = open(os.path.join(story, ".qc.txt")).read() if os.path.exists(os.path.join(story, ".qc.txt")) else ""
+    qcs = "story_qc чисто" if "чисто" in qc else "story_qc: есть замечания"
+    cta = spec.get("cta", "")
+    status = f"готов ({dur:.1f} с, {i:.1f} LUFS, пик {pk:.1f} dBFS){', ' + cta if cta else ''}, {qcs}, студия"
+    lines = open(qp, encoding="utf8").read().split("\n")
+    row = next((k for k, l_ in enumerate(lines) if l_.startswith(f"| {num} |")), None)
+    if row is not None:
+        cells = lines[row].split("|")
+        cells[-2] = f" {status} "
+        lines[row] = "|".join(cells)
+    else:
+        last = max(k for k, l_ in enumerate(lines) if re.match(r"\| \d+ \|", l_))
+        theme = spec.get("title") or spec.get("_", "")
+        lines.insert(last + 1, f"| {num} | {folder} | {spec.get('kind', 'Х')} |  |  | {theme} | — | {status} |")
+    open(qp, "w", encoding="utf8").write("\n".join(lines))
+    print("очередь:", status)
+
+
+def step_commit(story, args):
+    root = repo_of(story)
+    rel = os.path.relpath(story, root)
+    sh(["git", "-C", root, "add", "--", rel, "docs/story_queue.md"])
+    msg = args.message or f"Reel {os.path.basename(os.path.dirname(story))} (studio, format 4)"
+    msg += "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01WL83YHdupNJiw52fjyDVVG"
+    r = subprocess.run(["git", "-C", root, "commit", "-m", msg, "--", rel, "docs/story_queue.md"])
+    if r.returncode:
+        print("коммит: нечего коммитить")
+    branch = subprocess.run(["git", "-C", root, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
+    for _ in range(3):
+        subprocess.run(["git", "-C", root, "pull", "--rebase", "--no-autostash", "origin", "main"])
+        if subprocess.run(["git", "-C", root, "push", "origin", f"{branch}:main"]).returncode == 0:
+            break
+        time.sleep(4)
+    print("коммит:", subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip())
+
+
+STEPS = ["voice", "plan", "render", "build", "loud", "qc", "sheet"]
+
+
+def report(story, args):
+    out = os.path.join(story, "reel_preview.mp4" if args.preview else "reel.mp4")
+    if not os.path.exists(out):
+        return
+    i, pk = loudness(out)
+    qc = open(os.path.join(story, ".qc.txt")).read().strip().split("\n") if os.path.exists(os.path.join(story, ".qc.txt")) else []
+    head = subprocess.run(["git", "-C", repo_of(story), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    print("\n── отчёт (studio/REPORT.md) ──")
+    print(f"Путь: {os.path.relpath(out, repo_of(story))}")
+    print(f"Длина: {duration(out):.1f} с")
+    print(f"LUFS: {i:.1f} (пик {pk:.1f} dBFS)")
+    print(f"Коммит: {head}")
+    errs = [q for q in qc if q and "чисто" not in q and not q.startswith("замечание")]
+    warns = [q.split(": ", 2)[-1] for q in qc if q.startswith("замечание")]
+    kinds = sorted({re.sub(r"[\d,.]+ ?%.*|«.*", "", w).strip() for w in warns})
+    txt = "; ".join(errs) if errs else "story_qc чисто"
+    if warns:
+        txt += f"; замечаний {len(warns)} ({', '.join(kinds)})"
+    print("Недостатки: " + txt + "; глазами по листу: …")
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "init":
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd")
+        ap.add_argument("name")
+        ap.add_argument("--voice-from")
+        ap.add_argument("--from-reel")
+        a = ap.parse_args()
+        init(a.name, a.voice_from and os.path.abspath(a.voice_from), a.from_reel and os.path.abspath(a.from_reel))
+        return
+    ap = argparse.ArgumentParser()
+    ap.add_argument("story")
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--only", choices=STEPS + ["queue", "commit"])
+    ap.add_argument("--from", dest="start", choices=STEPS)
+    ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--ship", action="store_true", help="после проверок: строка очереди, коммит своих путей, push")
+    ap.add_argument("-P", type=int, default=3)
+    ap.add_argument("-m", "--message")
+    a = ap.parse_args()
+    story = os.path.abspath(a.story)
+    steps = [a.only] if a.only else STEPS[STEPS.index(a.start) if a.start else 0:]
+    if a.ship and not a.only:
+        steps += ["queue", "commit"]
+    t0 = time.time()
+    rc = 0
+    for s in steps:
+        print(f"\n══ {s} ══", flush=True)
+        r = globals()["step_" + s](story, a)
+        if s == "qc" and r:
+            rc = r
+    print(f"\nвсё за {time.time() - t0:.0f} с")
+    report(story, a)
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()
