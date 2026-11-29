@@ -128,15 +128,16 @@ def _city():
     return _CITY
 
 
-def room(t):
+def room(t, moon=(220, 275)):
     """Окно с ночным городом, луна, подоконник, тёмная стена и стол (по образцу: окно 105–978 × 125–950)."""
     blds, stars = _city()
     o = [f'<rect x="100" y="130" width="880" height="820" fill="url(#sky)"/>', '<g clip-path="url(#win)">']
     for sx, sy, ph in stars:
         a = 0.35 + 0.35 * math.sin(t * 1.3 + ph * 9)
         o.append(f'<circle cx="{sx}" cy="{sy}" r="2.4" fill="#cfd6ff" opacity="{a:.2f}"/>')
-    o.append('<circle cx="220" cy="275" r="130" fill="url(#moonglow)"/><circle cx="220" cy="275" r="50" fill="#e8e0c6"/>'
-             '<circle cx="204" cy="262" r="9" fill="#d6cdb0"/><circle cx="236" cy="292" r="6" fill="#d6cdb0"/>')
+    mx, my = moon
+    o.append(f'<circle cx="{mx}" cy="{my}" r="130" fill="url(#moonglow)"/><circle cx="{mx}" cy="{my}" r="50" fill="#e8e0c6"/>'
+             f'<circle cx="{mx - 16}" cy="{my - 13}" r="9" fill="#d6cdb0"/><circle cx="{mx + 16}" cy="{my + 17}" r="6" fill="#d6cdb0"/>')
     for x, w, top, shade, wins in blds:
         o.append(f'<rect x="{x}" y="{top}" width="{w}" height="{960 - top}" fill="{shade}"/>')
         for wx, wy, ph in wins:

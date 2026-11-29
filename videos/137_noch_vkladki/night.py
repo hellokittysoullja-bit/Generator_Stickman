@@ -36,12 +36,15 @@ DURATION = round(E(67) + 0.75, 2)
 PHRASES = [(0, 5), (6, 10), (11, 16), (17, 21), (22, 27), (28, 33), (34, 40), (41, 45), (46, 50), (51, 58), (59, 67)]
 
 # ---------------------------------------------------------------- постоянная жизнь (v2: замер динамики v1 — 25 % неподвижных кадров)
-def cam(content, t, t0, t1, z0=1.0, z1=1.06, cx=540, cy=820, dx=0.0, punches=(), enter=True):
+def cam(content, t, t0, t1, z0=1.0, z1=1.06, cx=540, cy=820, dx=0.0, punches=(), enter=True, raw=False):
     """Камера v2: наезд за план не меньше 22 %, сдвиг не меньше 100 px, «ручная» качка (±23 px, ±1,5°) и удары на событиях."""
     dz = z1 - z0
-    z1 = z0 + (max(0.22, abs(dz) * 3) * (1 if dz >= 0 else -1))
-    dx = (dx if abs(dx) >= 1 else 40) * 5.0
-    punches = [(a, b * 1.4) for a, b in punches]
+    if raw:                                             # план с надписями у краёв: наезд как задан, без усиления
+        dz = 0.0
+    z1 = z1 if raw else z0 + (max(0.22, abs(dz) * 3) * (1 if dz >= 0 else -1))
+    if not raw:
+        dx = (dx if abs(dx) >= 1 else 40) * 5.0
+        punches = [(a, b * 1.4) for a, b in punches]
     inner = nf_draw.cam(content, t, t0, t1, z0, z1, cx, cy, dx, punches, enter)
     sx = 16 * math.sin(t * 2.6) + 7 * math.sin(t * 5.9)
     sy = 12 * math.cos(t * 2.1) + 6 * math.sin(t * 6.3)
@@ -104,12 +107,12 @@ def chips(t, n, x_right=1010, y_bottom=700, show=5):
     return "".join(o)
 
 
-def room_dima(t, mood="sad", extra="", tag=0.0):
+def room_dima(t, mood="sad", extra="", tag=0.0, moon=(220, 275)):
     pul = 0.7 + 0.3 * math.sin(t * 6.1) * (0.6 + 0.4 * math.sin(t * 1.9 + 1))       # свечение экрана пульсирует при листании
     g = f'<circle cx="745" cy="1000" r="{560 + 40 * pul:.0f}" fill="url(#phoneglow)" opacity="{pul:.2f}"/>'
     face = '<circle cx="560" cy="900" r="260" fill="url(#faceglow)"/>'
     lab = name_tag(90, 690, "ДИМА, 20", 400, 800, a=clamp(tag)) if tag > 0 else ""
-    return room(t) + g + dima(477, 872, 1.0, t, mood) + face + extra + lab
+    return room(t, moon) + g + dima(477, 872, 1.0, t, mood) + face + extra + lab
 
 
 def mini_tabs(t, t_in, t_merge=None, shake=0.0, cx=440, cy=760):
@@ -337,20 +340,27 @@ def p_merge(t, t0, t1):
     return cam(o, t, t0, t1, 1.0, 1.08, cx=540, cy=760, dx=-4, punches=[(tc, 0.07)]), dict(time=False)
 
 
-def p_final(t, t0, t1, zoom=(1.08, 1.0), c=(540, 860), tag=1.0):
+def p_final(t, t0, t1, zoom=(1.08, 1.0), c=(540, 860), tag=1.0, closeup=False):
     done = t >= S(61)
     one = t >= S(59) + 0.15
-    body = room_dima(t, "smile" if done else "sad", chips(t, 1, show=1) if one else chips(t, 40), tag=tag) + cat(860, 1235, 0.55, t, look=-1)
-    return (cam(body, t, t0, t1, zoom[0], zoom[1], cx=c[0], cy=c[1], dx=-20, punches=[(S(61), 0.05)]),
-            dict(tabs=tabs_at(t), done=1 if done else 0, done_col=GREEN if done else RED, done_pop=bump(t, S(61), 0.45),
-                 tabs_pop=bump(t, S(59) + 0.15, 0.35), part2=S(66)))
+    if closeup:
+        # крупный план (правка 29.11): луна правее шапки, вкладка уменьшена и поднята над головой — целиком в кадре с запасом
+        # ≥ 40 px при любой качке; наезд без усиления (1,18 → 1,32), чтобы края не уходили за кадр
+        tab = f'<g transform="translate(300 400) scale(0.75)">{chip(0, 0, 534, "Курсовая: черновик")}</g>'
+        body = room_dima(t, "smile" if done else "sad", tab, tag=0.0, moon=(430, 300)) + cat(860, 1235, 0.55, t, look=-1)
+        view = cam(body, t, t0, t1, 1.18, 1.32, cx=c[0], cy=c[1], dx=-20, raw=True)
+    else:
+        body = room_dima(t, "smile" if done else "sad", chips(t, 1, x_right=900, show=1) if one else chips(t, 40), tag=tag) + cat(860, 1235, 0.55, t, look=-1)
+        view = cam(body, t, t0, t1, zoom[0], zoom[1], cx=c[0], cy=c[1], dx=-20, punches=[(S(61), 0.05)])
+    return (view, dict(tabs=tabs_at(t), done=1 if done else 0, done_col=GREEN if done else RED, done_pop=bump(t, S(61), 0.45),
+                       tabs_pop=bump(t, S(59) + 0.15, 0.35), part2=S(66)))
 
 
 def _plan():
     c = [0.0, S(3) - 0.06, S(6) - 0.06, S(11) - 0.06, S(17) - 0.06, S(22) - 0.06, S(25) - 0.06, S(28) - 0.06, S(34) - 0.06, S(41) - 0.06,
          S(46) - 0.06, S(51) - 0.06, S(54) - 0.06, S(59) - 0.06, S(64) - 0.06, DURATION]
     fns = [p_hook, p_zero, p_lazy, p_three, p_rule1, p_note, p_note, p_rule2, p_timer, p_alone, p_cat, p_kot, p_merge, p_final,
-           lambda t, a, b: p_final(t, a, b, (1.22, 1.3), (560, 900), tag=0.0)]
+           lambda t, a, b: p_final(t, a, b, (1.18, 1.32), (560, 900), tag=0.0, closeup=True)]
     return [(c[i], c[i + 1], fns[i]) for i in range(len(fns))]
 
 
@@ -367,9 +377,9 @@ def frame(t):
     if hd.get("plate"):
         num, tn = hd["plate"]
         out.append(plate(540, 215, "ПРАВИЛО", num, sc=1 + 0.12 * bump(t, tn, 0.3)))
-    if hd.get("part2") is not None and t >= hd["part2"]:      # «второй части» — плашка «ЧАСТЬ 2 →» встаёт с ударом
+    if hd.get("part2") is not None and t >= hd["part2"]:      # «второй части» — плашка «ЧАСТЬ 2 →» встаёт с ударом в небе над головой (не на рисунке героя)
         a = pop(t, hd["part2"], 0.3)
-        out.append(f'<g transform="translate({540 + 8 * math.sin(t * 6):.1f} 1200) rotate({-4 + 2.5 * math.sin(t * 5):.2f}) scale({0.4 + 0.6 * a:.3f})" opacity="{clamp(a * 2):.2f}">'
+        out.append(f'<g transform="translate({540 + 8 * math.sin(t * 6):.1f} 498) rotate({-4 + 2.5 * math.sin(t * 5):.2f}) scale({0.4 + 0.6 * a:.3f})" opacity="{clamp(a * 2):.2f}">'
                    f'<rect x="-230" y="-58" width="460" height="116" rx="10" fill="#efe6d2"/>'
                    + txt(-30, 26, "ЧАСТЬ 2", 70, "#1a1c28", 900) + txt(170, 28, "→", 80, RED, 900) + '</g>')
     out.append(header(t, hd.get("tabs"), hd.get("done"), hd.get("done_col", RED), hd.get("done_pop", 0.0), hd.get("tabs_pop", 0.0),
