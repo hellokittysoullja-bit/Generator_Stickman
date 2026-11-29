@@ -1,0 +1,10 @@
+clips/
+clips_preview/
+*/tmp/
+.sheet*.jpg
+.preview/
+reel_preview.mp4
+.build.key*
+.qc.txt
+.video.mp4
+.mix.f32
