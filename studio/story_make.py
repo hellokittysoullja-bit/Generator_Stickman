@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 LUFS_LO, LUFS_HI, PEAK_MAX = -18.0, -15.0, -1.0
-GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.preview/\nreel_preview.mp4\n.build.key\n.video.mp4\n.mix.f32\n"
+GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
 
 
 def sh(cmd, **kw):
