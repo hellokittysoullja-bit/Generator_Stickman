@@ -110,10 +110,19 @@ def cover(a, b):
 
 
 # ─── проверки ───
-def check(boxes, hero_min=0.45, closeup=None):
+HOOK0_MIN = 0.30             # главный предмет хука на кадре 0 (с влётом hook_cam: zoom 0,68) — ≥ 30 % высоты кадра
+
+
+def check(boxes, hero_min=0.45, closeup=None, hook0=False):
     """Замечания по рамкам одного кадра (экранные пиксели). closeup=True — осознанный крупный план: обрезка героя краем и
-    его размер не замечание. Возвращает [(код, текст)]."""
+    его размер не замечание. Герой сидя/лёжа (pose sit/lie) и крупный план не ругаются HERO_SMALL. hook0=True — кадр 0
+    хука: главный предмет (prop) ≥ HOOK0_MIN высоты кадра уже с влётом (HOOK0_SMALL). Возвращает [(код, текст)]."""
     out = []
+    if hook0:
+        props_ = [b for b in boxes if b["kind"] == "prop"]
+        if props_ and max(b["box"][3] - b["box"][1] for b in props_) < HOOK0_MIN * H:
+            hmax = max(b["box"][3] - b["box"][1] for b in props_) / H
+            out.append(("HOOK0_SMALL", f"главный предмет хука на кадре 0 — {hmax:.0%} высоты (норма ≥ {HOOK0_MIN:.0%} с влётом)"))
     faces = [b for b in boxes if b["kind"] == "face"]
     texts = [b for b in boxes if b["kind"] == "text"]
     for tb in texts:
@@ -135,7 +144,7 @@ def check(boxes, hero_min=0.45, closeup=None):
             cut = max(0.0, -x0) / w, max(0.0, x1 - W) / w, max(0.0, -y0) / h, max(0.0, y1 - H) / h
             if max(cut) > .08:
                 out.append(("HERO_CUT", f"герой ({hb['label']}) обрезан краем кадра на {max(cut):.0%}"))
-            if h < hero_min * H:
+            if h < hero_min * H and hb.get("pose", "stand") == "stand":
                 out.append(("HERO_SMALL", f"герой ({hb['label']}) {h / H:.0%} высоты кадра (норма ≥ {hero_min:.0%})"))
     cats = [b for b in boxes if b["kind"] == "cat"]
     for cb in cats:
@@ -218,14 +227,21 @@ CAT_BOX = (-154, -387, 232, 9)       # кот целиком относител�
 CAT_FACE = (-80, -310, 80, -160)     # морда кота: глаза 1072 ± 38 рисунка, CBOT 1306
 
 
-def cat_boxes(x, y, k, label="кот"):
-    b = add("cat", (x + CAT_BOX[0] * k, y + CAT_BOX[1] * k, x + CAT_BOX[2] * k, y + CAT_BOX[3] * k), label)
-    f = add("face", (x + CAT_FACE[0] * k, y + CAT_FACE[1] * k, x + CAT_FACE[2] * k, y + CAT_FACE[3] * k), label)
+CURL_BOX = (-240, -220, 230, 40)     # кот клубком (CT.curl): (x, y) — середина низа клубка, голова слева на лапах
+CURL_FACE = (-210, -160, -70, -30)
+
+
+def cat_boxes(x, y, k, label="кот", curl=False):
+    cb, cf = (CURL_BOX, CURL_FACE) if curl else (CAT_BOX, CAT_FACE)
+    b = add("cat", (x + cb[0] * k, y + cb[1] * k, x + cb[2] * k, y + cb[3] * k), label)
+    f = add("face", (x + cf[0] * k, y + cf[1] * k, x + cf[2] * k, y + cf[3] * k), label)
     return b, f
 
 
-def figure_boxes(fig, label="Дима", feet=None, hip=None):
-    """Рамки человека по результату people.*: голова (центр fig["head"], масштаб fig["scale"]), запястья, локти, таз."""
+def figure_boxes(fig, label="Дима", feet=None, hip=None, pose="stand", extra=()):
+    """Рамки человека по результату people.*: голова (центр fig["head"], масштаб fig["scale"]), запястья, локти, таз.
+    pose: stand | sit | lie — у sit и lie проверка HERO_SMALL не действует (сидя и лёжа герой ниже по природе);
+    extra — дополнительные точки рамки (ноги в кровати)."""
     sc = fig.get("scale", .5)
     hx, hy = fig["head"]
     face = add("face", (hx - 115 * sc, hy - 140 * sc, hx + 115 * sc, hy + 140 * sc), label)
@@ -241,6 +257,8 @@ def figure_boxes(fig, label="Дима", feet=None, hip=None):
                         pts.append(tuple(v[0]))
                     except (TypeError, IndexError):
                         pass
+    pts += list(extra)
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     hero = add("hero", (min(xs), min(ys), max(xs), max(ys)), label)
+    hero["pose"] = pose
     return hero, face

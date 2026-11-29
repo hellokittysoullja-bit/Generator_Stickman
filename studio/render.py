@@ -12,6 +12,7 @@ common/, время слов, время планов, сам план. Конт
 """
 import argparse
 import ast
+import re
 import hashlib
 import json
 import os
@@ -69,6 +70,13 @@ def scene_slices(path):
     return out, "\n".join(shared)
 
 
+def _window(v):
+    """(t_in, t_out) надписи плана (title, label, label2, kot) — или None, если это не надпись со временем."""
+    if isinstance(v, dict) and "t_in" in v:
+        return v["t_in"], max(v.get("t_out", 1e9), v.get("t_small", 0))
+    return None
+
+
 def tree_hash(d, exts=(".py", ".js", ".html", ".json")):
     h = hashlib.sha256()
     for root, dirs, files in sorted(os.walk(d)):
@@ -85,7 +93,7 @@ def keys(story, preview=False):
     sh = json.load(open(os.path.join(story, "shots.json"), encoding="utf8"))
     words = open(os.path.join(story, "voice", "words.json"), "rb").read()
     glob = {k: v for k, v in sh.items() if k != "shots" and k != "_"}
-    times = [(s["id"], s["t0"], s["t1"]) for s in sh["shots"]]
+    times = {s["id"]: (s["t0"], s["t1"]) for s in sh["shots"]}
     common = tree_hash(os.path.join(story, "common"))
     ext = _h(*[open(os.path.join(REPO, "scripts", f), "rb").read() for f in ("anim.py", "story_cta_tg.py", "story_cta_laptop.py")
                if os.path.exists(os.path.join(REPO, "scripts", f))])
@@ -101,8 +109,15 @@ def keys(story, preview=False):
             cache[g] = (sl, shared, side)
         sl, shared, side = cache[g]
         plan = {k: v for k, v in s.items() if k not in ("what",)}
-        out[s["id"]] = _h("v1", preview, sl.get(s["id"], "?"), shared, side, common, words, json.dumps(glob, sort_keys=True, ensure_ascii=False),
-                          json.dumps(times), json.dumps(plan, sort_keys=True, ensure_ascii=False), ext)
+        a, b = max(0.0, s["t0"] - sh["pad"]), min(s["t1"] + sh["pad"], sh["end"])
+        own_glob = {k: v for k, v in glob.items() if not _window(v) or (_window(v)[0] <= b + .2 and _window(v)[1] >= a - .2)}
+        src = sl.get(s["id"], "?") + shared
+        if any(x in src for x in ('SH["shots"]', "SH['shots']", "SHOT.", "SHOT[", "for s in SHOT")):
+            ref = sorted(times)                       # код перебирает все планы — ключ от всех времён
+        else:
+            ref = sorted({s["id"]} | {m for m in re.findall(r"[\"']([a-z]\w*\d\w*)[\"']", src) if m in times})
+        out[s["id"]] = _h("v2", preview, sl.get(s["id"], "?"), shared, side, common, words, json.dumps(own_glob, sort_keys=True, ensure_ascii=False),
+                          json.dumps([(r, times[r]) for r in ref]), json.dumps(plan, sort_keys=True, ensure_ascii=False), ext)
     return sh, out
 
 
@@ -120,7 +135,8 @@ def render_one(story, sid, preview=False, nproc=1):
     b = min(shot["t1"] + sh["pad"], sh["end"])
     n = int(round((b - a) * FPS))
     times = [a + k / FPS for k in range(n)]
-    samples = sorted({min(n - 1, max(0, int(round((shot["t0"] + (shot["t1"] - shot["t0"]) * u - a) * FPS)))) for u in (.03, .25, .5, .75, .97)})
+    samples = sorted({min(n - 1, max(0, int(round((shot["t0"] + (shot["t1"] - shot["t0"]) * u - a) * FPS)))) for u in (.03, .25, .5, .75, .97)}
+                     | ({0} if shot.get("hook") else set()))
     cdir = os.path.join(story, "clips_preview" if preview else "clips")
     os.makedirs(cdir, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix=sid + "_", dir=os.environ.get("STORY_TMP") or None)
@@ -146,7 +162,8 @@ def render_one(story, sid, preview=False, nproc=1):
                 if k in samples:
                     bs = layout.screen_boxes()
                     snaps.append({"t": round(times[k], 3), "boxes": [dict(b_, box=[round(v, 1) for v in b_["box"]]) for b_ in bs],
-                                  "issues": layout.check([b_ for b_ in bs if b_["kind"] != "text_local"], closeup=shot.get("closeup"))})
+                                  "issues": _check(layout, [b_ for b_ in bs if b_["kind"] != "text_local"], shot.get("closeup"),
+                                                   bool(shot.get("hook")) and k == 0)})
             lf = os.path.join(tmp, "list.txt")
             open(lf, "w").write("\n".join(lst))
             pre = os.path.join(tmp, f"seg{bi // B:04d}")
@@ -165,6 +182,48 @@ def render_one(story, sid, preview=False, nproc=1):
     json.dump({"id": sid, "t0": shot["t0"], "t1": shot["t1"], "texts": texts, "samples": snaps},
               open(os.path.join(cdir, f"{sid}.boxes.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
     print(f"{sid}: {n} кадров за {time.time() - t_start:.0f} с", flush=True)
+
+
+def _check(layout, boxes, closeup, hook0):
+    """layout.check рилса (у рилса своя замороженная копия движка: старые копии не знают hook0)."""
+    try:
+        return layout.check(boxes, closeup=closeup, hook0=hook0)
+    except TypeError:
+        return layout.check(boxes, closeup=closeup)
+
+
+def frame_png(story, sid, t=None, out=None):
+    """Один кадр плана в PNG без клипов (в своём процессе): t — время ролика, по умолчанию середина плана.
+    Печатает путь и замечания layout.check по рамкам этого кадра."""
+    sh = json.load(open(os.path.join(story, "shots.json"), encoding="utf8"))
+    shot = next(s for s in sh["shots"] if s["id"] == sid)
+    t = (shot["t0"] + shot["t1"]) / 2 if t is None else t
+    common = os.path.join(story, "common")
+    sys.path.insert(0, common)
+    sys.path.insert(0, os.path.join(story, shot.get("group", "ext_a")))
+    import scenes  # noqa: E402
+    from engine import layout  # noqa: E402
+    layout.begin()
+    svg = scenes.frame(sid, t)
+    bs = layout.screen_boxes()
+    issues = _check(layout, [b for b in bs if b["kind"] != "text_local"], shot.get("closeup"), bool(shot.get("hook")) and t < 1e-3)
+    out = out or os.path.join(story, f".frame_{sid}.png")
+    tmp = tempfile.mkdtemp(prefix="png_")
+    try:
+        sp = os.path.join(tmp, "f.svg")
+        open(sp, "w").write(svg)
+        lf = os.path.join(tmp, "l.txt")
+        open(lf, "w").write(f"{sp}\t{out}")
+        subprocess.check_call(["node", os.path.join(common, "render.js"), lf, "png", "1", os.path.join(tmp, "x")])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"кадр {sid} t={t:.2f}: {out}")
+    for code, msg in issues:
+        print(f"  {code}: {msg}")
+    for b in bs:
+        if b["kind"] in ("hero", "face", "cat", "prop", "text"):
+            print(f"  {b['kind']:5s} {b['label'][:24]:24s} {[round(v) for v in b['box']]}" + (f" pose={b['pose']}" if b.get("pose") else ""))
+    return out
 
 
 def render(story, ids=None, P=3, preview=False, force=False):
@@ -211,8 +270,11 @@ def main():
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--one", action="store_true")
+    ap.add_argument("--png", nargs="?", const=-1.0, type=float, help="один кадр в PNG: время ролика (без числа — середина плана)")
     a = ap.parse_args()
-    if a.one:
+    if a.png is not None:
+        frame_png(os.path.abspath(a.story), a.ids[0], None if a.png < 0 else a.png)
+    elif a.one:
         render_one(os.path.abspath(a.story), a.ids[0], a.preview)
     else:
         render(a.story, a.ids or None, a.P, a.preview, a.force)

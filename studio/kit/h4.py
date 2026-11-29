@@ -39,8 +39,10 @@ if not getattr(people, "_studio_boxes", False):
 
     def _dima82_boxed(x, y, k, *a, **kw):
         fig = _dima82(x, y, k, *a, **kw)
+        pose_ = a[1] if len(a) > 1 else kw.get("pose", "")
+        sitting = kw.get("feet") not in (None, "stand") or str(pose_).startswith("sit")
         try:
-            LAYOUT.figure_boxes(fig, "Дима", feet=kw.get("feet"), hip=(x, y))
+            LAYOUT.figure_boxes(fig, "Дима", feet=kw.get("feet"), hip=(x, y), pose="sit" if sitting else "stand")
         except (KeyError, TypeError, ValueError):
             pass
         return fig
@@ -51,6 +53,26 @@ if not getattr(people, "_studio_boxes", False):
         LAYOUT.cat_boxes(x, y, k)
         return _ct_draw(x, y, k, st, t)
     CT.draw = _cat_boxed
+    _bed = people.dima_bed
+
+    def _bed_boxed(x, y, k=0.5, *a, **kw):
+        """Дима в кровати: (x, y) — таз. Лёжа голова слева (x − 550·k, y − 30·k), ноги вправо до x + 680·k; сидя
+        (sit=1) голова над тазом (x − 30·k, y − 380·k). Рамка героя с pose lie/sit — HERO_SMALL её не ругает."""
+        fig = _bed(x, y, k, *a, **kw)
+        try:
+            sit = float(kw.get("sit", a[2] if len(a) > 2 else 0.0)) > .5
+            LAYOUT.figure_boxes(fig, "Дима", pose="sit" if sit else "lie",
+                                extra=[(x + (640 if sit else 680) * k * (-1 if kw.get("flip") else 1), y + 60 * k)])
+        except (KeyError, TypeError, ValueError):
+            pass
+        return fig
+    people.dima_bed = _bed_boxed
+    _curl = CT.curl
+
+    def _curl_boxed(x, y, k, st, t):
+        LAYOUT.cat_boxes(x, y, k, curl=True)
+        return _curl(x, y, k, st, t)
+    CT.curl = _curl_boxed
     people._studio_boxes = True
 
 
@@ -196,7 +218,27 @@ def code_small(t):
     if t < k["t_small"] or t > k["t_out"]:
         return ""
     size = k.get("small", 120)
-    return word_print(t, -9.0, 60 + sum(big_title.text_w(c, size) for c in k["text"]) / 2, 330, size)
+    w = sum(big_title.text_w(c, size) for c in k["text"])
+    sid = next((s["id"] for s in SH["shots"] if s["t0"] - 1e-6 <= t < s["t1"]), "")
+    if sid not in _SMALL_AT:                         # место выбирается на первом кадре плана и держится весь план
+        _SMALL_AT[sid] = small_spot(w, size)
+    x, y = _SMALL_AT[sid]
+    return word_print(t, -9.0, x, y, size)
+
+
+_SMALL_AT = {}
+SMALL_SPOTS = ((60, 330), (1020, 330), (60, 470), (1020, 470))     # (левый/правый край, базовая линия) в пикселях кадра
+
+
+def small_spot(w, size):
+    """Маленькое кодовое слово: первое из SMALL_SPOTS, где оно не задевает лиц (рамки face кадра); x — край со стороны поля."""
+    faces = [b["box"] for b in LAYOUT.screen_boxes() if b["kind"] == "face"]
+    for ex, y in SMALL_SPOTS:
+        cx = ex + w / 2 if ex < 540 else ex - w / 2
+        bx = [cx - w / 2, y - .74 * size, cx + w / 2, y + .1 * size]
+        if not any(LAYOUT.inter(bx, f) > .02 * LAYOUT.area(f) for f in faces):
+            return cx, y
+    return SMALL_SPOTS[0][0] + w / 2, SMALL_SPOTS[0][1]
 
 
 def over(t):

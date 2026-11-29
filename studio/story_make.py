@@ -8,7 +8,8 @@
     python3 studio/story_make.py videos/NNN_имя/story --only render s05 s06 -P 3
     python3 studio/story_make.py videos/NNN_имя/story --ship       # + строка очереди + коммит своих путей + push
 
-Шаги (--only <шаг>): voice, plan, render, build, loud, qc, sheet, queue, commit.
+Шаги (--only <шаг>): voice, plan, must, render, build, loud, qc, sheet, queue, commit. --frame sNN [t] — один кадр в PNG.
+must (studio/must.py) не пускает к клипам план без обязательных элементов; после клипов — проверка их в кадре.
 Голос платный только при новом тексте (кэш по подписи reel_voice). Клипы — studio/render.py (кэш по коду своего плана).
 """
 import argparse
@@ -25,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 LUFS_LO, LUFS_HI, PEAK_MAX = -18.0, -15.0, -1.0
-GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
+GITIGNORE = "clips/\nclips_preview/\n*/tmp/\n.sheet*.jpg\n.frame_*.png\n.preview/\nreel_preview.mp4\n.build.key*\n.qc.txt\n.video.mp4\n.mix.f32\n"
 
 
 def sh(cmd, **kw):
@@ -93,7 +94,14 @@ P = [
 
 
 def extra(W, WE, T, T1, end):
-    return {{"title": {{"text": "ХУК НА ЭКРАНЕ", "t_in": 0.0, "t_out": T["s02"], "hits": [0], "why": "надпись хука с кадра 0"}}}}
+    # studio/must.py проверяет: title с кадра 0 (3+ слова — две строки через \n, кегль ≥ 103); фраза «Вот что я поменял»
+    # → label «ВОТ ЧТО Я ПОМЕНЯЛ»; итог (reel.json result_screen) → label2 на фразе-итоге; призыв code → kot с t0 призыва.
+    return {{
+        "title": {{"text": "ХУК\nНА ЭКРАНЕ", "t_in": 0.0, "t_out": T["s02"], "hits": [0], "why": "надпись хука с кадра 0"}},
+        # "label": {{"text": "ВОТ ЧТО Я ПОМЕНЯЛ", "t_in": W(21), "t_out": W(57), "why": "фраза решения и решение"}},
+        # "label2": {{"text": "8:00 И КОФЕ", "t_in": W(73), "t_out": T["s18"] - .12, "why": "итог"}},
+        # "kot": {{"text": "КОТ", "t_in": T["s14"], "t_small": T["s15"], "t_out": W(70), "why": "кодовое слово"}},
+    }}
 
 
 def sfx(W, T):
@@ -128,6 +136,17 @@ def init(name, voice_from=None, from_reel=None):
         for f in ("reel.json", "script.txt", "dialog.json"):
             if os.path.exists(os.path.join(src, f)) and not os.path.exists(os.path.join(story, f)):
                 shutil.copy(os.path.join(src, f), os.path.join(story, f))
+    if from_reel and os.path.exists(os.path.join(from_reel, "shots.json")):     # надписи исходного рилса — в reel.json
+        rp = os.path.join(story, "reel.json")
+        if os.path.exists(rp):
+            spec, src_sh = json.load(open(rp, encoding="utf8")), json.load(open(os.path.join(from_reel, "shots.json"), encoding="utf8"))
+            for k in ("label", "label2"):
+                txt = (src_sh.get(k) or {}).get("text", "")
+                if txt and not txt.upper().startswith("ВОТ ЧТО Я ПОМЕНЯЛ") and not spec.get("result_screen") and k == "label2":
+                    spec["result_screen"] = txt
+            if src_sh.get("title", {}).get("text"):
+                spec.setdefault("hook_title", src_sh["title"]["text"])
+            json.dump(spec, open(rp, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     if voice_from:
         for d in ["voice"] + [x for x in os.listdir(voice_from) if x.startswith("v_")]:
             s_, d_ = os.path.join(voice_from, d), os.path.join(story, d)
@@ -152,11 +171,28 @@ def step_plan(story, args):
     sh([sys.executable, os.path.join(story, "plan.py")], cwd=story)
 
 
+def step_must(story, args):
+    """Обязательные элементы по плану (studio/must.py): нет — клипы не рисуются. Флага обхода нет."""
+    import must
+    err = must.plan_check(story)
+    for c, m in err:
+        print(f"ОБЯЗАТЕЛЬНО {c}: {m}")
+    if err:
+        raise SystemExit("план без обязательных элементов: исправь plan.py (extra) или reel.json и запусти снова")
+    print("обязательные элементы плана: на месте")
+
+
 def step_render(story, args):
+    import must
     import render
     t = time.time()
     todo, cached = render.render(story, args.ids or None, args.P, args.preview, args.force)
     print(f"клипы: нарисовано {len(todo)}, из кэша {len(cached)}, {time.time() - t:.0f} с")
+    err = must.frame_check(story, args.preview)
+    for c, m in err:
+        print(f"ОБЯЗАТЕЛЬНО В КАДРЕ {c}: {m}")
+    if err:
+        raise SystemExit("в кадре нет того, что задал план: сборка не идёт")
 
 
 def _build_key(story, preview):
@@ -233,16 +269,36 @@ def step_qc(story, args):
     return r.returncode
 
 
+SHEET_W, SHEET_COLS = 360, 6      # кадр с середины каждого плана, 360 px в ширину (было 135 px раз в секунду), 6 в ряд
+
+
 def step_sheet(story, args):
-    """Один уменьшенный контактный лист: кадр раз в секунду, 135 px в ширину, 10 в ряд (~40 кадров ≈ 1350×960)."""
+    """Лист: кадр с середины каждого плана, SHEET_W px в ширину, подпись «id время сцена»; 18 планов ≈ 2160×1920."""
+    from PIL import Image, ImageDraw
     src = os.path.join(story, "reel_preview.mp4" if args.preview else "reel.mp4")
     out = os.path.join(story, ".sheet_preview.jpg" if args.preview else ".sheet.jpg")
-    n = int(duration(src)) + 1
-    rows = (n + 9) // 10
-    vf = ("fps=1,scale=135:-1,drawtext=text='%{pts\\:hms}':x=4:y=4:fontsize=13:fontcolor=white:box=1:boxcolor=black@0.5,"
-          + f"tile=10x{rows}")
-    sh(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", vf, "-frames:v", "1", "-q:v", "5", out])
-    print("лист:", out)
+    shots = json.load(open(os.path.join(story, "shots.json"), encoding="utf8"))["shots"]
+    h = SHEET_W * 16 // 9
+    rows = (len(shots) + SHEET_COLS - 1) // SHEET_COLS
+    sheet = Image.new("RGB", (SHEET_W * SHEET_COLS, h * rows), "#222")
+    for k, s in enumerate(shots):
+        t = (s["t0"] + s["t1"]) / 2
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", "-vf", f"scale={SHEET_W}:{h}",
+                                       "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+        im = Image.frombytes("RGB", (SHEET_W, h), raw)
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, SHEET_W, 24), fill="#000")
+        d.text((6, 5), f"{s['id']} {t:.1f}s {s.get('scene', '')}"[:44], fill="#fff")
+        sheet.paste(im, ((k % SHEET_COLS) * SHEET_W, (k // SHEET_COLS) * h))
+    sheet.save(out, quality=80)
+    print("лист:", out, f"({len(shots)} планов, {SHEET_W} px)")
+
+
+def step_frame(story, args):
+    """--frame sNN [t]: один кадр в PNG без клипов (studio/render.py --png), ~1 с. Рамки и замечания печатаются."""
+    sid = args.frame[0]
+    cmd = [sys.executable, os.path.join(HERE, "render.py"), story, sid, "--png"] + args.frame[1:2]
+    subprocess.run(cmd, check=True)
 
 
 def step_queue(story, args):
@@ -289,7 +345,7 @@ def step_commit(story, args):
     print("коммит:", subprocess.run(["git", "-C", root, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip())
 
 
-STEPS = ["voice", "plan", "render", "build", "loud", "qc", "sheet"]
+STEPS = ["voice", "plan", "must", "render", "build", "loud", "qc", "sheet"]
 
 
 def report(story, args):
@@ -333,8 +389,12 @@ def main():
     ap.add_argument("--ship", action="store_true", help="после проверок: строка очереди, коммит своих путей, push")
     ap.add_argument("-P", type=int, default=3)
     ap.add_argument("-m", "--message")
+    ap.add_argument("--frame", nargs="+", metavar=("ID", "T"), help="один кадр плана в PNG без клипов: --frame s05 [12.3]")
     a = ap.parse_args()
     story = os.path.abspath(a.story)
+    if a.frame:
+        step_frame(story, a)
+        return
     steps = [a.only] if a.only else STEPS[STEPS.index(a.start) if a.start else 0:]
     if a.ship and not a.only:
         steps += ["queue", "commit"]
