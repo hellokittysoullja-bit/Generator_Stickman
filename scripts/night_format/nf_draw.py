@@ -519,3 +519,98 @@ def cam(content, t, t0, t1, z0=1.0, z1=1.06, cx=540, cy=820, dx=0.0, punches=(),
         z *= 1 + 0.10 * (1 - ease_out(e))
     x = dx * (u - 0.5)
     return (f'<g transform="translate({cx + x:.1f} {cy:.1f}) rotate({extra_rot:.2f}) scale({z:.4f}) translate({-cx:.1f} {-cy:.1f})">{content}</g>')
+
+
+# ---------------------------------------------------------------- вечерняя комната (рилс 138): диван, лампа, плед, сумерки
+def evening_defs():
+    return ('<linearGradient id="ewall" gradientUnits="userSpaceOnUse" x1="0" y1="-1100" x2="0" y2="3100">'
+            '<stop offset="0" stop-color="#1a1424"/><stop offset=".3" stop-color="#1d1626"/><stop offset=".7" stop-color="#0d0a12"/>'
+            '<stop offset="1" stop-color="#0d0a12"/></linearGradient>'
+            '<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#162046"/><stop offset=".6" stop-color="#2c3c74"/>'
+            '<stop offset="1" stop-color="#55608e"/></linearGradient>'
+            '<radialGradient id="lampglow"><stop offset="0" stop-color="#ffc66b" stop-opacity=".5"/><stop offset=".5" stop-color="#ff9e3d" stop-opacity=".16"/>'
+            '<stop offset="1" stop-color="#ff9e3d" stop-opacity="0"/></radialGradient>'
+            '<clipPath id="ewin"><rect x="90" y="190" width="400" height="560"/></clipPath>')
+
+
+def evening_room(t, lamp=1.0):
+    """Тёмный вечер в комнате: стены сливового тона (шире кадра — край сцены не виден при отъезде), окно с синими
+    сумерками, дождём и силуэтами крыш без огней, шторы, торшер с тёплым светом (мерцает), диван и клетчатый плед."""
+    o = [evening_defs(), '<rect data-ck="scene" x="-900" y="-1100" width="2880" height="4200" fill="url(#ewall)"/>']
+    # обои: еле заметные вертикальные полосы
+    for k in range(-10, 22):                            # обои: полосы и ромбы — фактура, на которой видна качка камеры
+        o.append(f'<rect x="{k * 90}" y="-1100" width="34" height="4200" fill="#ffffff" opacity=".08"/>')
+        for j in range(-12, 34):
+            o.append(f'<path d="M{k * 90 + 62},{j * 100} l14,22 l-14,22 l-14,-22 Z" fill="#ffffff" opacity=".15"/>')
+    # окно с сумерками
+    o.append('<rect x="90" y="190" width="400" height="560" fill="url(#dusk)"/><g clip-path="url(#ewin)">')
+    r = random.Random(138)
+    for k in range(14):
+        a = 0.25 + 0.3 * math.sin(t * 1.1 + k * 1.7)
+        o.append(f'<circle cx="{r.randint(100, 480)}" cy="{r.randint(200, 420)}" r="2.2" fill="#dfe6ff" opacity="{a:.2f}"/>')
+    x = 80
+    while x < 500:                                      # крыши и трубы, без огней
+        w = r.randint(60, 120)
+        top = r.randint(560, 660)
+        o.append(f'<path d="M{x},{760} L{x},{top + 20} L{x + w / 2},{top} L{x + w},{top + 20} L{x + w},{760} Z" fill="#121528"/>')
+        if r.random() < 0.5:
+            o.append(f'<rect x="{x + w * 0.65:.0f}" y="{top - 30}" width="14" height="40" fill="#121528"/>')
+        x += w - 6
+    for k in range(70):                                 # дождь за окном: косые штрихи летят вниз
+        rx = 80 + (k * 61) % 430 + ((t * 120) % 60)
+        ry = 180 + (k * 137 + t * 950) % 600
+        o.append(f'<path d="M{rx:.0f},{ry:.0f} l-9,34" stroke="#a9bdff" stroke-width="3" opacity="{0.35 + 0.2 * (k % 3) / 2:.2f}"/>')
+    sway = 6 * math.sin(t * 0.9)                        # ветка за окном качается
+    o.append(f'<path d="M490,330 Q{380 + sway:.0f},{360 + sway / 2:.0f} {260 + sway * 1.6:.0f},{420 + sway:.0f}" stroke="#0c0e1d" stroke-width="10" fill="none" stroke-linecap="round"/>'
+             f'<path d="M{380 + sway:.0f},{362 + sway / 2:.0f} q-20,-40 -60,-50" stroke="#0c0e1d" stroke-width="6" fill="none" stroke-linecap="round"/>')
+    o.append('</g><rect x="90" y="190" width="400" height="560" fill="none" stroke="#0e0b14" stroke-width="16"/>'
+             '<rect x="282" y="190" width="14" height="560" fill="#0e0b14"/><rect x="70" y="745" width="440" height="22" rx="5" fill="#241c2c"/>')
+    # шторы
+    for xx, d in ((48, 1), (482, -1)):
+        o.append(f'<path d="M{xx},150 h{70 * d} q{-10 * d},300 {12 * d},640 h{-70 * d} q{-14 * d},-320 0,-640 Z" fill="#3a1e2a"/>')
+    # картина на стене
+    o.append('<rect x="640" y="300" width="230" height="170" rx="6" fill="#120e18" stroke="#3a2c3a" stroke-width="8"/>'
+             '<path d="M660,450 l60,-70 l45,45 l35,-30 l50,55 Z" fill="#2a2234"/>')
+    # торшер (правый край — за кадром не нужен: стоит у стены справа)
+    fl = lamp * (0.82 + 0.12 * math.sin(t * 7.3) + 0.08 * math.sin(t * 17.0))   # старый торшер мигает
+    o.append(f'<circle cx="905" cy="640" r="{430 * fl:.0f}" fill="url(#lampglow)" opacity="{fl:.2f}"/>')
+    for k in range(36):                                 # пылинки в свете торшера плывут
+        px = 700 + (k * 53 + t * (18 + k % 5 * 7)) % 380
+        py = 420 + (k * 97 - t * (25 + k % 4 * 9)) % 620
+        o.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{3 + k % 3}" fill="#ffd9a0" opacity="{0.35 + 0.3 * math.sin(t * 3 + k):.2f}"/>'
+             '<rect x="899" y="660" width="10" height="560" fill="#2a2230"/><ellipse cx="904" cy="1220" rx="60" ry="14" fill="#1a1520"/>'
+             f'<path d="M840,660 L968,660 L938,560 L870,560 Z" fill="#d9a04a" opacity="{0.75 + 0.25 * fl:.2f}"/>'
+             '<path d="M840,660 L968,660 L962,672 L846,672 Z" fill="#a8742e"/>')
+    # диван
+    o.append('<rect x="20" y="1010" width="1040" height="250" rx="60" fill="#2b2a3c"/>'
+             '<rect x="20" y="1180" width="1040" height="200" rx="30" fill="#232232"/>'
+             '<rect x="-10" y="1060" width="130" height="320" rx="50" fill="#302f43"/><rect x="960" y="1060" width="130" height="320" rx="50" fill="#302f43"/>'
+             '<path d="M120,1200 h840" stroke="#1b1a28" stroke-width="6"/>')
+    # плед в клетку, свисает справа
+    o.append('<g><path d="M680,1040 q120,-30 250,10 l30,300 q-140,30 -300,0 Z" fill="#6e2a2e"/>')
+    for k in range(6):
+        o.append(f'<path d="M{700 + k * 45},1040 l{8 + k * 2},300" stroke="#c9963a" stroke-width="7" opacity=".55"/>')
+    for k in range(5):
+        o.append(f'<path d="M688,{1080 + k * 55} q140,{-8 + k * 2} 270,0" stroke="#c9963a" stroke-width="7" fill="none" opacity=".45"/>')
+    o.append('</g>')
+    # пол
+    o.append('<rect x="-900" y="1358" width="2880" height="1800" fill="#0a0810"/>')
+    return "".join(o)
+
+
+def dots_bg(t, dim=1.0, speed=60.0, col="#3b2b58", line="#9a5ff0"):
+    """Тёмная перебивка 138: поле круглых точек сливового цвета (шире кадра) и плывущие фиолетовые линии."""
+    o = ['<rect data-ck="scene" x="-650" y="-750" width="2380" height="3050" fill="none"/>']
+    off = (t * speed) % 110
+    for gy in range(-880, 2300, 110):
+        for gx in range(-660, 1800, 110):
+            x, y = gx + off * 0.4, gy + off
+            o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="34" fill="{col}" stroke="#5d4a8a" stroke-width="4" opacity="{dim:.2f}"/>'
+                     f'<circle cx="{x - 9:.0f}" cy="{y - 9:.0f}" r="9" fill="#5a4580" opacity="{dim:.2f}"/>')
+    for k, (y0, amp, sp) in enumerate([(620, 70, 1.2), (1150, 50, 1.6)]):
+        pts = [f"{-80 + i * 100:.0f},{y0 + i * 18 * (1 - 2 * k) + amp * math.sin(i * 0.6 + t * sp * speed / 30 + k):.0f}" for i in range(14)]
+        d = "M" + " L".join(pts)
+        o.append(f'<path d="{d}" fill="none" stroke="{line}" stroke-width="44" opacity=".14" stroke-linejoin="round"/>'
+                 f'<path d="{d}" fill="none" stroke="{line}" stroke-width="11" opacity=".55" stroke-linejoin="round"/>')
+    o.append('<rect x="-900" y="1330" width="2880" height="1900" fill="#0a0810" opacity=".9"/>')
+    return "".join(o)

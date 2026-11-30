@@ -1,0 +1,358 @@
+{
+ "duration": 29.95,
+ "voice_lufs": -16.3,
+ "music_gain_db": -15.2,
+ "music_below_voice_lu": 20.0,
+ "music_lufs_in_mix": -36.3,
+ "final": {
+  "I": -16.1,
+  "LRA": 1.5,
+  "true_peak": -1.8
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры в комнату на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.08,
+   "why": "пузырь «Ты живой?» в чате",
+   "file": "keyboard_soft.mp3",
+   "start": -0.01,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "riser",
+   "at": 2.57,
+   "why": "интрига с 0 с: пик перед «И дело не в том»",
+   "file": "riser_metallic.mp3",
+   "start": 0.92,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 0.5,
+   "why": "счётчик ДЕНЬ 1→2→3 крутится",
+   "file": "fast_whoosh.mp3",
+   "start": 0.37,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 1.152,
+   "why": "склейка ближе к чату, «молчишь»",
+   "file": "fast_whoosh.mp3",
+   "start": 1.022,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 1.746,
+   "why": "«третий» — ДЕНЬ 3 бьёт",
+   "file": "fast_glitch.mp3",
+   "start": 1.266,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 2.81,
+   "why": "склейка на карточку «Мне всё равно»",
+   "file": "swoosh.mp3",
+   "start": 2.46,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 4.139,
+   "why": "«равно» — карточка зачёркнута",
+   "file": "oof.mp3",
+   "start": 4.039,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 4.81,
+   "why": "склейка на черновики",
+   "file": "swoosh.mp3",
+   "start": 4.46,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 4.87,
+   "why": "набирает первый черновик",
+   "file": "keyboard_soft.mp3",
+   "start": 4.78,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 5.212,
+   "why": "черновик стёрт",
+   "file": "fast_glitch.mp3",
+   "start": 4.732,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 5.312,
+   "why": "второй черновик",
+   "file": "keyboard_soft.mp3",
+   "start": 5.222,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 5.892,
+   "why": "черновик стёрт",
+   "file": "fast_glitch.mp3",
+   "start": 5.412,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 5.992,
+   "why": "третий черновик",
+   "file": "keyboard_soft.mp3",
+   "start": 5.902,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 7.29,
+   "why": "гиря падает на Диму",
+   "file": "swoosh_deep_low.wav",
+   "start": 6.59,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 7.799,
+   "why": "ДЕНЬ 2 — гиря тяжелеет",
+   "file": "fast_whoosh.mp3",
+   "start": 7.669,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 8.488,
+   "why": "ДЕНЬ 3 — тяжелее",
+   "file": "fast_whoosh.mp3",
+   "start": 8.358,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 8.905,
+   "why": "«тяжелее» — Диму придавило",
+   "file": "oof.mp3",
+   "start": 8.805,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 9.72,
+   "why": "«Первое» — №1",
+   "file": "swoosh_deep_low.wav",
+   "start": 9.02,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 11.752,
+   "why": "склейка на чат",
+   "file": "swoosh.mp3",
+   "start": 11.402,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 11.812,
+   "why": "«Видел, отвечу вечером» печатается",
+   "file": "typing_mech.mp3",
+   "start": 11.712,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "level_up",
+   "at": 12.802,
+   "why": "отправлено, «доставлено ✓»",
+   "file": "level_up.mp3",
+   "start": 12.622,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 13.742,
+   "why": "«уходит» — гиря улетает",
+   "file": "swoosh.mp3",
+   "start": 13.392,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.782,
+   "why": "склейка ближе, Дима выпрямился",
+   "file": "fast_whoosh.mp3",
+   "start": 14.652,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 15.702,
+   "why": "«вечер» — «ВЕЧЕР ТВОЙ»",
+   "file": "level_up.mp3",
+   "start": 15.522,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 16.33,
+   "why": "«Второе» — №2",
+   "file": "swoosh_deep_low.wav",
+   "start": 15.63,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 17.282,
+   "why": "карточка ✗ длинный черновик",
+   "file": "fast_whoosh.mp3",
+   "start": 17.152,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 18.19,
+   "why": "черновик зачёркнут",
+   "file": "oof.mp3",
+   "start": 18.09,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 19.066,
+   "why": "✓ «привет, только увидел»",
+   "file": "level_up.mp3",
+   "start": 18.886,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 19.63,
+   "why": "«Третье» — №3",
+   "file": "swoosh_deep_low.wav",
+   "start": 18.93,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.722,
+   "why": "склейка на таймер",
+   "file": "swoosh.mp3",
+   "start": 20.372,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 20.782,
+   "why": "«две минуты» — таймер пошёл",
+   "file": "keyboard_soft.mp3",
+   "start": 20.692,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 21.942,
+   "why": "штамп «ОТВЕТИЛ»",
+   "file": "fast_glitch.mp3",
+   "start": 21.462,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 22.72,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 22.37,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 23.29,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 23.19,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 24.88,
+   "why": "склейка: сообщения ждут",
+   "file": "fast_whoosh.mp3",
+   "start": 24.75,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 25.12,
+   "why": "конверты улетают",
+   "file": "swoosh.mp3",
+   "start": 24.77,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 25.42,
+   "why": "«одно» — ✓ карточка",
+   "file": "level_up.mp3",
+   "start": 25.24,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 26.58,
+   "why": "склейка в комнату",
+   "file": "swoosh.mp3",
+   "start": 26.23,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 26.905,
+   "why": "«ответил» — ответ ушёл, ОТВЕТИЛ зелёным",
+   "file": "level_up.mp3",
+   "start": 26.725,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 28.03,
+   "why": "склейка ближе к чату",
+   "file": "fast_whoosh.mp3",
+   "start": 27.9,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 28.09,
+   "why": "«Мама» — пришёл ответ «Наконец-то ❤»",
+   "file": "keyboard_soft.mp3",
+   "start": 28.0,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "riser",
+   "at": 28.849,
+   "why": "нарастание к концу: пик на «обиделась»",
+   "file": "riser_metallic.mp3",
+   "start": 27.199,
+   "gain_db": -10.0
+  }
+ ]
+}

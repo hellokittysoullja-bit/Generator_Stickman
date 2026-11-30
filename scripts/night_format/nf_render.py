@@ -3,6 +3,7 @@
 
     python scripts/night_format/nf_render.py videos/NN                 → videos/NN/video.mp4 (без звука, 30 к/с)
     python scripts/night_format/nf_render.py videos/NN --png 0.5,3,7   → PNG этих моментов в $NF_TMP/png/ (проверка глазами)
+    python scripts/night_format/nf_render.py videos/NN --range 4,8     → videos/NN/video_part.mp4 (пробник отрезка)
 """
 import importlib.util
 import multiprocessing as mp
@@ -58,7 +59,11 @@ def main():
         print("\n".join(pngs))
     else:
         n = int(round(m.DURATION * FPS))
-        jobs = [(k / FPS, os.path.join(tmp, f"f{k:05d}.svg")) for k in range(n)]
+        ks = range(n)
+        if "--range" in args:                       # пробник: только отрезок a,b (с) → video_part.mp4
+            a_, b_ = map(float, args[args.index("--range") + 1].split(","))
+            ks = range(int(a_ * FPS), min(n, int(b_ * FPS)))
+        jobs = [(k / FPS, os.path.join(tmp, f"f{k:05d}.svg")) for k in ks]
         with mp.Pool(NP, _init, (vdir,)) as p:
             svgs = p.map(_job, jobs, chunksize=20)
         open(os.path.join(tmp, "list.txt"), "w").write("\n".join(svgs))
@@ -67,10 +72,10 @@ def main():
         segs = sorted(x for x in os.listdir(tmp) if x.startswith("seg_") and x.endswith(".mp4"))
         segs.sort(key=lambda s: int(s[4:-4]))
         open(os.path.join(tmp, "concat.txt"), "w").write("".join(f"file '{os.path.join(tmp, s)}'\n" for s in segs))
-        out = os.path.join(vdir, "video.mp4")
+        out = os.path.join(vdir, "video_part.mp4" if "--range" in args else "video.mp4")
         subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "concat.txt"),
                                "-c", "copy", out])
-        print(out, n, "кадров")
+        print(out, len(jobs), "кадров")
     shutil.rmtree(tmp, ignore_errors=True)
 
 
