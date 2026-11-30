@@ -1,0 +1,245 @@
+{
+ "_": "Звуки рилса 101s (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  64
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«шесть»: стрелка щёлкает на шесть",
+   "word": 2,
+   "word_text": "шесть"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s02",
+   "t": 1.413
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«весь»: Дима выхватывает день у мусорки",
+   "word": 8,
+   "word_text": "весь"
+  },
+  {
+   "name": "level_up",
+   "why": "«день»: солнце спасено",
+   "word": 9,
+   "word_text": "день."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.84
+  },
+  {
+   "name": "shock",
+   "why": "«вечером»: стикер обводится красным",
+   "word": 12,
+   "word_text": "вечером"
+  },
+  {
+   "name": "oof",
+   "why": "«утра»: кот зевает",
+   "word": 16,
+   "word_text": "утра"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец у клавиши",
+   "word": 19,
+   "word_text": "начать"
+  },
+  {
+   "name": "oof",
+   "why": "«ничего»: лбом об стол",
+   "word": 20,
+   "word_text": "ничего."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s05",
+   "t": 6.24
+  },
+  {
+   "name": "typing",
+   "why": "«часы»: часы вздрагивают",
+   "word": 23,
+   "gain_db": -2,
+   "word_text": "часы"
+  },
+  {
+   "name": "typing",
+   "why": "стрелка прыгает: «каждые»",
+   "word": 24,
+   "word_text": "каждые"
+  },
+  {
+   "name": "typing",
+   "why": "стрелка прыгает: «десять»",
+   "word": 25,
+   "gain_db": -2,
+   "word_text": "десять"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«будто»: Дима встаёт на караул",
+   "word": 27,
+   "word_text": "будто"
+  },
+  {
+   "name": "level_up",
+   "why": "«охраняю»: фонарик вспыхивает",
+   "word": 28,
+   "word_text": "охраняю"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s08",
+   "t": 9.36
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«всё равно»: стрелки несутся",
+   "word": 33,
+   "word_text": "всё"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к двери",
+   "t": 10.44
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«впритык»: Дима вылетает",
+   "word": 36,
+   "word_text": "впритык"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 11.18
+  },
+  {
+   "name": "shock",
+   "why": "«опаздывал»: автобус ушёл",
+   "word": 38,
+   "word_text": "опаздывал."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к решению",
+   "t": 12.16
+  },
+  {
+   "name": "level_up",
+   "why": "«поменял»: лампочка-идея",
+   "word": 42,
+   "word_text": "поменял."
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«Ставлю»: щелчок головки будильника",
+   "word": 43,
+   "word_text": "Ставлю"
+  },
+  {
+   "name": "typing",
+   "why": "стрелка звонка встаёт",
+   "word": 46,
+   "gain_db": -2,
+   "word_text": "время"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s13",
+   "t": 15.4
+  },
+  {
+   "name": "level_up",
+   "why": "«караулит»: будильник на посту",
+   "word": 50,
+   "word_text": "караулит"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«не я»: Дима отворачивается",
+   "word": 53,
+   "word_text": "не"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s14",
+   "t": 17.66
+  },
+  {
+   "name": "typing",
+   "why": "«делаю»: печатает",
+   "word": 57,
+   "word_text": "делаю"
+  },
+  {
+   "name": "level_up",
+   "why": "«дело»: галочка",
+   "word": 59,
+   "word_text": "дело,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«кот»: кот садится рядом",
+   "word": 60,
+   "word_text": "кот"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к призыву",
+   "t": 20.48
+  },
+  {
+   "name": "typing",
+   "why": "печатается КОТ",
+   "word": 64,
+   "offset": 0.1,
+   "word_text": "«КОТ»,"
+  },
+  {
+   "name": "level_up",
+   "why": "комментарий отправлен",
+   "word": 66,
+   "word_text": "одна"
+  },
+  {
+   "name": "shock",
+   "why": "«тоже»: будильник звенит",
+   "word": 68,
+   "word_text": "тоже"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«съедает»: Дима хватает куртку",
+   "word": 69,
+   "word_text": "съедает"
+  },
+  {
+   "name": "level_up",
+   "why": "«день»: кот доволен",
+   "word": 72,
+   "word_text": "день."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 23.74
+  }
+ ]
+}
