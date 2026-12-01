@@ -1,0 +1,632 @@
+[
+{
+"word": "Кредит",
+"start": 5.6,
+"end": 5.94,
+"line": 1,
+"speaker": "m"
+},
+{
+"word": "платить",
+"start": 6.06,
+"end": 6.34,
+"line": 1,
+"speaker": "m"
+},
+{
+"word": "надо,",
+"start": 6.42,
+"end": 6.82,
+"line": 1,
+"speaker": "m"
+},
+{
+"word": "за",
+"start": 7.22,
+"end": 7.3,
+"line": 1,
+"speaker": "m"
+},
+{
+"word": "квартиру",
+"start": 7.38,
+"end": 7.94,
+"line": 1,
+"speaker": "m"
+},
+{
+"word": "тоже…",
+"start": 7.98,
+"end": 8.42,
+"line": 1,
+"speaker": "m"
+},
+{
+"word": "Мявсик,",
+"start": 9.92,
+"end": 10.4,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "к",
+"start": 10.73,
+"end": 10.8,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "сожалению,",
+"start": 10.8,
+"end": 11.44,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "мы",
+"start": 11.68,
+"end": 11.76,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "вынуждены",
+"start": 11.84,
+"end": 12.32,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "прекратить",
+"start": 12.36,
+"end": 12.88,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "наше",
+"start": 12.92,
+"end": 13.12,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "сотрудничество.",
+"start": 13.24,
+"end": 14.0,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "Сегодня",
+"start": 14.48,
+"end": 14.96,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "твой",
+"start": 15.04,
+"end": 15.28,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "последний",
+"start": 15.36,
+"end": 15.84,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "рабочий",
+"start": 15.92,
+"end": 16.24,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "день.",
+"start": 16.32,
+"end": 16.64,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "Да",
+"start": 17.09,
+"end": 17.19,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "вы",
+"start": 17.27,
+"end": 17.35,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "издеваетесь…",
+"start": 17.47,
+"end": 18.31,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "И",
+"start": 18.87,
+"end": 18.95,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "что",
+"start": 19.03,
+"end": 19.11,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "мне",
+"start": 19.15,
+"end": 19.27,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "теперь",
+"start": 19.31,
+"end": 19.59,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "делать?",
+"start": 19.67,
+"end": 20.07,
+"line": 3,
+"speaker": "m"
+},
+{
+"word": "Привет,",
+"start": 22.37,
+"end": 22.59,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "Мявсик!",
+"start": 22.71,
+"end": 23.07,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "Слышал,",
+"start": 23.48,
+"end": 23.67,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "у",
+"start": 23.75,
+"end": 23.79,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "тебя",
+"start": 23.822,
+"end": 23.95,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "проблемы",
+"start": 23.994,
+"end": 24.35,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "с",
+"start": 24.39,
+"end": 24.43,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "работой.",
+"start": 24.497,
+"end": 24.91,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "Есть",
+"start": 25.35,
+"end": 25.55,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "возможность",
+"start": 25.603,
+"end": 26.19,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "присоединиться",
+"start": 26.222,
+"end": 26.75,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "к",
+"start": 26.79,
+"end": 26.83,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "нашей",
+"start": 26.87,
+"end": 27.07,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "онлайн-команде",
+"start": 27.123,
+"end": 27.79,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "Сэвидж.",
+"start": 27.87,
+"end": 28.27,
+"line": 4,
+"speaker": "z"
+},
+{
+"word": "А",
+"start": 28.72,
+"end": 28.82,
+"line": 5,
+"speaker": "m"
+},
+{
+"word": "что",
+"start": 28.98,
+"end": 29.14,
+"line": 5,
+"speaker": "m"
+},
+{
+"word": "за",
+"start": 29.18,
+"end": 29.22,
+"line": 5,
+"speaker": "m"
+},
+{
+"word": "команда?",
+"start": 29.3,
+"end": 29.78,
+"line": 5,
+"speaker": "m"
+},
+{
+"word": "Чем",
+"start": 30.1,
+"end": 30.26,
+"line": 5,
+"speaker": "m"
+},
+{
+"word": "занимаетесь?",
+"start": 30.3,
+"end": 30.98,
+"line": 5,
+"speaker": "m"
+},
+{
+"word": "Мы",
+"start": 31.48,
+"end": 31.55,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "работаем",
+"start": 31.553,
+"end": 31.9,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "с",
+"start": 31.98,
+"end": 32.06,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "моделями:",
+"start": 32.1,
+"end": 32.54,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "они",
+"start": 32.87,
+"end": 32.94,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "ведут",
+"start": 32.98,
+"end": 33.26,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "онлайн-трансляции.",
+"start": 33.313,
+"end": 34.22,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "Общение",
+"start": 35.35,
+"end": 35.66,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "со",
+"start": 35.713,
+"end": 35.82,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "зрителями,",
+"start": 35.86,
+"end": 36.38,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "хобби,",
+"start": 36.82,
+"end": 37.1,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "готовка,",
+"start": 37.427,
+"end": 37.74,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "интерактивы.",
+"start": 38.01,
+"end": 38.54,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "Сейчас",
+"start": 39.61,
+"end": 39.9,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "ищем",
+"start": 39.94,
+"end": 40.14,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "агентов,",
+"start": 40.193,
+"end": 40.62,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "которые",
+"start": 40.845,
+"end": 41.02,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "помогают",
+"start": 41.06,
+"end": 41.5,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "привлекать",
+"start": 41.532,
+"end": 41.98,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "новых",
+"start": 42.02,
+"end": 42.22,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "моделей,",
+"start": 42.28,
+"end": 42.7,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "всем",
+"start": 43.18,
+"end": 43.34,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "восемнадцать",
+"start": 43.38,
+"end": 43.82,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "плюс.",
+"start": 43.88,
+"end": 44.22,
+"line": 6,
+"speaker": "z"
+},
+{
+"word": "Всё",
+"start": 44.72,
+"end": 44.78,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "расскажу.",
+"start": 44.812,
+"end": 45.18,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "У",
+"start": 45.83,
+"end": 45.9,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "нас",
+"start": 45.9,
+"end": 45.98,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "есть",
+"start": 46.028,
+"end": 46.22,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "обучение,",
+"start": 46.284,
+"end": 46.78,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "наставник",
+"start": 47.15,
+"end": 47.66,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "и",
+"start": 47.97,
+"end": 48.04,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "личная",
+"start": 48.04,
+"end": 48.3,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "реферальная",
+"start": 48.353,
+"end": 48.78,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "ссылка",
+"start": 48.828,
+"end": 49.1,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "для",
+"start": 49.14,
+"end": 49.26,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "агентов.",
+"start": 49.313,
+"end": 49.74,
+"line": 7,
+"speaker": "z"
+},
+{
+"word": "А",
+"start": 50.19,
+"end": 50.29,
+"line": 8,
+"speaker": "m"
+},
+{
+"word": "как",
+"start": 50.51,
+"end": 50.61,
+"line": 8,
+"speaker": "m"
+},
+{
+"word": "всё",
+"start": 50.69,
+"end": 50.85,
+"line": 8,
+"speaker": "m"
+},
+{
+"word": "это",
+"start": 50.89,
+"end": 51.01,
+"line": 8,
+"speaker": "m"
+},
+{
+"word": "работает?",
+"start": 51.21,
+"end": 51.65,
+"line": 8,
+"speaker": "m"
+}
+]

@@ -1,0 +1,342 @@
+{
+ "duration": 57.25,
+ "voice_lufs": -16.3,
+ "music_gain_db": -15.6,
+ "music_below_voice_lu": 18.0,
+ "music_lufs_in_mix": -34.3,
+ "final": {
+  "I": -16.0,
+  "LRA": 4.0,
+  "true_peak": -1.2
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.25,
+   "why": "камера влетает в ночной город",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.45,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 0.6,
+   "why": "надпись «Иногда жизнь меняется…»",
+   "file": "swoosh.mp3",
+   "start": 0.25,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 5.15,
+   "why": "склейка к столу",
+   "file": "fast_whoosh.mp3",
+   "start": 5.02,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 5.35,
+   "why": "уведомление 1: телефон дрогнул",
+   "file": "keyboard_soft.mp3",
+   "start": 5.26,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 6.3,
+   "why": "уведомление 2",
+   "file": "keyboard_soft.mp3",
+   "start": 6.21,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "shock",
+   "at": 7.38,
+   "why": "уведомление 3: «Баланс: недостаточно средств» красным",
+   "file": "shock.mp3",
+   "start": 7.18,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 8.22,
+   "why": "уведомления улетают в телефон",
+   "file": "swoosh.mp3",
+   "start": 7.87,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 8.52,
+   "why": "камера к телефону",
+   "file": "fast_whoosh.mp3",
+   "start": 8.39,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 9.67,
+   "why": "уведомление «Работодатель · Новое письмо»",
+   "file": "keyboard_soft.mp3",
+   "start": 9.58,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "typing",
+   "at": 10.8,
+   "why": "письмо от работодателя открывается",
+   "file": "typing_mech.mp3",
+   "start": 10.7,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.42,
+   "why": "ближе к «Сегодня твой последний…»",
+   "file": "fast_whoosh.mp3",
+   "start": 14.29,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 15.36,
+   "why": "«последний рабочий день» краснеет",
+   "file": "fast_glitch.mp3",
+   "start": 14.88,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 17.0,
+   "why": "склейка на лицо героя",
+   "file": "swoosh.mp3",
+   "start": 16.65,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 20.39,
+   "why": "ноутбук захлопнут",
+   "file": "swoosh_deep_low.wav",
+   "start": 19.69,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "oof",
+   "at": 20.43,
+   "why": "удар крышки",
+   "file": "oof.mp3",
+   "start": 20.33,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.54,
+   "why": "надпись «И вот он остался без работы»",
+   "file": "swoosh.mp3",
+   "start": 20.19,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 21.42,
+   "why": "телефон вибрирует (1)",
+   "file": "fast_glitch.mp3",
+   "start": 20.94,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 21.97,
+   "why": "телефон вибрирует (2)",
+   "file": "fast_glitch.mp3",
+   "start": 21.49,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 22.31,
+   "why": "склейка на экран переписки",
+   "file": "fast_whoosh.mp3",
+   "start": 22.18,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 22.27,
+   "why": "сообщение 1",
+   "file": "keyboard_soft.mp3",
+   "start": 22.18,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "typing",
+   "at": 24.45,
+   "why": "«печатает…»",
+   "file": "typing_mech.mp3",
+   "start": 24.35,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 25.25,
+   "why": "сообщение 2: SAVAGE",
+   "file": "keyboard_soft.mp3",
+   "start": 25.16,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 28.6,
+   "why": "склейка на героя с телефоном",
+   "file": "swoosh.mp3",
+   "start": 28.25,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 28.67,
+   "why": "ответ героя уходит",
+   "file": "keyboard_soft.mp3",
+   "start": 28.58,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 31.4,
+   "why": "склейка на экран",
+   "file": "fast_whoosh.mp3",
+   "start": 31.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 31.38,
+   "why": "сообщение 4",
+   "file": "keyboard_soft.mp3",
+   "start": 31.29,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 35.25,
+   "why": "сообщение 5",
+   "file": "keyboard_soft.mp3",
+   "start": 35.16,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 36.76,
+   "why": "склейка на героя: читает",
+   "file": "swoosh.mp3",
+   "start": 36.41,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 39.53,
+   "why": "склейка на экран",
+   "file": "fast_whoosh.mp3",
+   "start": 39.4,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 39.51,
+   "why": "сообщение 6: «Всем 18+»",
+   "file": "keyboard_soft.mp3",
+   "start": 39.42,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "typing",
+   "at": 43.82,
+   "why": "«печатает…»",
+   "file": "typing_mech.mp3",
+   "start": 43.72,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 44.62,
+   "why": "сообщение 7",
+   "file": "keyboard_soft.mp3",
+   "start": 44.53,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 46.284,
+   "why": "«обучение, наставник, реферальная ссылка» зеленеет",
+   "file": "level_up.mp3",
+   "start": 46.104,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 50.09,
+   "why": "склейка: герой ближе к экрану",
+   "file": "swoosh.mp3",
+   "start": 49.74,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 50.14,
+   "why": "вопрос героя уходит",
+   "file": "keyboard_soft.mp3",
+   "start": 50.05,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "typing",
+   "at": 52.0,
+   "why": "знакомый печатает ответ…",
+   "file": "typing_mech.mp3",
+   "start": 51.9,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 52.5,
+   "why": "затемнение",
+   "file": "swoosh_deep_low.wav",
+   "start": 51.8,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 52.9,
+   "why": "«ПРОДОЛЖЕНИЕ СЛЕДУЕТ…» печатается",
+   "file": "typing_mech.mp3",
+   "start": 52.8,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "riser",
+   "at": 54.6,
+   "why": "подъём к логотипу",
+   "file": "riser_metallic.mp3",
+   "start": 52.95,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "shock",
+   "at": 54.6,
+   "why": "удар на логотипе SAVAGE",
+   "file": "shock.mp3",
+   "start": 54.4,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 55.3,
+   "why": "«ЧАСТЬ 2 — КАК УСТРОЕНА КОМАНДА SAVAGE?»",
+   "file": "swoosh.mp3",
+   "start": 54.95,
+   "gain_db": -4.0
+  }
+ ]
+}
