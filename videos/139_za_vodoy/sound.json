@@ -1,0 +1,406 @@
+{
+ "duration": 26.19,
+ "voice_lufs": -16.5,
+ "music_gain_db": -15.7,
+ "music_below_voice_lu": 20.0,
+ "music_lufs_in_mix": -36.5,
+ "final": {
+  "I": -16.0,
+  "LRA": 3.4,
+  "true_peak": -1.4
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры к Диме на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "riser",
+   "at": 1.7,
+   "why": "интрига с 0 с: пик на «час?»",
+   "file": "riser_metallic.mp3",
+   "start": 0.05,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 0.45,
+   "why": "таймер «В ПУТИ» бешено крутится, Дима встаёт",
+   "file": "fast_whoosh.mp3",
+   "start": 0.32,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 1.07,
+   "why": "«вернулся» — удар камеры",
+   "file": "fast_glitch.mp3",
+   "start": 0.59,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.64,
+   "why": "склейка в коридор: бредёт с телефоном",
+   "file": "swoosh.mp3",
+   "start": 1.29,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 2.49,
+   "why": "«И без воды» — таймер встал на 1:00:00",
+   "file": "oof.mp3",
+   "start": 2.39,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "shock",
+   "at": 2.71,
+   "why": "«воды» — пустая ладонь",
+   "file": "shock.mp3",
+   "start": 2.51,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 3.46,
+   "why": "«По пути» — путь по коридору",
+   "file": "fast_whoosh.mp3",
+   "start": 3.33,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 3.87,
+   "why": "посуда: +14 минут",
+   "file": "fast_glitch.mp3",
+   "start": 3.39,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 4.457,
+   "why": "телефон: уведомления сыплются, +13 минут",
+   "file": "keyboard_soft.mp3",
+   "start": 4.367,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 4.878,
+   "why": "видео: кнопка ▶, +14 минут",
+   "file": "fast_whoosh.mp3",
+   "start": 4.748,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 5.4,
+   "why": "енот танцует, +11 минут",
+   "file": "level_up.mp3",
+   "start": 5.22,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 5.98,
+   "why": "носок выскочил, ровно 1:00:00",
+   "file": "oof.mp3",
+   "start": 5.88,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 6.64,
+   "why": "«Дело не в тебе» — выдох",
+   "file": "swoosh_deep_low.wav",
+   "start": 5.94,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 6.917,
+   "why": "кот садится рядом",
+   "file": "keyboard_soft.mp3",
+   "start": 6.827,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 7.95,
+   "why": "склейка на цель «ВОДА»",
+   "file": "swoosh.mp3",
+   "start": 7.6,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 8.138,
+   "why": "«пропала» — цель гаснет",
+   "file": "fast_glitch.mp3",
+   "start": 7.658,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "typing",
+   "at": 9.02,
+   "why": "значки отвлечений выскакивают по одному",
+   "file": "typing_mech.mp3",
+   "start": 8.92,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 9.44,
+   "why": "«мигает»",
+   "file": "fast_glitch.mp3",
+   "start": 8.96,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 10.31,
+   "why": "«Первое» — №1",
+   "file": "swoosh_deep_low.wav",
+   "start": 9.61,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 11.387,
+   "why": "«в руке» — стакан светится",
+   "file": "level_up.mp3",
+   "start": 11.207,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 11.92,
+   "why": "склейка: идёт со стаканом",
+   "file": "swoosh.mp3",
+   "start": 11.57,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.1,
+   "why": "телефон отскакивает от стакана",
+   "file": "fast_whoosh.mp3",
+   "start": 11.97,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.398,
+   "why": "тарелка отскакивает",
+   "file": "fast_whoosh.mp3",
+   "start": 12.268,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.703,
+   "why": "енот отскакивает",
+   "file": "fast_whoosh.mp3",
+   "start": 12.573,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 13.2,
+   "why": "«Второе» — №2",
+   "file": "swoosh_deep_low.wav",
+   "start": 12.5,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 13.573,
+   "why": "склейка: Дима говорит",
+   "file": "swoosh.mp3",
+   "start": 13.223,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 14.55,
+   "why": "«Я иду за водой» печатается в пузыре",
+   "file": "typing_mech.mp3",
+   "start": 14.45,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "level_up",
+   "at": 14.993,
+   "why": "путь к кухне зажёгся",
+   "file": "level_up.mp3",
+   "start": 14.813,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 15.68,
+   "why": "«Третье» — №3",
+   "file": "swoosh_deep_low.wav",
+   "start": 14.98,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "shock",
+   "at": 16.33,
+   "why": "«Отвлёкся?» — завис в телефоне",
+   "file": "shock.mp3",
+   "start": 16.13,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 16.99,
+   "why": "карточка «Опять я всё забыл»",
+   "file": "swoosh.mp3",
+   "start": 16.64,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 17.12,
+   "why": "«ругай» — карточка зачёркнута",
+   "file": "oof.mp3",
+   "start": 17.02,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 17.656,
+   "why": "склейка: телефон убран",
+   "file": "fast_whoosh.mp3",
+   "start": 17.526,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 18.378,
+   "why": "склейка на стакан крупно",
+   "file": "swoosh.mp3",
+   "start": 18.028,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 18.488,
+   "why": "«стакану» — ✓",
+   "file": "level_up.mp3",
+   "start": 18.308,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 19.23,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 18.88,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 19.51,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 19.41,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 19.93,
+   "why": "полоса «ОДНО ДЕЛО»",
+   "file": "fast_whoosh.mp3",
+   "start": 19.8,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 21.143,
+   "why": "«до конца» — штамп",
+   "file": "fast_glitch.mp3",
+   "start": 20.663,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 21.298,
+   "why": "стакан наполняется",
+   "file": "swoosh.mp3",
+   "start": 20.948,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 22.014,
+   "why": "«дело» — ✓ карточка",
+   "file": "level_up.mp3",
+   "start": 21.834,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 22.65,
+   "why": "склейка на кухню",
+   "file": "swoosh_deep_low.wav",
+   "start": 21.95,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 23.197,
+   "why": "вода льётся",
+   "file": "fast_whoosh.mp3",
+   "start": 23.067,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 23.717,
+   "why": "«минуту» — таймер 0:01:00 зелёным",
+   "file": "level_up.mp3",
+   "start": 23.537,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 24.19,
+   "why": "наезд на раковину",
+   "file": "fast_whoosh.mp3",
+   "start": 24.06,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 24.307,
+   "why": "«снова» — таймер опять крутится",
+   "file": "fast_glitch.mp3",
+   "start": 23.827,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "shock",
+   "at": 25.07,
+   "why": "«посуду…»",
+   "file": "shock.mp3",
+   "start": 24.87,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 25.74,
+   "why": "петля: снова кадр хука",
+   "file": "swoosh_deep_low.wav",
+   "start": 25.04,
+   "gain_db": -5.0
+  }
+ ]
+}
