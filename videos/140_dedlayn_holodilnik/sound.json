@@ -1,0 +1,470 @@
+{
+ "duration": 26.7,
+ "voice_lufs": -16.6,
+ "music_gain_db": -15.9,
+ "music_below_voice_lu": 20.0,
+ "music_lufs_in_mix": -36.6,
+ "final": {
+  "I": -16.1,
+  "LRA": 2.3,
+  "true_peak": -1.8
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры к Диме и холодильнику на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "riser",
+   "at": 1.744,
+   "why": "интрига с 0 с: пик на «холодильник?»",
+   "file": "riser_metallic.mp3",
+   "start": 0.094,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 0.4,
+   "why": "губка носится кругами, брызги",
+   "file": "fast_whoosh.mp3",
+   "start": 0.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 0.687,
+   "why": "«завтра» — удар камерой, красный круг на календаре",
+   "file": "fast_glitch.mp3",
+   "start": 0.207,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "typing",
+   "at": 0.95,
+   "why": "скрип губки по дверце",
+   "file": "typing_mech.mp3",
+   "start": 0.85,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.534,
+   "why": "склейка ближе: дверца и календарь",
+   "file": "swoosh.mp3",
+   "start": 1.184,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 1.694,
+   "why": "«холодильник?» — круг на календаре бьётся",
+   "file": "shock.mp3",
+   "start": 1.494,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 2.42,
+   "why": "склейка: куча носков",
+   "file": "swoosh.mp3",
+   "start": 2.07,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 2.67,
+   "why": "носки летят в стопки один за другим",
+   "file": "typing_mech.mp3",
+   "start": 2.57,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "level_up",
+   "at": 3.278,
+   "why": "«цветам» — три стопки вспыхивают",
+   "file": "level_up.mp3",
+   "start": 3.098,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 3.77,
+   "why": "склейка: Дима трёт плиту",
+   "file": "fast_whoosh.mp3",
+   "start": 3.64,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 4.27,
+   "why": "губка шоркает по плите",
+   "file": "keyboard_soft.mp3",
+   "start": 4.18,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 4.537,
+   "why": "«блеска» — вспышка и звезда",
+   "file": "fast_glitch.mp3",
+   "start": 4.057,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 5.12,
+   "why": "общий план: всё сияет",
+   "file": "swoosh_deep_low.wav",
+   "start": 4.42,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 5.59,
+   "why": "«сияет» — руки вверх, искры",
+   "file": "level_up.mp3",
+   "start": 5.41,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 6.09,
+   "why": "склейка на ноутбук",
+   "file": "swoosh.mp3",
+   "start": 5.74,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 7.118,
+   "why": "«пустой» — мигает курсор на белом листе",
+   "file": "oof.mp3",
+   "start": 7.018,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 7.81,
+   "why": "календарь летит на нас",
+   "file": "fast_whoosh.mp3",
+   "start": 7.68,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 8.01,
+   "why": "листки календаря срываются",
+   "file": "typing_mech.mp3",
+   "start": 7.91,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "shock",
+   "at": 8.31,
+   "why": "«дедлайн» — красный круг, часы бегут",
+   "file": "shock.mp3",
+   "start": 8.11,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 8.73,
+   "why": "склейка: плита ярче",
+   "file": "swoosh.mp3",
+   "start": 8.38,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 8.963,
+   "why": "«чище» — звёзды",
+   "file": "level_up.mp3",
+   "start": 8.783,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 9.387,
+   "why": "«плита» — блеск",
+   "file": "fast_glitch.mp3",
+   "start": 8.907,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 10.01,
+   "why": "склейка: последнее пятно",
+   "file": "swoosh_deep_low.wav",
+   "start": 9.31,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 10.76,
+   "why": "«конец» — зелёная галочка",
+   "file": "level_up.mp3",
+   "start": 10.58,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 11.21,
+   "why": "склейка: свиток в тумане",
+   "file": "swoosh.mp3",
+   "start": 10.86,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 12.05,
+   "why": "«нет» — туман сгущается",
+   "file": "oof.mp3",
+   "start": 11.95,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.7,
+   "why": "Дима поднимает ножницы",
+   "file": "fast_whoosh.mp3",
+   "start": 12.57,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 13.308,
+   "why": "«сделал» — щёлк ножниц",
+   "file": "fast_glitch.mp3",
+   "start": 12.828,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 13.58,
+   "why": "ножницы режут свиток",
+   "file": "swoosh.mp3",
+   "start": 13.23,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.047,
+   "why": "верх свитка улетает в туман",
+   "file": "fast_whoosh.mp3",
+   "start": 13.917,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 14.267,
+   "why": "«плиту» — страница блестит",
+   "file": "level_up.mp3",
+   "start": 14.087,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 14.72,
+   "why": "«Одна страница» — страница входит",
+   "file": "swoosh_deep_low.wav",
+   "start": 14.02,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "shock",
+   "at": 15.01,
+   "why": "«страница» — зелёная рамка",
+   "file": "shock.mp3",
+   "start": 14.81,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 15.72,
+   "why": "склейка на таймер",
+   "file": "swoosh.mp3",
+   "start": 15.37,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 16.02,
+   "why": "рука крутит таймер",
+   "file": "keyboard_soft.mp3",
+   "start": 15.93,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 16.124,
+   "why": "«двадцать» — 20:00",
+   "file": "fast_glitch.mp3",
+   "start": 15.644,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 16.94,
+   "why": "Дима садится за ноутбук",
+   "file": "fast_whoosh.mp3",
+   "start": 16.81,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 17.09,
+   "why": "стучит по клавишам",
+   "file": "keyboard_soft.mp3",
+   "start": 17.0,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 17.55,
+   "why": "таймер бежит",
+   "file": "swoosh.mp3",
+   "start": 17.2,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 18.347,
+   "why": "00:00 — звенит",
+   "file": "shock.mp3",
+   "start": 18.147,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 18.37,
+   "why": "склейка на экран",
+   "file": "swoosh_deep_low.wav",
+   "start": 17.67,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 18.908,
+   "why": "«была» — страница вылетает",
+   "file": "level_up.mp3",
+   "start": 18.728,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 19.45,
+   "why": "вторая страница летит в стопку",
+   "file": "fast_whoosh.mp3",
+   "start": 19.32,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 19.84,
+   "why": "третья страница",
+   "file": "fast_whoosh.mp3",
+   "start": 19.71,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 20.22,
+   "why": "«три» — четвёртая, счётчик 4",
+   "file": "level_up.mp3",
+   "start": 20.04,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.84,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 20.49,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 21.32,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 21.22,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 21.74,
+   "why": "кот садится рядом",
+   "file": "swoosh_deep_low.wav",
+   "start": 21.04,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 22.44,
+   "why": "первые строки на экране",
+   "file": "keyboard_soft.mp3",
+   "start": 22.35,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 23.04,
+   "why": "первая страница крупно",
+   "file": "swoosh.mp3",
+   "start": 22.69,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 23.97,
+   "why": "штамп «НАЧАЛО»",
+   "file": "fast_glitch.mp3",
+   "start": 23.49,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 24.52,
+   "why": "Дима оборачивается на холодильник",
+   "file": "fast_whoosh.mp3",
+   "start": 24.39,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 24.85,
+   "why": "«холодильник?» — сияет",
+   "file": "shock.mp3",
+   "start": 24.65,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 25.51,
+   "why": "рука закрывает дверцу",
+   "file": "swoosh_deep_low.wav",
+   "start": 24.81,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "oof",
+   "at": 25.72,
+   "why": "«Подождёт» — дверца хлопнула",
+   "file": "oof.mp3",
+   "start": 25.62,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 26.02,
+   "why": "холодильник одиноко блестит",
+   "file": "level_up.mp3",
+   "start": 25.84,
+   "gain_db": -4.0
+  }
+ ]
+}
