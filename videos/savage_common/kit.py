@@ -132,8 +132,10 @@ def desk(glow=1.0):
             f'<rect x="-1500" y="1030" width="4080" height="6" fill="#2a3556" opacity="{0.6 + 0.4 * glow:.2f}"/>')
 
 
-def laptop_back(cx, y, s, glow=1.0, close=0.0, back=True, front=True):
-    """Ноутбук спинкой к нам, низ крышки на y. back — свечение за ним, front — сам корпус."""
+def laptop_back(cx, y, s, glow=1.0, close=0.0, back=True, front=True, t=None):
+    """Ноутбук спинкой к нам, низ крышки на y. back — свечение за ним (дышит со сменой картинки на экране), front — корпус."""
+    if t is not None and back:
+        glow *= 0.8 + 0.2 * math.sin(t * 2.3) + 0.08 * math.sin(t * 5.1)
     w, h = 340 * s, 230 * s
     hh = h * (1 - 0.92 * ease_io(close))
     o = []
@@ -151,7 +153,7 @@ def at_laptop(t, W, mood, look=(0.45, 0.6), x=560, s=0.95, hy=None, glow=0.9, li
     """Герой за ноутбуком (вид спереди): руки на клавиатуре за крышкой, лицо в свете экрана; hy — высота кистей."""
     hy = 372 if hy is None else hy
     tap = 8 * math.sin(t * 19) * (W.talk(t) == 0)       # пальцы бегают по клавишам
-    return (room(t) + laptop_back(x, 1030, 1.0, glow=glow, front=False)
+    return (room(t) + laptop_back(x, 1030, 1.0, glow=glow, front=False, t=t)
             + hero.myavsik(x, 700, s, t, mood, "hands", look=look, seed=2.0, head_drop=head_drop,
                            hands=[(-180, hy + tap), (200, hy - tap)], shade=0.4, face_shade=0.12, light=("#cfe0ff", light),
                            talk=W.talk(t))
@@ -161,7 +163,7 @@ def at_laptop(t, W, mood, look=(0.45, 0.6), x=560, s=0.95, hy=None, glow=0.9, li
 def hero_phone(t, W, mood="curious", look=(0.0, 0.75), y=560, s=1.15, buzz=0.0):
     """Герой держит телефон у груди: руки с контуром, кисти обхватывают телефон (урок серии 1)."""
     return (room(t, win=0.7) + f'<rect {FULL} fill="#000" opacity=".42"/>'
-            + hero.myavsik(540, y, s, t, mood, "phone", look=look, seed=2.0, phone=dict(y=200, glow=0.8, buzz=buzz, scale=1.1),
+            + hero.myavsik(540, y, s, t, mood, "phone", look=look, seed=2.0, phone=dict(y=200, glow=0.75 + 0.2 * math.sin(t * 2.6), buzz=buzz, scale=1.1),
                            shade=0.4, face_shade=0.1, light=("#9cc0ff", 0.16), talk=W.talk(t), legs=False, grip=True)
             + '<rect x="-1500" y="1160" width="4080" height="1800" fill="#04060c"/><rect x="-1500" y="1156" width="4080" height="6" fill="#1a2547"/>')
 
