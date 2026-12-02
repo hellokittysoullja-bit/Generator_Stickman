@@ -1,0 +1,38 @@
+[
+{
+"word": "Девять",
+"start": 0.09,
+"end": 0.4,
+"fixed_from": "manual: alignment Lumean сломан на «опоздал!»"
+},
+{
+"word": "будильников,",
+"start": 0.48,
+"end": 1.22,
+"fixed_from": "manual: alignment Lumean сломан на «опоздал!»"
+},
+{
+"word": "а",
+"start": 1.44,
+"end": 1.51,
+"fixed_from": "manual: alignment Lumean сломан на «опоздал!»"
+},
+{
+"word": "Никита",
+"start": 1.53,
+"end": 2.3,
+"fixed_from": "manual: alignment Lumean сломан на «опоздал!»"
+},
+{
+"word": "опять",
+"start": 2.44,
+"end": 2.8,
+"fixed_from": "manual: alignment Lumean сломан на «опоздал!»"
+},
+{
+"word": "опоздал.",
+"start": 2.84,
+"end": 3.38,
+"fixed_from": "manual: alignment Lumean сломан на «опоздал!»"
+}
+]
