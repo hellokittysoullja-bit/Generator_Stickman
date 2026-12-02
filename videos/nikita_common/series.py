@@ -82,7 +82,7 @@ def chunks(duration, keys=None, maxc=16):
         cur.append(i)
     groups.append(cur)
     # короткое служебное слово не висит в конце группы — уходит в следующую группу той же реплики
-    SHORT = {"и", "не", "к", "у", "по", "про", "с", "в", "на", "до", "а", "но", "что", "за", "от", "из", "же"}
+    SHORT = {"и", "не", "к", "у", "по", "про", "с", "в", "на", "до", "а", "но", "что", "за", "от", "из", "же", "ни"}
     for k in range(len(groups) - 1):
         g, nx = groups[k], groups[k + 1]
         if (len(g) > 1 and _word(g[-1]).lower() in SHORT and WD[g[-1]]["line"] == WD[nx[0]]["line"] and len(nx) < 3
@@ -127,11 +127,15 @@ def talk(t, spk):
 # ---------------------------------------------------------------- камера: точка сцены (fx, fy) — в точку экрана (540, sy)
 ZOOM_MIN, DRIFT = 0.45, 160.0
 SHAKE = 1.0
+ZOOM_OUT_MIN = None
 DUST_K = 2.6
 
 
-def cam(content, t, t0, t1, z0=1.0, z1=1.2, fx=540, fy=700, dx=1.0, punches=(), sy=700, zmin=ZOOM_MIN):
+def cam(content, t, t0, t1, z0=1.0, z1=1.2, fx=540, fy=700, dx=1.0, punches=(), sy=700, zmin=None):
+    zmin = ZOOM_MIN if zmin is None else zmin
     dz = z1 - z0
+    if dz < 0 and ZOOM_OUT_MIN is not None:      # отход не мельчит героя (≥ 45 % кадра)
+        zmin = min(zmin, ZOOM_OUT_MIN)
     z1 = z0 + max(zmin, abs(dz)) * (1 if dz >= 0 else -1)
     u = clamp((t - t0) / max(0.01, t1 - t0))
     z = z0 + (z1 - z0) * (0.3 * ease_io(u) + 0.7 * u)
@@ -241,8 +245,8 @@ def decor(t, kind="bed", morning=False):
         o.append(f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="6" fill="{rr.choice(["#f4efe2", "#2f427d", "#e9c2a0"])}" stroke="#2a1d18" stroke-width="12"/>'
                  f'<circle cx="{fx + fw * 0.35:.0f}" cy="{fy + fh * 0.4:.0f}" r="{fw * 0.16:.0f}" fill="{rr.choice(BOOKS)}"/>'
                  f'<path d="M{fx + 10},{fy + fh - 10} L{fx + fw * 0.5:.0f},{fy + fh * 0.55:.0f} L{fx + fw - 10},{fy + fh - 10} Z" fill="{rr.choice(BOOKS)}" opacity=".8"/>')
-    # гирлянда ночью: лампочки мигают по очереди (свет комнаты, не узор)
-    if kind == "bed" and not morning:
+    # гирлянда ночью (и в прихожей): лампочки мигают по очереди (свет комнаты, не узор)
+    if (kind == "bed" and not morning) or kind == "hall":
         o.append('<path d="M-300,80 Q100,170 540,90 Q900,170 1380,80" stroke="#0a1128" stroke-width="5" fill="none"/>')
         for k in range(18):
             u = k / 17
@@ -433,12 +437,17 @@ def office(t, clock="9:00", clock_col="#ffffff", lamp=1.0):
     for k in range(7):
         x, top = -50 + k * 55, rr.randint(330, 520)
         o.append(f'<rect x="{x}" y="{top}" width="50" height="{640 - top}" fill="#5f84c8"/>')
+    # машины за окном едут по улице — жизнь за окном
+    for k in range(4):
+        cx_ = (t * 520 + k * 260) % 700 - 160
+        o.append(f'<rect x="{cx_:.0f}" y="{585 - (k % 2) * 30}" width="110" height="40" rx="14" fill="{BOOKS[k * 2 % 8]}"/>'
+                 f'<circle cx="{cx_ + 24:.0f}" cy="{627 - (k % 2) * 30}" r="10" fill="#14121a"/><circle cx="{cx_ + 86:.0f}" cy="{627 - (k % 2) * 30}" r="10" fill="#14121a"/>')
     o.append('<rect x="-60" y="120" width="380" height="520" fill="none" stroke="#0a1128" stroke-width="18"/>'
              '<rect x="120" y="120" width="12" height="520" fill="#0a1128"/>')
     o.append(decor(t, "office"))
     # настенные часы: цифрами (время — событие плана)
-    o.append(f'<rect data-ck="panel" data-n="wallclock" x="700" y="150" width="300" height="140" rx="26" fill="#0c0e16" stroke="#3a4a80" stroke-width="8"/>'
-             + txt(850, 252, clock, 92, clock_col, 900))
+    o.append(f'<rect data-ck="panel" data-n="wallclock" x="640" y="150" width="300" height="140" rx="26" fill="#0c0e16" stroke="#3a4a80" stroke-width="8"/>'
+             + txt(790, 252, clock, 92, clock_col, 900))
     # растение
     sw = 6 * math.sin(t * 1.7)
     o.append(f'<rect x="900" y="980" width="120" height="140" rx="14" fill="#5a3a2a"/>'
@@ -689,9 +698,12 @@ def week_strip(x, y, w, t, marks, labels=("ПН", "ВТ", "СР", "ЧТ", "ПТ"
 PH = (410, 300, 560, 1040)          # панель телефона справа от Никиты: x, y, w, h (низ 1340)
 
 
+OFFICE = ["9:00", "#ffffff"]
+
+
 def place_bg(t, place):
     return {"bed": lambda: bedroom(t, False, 0.25), "morning": lambda: bedroom(t, True), "hall": lambda: hallway(t),
-            "office": lambda: office(t), "doctor": lambda: doctor_room(t), "street": lambda: street(t, t * 0.6)}[place]()
+            "office": lambda: office(t, *OFFICE), "doctor": lambda: doctor_room(t), "street": lambda: street(t, t * 0.6)}[place]()
 
 
 def side(t, t0, t1, screen, place="bed", mood="curious", look=(0.75, 0.25), z=(0.82, 1.04), dx=0.3, punches=(), ph=PH,
@@ -777,7 +789,7 @@ def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk"):
                 [(hit, 0.05)], glow=0.9, extra=extra)
 
 
-JUMP_MIN, JUMP_Z, JUMP_TWO = 1.05, 0.9, 1.7
+JUMP_MIN, JUMP_Z, JUMP_TWO, JUMP_DX = 1.05, 0.9, 1.7, 50
 
 
 def jump_cuts(plan, skip=1):
@@ -816,7 +828,7 @@ def make_frame(plan, duration, subs, overlay, jumps=None):
                     j = js[-1]
                     sd = (1 if k % 2 else -1) * (1 if len(js) == 1 else -1)
                     z = JUMP_Z * (1 - 0.03 * (1 - ease_out(prog(t, j, 0.2))))
-                    body = f'<g transform="translate({540 + 50 * sd} 700) scale({z:.4f}) translate(-540 -700)">{body}</g>'
+                    body = f'<g transform="translate({540 + JUMP_DX * sd} 700) scale({z:.4f}) translate(-540 -700)">{body}</g>'
                 break
         out = [nf_draw.base_bg(), body, red_flash(clamp(hd.get("flash", 0.0))),
                f'<rect x="0" y="{PIC_H}" width="1080" height="{1920 - PIC_H}" fill="url(#band)"/>',

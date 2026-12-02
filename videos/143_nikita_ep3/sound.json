@@ -1,0 +1,406 @@
+{
+ "duration": 31.73,
+ "voice_lufs": -16.1,
+ "music_gain_db": -14.3,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -35.1,
+ "final": {
+  "I": -16.1,
+  "LRA": 3.0,
+  "true_peak": -2.1
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры к Никите перед календарём",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "riser",
+   "at": 2.81,
+   "why": "интрига с 0 с: пик на «ни разу»",
+   "file": "riser_metallic.mp3",
+   "start": 1.16,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.4,
+   "why": "рамка дня ползёт по календарю",
+   "file": "keyboard_soft.mp3",
+   "start": 0.31,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.9,
+   "why": "рамка дня — следующий день",
+   "file": "keyboard_soft.mp3",
+   "start": 0.81,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 2.81,
+   "why": "«ни разу» — кулак вверх, удар камерой",
+   "file": "fast_glitch.mp3",
+   "start": 2.33,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.62,
+   "why": "склейка: лицо крупно",
+   "file": "swoosh.mp3",
+   "start": 1.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 3.46,
+   "why": "склейка: понедельник, будильники",
+   "file": "fast_whoosh.mp3",
+   "start": 3.33,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 3.71,
+   "why": "будильник смахнут",
+   "file": "keyboard_soft.mp3",
+   "start": 3.62,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 4.01,
+   "why": "будильник смахнут",
+   "file": "keyboard_soft.mp3",
+   "start": 3.92,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 4.31,
+   "why": "будильник смахнут",
+   "file": "keyboard_soft.mp3",
+   "start": 4.22,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 5.63,
+   "why": "склейка: проспал",
+   "file": "swoosh_deep_low.wav",
+   "start": 4.93,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "shock",
+   "at": 5.79,
+   "why": "«Проспал» — красный крест на ПН",
+   "file": "shock.mp3",
+   "start": 5.59,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 6.439,
+   "why": "склейка: один будильник",
+   "file": "fast_whoosh.mp3",
+   "start": 6.309,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 7.175,
+   "why": "будильник встал на шкаф",
+   "file": "oof.mp3",
+   "start": 7.075,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 8.529,
+   "why": "склейка: бег через комнату",
+   "file": "swoosh.mp3",
+   "start": 8.179,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 8.679,
+   "why": "топот через комнату",
+   "file": "typing_mech.mp3",
+   "start": 8.579,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 9.376,
+   "why": "«конце» — будильник звенит",
+   "file": "fast_glitch.mp3",
+   "start": 8.896,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 10.529,
+   "why": "склейка: вторник",
+   "file": "swoosh_deep_low.wav",
+   "start": 9.829,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 11.389,
+   "why": "«Встал» — галочка ВТ",
+   "file": "level_up.mp3",
+   "start": 11.209,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 11.939,
+   "why": "хлопает по карманам",
+   "file": "fast_whoosh.mp3",
+   "start": 11.809,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 12.079,
+   "why": "«ключи» — пусто",
+   "file": "oof.mp3",
+   "start": 11.979,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 12.799,
+   "why": "склейка: молоток",
+   "file": "swoosh.mp3",
+   "start": 12.449,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 13.159,
+   "why": "удар молотка",
+   "file": "fast_glitch.mp3",
+   "start": 12.679,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 13.557,
+   "why": "удар молотка",
+   "file": "fast_glitch.mp3",
+   "start": 13.077,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "shock",
+   "at": 13.919,
+   "why": "удар: крючок вбит",
+   "file": "shock.mp3",
+   "start": 13.719,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.559,
+   "why": "ключи летят на крючок",
+   "file": "fast_whoosh.mp3",
+   "start": 14.429,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 14.919,
+   "why": "ключи повисли",
+   "file": "keyboard_soft.mp3",
+   "start": 14.829,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 15.699,
+   "why": "«там» — зелёная галочка",
+   "file": "level_up.mp3",
+   "start": 15.519,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 16.199,
+   "why": "вечер: телефон к кроссовку",
+   "file": "swoosh_deep_low.wav",
+   "start": 15.499,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "oof",
+   "at": 16.972,
+   "why": "телефон падает в кроссовок",
+   "file": "oof.mp3",
+   "start": 16.872,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 17.899,
+   "why": "утро: кроссовок",
+   "file": "swoosh.mp3",
+   "start": 17.549,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 18.889,
+   "why": "телефон нашёлся",
+   "file": "level_up.mp3",
+   "start": 18.709,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 19.629,
+   "why": "склейка: офис, пятница",
+   "file": "fast_whoosh.mp3",
+   "start": 19.499,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 20.921,
+   "why": "часы 8:55 зелёным",
+   "file": "keyboard_soft.mp3",
+   "start": 20.831,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 21.346,
+   "why": "«раньше» — галочка ПТ",
+   "file": "level_up.mp3",
+   "start": 21.166,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 22.069,
+   "why": "крупно: «это вообще я?»",
+   "file": "swoosh_deep_low.wav",
+   "start": 21.369,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 22.599,
+   "why": "«я?» — удар камерой",
+   "file": "fast_glitch.mp3",
+   "start": 22.119,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 23.019,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 22.669,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 23.509,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 23.409,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 24.236,
+   "why": "кот рядом с Никитой",
+   "file": "fast_whoosh.mp3",
+   "start": 24.106,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 25.629,
+   "why": "«приём» — свет",
+   "file": "level_up.mp3",
+   "start": 25.449,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 26.369,
+   "why": "коридор поликлиники",
+   "file": "swoosh_deep_low.wav",
+   "start": 25.669,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 26.569,
+   "why": "шаги по коридору",
+   "file": "typing_mech.mp3",
+   "start": 26.469,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "riser",
+   "at": 28.629,
+   "why": "интрига: пик на «врачу»",
+   "file": "riser_metallic.mp3",
+   "start": 26.979,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "oof",
+   "at": 28.729,
+   "why": "дверь кабинета открывается",
+   "file": "oof.mp3",
+   "start": 28.629,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 29.189,
+   "why": "затемнение",
+   "file": "swoosh_deep_low.wav",
+   "start": 28.489,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 29.289,
+   "why": "«ПРОДОЛЖЕНИЕ СЛЕДУЕТ…» печатается",
+   "file": "typing_mech.mp3",
+   "start": 29.189,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "shock",
+   "at": 30.429,
+   "why": "удар: «ЧАСТЬ 4»",
+   "file": "shock.mp3",
+   "start": 30.229,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 30.729,
+   "why": "«РАЗГОВОР»",
+   "file": "swoosh.mp3",
+   "start": 30.379,
+   "gain_db": -4.0
+  }
+ ]
+}

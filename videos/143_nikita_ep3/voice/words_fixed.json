@@ -1,0 +1,513 @@
+[
+{
+"word": "Неделя",
+"start": 0.156,
+"end": 0.4,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "до",
+"start": 0.453,
+"end": 0.56,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "врача,",
+"start": 0.62,
+"end": 0.96,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "и",
+"start": 1.16,
+"end": 1.2,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Никита",
+"start": 1.24,
+"end": 1.6,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "решил",
+"start": 1.68,
+"end": 2.0,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 2.027,
+"end": 2.08,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "опоздать",
+"start": 2.133,
+"end": 2.56,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "ни",
+"start": 2.613,
+"end": 2.72,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "разу.",
+"start": 2.76,
+"end": 3.2,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Понедельник.",
+"start": 3.52,
+"end": 4.05,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Девять",
+"start": 4.42,
+"end": 4.81,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "будильников.",
+"start": 4.85,
+"end": 5.37,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Проспал.",
+"start": 5.69,
+"end": 6.119,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Тогда",
+"start": 6.499,
+"end": 6.669,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "он",
+"start": 6.722,
+"end": 6.829,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "поставил",
+"start": 6.875,
+"end": 7.229,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "один",
+"start": 7.309,
+"end": 7.629,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "будильник.",
+"start": 7.689,
+"end": 8.269,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "Но",
+"start": 8.589,
+"end": 8.749,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "на",
+"start": 8.802,
+"end": 8.909,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "другом",
+"start": 8.973,
+"end": 9.309,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "конце",
+"start": 9.376,
+"end": 9.709,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "комнаты.",
+"start": 9.766,
+"end": 10.269,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "Вторник.",
+"start": 10.589,
+"end": 11.009,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Встал.",
+"start": 11.339,
+"end": 11.619,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Но",
+"start": 11.999,
+"end": 12.069,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "ключи…",
+"start": 12.079,
+"end": 12.479,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Он",
+"start": 12.859,
+"end": 12.899,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "вбил",
+"start": 12.979,
+"end": 13.219,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "у",
+"start": 13.299,
+"end": 13.379,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "двери",
+"start": 13.427,
+"end": 13.699,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "крючок.",
+"start": 13.739,
+"end": 14.259,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "Ключи",
+"start": 14.619,
+"end": 14.899,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "живут",
+"start": 14.959,
+"end": 15.299,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "только",
+"start": 15.429,
+"end": 15.619,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "там.",
+"start": 15.699,
+"end": 15.939,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "Телефон",
+"start": 16.259,
+"end": 16.609,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "в",
+"start": 16.689,
+"end": 16.769,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "обувь",
+"start": 16.822,
+"end": 17.089,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "с",
+"start": 17.129,
+"end": 17.169,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "вечера.",
+"start": 17.249,
+"end": 17.649,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "Без",
+"start": 17.959,
+"end": 18.029,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "него",
+"start": 18.033,
+"end": 18.289,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "из",
+"start": 18.342,
+"end": 18.449,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "дома",
+"start": 18.497,
+"end": 18.689,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 18.742,
+"end": 18.849,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "уйдёшь.",
+"start": 18.889,
+"end": 19.329,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "Пятница.",
+"start": 19.689,
+"end": 20.129,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Пришёл",
+"start": 20.549,
+"end": 20.809,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 20.836,
+"end": 20.889,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "пять",
+"start": 20.921,
+"end": 21.049,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "минут",
+"start": 21.089,
+"end": 21.289,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "раньше.",
+"start": 21.346,
+"end": 21.689,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Это",
+"start": 22.129,
+"end": 22.199,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "вообще",
+"start": 22.245,
+"end": 22.519,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "я?",
+"start": 22.599,
+"end": 22.679,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 23.079,
+"end": 23.469,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "«КОТ»,",
+"start": 23.629,
+"end": 23.869,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "чтобы",
+"start": 24.002,
+"end": 24.269,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "взять",
+"start": 24.296,
+"end": 24.509,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "себе",
+"start": 24.557,
+"end": 24.749,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "хоть",
+"start": 24.809,
+"end": 25.069,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "один",
+"start": 25.117,
+"end": 25.309,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "его",
+"start": 25.369,
+"end": 25.549,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "приём.",
+"start": 25.629,
+"end": 26.029,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "А",
+"start": 26.429,
+"end": 26.499,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "в",
+"start": 26.499,
+"end": 26.489,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "понедельник",
+"start": 26.549,
+"end": 27.289,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "Никита",
+"start": 27.609,
+"end": 28.009,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "пошёл",
+"start": 28.089,
+"end": 28.489,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "к",
+"start": 28.529,
+"end": 28.569,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "врачу.",
+"start": 28.629,
+"end": 29.129,
+"line": 9,
+"speaker": "n"
+}
+]
