@@ -1,0 +1,438 @@
+{
+ "duration": 34.78,
+ "voice_lufs": -16.3,
+ "music_gain_db": -14.3,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -35.3,
+ "final": {
+  "I": -16.1,
+  "LRA": 3.2,
+  "true_peak": -2.4
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры к Никите с телефоном на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "riser",
+   "at": 1.93,
+   "why": "интрига с 0 с: пик на «поверил»",
+   "file": "riser_metallic.mp3",
+   "start": 0.28,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.35,
+   "why": "статья открыта",
+   "file": "keyboard_soft.mp3",
+   "start": 0.26,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 1.14,
+   "why": "«слово» — удар камерой, слово проясняется",
+   "file": "fast_glitch.mp3",
+   "start": 0.66,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.673,
+   "why": "склейка: лицо крупно",
+   "file": "swoosh.mp3",
+   "start": 1.323,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 1.88,
+   "why": "«не поверил» — СДВГ ясно",
+   "file": "shock.mp3",
+   "start": 1.68,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 2.76,
+   "why": "склейка: Никита смеётся",
+   "file": "fast_whoosh.mp3",
+   "start": 2.63,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 3.07,
+   "why": "«СДВГ?» — отмахивается",
+   "file": "oof.mp3",
+   "start": 2.97,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 3.9,
+   "why": "облако мысли раскрывается",
+   "file": "swoosh_deep_low.wav",
+   "start": 3.2,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 4.253,
+   "why": "мальчик топает по парте",
+   "file": "typing_mech.mp3",
+   "start": 4.153,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 4.58,
+   "why": "ближе к облаку",
+   "file": "fast_whoosh.mp3",
+   "start": 4.45,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 5.01,
+   "why": "бег по партам",
+   "file": "typing_mech.mp3",
+   "start": 4.91,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 6.14,
+   "why": "склейка: статья про взрослых",
+   "file": "swoosh.mp3",
+   "start": 5.79,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 7.097,
+   "why": "«взрослых» — поворот",
+   "file": "fast_glitch.mp3",
+   "start": 6.617,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 7.88,
+   "why": "склейка: пункты",
+   "file": "fast_whoosh.mp3",
+   "start": 7.75,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 8.01,
+   "why": "галочка: опоздания",
+   "file": "level_up.mp3",
+   "start": 7.83,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 8.806,
+   "why": "галочка: ключи",
+   "file": "keyboard_soft.mp3",
+   "start": 8.716,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 9.61,
+   "why": "вкладки разлетаются",
+   "file": "swoosh_deep_low.wav",
+   "start": 8.91,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 9.963,
+   "why": "«вкладок» — галочка",
+   "file": "level_up.mp3",
+   "start": 9.783,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 10.65,
+   "why": "крупно: глаза блестят",
+   "file": "swoosh.mp3",
+   "start": 10.3,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 11.7,
+   "why": "«не ленивый?» — зелёный свет",
+   "file": "level_up.mp3",
+   "start": 11.52,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.55,
+   "why": "склейка: сам себе диагноз",
+   "file": "fast_whoosh.mp3",
+   "start": 12.42,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 13.884,
+   "why": "«не ставит» — красная черта",
+   "file": "shock.mp3",
+   "start": 13.684,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 13.6,
+   "why": "ближе: черта",
+   "file": "swoosh.mp3",
+   "start": 13.25,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.57,
+   "why": "склейка: врач",
+   "file": "fast_whoosh.mp3",
+   "start": 14.44,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 15.66,
+   "why": "«врач» — зелёная галочка",
+   "file": "keyboard_soft.mp3",
+   "start": 15.57,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 16.3,
+   "why": "склейка: Никита собирается",
+   "file": "swoosh_deep_low.wav",
+   "start": 15.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 17.56,
+   "why": "«три» — склейка",
+   "file": "swoosh.mp3",
+   "start": 17.21,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 17.62,
+   "why": "«три» — кружки 1, 2, 3",
+   "file": "fast_glitch.mp3",
+   "start": 17.14,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 18.61,
+   "why": "склейка: блокнот, шаг 1",
+   "file": "fast_whoosh.mp3",
+   "start": 18.48,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 18.77,
+   "why": "пишет в блокноте",
+   "file": "typing_mech.mp3",
+   "start": 18.67,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "typing",
+   "at": 19.48,
+   "why": "дописывает пункты",
+   "file": "typing_mech.mp3",
+   "start": 19.38,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 19.9,
+   "why": "блокнот ближе",
+   "file": "swoosh.mp3",
+   "start": 19.55,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 20.524,
+   "why": "последний пункт",
+   "file": "keyboard_soft.mp3",
+   "start": 20.434,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 21.02,
+   "why": "склейка: «ЛЕНИВЫЙ», шаг 2",
+   "file": "fast_whoosh.mp3",
+   "start": 20.89,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 22.12,
+   "why": "ластик стирает «ЛЕНИВЫЙ»",
+   "file": "oof.mp3",
+   "start": 22.02,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 22.99,
+   "why": "склейка: запись к врачу, шаг 3",
+   "file": "swoosh.mp3",
+   "start": 22.64,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 23.758,
+   "why": "«специалисту» — запись зелёным",
+   "file": "level_up.mp3",
+   "start": 23.578,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 24.76,
+   "why": "склейка на комментарии",
+   "file": "swoosh_deep_low.wav",
+   "start": 24.06,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 25.18,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 25.08,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 26.42,
+   "why": "кот запрыгивает",
+   "file": "fast_whoosh.mp3",
+   "start": 26.29,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 27.288,
+   "why": "ближе: кот рядом",
+   "file": "swoosh.mp3",
+   "start": 26.938,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 27.62,
+   "why": "«ленивым» — кот рядом",
+   "file": "level_up.mp3",
+   "start": 27.44,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 28.44,
+   "why": "склейка: неделя на стене",
+   "file": "swoosh.mp3",
+   "start": 28.09,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 29.6,
+   "why": "дни щёлкают",
+   "file": "keyboard_soft.mp3",
+   "start": 29.51,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 30.43,
+   "why": "утро",
+   "file": "fast_whoosh.mp3",
+   "start": 30.3,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "riser",
+   "at": 31.6,
+   "why": "интрига: пик на «будильник»",
+   "file": "riser_metallic.mp3",
+   "start": 29.95,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "shock",
+   "at": 31.65,
+   "why": "будильник звенит",
+   "file": "shock.mp3",
+   "start": 31.45,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 32.05,
+   "why": "Никита вскакивает",
+   "file": "fast_glitch.mp3",
+   "start": 31.57,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 32.24,
+   "why": "затемнение",
+   "file": "swoosh_deep_low.wav",
+   "start": 31.54,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 32.34,
+   "why": "«ПРОДОЛЖЕНИЕ СЛЕДУЕТ…» печатается",
+   "file": "typing_mech.mp3",
+   "start": 32.24,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "shock",
+   "at": 33.48,
+   "why": "удар: «ЧАСТЬ 3»",
+   "file": "shock.mp3",
+   "start": 33.28,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 33.78,
+   "why": "«НЕДЕЛЯ ДО ВРАЧА»",
+   "file": "swoosh.mp3",
+   "start": 33.43,
+   "gain_db": -4.0
+  }
+ ]
+}
