@@ -50,8 +50,12 @@ class Words:
     def e(self, k, j=-1):
         return self.L[k][j]["end"]
 
-    def at(self, k, word):
-        """Начало первого слова реплики k, которое начинается с word (без регистра)."""
+    def at(self, k, word, exact=False):
+        """Начало первого слова реплики k, которое начинается с word (exact — совпадает целиком; без регистра)."""
+        if exact:
+            for w in self.L[k]:
+                if w["word"].lower().strip("«»,.!?—") == word.lower():
+                    return w["start"]
         for w in self.L[k]:
             if w["word"].lower().strip("«»,.!?—").startswith(word.lower()):
                 return w["start"]
@@ -149,9 +153,13 @@ def laptop_back(cx, y, s, glow=1.0, close=0.0, back=True, front=True, t=None):
     return "".join(o)
 
 
-def at_laptop(t, W, mood, look=(0.45, 0.6), x=560, s=0.95, hy=None, glow=0.9, light=0.22, head_drop=0.0, extra=""):
-    """Герой за ноутбуком (вид спереди): руки на клавиатуре за крышкой, лицо в свете экрана; hy — высота кистей."""
+def at_laptop(t, W, mood, look=(0.45, 0.6), x=560, s=0.95, hy=None, glow=0.9, light=0.22, head_drop=0.0, extra="", nod=False):
+    """Герой за ноутбуком (вид спереди): руки на клавиатуре за крышкой, лицо в свете экрана; hy — высота кистей.
+    nod — пока герой молчит, он слушает: медленно кивает и переводит взгляд (кадр не замирает)."""
     hy = 372 if hy is None else hy
+    if nod and W.talk(t) == 0:
+        head_drop += 0.12 * (1 + math.sin(t * 2.6))
+        look = (look[0] + 0.25 * math.sin(t * 0.9), look[1])
     tap = 8 * math.sin(t * 19) * (W.talk(t) == 0)       # пальцы бегают по клавишам
     return (room(t) + laptop_back(x, 1030, 1.0, glow=glow, front=False, t=t)
             + hero.myavsik(x, 700, s, t, mood, "hands", look=look, seed=2.0, head_drop=head_drop,
