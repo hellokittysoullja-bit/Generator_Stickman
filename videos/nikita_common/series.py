@@ -446,8 +446,8 @@ def office(t, clock="9:00", clock_col="#ffffff", lamp=1.0):
              '<rect x="120" y="120" width="12" height="520" fill="#0a1128"/>')
     o.append(decor(t, "office"))
     # настенные часы: цифрами (время — событие плана)
-    o.append(f'<rect data-ck="panel" data-n="wallclock" x="640" y="150" width="300" height="140" rx="26" fill="#0c0e16" stroke="#3a4a80" stroke-width="8"/>'
-             + txt(790, 252, clock, 92, clock_col, 900))
+    o.append(f'<rect data-ck="panel" data-n="wallclock" x="{OFFICE_X - 150}" y="150" width="300" height="140" rx="26" fill="#0c0e16" stroke="#3a4a80" stroke-width="8"/>'
+             + txt(OFFICE_X, 252, clock, 92, clock_col, 900))
     # растение
     sw = 6 * math.sin(t * 1.7)
     o.append(f'<rect x="900" y="980" width="120" height="140" rx="14" fill="#5a3a2a"/>'
@@ -514,6 +514,14 @@ def street(t, scroll=0.0):
         sw = 8 * math.sin(t * 1.5 + k)
         o.append(f'<rect x="{x:.0f}" y="820" width="26" height="320" fill="#2a2238"/><circle cx="{x + 13 + sw:.0f}" cy="780" r="120" fill="#2f6a54"/>'
                  f'<circle cx="{x - 50 + sw:.0f}" cy="840" r="80" fill="#24563f"/>')
+    # листья несёт ветром через улицу
+    rr = random.Random(41)
+    for k in range(26):
+        y0, sp, ph = rr.uniform(150, 1250), rr.uniform(380, 620), rr.uniform(0, 1)
+        x = (ph * 1500 - t * sp) % 1500 - 200
+        y = y0 + 60 * math.sin(t * 3 + k)
+        o.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="16" ry="8" fill="{["#ff8a1f", "#ffd24a", "#3ddc84", "#d64545"][k % 4]}" '
+                 f'transform="rotate({(t * 300 + k * 40) % 360:.0f} {x:.0f} {y:.0f})" opacity=".85"/>')
     o.append('<rect x="-1500" y="1140" width="4080" height="900" fill="#3b3550"/><rect x="-1500" y="1140" width="4080" height="14" fill="#6a6082"/>')
     for k in range(-2, 12):
         x = -300 + k * 220 - (scroll * 900) % 220
@@ -644,11 +652,11 @@ def lazy_word(x, y, t, mode="show", t0=0.0, size=150):
         wd = nf_draw.font(size).getlength("ЛЕНИВЫЙ") * 0.93
         o = ['<g data-ck="label" data-n="lazy">']
         n = 5
-        for k in range(n):
+        for k in range(n if fall < 0.6 else 0):       # дальше осколки почти прозрачны — не рисуются
             a0, a1 = x - wd / 2 + wd * k / n, x - wd / 2 + wd * (k + 1) / n
-            dx, dy = (k - 2) * 60 * fall, 900 * fall ** 2 + 30 * abs(k - 2) * fall
+            dx, dy = (k - 2) * 30 * fall, -90 * fall - 15 * abs(k - 2) * fall     # осколки разлетаются вверх, не на голову
             o.append(f'<clipPath id="lk{k}"><rect x="{a0 - 2:.0f}" y="{y - size}" width="{a1 - a0 + 4:.0f}" height="{size * 1.4:.0f}"/></clipPath>'
-                     f'<g transform="translate({dx:.0f} {dy:.0f}) rotate({(k - 2) * 25 * fall:.1f} {(a0 + a1) / 2:.0f} {y - size / 3:.0f})" opacity="{1 - fall:.2f}">'
+                     f'<g transform="translate({dx:.0f} {dy:.0f}) rotate({(k - 2) * 25 * fall:.1f} {(a0 + a1) / 2:.0f} {y - size / 3:.0f})" opacity="{(1 - fall) ** 2:.2f}">'
                      f'<g clip-path="url(#lk{k})">' + txt(x, y, "ЛЕНИВЫЙ", size, RED, 900, extra=st) + '</g></g>')
         if crack > 0 and fall < 0.3:
             for k in range(1, n):
@@ -694,11 +702,30 @@ def week_strip(x, y, w, t, marks, labels=("ПН", "ВТ", "СР", "ЧТ", "ПТ"
     return "".join(o)
 
 
+def confetti(t, t0, n=60, seed=5):
+    """Конфетти финала: сыплется с t0, кусочки крутятся и падают."""
+    if t < t0:
+        return ""
+    rr = random.Random(seed)
+    o = []
+    for k in range(n):
+        x0, d, sp = rr.uniform(-50, 1130), rr.uniform(0, 0.8), rr.uniform(420, 720)
+        u = t - t0 - d
+        if u < 0:
+            continue
+        y = -60 + (u * sp) % 1500
+        x = x0 + 40 * math.sin(u * 4 + k)
+        c = BOOKS[k % 8]
+        o.append(f'<rect x="{x - 12:.0f}" y="{y - 6:.0f}" width="24" height="12" rx="3" fill="{c}" transform="rotate({(u * 400 + k * 30) % 360:.0f} {x:.0f} {y:.0f})"/>')
+    return "".join(o)
+
+
 # ---------------------------------------------------------------- композиции
 PH = (410, 300, 560, 1040)          # панель телефона справа от Никиты: x, y, w, h (низ 1340)
 
 
 OFFICE = ["9:00", "#ffffff"]
+OFFICE_X = 790                 # центр настенных часов офиса
 
 
 def place_bg(t, place):
@@ -780,12 +807,12 @@ def final_text(t, t0, t1, big, small, cont=True):
     return "".join(o)
 
 
-def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk"):
+def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk", z=(0.82, 1.04)):
     """Призыв: Никита слева, телефон с комментариями «КОТ», плоский кот запрыгивает в угол."""
     a = clamp(pop(t, t0 + 0.15, 0.4))
     jump = 240 * (1 - a) + 20 * abs(math.sin(t * 7)) * a
     extra = f'<g transform="translate(0 {jump:.0f})" opacity="{a:.2f}">' + cat(880, 1250, 0.42, t, look=-1) + '</g>'
-    return side(t, t0, t1, lambda x, y, w, h: scr_comments(x, y, w, h, t, kot_t), place, mood, (0.8, 0.5), (0.82, 1.04), 0.4,
+    return side(t, t0, t1, lambda x, y, w, h: scr_comments(x, y, w, h, t, kot_t), place, mood, (0.8, 0.5), z, 0.4,
                 [(hit, 0.05)], glow=0.9, extra=extra)
 
 
