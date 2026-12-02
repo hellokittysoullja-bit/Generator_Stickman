@@ -1,0 +1,422 @@
+{
+ "duration": 56.18,
+ "voice_lufs": -16.4,
+ "music_gain_db": -16.7,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -35.4,
+ "final": {
+  "I": -16.1,
+  "LRA": 2.2,
+  "true_peak": -2.2
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.2,
+   "why": "вход: экран переписки",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.5,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.45,
+   "why": "вопрос героя уходит",
+   "file": "keyboard_soft.mp3",
+   "start": 0.36,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 1.75,
+   "why": "склейка 1",
+   "file": "fast_whoosh.mp3",
+   "start": 1.62,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 3.15,
+   "why": "наставник печатает…",
+   "file": "typing_mech.mp3",
+   "start": 3.05,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 3.95,
+   "why": "сообщение: команда SAVAGE",
+   "file": "keyboard_soft.mp3",
+   "start": 3.86,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 3.99,
+   "why": "склейка 2",
+   "file": "swoosh.mp3",
+   "start": 3.64,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 6.72,
+   "why": "сообщение: задача",
+   "file": "keyboard_soft.mp3",
+   "start": 6.63,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 7.82,
+   "why": "склейка 3",
+   "file": "fast_whoosh.mp3",
+   "start": 7.69,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 9.403,
+   "why": "склейка 4",
+   "file": "swoosh.mp3",
+   "start": 9.053,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 9.403,
+   "why": "надпись «Ты присоединяешься…»",
+   "file": "swoosh_deep_low.wav",
+   "start": 8.703,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 10.503,
+   "why": "новый участник загорается зелёным",
+   "file": "level_up.mp3",
+   "start": 10.323,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "riser",
+   "at": 11.42,
+   "why": "подъём к логотипу",
+   "file": "riser_metallic.mp3",
+   "start": 9.77,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "shock",
+   "at": 11.42,
+   "why": "удар на логотипе SAVAGE",
+   "file": "shock.mp3",
+   "start": 11.22,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "typing",
+   "at": 12.85,
+   "why": "текст задачи агента печатается",
+   "file": "typing_mech.mp3",
+   "start": 12.75,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 13.596,
+   "why": "стрелка агент → ссылка",
+   "file": "fast_whoosh.mp3",
+   "start": 13.466,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 13.596,
+   "why": "узел «Ссылка»",
+   "file": "keyboard_soft.mp3",
+   "start": 13.506,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.4,
+   "why": "склейка 7",
+   "file": "fast_whoosh.mp3",
+   "start": 14.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.75,
+   "why": "стрелка ссылка → модель",
+   "file": "fast_whoosh.mp3",
+   "start": 14.62,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 14.9,
+   "why": "узел «Модель 18+»",
+   "file": "keyboard_soft.mp3",
+   "start": 14.81,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 15.334,
+   "why": "склейка 8",
+   "file": "swoosh.mp3",
+   "start": 14.984,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 15.984,
+   "why": "команда SAVAGE",
+   "file": "swoosh_deep_low.wav",
+   "start": 15.284,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 18.862,
+   "why": "склейка 9",
+   "file": "fast_whoosh.mp3",
+   "start": 18.732,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 19.112,
+   "why": "агент добавлен в команду",
+   "file": "level_up.mp3",
+   "start": 18.932,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 21.64,
+   "why": "склейка 10",
+   "file": "swoosh.mp3",
+   "start": 21.29,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 24.43,
+   "why": "склейка 11",
+   "file": "fast_whoosh.mp3",
+   "start": 24.3,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 25.25,
+   "why": "чат команды: 1",
+   "file": "keyboard_soft.mp3",
+   "start": 25.16,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 26.21,
+   "why": "склейка 12",
+   "file": "swoosh.mp3",
+   "start": 25.86,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 27.57,
+   "why": "склейка 13",
+   "file": "fast_whoosh.mp3",
+   "start": 27.44,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 27.69,
+   "why": "чат команды: 2",
+   "file": "keyboard_soft.mp3",
+   "start": 27.6,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 29.09,
+   "why": "чат команды: 3",
+   "file": "keyboard_soft.mp3",
+   "start": 29.0,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 30.55,
+   "why": "склейка 14",
+   "file": "swoosh.mp3",
+   "start": 30.2,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 30.62,
+   "why": "надпись «У каждого агента…»",
+   "file": "swoosh.mp3",
+   "start": 30.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 32.98,
+   "why": "склейка 15",
+   "file": "fast_whoosh.mp3",
+   "start": 32.85,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 33.88,
+   "why": "щелчок «Скопировать»",
+   "file": "keyboard_soft.mp3",
+   "start": 33.79,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 33.98,
+   "why": "ссылка скопирована",
+   "file": "level_up.mp3",
+   "start": 33.8,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 34.53,
+   "why": "склейка 16",
+   "file": "swoosh.mp3",
+   "start": 34.18,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 36.03,
+   "why": "склейка 17",
+   "file": "fast_whoosh.mp3",
+   "start": 35.9,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 39.23,
+   "why": "склейка 18",
+   "file": "swoosh.mp3",
+   "start": 38.88,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 41.15,
+   "why": "склейка 19",
+   "file": "fast_whoosh.mp3",
+   "start": 41.02,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 41.17,
+   "why": "ответ наставника",
+   "file": "keyboard_soft.mp3",
+   "start": 41.08,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 43.81,
+   "why": "склейка 20",
+   "file": "swoosh.mp3",
+   "start": 43.46,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 45.34,
+   "why": "склейка 21",
+   "file": "fast_whoosh.mp3",
+   "start": 45.21,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 46.66,
+   "why": "наставник печатает…",
+   "file": "typing_mech.mp3",
+   "start": 46.56,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 47.44,
+   "why": "склейка 22",
+   "file": "swoosh.mp3",
+   "start": 47.09,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 47.46,
+   "why": "«Вот этому и будем учиться»",
+   "file": "keyboard_soft.mp3",
+   "start": 47.37,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 49.62,
+   "why": "склейка 23",
+   "file": "fast_whoosh.mp3",
+   "start": 49.49,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 51.48,
+   "why": "затемнение",
+   "file": "swoosh_deep_low.wav",
+   "start": 50.78,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 51.73,
+   "why": "«В СЛЕДУЮЩЕЙ СЕРИИ…» печатается",
+   "file": "typing_mech.mp3",
+   "start": 51.63,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "riser",
+   "at": 53.23,
+   "why": "подъём к логотипу",
+   "file": "riser_metallic.mp3",
+   "start": 51.58,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "shock",
+   "at": 53.23,
+   "why": "удар на логотипе",
+   "file": "shock.mp3",
+   "start": 53.03,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 53.93,
+   "why": "«ЧАСТЬ 3»",
+   "file": "swoosh.mp3",
+   "start": 53.58,
+   "gain_db": -4.0
+  }
+ ]
+}

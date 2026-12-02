@@ -32,6 +32,8 @@ MOODS = {
     "curious": dict(brow=(-4, -8), mouth=("o", 9, 0), brow_r=-10),
     "focused": dict(brow=(8, 2), mouth=("line", 26, 0)),
     "smirk": dict(brow=(0, -4), mouth=("curve", 30, 7), brow_r=-6),
+    "happy": dict(brow=(-2, -8), mouth=("curve", 40, 14)),
+    "amazed": dict(brow=(-6, -18), mouth=("o", 13, 0), eye=1.25),
 }
 
 
@@ -140,11 +142,12 @@ def defs():
 
 
 def myavsik(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0), seed=0.0, head_drop=0.0, hands=None,
-            phone=None, light=None, shade=0.35, walk=0.0, legs=True, talk=0.0):
+            phone=None, light=None, shade=0.35, walk=0.0, legs=True, talk=0.0, grip=False, face_shade=None):
     """Мявсик целиком. pose: stand | walk | sit (кисти на столе) | phone (телефон в руках у груди) | hands (свои кисти).
     head_drop 0…1 — голова опущена (взгляд вниз, голова ниже и наклонена). hands — [(dx, dy), (dx, dy)] кистей от
     центра головы в единицах s (для pose="hands"). phone — dict(glow, buzz, y, scale) для телефона в руках. walk — фаза шага.
-    talk 0…1 — рот открыт (речь по слогам)."""
+    talk 0…1 — рот открыт (речь по слогам). grip (серии 2–4) — руки с контуром и кисти обхватывают телефон с боков,
+    большие пальцы на экране: у телефона руки читаются. face_shade — своя тень лица (серии 2–4: светлее, лицо не в тени)."""
     br = _breath(t, seed)
     sh_y = cy + 120 * s + br * 3 * s                    # плечи дышат
     hip_y = cy + 520 * s
@@ -185,7 +188,8 @@ def myavsik(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0),
              f'stroke="{HOODIE_SH}" stroke-width="{16 * s:.1f}" stroke-linecap="round"/>')
     # голова
     o.append(f'<g data-ck="dima" data-n="hero_head" transform="rotate({rot:.2f} {hx:.1f} {hy + 80 * s:.1f})">'
-             + face(hx, hy, s, t, mood, (look[0], look[1] + 0.8 * hd), seed, shade * 0.55, light, talk) + '</g>')
+             + face(hx, hy, s, t, mood, (look[0], look[1] + 0.8 * hd), seed, shade * 0.55 if face_shade is None else face_shade, light, talk)
+             + '</g>')
     # руки
     lS, rS = (cx - 112 * s, sh_y + 30 * s), (cx + 112 * s, sh_y + 30 * s)
     ph = None
@@ -214,6 +218,18 @@ def myavsik(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0),
         bends = (-0.3, 0.3)
     if ph is not None:
         o.append(phone_prop(cx, sh_y + ph.get("y", 210) * s, s * ph.get("scale", 1.0), ph.get("glow", 1.0), ph.get("buzz", 0.0), t))
+    if grip:                                           # контур рукава: рука отделена от тела
+        for (x0, y0), (x1, y1), b in ((lS, L, bends[0]), (rS, Rr, bends[1])):
+            o.append(_arm(x0, y0, x1, y1, s * 1.16, b / 1.16, "#0d0f14").split("<circle")[0])
     o.append(_arm(*lS, *L, s, bends[0]))
     o.append(_arm(*rS, *Rr, s, bends[1], HOODIE))
+    if grip and ph is not None:                        # кисти обхватывают телефон, большие пальцы на экране
+        k = s * ph.get("scale", 1.0)
+        py = sh_y + ph.get("y", 210) * s
+        for side in (-1, 1):
+            hx0 = cx + side * 50 * k
+            o.append(f'<rect x="{hx0 - 22 * k:.1f}" y="{py - 10 * k:.1f}" width="{44 * k:.1f}" height="{78 * k:.1f}" rx="{20 * k:.1f}" '
+                     f'fill="{SKIN}" stroke="{SKIN_SH}" stroke-width="{3 * k:.1f}"/>'
+                     f'<ellipse cx="{hx0 - side * 26 * k:.1f}" cy="{py + 4 * k:.1f}" rx="{11 * k:.1f}" ry="{24 * k:.1f}" '
+                     f'transform="rotate({side * -25} {hx0 - side * 26 * k:.1f} {py + 4 * k:.1f})" fill="{SKIN}" stroke="{SKIN_SH}" stroke-width="{3 * k:.1f}"/>')
     return "".join(o)
