@@ -15,6 +15,7 @@
 Сцена отдаёт `frame(t, ctx) -> (картинка исходника ×2, камера)`; камера — поправка к окну плана reel.py
 (сдвиг, наезд, поворот), её считает сцена: удар, задержка на ударе, тряска — это реакция на событие рисунка.
 """
+import contextlib
 import math
 import importlib.util
 import os
@@ -233,12 +234,50 @@ def hook28_params(hit=None):
     return p
 
 
+# МЯГЧЕ ВЛЁТ — ТОЛЬКО ДЛИННЫЙ РОЛИК, ТОЛЬКО ПО ПОЛЮ (владелец 03.12: «влёт в самом начале на 0 секунде пусть будет
+# медленнее чуть-чуть совсем и слабее»). Поле edit.json длинного ролика "hook_soft": {"k": 0.10–0.20, "why": …}
+# (long_edit.hook_soft, проверка — long_rules.hook_soft_checks); сборщик длинного (assemble_frames._render) рисует клип
+# хука внутри `with anim.hook_soft(k)`. Тогда влёт на долю k слабее (дальность влёта, перелёт, поворот, второй удар,
+# занос, размытие ×(1 − k)) и на долю k медленнее (время влёта, возврата поворота, качание перелёта ×(1 + k)).
+# Рилсы это не трогают: reel.py контекст не открывает, HOOK28_MIN/MAX и пороги reel_rules прежние (правила 28–29).
+# Без поля _HOOK_SOFT = None — hook_cam считает ровно прежнее, байт в байт.
+HOOK_SOFT_RANGE = (0.10, 0.20)
+_HOOK_SOFT = None
+_SOFT_WEAKER = ("zoom", "over", "roll", "kick", "kick_roll", "blur", "dx", "dy")
+
+
+@contextlib.contextmanager
+def hook_soft(k):
+    """Влёт hook_cam мягче на долю k (только сборщик длинного ролика); k вне HOOK_SOFT_RANGE — ошибка."""
+    global _HOOK_SOFT
+    k = float(k)
+    if not HOOK_SOFT_RANGE[0] - 1e-9 <= k <= HOOK_SOFT_RANGE[1] + 1e-9:
+        raise ValueError(f"hook_soft {k}: допустимо {HOOK_SOFT_RANGE[0]}–{HOOK_SOFT_RANGE[1]} (владелец 03.12: на 10–20 %)")
+    prev, _HOOK_SOFT = _HOOK_SOFT, k
+    try:
+        yield
+    finally:
+        _HOOK_SOFT = prev
+
+
+def _soften(p, k):
+    q = dict(p)
+    for name in _SOFT_WEAKER:
+        q[name] = p[name] * (1 - k)
+    q["snap"] = p["snap"] * (1 + k)
+    q["freq"] = p["freq"] / (1 + k)
+    q["decay"] = 0.14 * (1 + k)
+    q["roll_sec"] = HOOK28_ROLL_SEC * (1 + k)
+    q["blur_max"] = HOOK28_BLUR_MAX * (1 - k)
+    return q
+
+
 def _hook28_zoom(t, p):
     if t <= 0:
         return 1 / (1 + p["zoom"])
     snap = 1 / (1 + p["zoom"] * (1 - SNAP(t / p["snap"])))
     u = t - p["snap"]
-    over = 1 + p["over"] * 2.0 * math.exp(-u / 0.14) * math.sin(2 * math.pi * p["freq"] * u) if u > 0 else 1.0
+    over = 1 + p["over"] * 2.0 * math.exp(-u / p.get("decay", 0.14)) * math.sin(2 * math.pi * p["freq"] * u) if u > 0 else 1.0
     return snap * over
 
 
@@ -260,9 +299,11 @@ def hook_cam(t, hit=None):
     боковой занос, радиальное размытие движения (`zoom_blur` — доля радиуса, на которую тянется край кадра; его кладёт
     reel.py) и, если дан hit (время ударного слога, с), второй удар камерой на нём. Параметры — hook28_params(hit)."""
     p = hook28_params(hit)
+    if _HOOK_SOFT is not None:                          # длинный ролик с полем hook_soft (владелец 03.12)
+        p = _soften(p, _HOOK_SOFT)
     z = _hook28_zoom(t, p)
     dz = abs(z / _hook28_zoom(t - 1 / 30, p) - 1) if t > 0 else 0.0      # изменение масштаба за кадр
-    rot = -p["roll"] * (1 - EASE_OUT(min(1.0, max(0.0, t) / HOOK28_ROLL_SEC)))
+    rot = -p["roll"] * (1 - EASE_OUT(min(1.0, max(0.0, t) / p.get("roll_sec", HOOK28_ROLL_SEC))))
     fly = 1 - SNAP(min(1.0, max(0.0, t) / p["snap"]))
     dx, dy = p["dx"] * fly, p["dy"] * fly
     if hit is not None and t >= hit:                    # второй удар: наезд за 2 кадра, затухающая пружина
@@ -271,7 +312,7 @@ def hook_cam(t, hit=None):
         z *= 1 + p["kick"] * k; rot += p["kick_roll"] * k * math.cos(th * 18)
         if th < 2 / 30:
             dz = max(dz, p["kick"] * 0.5)
-    return dict(dx=dx, dy=dy, zoom=z, rot=rot, zoom_blur=min(HOOK28_BLUR_MAX, p["blur"] * dz))
+    return dict(dx=dx, dy=dy, zoom=z, rot=rot, zoom_blur=min(p.get("blur_max", HOOK28_BLUR_MAX), p["blur"] * dz))
 
 
 # Рисунок хука двигается сам с первого кадра (владелец 26.10, рилс 08: лента листается уже на первом кадре; в 06 швабра

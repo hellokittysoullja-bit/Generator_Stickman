@@ -293,8 +293,12 @@ def _render(job):
     fr = _prepare(job)
     tmp = job["out"]
     scene = load_scene(job["anim"], fr, job["words"]) if job.get("anim") else None
-    cues = frame_clip.render(fr, job["plan"], job["dur"], tmp, fps=FPS, end_fade=job["end_fade"], crf=CRF,
-                             anim=scene, fx=job.get("fx"))
+    import contextlib
+    import anim as anim_mod                              # «мягче влёт» длинного (edit.json hook_soft, владелец 03.12)
+    soft = anim_mod.hook_soft(job["hook_soft"]) if job.get("hook_soft") is not None else contextlib.nullcontext()
+    with soft:
+        cues = frame_clip.render(fr, job["plan"], job["dur"], tmp, fps=FPS, end_fade=job["end_fade"], crf=CRF,
+                                 anim=scene, fx=job.get("fx"))
     d = probe_duration(tmp)
     if d is None or abs(d - round(job["dur"]*FPS)/FPS) > CLIP_TOLERANCE + 1e-6:
         os.remove(tmp)
@@ -450,6 +454,8 @@ def main(video_dir):
     import long_fx
     fx_spec = long_fx.load(video_dir)                   # кот-ведущий и жирный текст по фразам (fx.json, 28.10)
     jobs = []
+    import long_edit
+    soft_k = long_edit.hook_soft(video_dir)             # «мягче влёт» хука длинного (владелец 03.12), без поля — None
     for k, i in enumerate(kept):
         rec = report.get(i) or {}
         src, recs = frame_source(video_dir, i, rec)
@@ -481,6 +487,8 @@ def main(video_dir):
                          accent=(pf.get("accent") or "").strip() or None,
                          dur=durs[k], T0=kept_starts[k], end_fade=(k == len(kept) - 1),
                          anim=os.path.join(video_dir, "anim", pf["anim"] + ".py") if pf.get("anim") else None))
+        if soft_k is not None and pf.get("anim") and k == 0:     # только сцена хука на 0 с
+            jobs[-1]["hook_soft"] = soft_k
 
     workers = int(os.environ.get("RENDER_WORKERS", str(max(1, min(4, (os.cpu_count() or 2) - 1)))))
     with ProcessPoolExecutor(workers) as ex:              # увеличение рисунков — дорого, параллельно и с кэшем
@@ -500,6 +508,8 @@ def main(video_dir):
         if job["fx"]:                                         # клипы без эффектов — прежний ключ кэша
             head += [frame_clip.without_sound(job["fx"]), hashlib.sha256(open(long_fx.__file__, "rb").read()
                                                                         + open(easing.__file__, "rb").read()).hexdigest()[:12]]
+        if job.get("hook_soft") is not None:                  # без поля hook_soft — прежний ключ кэша
+            head += [["hook_soft", job["hook_soft"]]]
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]

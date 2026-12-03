@@ -710,6 +710,30 @@ def _edit_order(video_dir, blocks, frames, starts):
     return err
 
 
+def hook_soft_checks(video_dir):
+    """Поле «мягче влёт» (edit.json "hook_soft", владелец 03.12) — только длинный ролик, только с why по смыслу, k в
+    anim.HOOK_SOFT_RANGE (на 10–20 % медленнее и слабее). Это единственное исключение из «не слабее эталона рилс 17»
+    (правила 28–29), и только для длинного: рилсы edit.json не читают. Без поля — ничего."""
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    spec = json.load(open(ep, encoding="utf-8")).get("hook_soft")
+    if spec is None:
+        return []
+    import anim
+    lo, hi = anim.HOOK_SOFT_RANGE
+    if not isinstance(spec, dict):
+        return [f"HOOK-SOFT: edit.json \"hook_soft\" — объект {{\"k\": {lo}–{hi}, \"why\": …}}, а не {spec!r}"]
+    err = []
+    k = spec.get("k")
+    if not isinstance(k, (int, float)) or not lo - 1e-9 <= k <= hi + 1e-9:
+        err.append(f"HOOK-SOFT: k = {k!r} — допустимо {lo}–{hi} (владелец 03.12: влёт на 10–20 % медленнее и слабее, "
+                   "не больше)")
+    if len((spec.get("why") or "").strip()) < 8:
+        err.append("HOOK-SOFT: нет why — мягче влёт только осознанно (решение владельца 03.12), словами, зачем")
+    return err
+
+
 def hook_build(video_dir):
     """Дыры хука и надписей по раскадровке, сцене и звукам (пусто — как у нынешних рилсов). Без storyboard.json — []."""
     sb_path = os.path.join(video_dir, "storyboard.json")
@@ -821,6 +845,7 @@ def hook_build(video_dir):
     err += stage_checks(video_dir)
     import long_montage                 # переходы по смыслу (edit.json "transition") — форма, why, звук; без поля — ничего
     err += long_montage.transition_checks(video_dir)
+    err += hook_soft_checks(video_dir)
     # 5. надписи — только где добавляют то, чего нет ни в картинке, ни сразу на слух, и не чаще лимита (владелец 04.11,
     # вечер: «рисунков карандашом слишком много… даже там, где не надо»; L03: 65 надписей на 7 мин — раз в 6,5 с)
     fp = os.path.join(video_dir, "fx.json")

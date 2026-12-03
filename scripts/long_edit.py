@@ -15,6 +15,8 @@
   "transition" {"kind": "move"|"through"|"light", "why", …} — переход по смыслу на склейке к этому плану
           (long_transitions.py; только по желанию — без поля сборка прежняя);
   "why"   зачем этот план — обязательно (монтаж со смыслом, а не ради склейки).
+Поле ролика (рядом с "frames"): "hook_soft" {"k": 0.10–0.20, "why"} — влёт камеры на 0 с на долю k медленнее и слабее
+(только длинный ролик, владелец 03.12; anim.hook_soft, проверка — long_rules.hook_soft_checks); нет поля — влёт рилсов.
 Кадр с edit.json монтирует оркестратор целиком: автоматическая раскладка планов для него не используется, а надписи
 (главная мысль, акцент) раскладываются заново в окне того плана, где их пишут."""
 import json
@@ -37,6 +39,16 @@ def load(video_dir):
     if not os.path.exists(path):
         return {}
     return {int(k) - 1: v for k, v in json.load(open(path, encoding="utf-8")).get("frames", {}).items()}
+
+
+def hook_soft(video_dir):
+    """Доля k «мягче влёт» хука длинного ролика (edit.json "hook_soft": {"k": 0.10–0.20, "why": …}, владелец 03.12) или
+    None — поля нет, влёт правил 28–29 как у рилсов. Форму и why проверяет long_rules.hook_soft_checks."""
+    path = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(path):
+        return None
+    spec = json.load(open(path, encoding="utf-8")).get("hook_soft")
+    return float(spec["k"]) if isinstance(spec, dict) and "k" in spec else None
 
 
 def word_time(at, words):
