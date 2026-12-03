@@ -1,0 +1,681 @@
+[
+{
+"word": "На",
+"start": 0.09,
+"end": 0.16,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "работе",
+"start": 0.158,
+"end": 0.432,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "звезда,",
+"start": 0.485,
+"end": 0.992,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "а",
+"start": 1.152,
+"end": 1.232,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "дома",
+"start": 1.28,
+"end": 1.472,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "гора",
+"start": 1.552,
+"end": 1.792,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "посуды",
+"start": 1.872,
+"end": 2.352,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "и",
+"start": 2.472,
+"end": 2.592,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "пустой",
+"start": 2.85,
+"end": 3.072,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "холодильник!",
+"start": 3.116,
+"end": 3.792,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Макс,",
+"start": 4.092,
+"end": 4.522,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "ты",
+"start": 4.812,
+"end": 4.922,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "лучший",
+"start": 5.082,
+"end": 5.482,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "в",
+"start": 5.522,
+"end": 5.562,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "отделе!",
+"start": 5.642,
+"end": 6.122,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "А",
+"start": 6.472,
+"end": 6.542,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "дома",
+"start": 6.522,
+"end": 6.842,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "он",
+"start": 6.922,
+"end": 7.082,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "падает",
+"start": 7.162,
+"end": 7.562,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "на",
+"start": 7.589,
+"end": 7.642,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "диван",
+"start": 7.702,
+"end": 8.042,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "в",
+"start": 8.122,
+"end": 8.202,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "куртке.",
+"start": 8.432,
+"end": 8.762,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "И",
+"start": 9.162,
+"end": 9.202,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "двадцать",
+"start": 9.266,
+"end": 9.602,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "минут",
+"start": 9.682,
+"end": 10.082,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "смотрит",
+"start": 10.162,
+"end": 10.562,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "в",
+"start": 10.602,
+"end": 10.642,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "потолок.",
+"start": 10.812,
+"end": 11.202,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "Почему",
+"start": 11.502,
+"end": 11.682,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 11.735,
+"end": 11.842,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "работе",
+"start": 11.888,
+"end": 12.162,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 12.202,
+"end": 12.242,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "могу",
+"start": 12.29,
+"end": 12.482,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "всё,",
+"start": 12.562,
+"end": 12.802,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 13.052,
+"end": 13.122,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "дома",
+"start": 13.122,
+"end": 13.442,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "ничего?",
+"start": 13.533,
+"end": 14.082,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "На",
+"start": 14.432,
+"end": 14.502,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "работе",
+"start": 14.521,
+"end": 14.932,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "его",
+"start": 14.992,
+"end": 15.172,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "держат",
+"start": 15.236,
+"end": 15.572,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "сроки",
+"start": 15.668,
+"end": 16.132,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "и",
+"start": 16.252,
+"end": 16.372,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "люди.",
+"start": 16.452,
+"end": 16.772,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "А",
+"start": 17.242,
+"end": 17.312,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "дома",
+"start": 17.332,
+"end": 17.652,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "держать",
+"start": 17.716,
+"end": 18.212,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "некому.",
+"start": 18.272,
+"end": 18.692,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "Так",
+"start": 19.042,
+"end": 19.112,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "часто",
+"start": 19.115,
+"end": 19.382,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "бывает",
+"start": 19.422,
+"end": 19.782,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "при",
+"start": 19.842,
+"end": 20.022,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "СДВГ,",
+"start": 20.102,
+"end": 20.662,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "и",
+"start": 20.782,
+"end": 20.822,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 20.902,
+"end": 21.062,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "только.",
+"start": 21.108,
+"end": 21.382,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "Это",
+"start": 21.852,
+"end": 21.942,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 21.995,
+"end": 22.102,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "лень,",
+"start": 22.142,
+"end": 22.422,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "это",
+"start": 22.802,
+"end": 22.982,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "пустой",
+"start": 23.252,
+"end": 23.462,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "бак.",
+"start": 23.562,
+"end": 23.862,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "Тогда",
+"start": 24.212,
+"end": 24.402,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "Макс",
+"start": 24.442,
+"end": 24.642,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "поставил",
+"start": 24.699,
+"end": 25.122,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "дома",
+"start": 25.17,
+"end": 25.362,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "себе",
+"start": 25.41,
+"end": 25.602,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "встречу.",
+"start": 25.682,
+"end": 26.162,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "Пятнадцать",
+"start": 26.592,
+"end": 26.962,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "минут,",
+"start": 27.015,
+"end": 27.282,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "как",
+"start": 27.402,
+"end": 27.522,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "созвон,",
+"start": 27.562,
+"end": 28.002,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "с",
+"start": 28.292,
+"end": 28.362,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "будильником.",
+"start": 28.362,
+"end": 28.962,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "Не",
+"start": 29.262,
+"end": 29.332,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "вся",
+"start": 29.352,
+"end": 29.592,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "квартира.",
+"start": 29.649,
+"end": 30.232,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "Только",
+"start": 30.582,
+"end": 30.832,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "одна",
+"start": 30.912,
+"end": 31.232,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "раковина.",
+"start": 31.339,
+"end": 31.872,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "Напиши",
+"start": 32.272,
+"end": 32.592,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "«КОТ»,",
+"start": 32.752,
+"end": 32.992,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "если",
+"start": 33.352,
+"end": 33.552,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "тоже",
+"start": 33.616,
+"end": 33.872,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "держишься",
+"start": 33.936,
+"end": 34.432,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "только",
+"start": 34.478,
+"end": 34.752,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "на",
+"start": 34.779,
+"end": 34.832,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "работе.",
+"start": 34.901,
+"end": 35.312,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "Звезда",
+"start": 35.662,
+"end": 36.012,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "дома",
+"start": 36.076,
+"end": 36.332,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "тоже.",
+"start": 36.396,
+"end": 36.652,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Хотя",
+"start": 37.092,
+"end": 37.212,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "бы",
+"start": 37.239,
+"end": 37.292,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 37.319,
+"end": 37.372,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "пятнадцать",
+"start": 37.412,
+"end": 37.772,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "минут.",
+"start": 37.839,
+"end": 38.172,
+"line": 10,
+"speaker": "k"
+}
+]
