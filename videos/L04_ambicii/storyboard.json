@@ -1,0 +1,322 @@
+{
+ "note": "Раскадровка L04 (03.12, после «да» владельца «начинай видос»). Сначала библиотека library/cat/ — выбор глазами по листам контактов; new — только то, чего в библиотеке нет, GPT-Image-2.5 medium, ждёт отдельного «да» владельца на список и сумму. Не сгенерировано.",
+ "frames": {
+  "1": {
+   "new": "the main character lies on a sofa on its back with a dreamy happy smile and closed eyes; above its head floats one huge thought cloud with a thick comic book with a bright orange cover and a short queue of three tiny people waiting with open notebooks; on a small table beside the sofa lies one blank sheet of paper and a pencil",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the dream cloud with the comic book",
+    "the blank sheet on the table"
+   ],
+   "note": "хук, сцена движения anim (облако раздувается, лист сдувает со стола; удар на «ноль»); первый кадр — событие боли, решения в кадре нет",
+   "anim": "dream_hf"
+  },
+  "2": {
+   "lib": "2026-11-05_owner_sleep_blanket_e1e88816.png",
+   "note": "«то, от чего тебе каждый вечер хорошо» — кот уютно спит под пледом (цвет, владелец 05.11); ответа (мечта) не выдаёт"
+  },
+  "3": {
+   "absorb": true,
+   "note": "«Угадаешь, что это?» — 1,3 с, время кадру 2; в edit.json наезд на морду"
+  },
+  "4": {
+   "lib": "2026-10-25_videos_05_ustal_reel_gen_u1_floor_9396085a.png",
+   "note": "«весь день носишь большое дело, а вечером нет сил даже на маленькое» — кот без сил лежит на полу, рядом маленький конверт"
+  },
+  "5": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_aac5ac83.png",
+   "note": "цитата «гиперамбициозные мечты прерывались через пять минут» — кот рядом с брошенными гитарой, блокнотом, кроссовками"
+  },
+  "6": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_95cfbf7f.png",
+   "note": "«мечтать ещё ярче, представляй успех» — над котом парят картинки мечты: кубок, пляж, флаг на вершине (вертикальный, кадрировать)"
+  },
+  "7": {
+   "new": "the main character sits up in bed at night with a proud dreamy face, eyes half closed; above it a big thought cloud shows the same character on a small stage speaking into a microphone and holding up a thick comic book with an orange cover, two tiny people clapping; the room is dark blue only behind the window",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the microphone in the dream",
+    "the comic book in the dream"
+   ],
+   "note": "«год мечтал о комиксе и придумал, что скажу в интервью»"
+  },
+  "8": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_29cd1aa8.png",
+   "note": "«за этот год не нарисовал ни одной линии» — кот рядом с огромным чистым листом"
+  },
+  "9": {
+   "new": "the main character stands proudly next to a wall where twelve finished comic pages are pinned in three neat rows of four, each page full of small drawn panels with pictures only; the character holds a pencil like a trophy, chest out, happy closed eyes",
+   "hero": true,
+   "state": "golden",
+   "details": [
+    "the twelve pinned pages",
+    "the proud character"
+   ],
+   "note": "«было → стало»: двенадцать страниц; вернётся в фразе 58"
+  },
+  "10": {
+   "absorb": true,
+   "note": "обещание трёх ловушек — кот-ведущий перед размытым кадром 9, жирная строка «три ловушки» (fx.json narrator; ~48 с, не в первые 10 с)"
+  },
+  "11": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
+   "note": "«сдвинуть мечту на десять минут» — кот отмечает маленькие карточки по одной (вертикальный)"
+  },
+  "12": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_a25265fc.png",
+   "note": "«вспомни самую большую цель» — кот у двери с пустым облаком мысли: зритель кладёт туда свою цель; вернётся в 52"
+  },
+  "13": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
+   "note": "«что было внутри, пока цель сбывалась в голове» — кот на кровати, в облаке мысли он сам блаженно зевает"
+  },
+  "14": {
+   "lib": "2026-10-25_videos_04_noch_reel_gen_n4_tea_day_40bdbf52.png",
+   "note": "«стало тепло и захотелось прилечь» — кот уютно греется с кружкой; карандашом «первая ловушка»",
+   "key": "первая ловушка"
+  },
+  "15": {
+   "same": 1,
+   "note": "«ложился и представлял комикс: книжка, обложка, очередь» — рисунок хука, планы по деталям облака: книжка, обложка, очередь (каждый план — новое)"
+  },
+  "16": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_02e06ff8.png",
+   "note": "«утром смотрел на чистый лист и устал» — кот за столом над пустым листом с карандашом"
+  },
+  "17": {
+   "lib": "2026-11-03_gen_cx_gpt-image-2_5_cef54cb4.png",
+   "note": "цитата «в голове уже всё сделала, в реальности делать не охота» — кот распластался на полу у стола с чистым листом"
+  },
+  "18": {
+   "new": "a woman scientist with a clipboard watches a young man who sits relaxed in an armchair with closed eyes and a smile, a small dream cloud with a trophy above his head; on his arm a blood pressure cuff with a tube to a simple monitor on a side table whose blank screen shows one gently falling line",
+   "hero": false,
+   "state": null,
+   "details": [
+    "the blood pressure cuff and monitor",
+    "the relaxed dreamer"
+   ],
+   "note": "Эттинген: «проверила приборами, тело расслаблялось»; подпись карандашом «Эттинген» со стрелкой к исследовательнице"
+  },
+  "19": {
+   "new": "two young graduates in square graduation caps stand side by side; the left one gazes up at a big dream cloud with a mansion and holds one thin envelope; the right one, without any cloud, holds a tall stack of four envelopes and a small bag of coins",
+   "hero": false,
+   "state": null,
+   "details": [
+    "the single envelope",
+    "the stack of envelopes"
+   ],
+   "note": "«выпускники, которые ярче мечтали, через два года — меньше предложений и денег»"
+  },
+  "20": {
+   "lib": "2026-11-05_owner_fish_hug_13982999.png",
+   "note": "«мечта отдаёт награду заранее» — кот уже обнимает свою награду-рыбу (цвет); мысль карандашом «награда заранее»",
+   "key": "награда заранее"
+  },
+  "21": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_d24d5468.png",
+   "note": "«рассказываешь друзьям о большом плане» — кот на скамье среди людей, у всех облака мыслей"
+  },
+  "22": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_a9c39817.png",
+   "note": "Голльвитцер: студенты, исследователь с планшетом (L02/L03 — та же аудитория, другое исследование); подпись «Голльвитцер»; мысль «галочка»"
+  },
+  "23": {
+   "new": "in a sunny courtyard the main character stands on a wooden box and proudly shows an imaginary book shape with its paws; below it three ordinary cats of different colours, grey, ginger and white, sit in a row looking up with eager curious faces",
+   "hero": true,
+   "state": "bright",
+   "details": [
+    "the main character on the box",
+    "the three listening cats"
+   ],
+   "note": "«рассказал про комикс всем котам во дворе»; честно: других котов модель может нарисовать похожими на героя — проверить глазами"
+  },
+  "24": {
+   "absorb": true,
+   "note": "«тебя держит не лень» — кот-ведущий перед размытым кадром 23 (~2:47, через ~2 мин после первого), жирная строка «не лень»"
+  },
+  "25": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_70875f79.png",
+   "note": "«перестать мечтать и сразу начать» — кот за столом бодро поднял карандаш (вертикальный)"
+  },
+  "26": {
+   "lib": "2026-10-25_gen_cx_gpt-image-2_53e40c7b.png",
+   "note": "«садишься за большое дело и через час встаёшь, ни строчки» — уставший кот над пустым листом, ночь"
+  },
+  "27": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_ea458ed6.png",
+   "note": "«создал файл и сорок минут выбирал шрифт» — кот за ноутбуком с кружкой"
+  },
+  "28": {
+   "new": "the main character sits on the floor surrounded by twelve different pens and markers laid out in a fan, holding a phone whose screen shows only a picture of a drawing tablet; beside it an empty cardboard delivery box; the character looks thoughtful with one paw on its chin",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the fan of pens",
+    "the phone with the tablet picture"
+   ],
+   "note": "«какими ручками рисуют художники… нужен новый планшет»"
+  },
+  "29": {
+   "lib": "2026-10-22_videos_03_sdvg_klyuchi_frames_001_7674f11d.png",
+   "note": "«вечер прошёл, линий ноль, а я весь вечер был занят» — кот в разгроме из ящиков и бумаг"
+  },
+  "30": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_1f5944d1.jpg",
+   "note": "цитата «всё в приоритете… хочется забиться в уголок» — кот спрятался под одеялом (вертикальный)"
+  },
+  "31": {
+   "new": "the main character stands at the bottom of a staircase whose very first step is as tall as the character's chest; the character looks up at the step with tense wide eyes, front paws resting on its edge, not climbing; the rest of the stairs rise behind it into light clouds",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the chest-high first step",
+    "the tense face"
+   ],
+   "note": "метафора «первая ступенька по грудь»; вернётся в 37; пара к фразе 50"
+  },
+  "32": {
+   "absorb": true,
+   "note": "«со стороны просто стоишь, внутри напряжено» — время кадру 31, крупно морда"
+  },
+  "33": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
+   "note": "«большая цель — сразу весь подъём» — кот у бесконечной лестницы в облака"
+  },
+  "34": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_acb84422.png",
+   "note": "«цель без шага шумит в голове» — кот за ноутбуком, вокруг множатся облака мыслей (две панели)"
+  },
+  "35": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_333bbf4e.png",
+   "note": "Масикампо и Баумайстер: «записали план — мысли утихли» — человек спокойно пишет план за столом; подпись «план» со стрелкой"
+  },
+  "36": {
+   "lib": "2026-11-02_gen_cx_gpt-image-2_8b2a0848.png",
+   "note": "цитата «устаёшь уже тупо лёжа» — кот без сил свисает с дивана (вертикальный)"
+  },
+  "37": {
+   "same": 31,
+   "note": "«стоишь перед ступенькой выше тебя ростом. Вторая ловушка» — отсылка к 31; карандашом «вторая ловушка»"
+  },
+  "38": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_951cdf03.jpg",
+   "note": "«построить ступеньку пониже» — кот кладёт кирпичи"
+  },
+  "39": {
+   "absorb": true,
+   "note": "«Так как сдвинуть мечту?» — время кадру 38"
+  },
+  "40": {
+   "lib": "2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
+   "note": "«план на месяц: каждый день страница, подъём в шесть» — кот на табурете отмечает огромный календарь"
+  },
+  "41": {
+   "lib": "2026-11-11_gen_cx_gpt-image-2_5_c10b7880.png",
+   "note": "«во второй проспал, на третий стыдно» — хмурый кот в кровати, будильник"
+  },
+  "42": {
+   "absorb": true,
+   "note": "«У тебя тоже был идеальный план?» — кот-ведущий перед размытым кадром 41 (~5:12, через ~2,5 мин), жирная строка «план на месяц»"
+  },
+  "43": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_f38744e8.png",
+   "note": "«разрезал на тридцать кусков» — кот режет длинную ленту бумаги на куски"
+  },
+  "44": {
+   "absorb": true,
+   "note": "«сделал три вещи» — время кадру 43"
+  },
+  "45": {
+   "new": "the main character stands on a winding path and looks ahead; far ahead on a small hill a thick comic book with an orange cover glows softly; between the character and the hill a large grey boulder blocks the path; the character points its paw at the boulder with a calm serious face",
+   "hero": true,
+   "state": "bright",
+   "details": [
+    "the boulder on the path",
+    "the glowing comic book on the hill"
+   ],
+   "note": "мысленный контраст: цель, потом препятствие; подпись «Эттинген»"
+  },
+  "46": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_f5f85512.png",
+   "note": "«страх, что на бумаге выйдет хуже» — кот пугается огромной тени"
+  },
+  "47": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_a766fbb0.png",
+   "note": "«когда после ужина мою миску, тогда открываю альбом» — кот моет посуду у раковины; карандашом «когда → тогда»",
+   "key": "когда, тогда"
+  },
+  "48": {
+   "lib": "2026-10-26_gen_cx_gpt-image-2_4e7b9837.png",
+   "note": "«почти сто исследований» — кот лезет на высоченную стопку бумаг (вертикальный); подпись «≈100 исследований»"
+  },
+  "49": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_daf6b085.jpg",
+   "note": "«шаг на десять минут: одна лапа» — кот рисует в блокноте при лампе, рядом кухонный таймер (вертикальный)"
+  },
+  "50": {
+   "new": "the main character easily steps up onto a small low step only as high as its knee, one back paw already on it, relaxed smile; on the step stands a round orange kitchen timer with a blank face; behind, far away, the tall chest-high step from before stands empty",
+   "hero": true,
+   "state": "golden",
+   "details": [
+    "the knee-high step with the timer",
+    "the relaxed step"
+   ],
+   "note": "«ступенька по колено» — пара к 31; вернётся в 59"
+  },
+  "51": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_923b8fc1.png",
+   "note": "«не успею втянуться… можно честно встать» — кот за столом с карандашом у окна"
+  },
+  "52": {
+   "same": 12,
+   "note": "«назови про себя, что мешает, и дело на десять минут» — то же пустое облако мысли, что в 12: теперь его заполняет зритель"
+  },
+  "53": {
+   "lib": "2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
+   "note": "«Напарник: ставишь таймер, я сижу рядом» — кот и человек пишут рядом за одним столом"
+  },
+  "54": {
+   "lib": "2026-11-03_gen_cx_gpt-image-2_5_4acbc328.png",
+   "note": "«это бесплатно, ссылка в описании» — кот с телефоном и сердечком (цвет)"
+  },
+  "55": {
+   "absorb": true,
+   "note": "«А теперь про комикс» — время кадру 54, склейка на 56"
+  },
+  "56": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_70857920.png",
+   "note": "«сел на десять минут и нарисовал одну лапу» — кот рисует за столом"
+  },
+  "57": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_dadb483d.png",
+   "note": "«нарисовал вторую, потом голову, сидел полчаса» — кот увлечённо рисует, телефон отложен"
+  },
+  "58": {
+   "same": 9,
+   "note": "«через три месяца двенадцать страниц» — отсылка к кадру «стало» хука"
+  },
+  "59": {
+   "same": 50,
+   "note": "кульминация «делают только следующие десять минут» — ступенька по колено; мысль карандашом",
+   "key": "следующие 10 минут"
+  },
+  "60": {
+   "absorb": true,
+   "note": "сцена на бумаге edit.json stage: три стикера phrase:20 (награда), phrase:31 (ступенька), phrase:40 (календарь), каждый на своём слове"
+  },
+  "61": {
+   "absorb": true,
+   "note": "сцена на бумаге stage: три стикера phrase:45 (камень), phrase:47 (миска), phrase:50 (таймер)"
+  },
+  "62": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
+   "note": "«амбиции не лишние, это сила хотеть большого» — спокойный кот на балконе на закате (вертикальный)"
+  },
+  "63": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
+   "note": "хук на следующий ролик «переносишь на понедельник» — кот на диване, календарь с зачёркнутыми днями (вертикальный)"
+  }
+ }
+}
