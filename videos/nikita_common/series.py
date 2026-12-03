@@ -976,7 +976,7 @@ def kot_busy(t, t0, x0=860, y0=1180, n=9):
     return "".join(o)
 
 
-def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk", z=(0.82, 1.04), busy=False, spk=None, beats=()):
+def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk", z=(0.82, 1.04), busy=False, spk=None, beats=(), busy_xy=(860, 1180)):
     """Призыв: Никита слева, телефон с комментариями «КОТ», плоский кот запрыгивает в угол.
     busy (рилсы 146+, по умолчанию выкл.): сердечки всплывают, кот прыгает выше, рука тычет в экран, толчки камеры на beats."""
     a = clamp(pop(t, t0 + 0.15, 0.4))
@@ -987,7 +987,7 @@ def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk", z=(0.82, 1.04), busy
                     [(hit, 0.05)], glow=0.9, extra=extra)
     tap = abs(math.sin(t * 9))
     return side(t, t0, t1, lambda x, y, w, h: scr_comments(x, y, w, h, t, kot_t), place, mood, (0.8, 0.5), z, 0.4,
-                [(hit, 0.06)] + [(b, 0.04) for b in beats], glow=0.9, front=kot_busy(t, t0) + extra, spk=spk, pose="hands",
+                [(hit, 0.06)] + [(b, 0.04) for b in beats], glow=0.9, front=kot_busy(t, t0, *busy_xy) + extra, spk=spk, pose="hands",
                 hands=[(-130, 420), (190 + 40 * tap, 330 - 50 * tap)])
 
 
