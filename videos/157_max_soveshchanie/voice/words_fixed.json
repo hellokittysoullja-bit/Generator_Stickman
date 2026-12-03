@@ -1,0 +1,352 @@
+[
+{
+"word": "Поднял",
+"start": 0.11,
+"end": 0.352,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "руку",
+"start": 0.4,
+"end": 0.592,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 0.619,
+"end": 0.672,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "совещании",
+"start": 0.712,
+"end": 1.312,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 1.392,
+"end": 1.472,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "забыл,",
+"start": 1.512,
+"end": 1.712,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "что",
+"start": 1.812,
+"end": 1.872,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "хотел",
+"start": 1.925,
+"end": 2.192,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "сказать!",
+"start": 2.242,
+"end": 2.592,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Макс,",
+"start": 2.892,
+"end": 3.242,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "ты",
+"start": 3.522,
+"end": 3.642,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "что-то",
+"start": 3.722,
+"end": 3.962,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "хотел?",
+"start": 4.042,
+"end": 4.362,
+"line": 2,
+"speaker": "b"
+},
+{
+"word": "Пока",
+"start": 4.662,
+"end": 4.752,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "ждал",
+"start": 4.792,
+"end": 4.992,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "очереди,",
+"start": 5.038,
+"end": 5.392,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "мысль",
+"start": 5.605,
+"end": 5.872,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "улетела.",
+"start": 5.912,
+"end": 6.352,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Осталось",
+"start": 6.822,
+"end": 7.122,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "только",
+"start": 7.168,
+"end": 7.442,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "«эээ».",
+"start": 7.812,
+"end": 8.082,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 8.382,
+"end": 8.492,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "пока",
+"start": 8.54,
+"end": 8.732,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "жду,",
+"start": 8.772,
+"end": 8.972,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "пишу",
+"start": 9.282,
+"end": 9.372,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 9.399,
+"end": 9.452,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "листке",
+"start": 9.484,
+"end": 9.772,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 9.812,
+"end": 9.932,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "слова.",
+"start": 9.999,
+"end": 10.332,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Три",
+"start": 10.632,
+"end": 10.672,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "слова,",
+"start": 10.739,
+"end": 11.072,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 11.192,
+"end": 11.232,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "мысль",
+"start": 11.285,
+"end": 11.552,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "возвращается",
+"start": 11.632,
+"end": 12.112,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "целиком.",
+"start": 12.152,
+"end": 12.592,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 12.892,
+"end": 13.282,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 13.512,
+"end": 13.682,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 14.05,
+"end": 14.242,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 14.306,
+"end": 14.562,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "теряешь",
+"start": 14.622,
+"end": 14.962,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "мысль,",
+"start": 15.015,
+"end": 15.282,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "пока",
+"start": 15.41,
+"end": 15.602,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "ждёшь",
+"start": 15.642,
+"end": 15.842,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "своей",
+"start": 15.909,
+"end": 16.242,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "очереди.",
+"start": 16.299,
+"end": 16.722,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Сроки,",
+"start": 17.022,
+"end": 17.422,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "бюджет,",
+"start": 17.802,
+"end": 18.222,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "тест.",
+"start": 18.652,
+"end": 18.882,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 19.182,
+"end": 19.272,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "помню!",
+"start": 19.332,
+"end": 19.672,
+"line": 7,
+"speaker": "k"
+}
+]
