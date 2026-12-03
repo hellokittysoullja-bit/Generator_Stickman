@@ -5,12 +5,12 @@
   {
    "index": 0,
    "status": "ok",
-   "dur": 3.7083
+   "dur": 3.9583
   },
   {
    "index": 1,
    "status": "ok",
-   "dur": 8.25
+   "dur": 8.0417
   },
   {
    "index": 2,
@@ -20,32 +20,32 @@
   {
    "index": 3,
    "status": "ok",
-   "dur": 5.0833
+   "dur": 5.4583
   },
   {
    "index": 4,
    "status": "ok",
-   "dur": 7.2917
+   "dur": 7.4167
   },
   {
    "index": 5,
    "status": "ok",
-   "dur": 6.375
+   "dur": 6.7917
   },
   {
    "index": 6,
    "status": "ok",
-   "dur": 7.1667
+   "dur": 6.8333
   },
   {
    "index": 7,
    "status": "ok",
-   "dur": 3.25
+   "dur": 3.5417
   },
   {
    "index": 8,
    "status": "ok",
-   "dur": 15.8333
+   "dur": 15.875
   },
   {
    "index": 9,
@@ -60,62 +60,62 @@
   {
    "index": 11,
    "status": "ok",
-   "dur": 10.25
+   "dur": 9.7083
   },
   {
    "index": 12,
    "status": "ok",
-   "dur": 5.75
+   "dur": 5.5417
   },
   {
    "index": 13,
    "status": "ok",
-   "dur": 6.5417
+   "dur": 6.5
   },
   {
    "index": 14,
    "status": "ok",
-   "dur": 13.3333
+   "dur": 12.4167
   },
   {
    "index": 15,
    "status": "ok",
-   "dur": 6.875
+   "dur": 6.625
   },
   {
    "index": 16,
    "status": "ok",
-   "dur": 8.3333
+   "dur": 8.0833
   },
   {
    "index": 17,
    "status": "ok",
-   "dur": 11.5
+   "dur": 10.8333
   },
   {
    "index": 18,
    "status": "ok",
-   "dur": 8.1667
+   "dur": 7.6667
   },
   {
    "index": 19,
    "status": "ok",
-   "dur": 5.375
+   "dur": 5.4583
   },
   {
    "index": 20,
    "status": "ok",
-   "dur": 5.9167
+   "dur": 5.625
   },
   {
    "index": 21,
    "status": "ok",
-   "dur": 13.875
+   "dur": 13.5833
   },
   {
    "index": 22,
    "status": "ok",
-   "dur": 16.4583
+   "dur": 16.0417
   },
   {
    "index": 23,
@@ -130,32 +130,32 @@
   {
    "index": 25,
    "status": "ok",
-   "dur": 5.9167
+   "dur": 5.4167
   },
   {
    "index": 26,
    "status": "ok",
-   "dur": 8.9167
+   "dur": 8.4583
   },
   {
    "index": 27,
    "status": "ok",
-   "dur": 7.5417
+   "dur": 7.5833
   },
   {
    "index": 28,
    "status": "ok",
-   "dur": 5.7083
+   "dur": 5.625
   },
   {
    "index": 29,
    "status": "ok",
-   "dur": 9.5417
+   "dur": 9.2917
   },
   {
    "index": 30,
    "status": "ok",
-   "dur": 13.0417
+   "dur": 13.1667
   },
   {
    "index": 31,
@@ -165,32 +165,32 @@
   {
    "index": 32,
    "status": "ok",
-   "dur": 15.9583
+   "dur": 15.125
   },
   {
    "index": 33,
    "status": "ok",
-   "dur": 4.9167
+   "dur": 4.5833
   },
   {
    "index": 34,
    "status": "ok",
-   "dur": 17.0
+   "dur": 16.375
   },
   {
    "index": 35,
    "status": "ok",
-   "dur": 8.3333
+   "dur": 8.0833
   },
   {
    "index": 36,
    "status": "ok",
-   "dur": 6.4167
+   "dur": 6.1667
   },
   {
    "index": 37,
    "status": "ok",
-   "dur": 12.6667
+   "dur": 11.875
   },
   {
    "index": 38,
@@ -200,12 +200,12 @@
   {
    "index": 39,
    "status": "ok",
-   "dur": 6.375
+   "dur": 6.4583
   },
   {
    "index": 40,
    "status": "ok",
-   "dur": 12.2083
+   "dur": 12.7083
   },
   {
    "index": 41,
@@ -215,7 +215,7 @@
   {
    "index": 42,
    "status": "ok",
-   "dur": 11.5
+   "dur": 11.2917
   },
   {
    "index": 43,
@@ -225,47 +225,47 @@
   {
    "index": 44,
    "status": "ok",
-   "dur": 12.4167
+   "dur": 11.5
   },
   {
    "index": 45,
    "status": "ok",
-   "dur": 10.0417
+   "dur": 9.7083
   },
   {
    "index": 46,
    "status": "ok",
-   "dur": 9.875
+   "dur": 9.5417
   },
   {
    "index": 47,
    "status": "ok",
-   "dur": 8.25
+   "dur": 7.9167
   },
   {
    "index": 48,
    "status": "ok",
-   "dur": 12.8333
+   "dur": 12.0417
   },
   {
    "index": 49,
    "status": "ok",
-   "dur": 6.0
+   "dur": 6.1667
   },
   {
    "index": 50,
    "status": "ok",
-   "dur": 9.75
+   "dur": 9.4583
   },
   {
    "index": 51,
    "status": "ok",
-   "dur": 8.0833
+   "dur": 7.5417
   },
   {
    "index": 52,
    "status": "ok",
-   "dur": 11.4583
+   "dur": 10.7083
   },
   {
    "index": 53,
@@ -280,22 +280,22 @@
   {
    "index": 55,
    "status": "ok",
-   "dur": 6.6667
+   "dur": 6.2083
   },
   {
    "index": 56,
    "status": "ok",
-   "dur": 7.2917
+   "dur": 7.0417
   },
   {
    "index": 57,
    "status": "ok",
-   "dur": 8.9583
+   "dur": 8.7917
   },
   {
    "index": 58,
    "status": "ok",
-   "dur": 20.9167
+   "dur": 19.9167
   },
   {
    "index": 59,
@@ -310,12 +310,12 @@
   {
    "index": 61,
    "status": "ok",
-   "dur": 6.625
+   "dur": 6.0
   },
   {
    "index": 62,
    "status": "ok",
-   "dur": 9.125
+   "dur": 8.5417
   }
  ]
 }
