@@ -68,9 +68,11 @@ def _word(i):
     return WD[i]["word"].strip().rstrip(".,:!…")
 
 
-def chunks(duration, keys=None, maxc=16, solo=False):
+def chunks(duration, keys=None, maxc=16, solo=False, two=0.0):
     """Субтитры по 2–3 слова: группа не переходит через конец фразы (. ? ! …) и реплику, ≤ maxc знаков.
-    solo — слово одно в группе не остаётся (рилсы 145+): клеится к соседней группе той же реплики и через конец фразы."""
+    solo — слово одно в группе не остаётся (рилсы 145+): клеится к соседней группе той же реплики и через конец фразы.
+    two (рилсы 146+, по умолчанию 0 — выкл.): группе можно в две строки со штрафом two — вместо одиночного длинного
+    слова («холодильник») или группы через конец фразы."""
     keys = keys or {}
     groups, cur = [], []
     for i, w in enumerate(WD):
@@ -100,7 +102,7 @@ def chunks(duration, keys=None, maxc=16, solo=False):
         else:
             out.append(g)
     if solo:                                           # реплику заново на группы 2–3 слова, каждая в одну строку субтитра
-        out = [g for ln in sorted({WD[g[0]]["line"] for g in out}) for g in _regroup([i for g in out if WD[g[0]]["line"] == ln for i in g])]
+        out = [g for ln in sorted({WD[g[0]]["line"] for g in out}) for g in _regroup([i for g in out if WD[g[0]]["line"] == ln for i in g], two)]
     last = len(WD) - 1
     res = []
     for g in out:
@@ -116,7 +118,7 @@ def chunks(duration, keys=None, maxc=16, solo=False):
 SHORT_END = {"и", "не", "к", "у", "по", "про", "с", "в", "на", "до", "а", "но", "что", "за", "от", "из", "же", "ни", "его", "её"}
 
 
-def _regroup(ids):
+def _regroup(ids, two=0.0):
     """Разбить слова реплики на группы по 2–3 (одно — только если в реплике одно слово): группа в одну строку субтитра,
     штраф за группу через конец фразы и за короткое служебное слово в конце группы."""
     n = len(ids)
@@ -133,10 +135,12 @@ def _regroup(ids):
                 continue
             g = ids[i:j]
             ws = [_word(x) for x in g]
-            if len(nf_draw.wrap([w.upper() for w in ws])) > 1:
+            nl = len(nf_draw.wrap([w.upper() for w in ws]))
+            if nl > (2 if two else 1):
                 continue
             pen = 50.0 if size == 1 else 0.0
-            pen += 3.0 * sum(1 for x in g[:-1] if WD[x]["word"].rstrip("»").endswith((".", "?", "!", "…")))
+            pen += two * (nl - 1)
+            pen += (6.0 if two else 3.0) * sum(1 for x in g[:-1] if WD[x]["word"].rstrip("»").endswith((".", "?", "!", "…")))
             if ws[-1].lower() in SHORT_END and j < n:
                 pen += 2.0
             pen += 0.3 * (size == 3)
@@ -871,8 +875,8 @@ def place_bg(t, place):
 
 
 def side(t, t0, t1, screen, place="bed", mood="curious", look=(0.75, 0.25), z=(0.82, 1.04), dx=0.3, punches=(), ph=None,
-         glow=0.6, buzz=0.0, extra="", hero_x=None, col="#9cc0ff", spk=None, seed=None, pose="stand", hands=None, extra_back=""):
-    """Никита слева (≥ 45 % кадра), панель телефона справа (как в части 1). pose/hands — свои кисти (рилсы 145+)."""
+         glow=0.6, buzz=0.0, extra="", hero_x=None, col="#9cc0ff", spk=None, seed=None, pose="stand", hands=None, extra_back="", front=""):
+    """front — поверх панели (рилсы 146+, по умолчанию пусто). Никита слева (≥ 45 % кадра), панель телефона справа (как в части 1). pose/hands — свои кисти (рилсы 145+)."""
     x, y, w, h = PH if ph is None else ph
     hero_x = SIDE_X if hero_x is None else hero_x
     o = [defs(), place_bg(t, place), extra_back, dust(t, 18, int(t0 * 10))]
@@ -880,6 +884,7 @@ def side(t, t0, t1, screen, place="bed", mood="curious", look=(0.75, 0.25), z=(0
                     light=(col, 0.10 * glow), shade=0.45, talk=talk(t, spk) if spk else 0.0, hands=hands))
     o.append(extra)
     o.append(phone(x, y, w, h, t, screen(x, y, w, h), glow=glow, buzz=buzz, col=col))
+    o.append(front)
     return cam("".join(o), t, t0, t1, min(z[0], 1.04), min(z[1], 1.04), fx=540, fy=700, dx=0.3 * dx, punches=punches, zmin=SIDE_ZMIN)
 
 
@@ -910,8 +915,9 @@ def hook_view(body, t, t1, hit, top):
 ST = 'stroke="#070b18" stroke-width="14" paint-order="stroke" stroke-linejoin="round" letter-spacing="-4"'
 
 
-def anchor(t, rows, end, hits=(), y0=210, size=110, dy=135):
-    """Якорь хука с кадра 0 до конца первой фразы: rows — строки [(текст, цвет), ...] из кусков; кегль ≥ 110."""
+def anchor(t, rows, end, hits=(), y0=210, size=110, dy=135, fit=0):
+    """Якорь хука с кадра 0 до конца первой фразы: rows — строки [(текст, цвет), ...] из кусков; кегль ≥ 110.
+    fit (рилсы 146+, по умолчанию 0 — выкл.): строка шире fit px сужается по горизонтали, кегль по высоте прежний."""
     if t > end + 0.18:
         return ""
     a = 1.0 - clamp((t - end) / 0.18)
@@ -919,7 +925,13 @@ def anchor(t, rows, end, hits=(), y0=210, size=110, dy=135):
     o = [f'<g data-ck="label" data-n="anchor" opacity="{a:.2f}" transform="translate(540 {y0 + 40}) scale({sc:.3f}) translate(-540 {-y0 - 40})">']
     for k, row in enumerate(rows):
         spans = "".join(f'<tspan fill="{c}">{nf_draw.esc(s)}</tspan>' for s, c in row)
-        o.append(f'<text x="540" y="{y0 + k * dy}" font-family="Onest" font-weight="900" font-size="{size}" text-anchor="middle" {ST}>{spans}</text>')
+        row_ = f'<text x="540" y="{y0 + k * dy}" font-family="Onest" font-weight="900" font-size="{size}" text-anchor="middle" {ST}>{spans}</text>'
+        if fit:
+            s_ = "".join(x for x, _ in row)
+            wd = nf_draw.font(size).getlength(s_) - 4 * len(s_) + 14
+            if wd > fit:
+                row_ = f'<g transform="translate(540 0) scale({fit / wd:.4f} 1) translate(-540 0)">{row_}</g>'
+        o.append(row_)
     o.append('</g>')
     return "".join(o)
 
@@ -945,13 +957,38 @@ def final_text(t, t0, t1, big, small, cont=True):
     return "".join(o)
 
 
-def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk", z=(0.82, 1.04)):
-    """Призыв: Никита слева, телефон с комментариями «КОТ», плоский кот запрыгивает в угол."""
+def heart(x, y, r, col=RED, a=1.0):
+    return (f'<path transform="translate({x:.0f} {y:.0f}) scale({r / 10:.3f})" opacity="{a:.2f}" fill="{col}" '
+            'd="M0,9 C-12,0 -12,-10 -5,-10 C-2,-10 0,-7 0,-5 C0,-7 2,-10 5,-10 C12,-10 12,0 0,9 Z"/>')
+
+
+def kot_busy(t, t0, x0=860, y0=1180, n=9):
+    """Призыв с событиями (рилсы 146+): сердечки и лайки всплывают из поля «КОТ» и качаются — движение весь план."""
+    o = []
+    for k in range(n):
+        st = t0 + 0.2 + k * 0.17
+        u = (t - st) % 1.5 if t >= st else -1
+        if u < 0:
+            continue
+        x = x0 - 60 * (k % 3) + 50 * math.sin(u * 5 + k)
+        y = y0 - 620 * ease_out(u / 1.5)
+        o.append(heart(x, y, 26 + 10 * (k % 2) + 8 * math.sin(u * 9), [RED, ORANGE, "#ff6fa8"][k % 3], clamp(1.4 * (1 - u / 1.5))))
+    return "".join(o)
+
+
+def p_kot(t, t0, t1, kot_t, hit, place="bed", mood="smirk", z=(0.82, 1.04), busy=False, spk=None, beats=()):
+    """Призыв: Никита слева, телефон с комментариями «КОТ», плоский кот запрыгивает в угол.
+    busy (рилсы 146+, по умолчанию выкл.): сердечки всплывают, кот прыгает выше, рука тычет в экран, толчки камеры на beats."""
     a = clamp(pop(t, t0 + 0.15, 0.4))
-    jump = 240 * (1 - a) + 20 * abs(math.sin(t * 7)) * a
+    jump = 240 * (1 - a) + (60 if busy else 20) * abs(math.sin(t * 7)) * a
     extra = f'<g transform="translate(0 {jump:.0f})" opacity="{a:.2f}">' + cat(880, 1250, 0.42, t, look=-1) + '</g>'
+    if not busy:
+        return side(t, t0, t1, lambda x, y, w, h: scr_comments(x, y, w, h, t, kot_t), place, mood, (0.8, 0.5), z, 0.4,
+                    [(hit, 0.05)], glow=0.9, extra=extra)
+    tap = abs(math.sin(t * 9))
     return side(t, t0, t1, lambda x, y, w, h: scr_comments(x, y, w, h, t, kot_t), place, mood, (0.8, 0.5), z, 0.4,
-                [(hit, 0.05)], glow=0.9, extra=extra)
+                [(hit, 0.06)] + [(b, 0.04) for b in beats], glow=0.9, front=kot_busy(t, t0) + extra, spk=spk, pose="hands",
+                hands=[(-130, 420), (190 + 40 * tap, 330 - 50 * tap)])
 
 
 JUMP_MIN, JUMP_Z, JUMP_TWO, JUMP_DX = 1.05, 0.9, 1.7, 50

@@ -1,0 +1,518 @@
+{
+ "duration": 39.47,
+ "voice_lufs": -16.2,
+ "music_gain_db": -14.4,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -35.2,
+ "final": {
+  "I": -16.0,
+  "LRA": 3.5,
+  "true_peak": -2.3
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры к звезде на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 0.3,
+   "why": "звезда поднимается",
+   "file": "level_up.mp3",
+   "start": 0.12,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 0.05,
+   "why": "конфетти сыплется с 0 с",
+   "file": "typing_mech.mp3",
+   "start": -0.05,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 0.585,
+   "why": "«звезда» — удар камерой",
+   "file": "fast_glitch.mp3",
+   "start": 0.105,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "riser",
+   "at": 1.27,
+   "why": "интрига: пик на склейке «дома»",
+   "file": "riser_metallic.mp3",
+   "start": -0.38,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.22,
+   "why": "склейка: гора посуды",
+   "file": "swoosh.mp3",
+   "start": 0.87,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 1.872,
+   "why": "посуда качается",
+   "file": "shock.mp3",
+   "start": 1.672,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 2.936,
+   "why": "склейка: холодильник распахнулся",
+   "file": "fast_whoosh.mp3",
+   "start": 2.806,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 3.266,
+   "why": "пусто",
+   "file": "oof.mp3",
+   "start": 3.166,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 4.032,
+   "why": "склейка: начальник",
+   "file": "swoosh_deep_low.wav",
+   "start": 3.332,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 5.082,
+   "why": "«лучший» — звезда",
+   "file": "level_up.mp3",
+   "start": 4.902,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 5.642,
+   "why": "кивок",
+   "file": "keyboard_soft.mp3",
+   "start": 5.552,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 6.412,
+   "why": "дома: Макс входит",
+   "file": "fast_whoosh.mp3",
+   "start": 6.282,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 7.262,
+   "why": "падает на диван",
+   "file": "swoosh_deep_low.wav",
+   "start": 6.562,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "oof",
+   "at": 7.562,
+   "why": "плюх",
+   "file": "oof.mp3",
+   "start": 7.462,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 8.122,
+   "why": "ближе: сидит в куртке",
+   "file": "swoosh.mp3",
+   "start": 7.772,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 8.482,
+   "why": "«в куртке»",
+   "file": "keyboard_soft.mp3",
+   "start": 8.392,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 9.102,
+   "why": "крупно: потолок",
+   "file": "swoosh.mp3",
+   "start": 8.752,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 9.266,
+   "why": "минуты тикают",
+   "file": "typing_mech.mp3",
+   "start": 9.166,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 10.812,
+   "why": "20 мин",
+   "file": "keyboard_soft.mp3",
+   "start": 10.722,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 11.442,
+   "why": "облачко офиса",
+   "file": "fast_whoosh.mp3",
+   "start": 11.312,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 12.562,
+   "why": "«всё» — галочка",
+   "file": "level_up.mp3",
+   "start": 12.382,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 12.992,
+   "why": "облачко дома",
+   "file": "swoosh.mp3",
+   "start": 12.642,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 13.533,
+   "why": "«ничего» — крест",
+   "file": "fast_glitch.mp3",
+   "start": 13.053,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 14.372,
+   "why": "склейка: сроки",
+   "file": "swoosh_deep_low.wav",
+   "start": 13.672,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 14.522,
+   "why": "сроки пульсируют",
+   "file": "keyboard_soft.mp3",
+   "start": 14.432,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "shock",
+   "at": 15.718,
+   "why": "«сроки»",
+   "file": "shock.mp3",
+   "start": 15.518,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 16.392,
+   "why": "склейка: люди на созвоне",
+   "file": "fast_whoosh.mp3",
+   "start": 16.262,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 16.512,
+   "why": "лица созвона",
+   "file": "keyboard_soft.mp3",
+   "start": 16.422,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 17.182,
+   "why": "дома пусто",
+   "file": "swoosh.mp3",
+   "start": 16.832,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 18.272,
+   "why": "«некому» — ноль",
+   "file": "oof.mp3",
+   "start": 18.172,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 18.982,
+   "why": "мягкий план",
+   "file": "swoosh_deep_low.wav",
+   "start": 18.282,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 19.782,
+   "why": "общий план: всё ещё на диване",
+   "file": "fast_whoosh.mp3",
+   "start": 19.652,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 21.108,
+   "why": "«и не только»",
+   "file": "keyboard_soft.mp3",
+   "start": 21.018,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 21.792,
+   "why": "«ЛЕНЬ»",
+   "file": "fast_whoosh.mp3",
+   "start": 21.662,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 22.192,
+   "why": "«лень» зачёркнута",
+   "file": "fast_glitch.mp3",
+   "start": 21.712,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 22.742,
+   "why": "бак",
+   "file": "swoosh.mp3",
+   "start": 22.392,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 22.842,
+   "why": "стрелка падает",
+   "file": "typing_mech.mp3",
+   "start": 22.742,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "shock",
+   "at": 23.562,
+   "why": "«пустой бак»",
+   "file": "shock.mp3",
+   "start": 23.362,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 24.152,
+   "why": "календарь вечера",
+   "file": "swoosh_deep_low.wav",
+   "start": 23.452,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 25.782,
+   "why": "встреча «Дом» влетает",
+   "file": "level_up.mp3",
+   "start": 25.602,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 26.532,
+   "why": "таймер 15:00",
+   "file": "fast_whoosh.mp3",
+   "start": 26.402,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 26.652,
+   "why": "таймер пошёл",
+   "file": "typing_mech.mp3",
+   "start": 26.552,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 27.342,
+   "why": "созвон с собой",
+   "file": "swoosh.mp3",
+   "start": 26.992,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 27.562,
+   "why": "«созвон»",
+   "file": "keyboard_soft.mp3",
+   "start": 27.472,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 28.232,
+   "why": "будильник",
+   "file": "fast_whoosh.mp3",
+   "start": 28.102,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 28.412,
+   "why": "будильник звенит",
+   "file": "fast_glitch.mp3",
+   "start": 27.932,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 29.202,
+   "why": "квартира в вещах",
+   "file": "swoosh_deep_low.wav",
+   "start": 28.502,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "shock",
+   "at": 29.699,
+   "why": "крест на всё",
+   "file": "shock.mp3",
+   "start": 29.499,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 30.522,
+   "why": "одна раковина",
+   "file": "fast_whoosh.mp3",
+   "start": 30.392,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "riser",
+   "at": 31.539,
+   "why": "посуда тает: пик на «раковина»",
+   "file": "riser_metallic.mp3",
+   "start": 29.889,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "level_up",
+   "at": 31.839,
+   "why": "мойка сверкает",
+   "file": "level_up.mp3",
+   "start": 31.659,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 32.212,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 31.862,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 32.632,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 32.532,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 33.616,
+   "why": "сердечки",
+   "file": "keyboard_soft.mp3",
+   "start": 33.526,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 33.936,
+   "why": "кот прыгает",
+   "file": "level_up.mp3",
+   "start": 33.756,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 34.901,
+   "why": "сердечки",
+   "file": "keyboard_soft.mp3",
+   "start": 34.811,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 35.602,
+   "why": "«Звезда дома тоже»",
+   "file": "swoosh_deep_low.wav",
+   "start": 34.902,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 35.712,
+   "why": "звезда",
+   "file": "level_up.mp3",
+   "start": 35.532,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 37.032,
+   "why": "чистая мойка",
+   "file": "fast_whoosh.mp3",
+   "start": 36.902,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 37.412,
+   "why": "«пятнадцать»",
+   "file": "keyboard_soft.mp3",
+   "start": 37.322,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "shock",
+   "at": 38.252,
+   "why": "якорь-петля «ДОМА ТОЖЕ ЗВЕЗДА»",
+   "file": "shock.mp3",
+   "start": 38.052,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "level_up",
+   "at": 38.482,
+   "why": "золотая строка",
+   "file": "level_up.mp3",
+   "start": 38.302,
+   "gain_db": -4.0
+  }
+ ]
+}
