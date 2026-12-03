@@ -1,0 +1,485 @@
+[
+{
+"word": "Начала",
+"start": 0.208,
+"end": 0.461,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "мыть",
+"start": 0.541,
+"end": 0.7,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "кухню,",
+"start": 0.78,
+"end": 1.49,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "а",
+"start": 1.57,
+"end": 1.62,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "через",
+"start": 1.641,
+"end": 1.861,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "час",
+"start": 1.941,
+"end": 2.055,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "разбираю",
+"start": 2.135,
+"end": 2.55,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "шкаф",
+"start": 2.63,
+"end": 2.788,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 2.868,
+"end": 2.918,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "спальне!",
+"start": 2.963,
+"end": 3.31,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "Несла",
+"start": 3.61,
+"end": 3.77,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "чашку",
+"start": 3.85,
+"end": 4.196,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 4.276,
+"end": 4.326,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "комнату.",
+"start": 4.383,
+"end": 5.1,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Увидела",
+"start": 5.18,
+"end": 5.47,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "носок.",
+"start": 5.55,
+"end": 6.25,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Понесла",
+"start": 6.33,
+"end": 6.64,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "носок.",
+"start": 6.72,
+"end": 7.41,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Увидела",
+"start": 7.49,
+"end": 7.79,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "шкаф.",
+"start": 7.87,
+"end": 8.23,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Кухня",
+"start": 8.53,
+"end": 8.783,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "грязная.",
+"start": 8.863,
+"end": 9.75,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "Спальня",
+"start": 9.83,
+"end": 10.236,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "теперь",
+"start": 10.316,
+"end": 10.65,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "тоже.",
+"start": 10.73,
+"end": 11.05,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "Каждая",
+"start": 11.35,
+"end": 11.604,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "вещь",
+"start": 11.684,
+"end": 11.981,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "не",
+"start": 12.061,
+"end": 12.137,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "на",
+"start": 12.217,
+"end": 12.337,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "месте",
+"start": 12.417,
+"end": 12.71,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "зовёт",
+"start": 12.79,
+"end": 13.237,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 13.317,
+"end": 13.367,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "свою",
+"start": 13.424,
+"end": 13.67,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "комнату.",
+"start": 13.75,
+"end": 14.24,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "Теперь",
+"start": 14.54,
+"end": 14.836,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "у",
+"start": 14.916,
+"end": 14.996,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "меня",
+"start": 15.076,
+"end": 15.31,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "корзина.",
+"start": 15.39,
+"end": 16.44,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "Всё",
+"start": 16.52,
+"end": 16.603,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "чужое",
+"start": 16.683,
+"end": 17.069,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "кладу",
+"start": 17.149,
+"end": 17.43,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 17.51,
+"end": 17.569,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "неё",
+"start": 17.649,
+"end": 18.163,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 18.243,
+"end": 18.293,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "не",
+"start": 18.316,
+"end": 18.366,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "ухожу",
+"start": 18.43,
+"end": 18.73,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "из",
+"start": 18.81,
+"end": 18.903,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "комнаты.",
+"start": 18.983,
+"end": 19.47,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "Кухня",
+"start": 19.77,
+"end": 20.02,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "чистая.",
+"start": 20.1,
+"end": 20.93,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "Корзину",
+"start": 21.01,
+"end": 21.269,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "разберу",
+"start": 21.349,
+"end": 21.81,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "потом,",
+"start": 21.89,
+"end": 22.303,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "за",
+"start": 22.383,
+"end": 22.433,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "пять",
+"start": 22.474,
+"end": 22.703,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "минут.",
+"start": 22.783,
+"end": 23.05,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "Напиши",
+"start": 23.35,
+"end": 23.92,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "«КОТ»,",
+"start": 24.0,
+"end": 24.53,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "если",
+"start": 24.61,
+"end": 24.73,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "тоже",
+"start": 24.81,
+"end": 25.13,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "убираешь",
+"start": 25.21,
+"end": 25.636,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "всё",
+"start": 25.716,
+"end": 26.296,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 26.376,
+"end": 26.426,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "ничего.",
+"start": 26.43,
+"end": 26.81,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "Носок?",
+"start": 27.11,
+"end": 27.83,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "Он",
+"start": 27.91,
+"end": 27.96,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 28.01,
+"end": 28.06,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "корзине.",
+"start": 28.116,
+"end": 28.85,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "Ждёт.",
+"start": 28.93,
+"end": 29.31,
+"line": 8,
+"speaker": "l"
+}
+]
