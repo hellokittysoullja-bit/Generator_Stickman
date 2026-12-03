@@ -1,0 +1,464 @@
+[
+{
+"word": "Помню",
+"start": 0.11,
+"end": 0.272,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "двадцать",
+"start": 0.336,
+"end": 0.672,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "дедлайнов",
+"start": 0.712,
+"end": 1.232,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "клиентов",
+"start": 1.272,
+"end": 1.792,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 1.832,
+"end": 1.872,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "забыл",
+"start": 1.932,
+"end": 2.192,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "про",
+"start": 2.232,
+"end": 2.352,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "день",
+"start": 2.384,
+"end": 2.512,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "рождения",
+"start": 2.565,
+"end": 2.992,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "мамы!",
+"start": 3.072,
+"end": 3.472,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Позвонил",
+"start": 3.772,
+"end": 4.022,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 4.062,
+"end": 4.102,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "одиннадцать",
+"start": 4.134,
+"end": 4.422,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "вечера.",
+"start": 4.482,
+"end": 4.822,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Она",
+"start": 5.262,
+"end": 5.312,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "сказала,",
+"start": 5.362,
+"end": 5.711,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "что",
+"start": 5.752,
+"end": 5.872,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 5.925,
+"end": 6.032,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "обиделась.",
+"start": 6.059,
+"end": 6.512,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Ну",
+"start": 6.812,
+"end": 6.862,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "ничего,",
+"start": 6.931,
+"end": 7.342,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "сынок,",
+"start": 7.475,
+"end": 7.822,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "ты",
+"start": 7.955,
+"end": 8.062,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "же",
+"start": 8.115,
+"end": 8.222,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "занят.",
+"start": 8.282,
+"end": 8.622,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "Работа",
+"start": 8.922,
+"end": 9.302,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "звенит",
+"start": 9.355,
+"end": 9.702,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "напоминаниями.",
+"start": 9.742,
+"end": 10.502,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 10.902,
+"end": 10.972,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "личное",
+"start": 10.972,
+"end": 11.372,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "живёт",
+"start": 11.412,
+"end": 11.692,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "только",
+"start": 12.032,
+"end": 12.172,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 12.212,
+"end": 12.252,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "голове.",
+"start": 12.292,
+"end": 12.572,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 12.872,
+"end": 13.012,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "мама",
+"start": 13.072,
+"end": 13.332,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 13.372,
+"end": 13.412,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "рабочем",
+"start": 13.452,
+"end": 13.732,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "календаре,",
+"start": 13.772,
+"end": 14.292,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 14.582,
+"end": 14.652,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "напоминанием",
+"start": 14.652,
+"end": 15.172,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "за",
+"start": 15.225,
+"end": 15.332,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 15.372,
+"end": 15.492,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "дня.",
+"start": 15.572,
+"end": 15.812,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Как",
+"start": 16.222,
+"end": 16.292,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "самый",
+"start": 16.295,
+"end": 16.562,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "важный",
+"start": 16.622,
+"end": 16.882,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "клиент.",
+"start": 16.942,
+"end": 17.362,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 17.662,
+"end": 17.992,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 18.072,
+"end": 18.312,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 18.592,
+"end": 18.792,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 18.856,
+"end": 19.112,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "помнишь",
+"start": 19.152,
+"end": 19.512,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "работу",
+"start": 19.569,
+"end": 19.912,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "лучше,",
+"start": 19.979,
+"end": 20.312,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "чем",
+"start": 20.622,
+"end": 20.692,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "близких.",
+"start": 20.696,
+"end": 21.112,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "В",
+"start": 21.412,
+"end": 21.482,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "этом",
+"start": 21.47,
+"end": 21.662,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "году",
+"start": 21.71,
+"end": 21.902,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 21.982,
+"end": 22.062,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "позвонил",
+"start": 22.102,
+"end": 22.462,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "первым.",
+"start": 22.526,
+"end": 22.942,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "В",
+"start": 23.342,
+"end": 23.412,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "девять",
+"start": 23.402,
+"end": 23.662,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "утра.",
+"start": 23.742,
+"end": 23.982,
+"line": 7,
+"speaker": "k"
+}
+]
