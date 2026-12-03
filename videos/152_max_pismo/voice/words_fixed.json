@@ -1,0 +1,422 @@
+[
+{
+"word": "Прочитал",
+"start": 0.12,
+"end": 0.4,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "письмо",
+"start": 0.448,
+"end": 0.8,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "за",
+"start": 0.853,
+"end": 0.96,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "секунду,",
+"start": 1.04,
+"end": 1.52,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 1.82,
+"end": 1.89,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "ответил",
+"start": 1.89,
+"end": 2.24,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "через",
+"start": 2.293,
+"end": 2.56,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 2.6,
+"end": 2.72,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "недели!",
+"start": 2.789,
+"end": 3.2,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Хотел",
+"start": 3.5,
+"end": 3.66,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "ответить",
+"start": 3.7,
+"end": 3.98,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "нормально,",
+"start": 4.044,
+"end": 4.54,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "подробно.",
+"start": 4.666,
+"end": 5.1,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Потом.",
+"start": 5.53,
+"end": 5.76,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Потом",
+"start": 6.06,
+"end": 6.19,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "письмо",
+"start": 6.238,
+"end": 6.59,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "утонуло",
+"start": 6.643,
+"end": 6.99,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "под",
+"start": 7.05,
+"end": 7.23,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "сотней",
+"start": 7.29,
+"end": 7.55,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "новых.",
+"start": 7.617,
+"end": 7.95,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Макс,",
+"start": 8.25,
+"end": 8.6,
+"line": 4,
+"speaker": "b"
+},
+{
+"word": "ты",
+"start": 8.88,
+"end": 9.0,
+"line": 4,
+"speaker": "b"
+},
+{
+"word": "видел",
+"start": 9.08,
+"end": 9.32,
+"line": 4,
+"speaker": "b"
+},
+{
+"word": "моё",
+"start": 9.4,
+"end": 9.56,
+"line": 4,
+"speaker": "b"
+},
+{
+"word": "письмо?",
+"start": 9.64,
+"end": 10.04,
+"line": 4,
+"speaker": "b"
+},
+{
+"word": "Теперь",
+"start": 10.34,
+"end": 10.44,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "отвечаю",
+"start": 10.493,
+"end": 10.92,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "сразу",
+"start": 10.96,
+"end": 11.16,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 11.2,
+"end": 11.24,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "две",
+"start": 11.28,
+"end": 11.4,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "строки:",
+"start": 11.469,
+"end": 11.88,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "увидел,",
+"start": 12.264,
+"end": 12.6,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "вернусь",
+"start": 12.74,
+"end": 13.12,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 13.14,
+"end": 13.16,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "пятницу.",
+"start": 13.2,
+"end": 13.64,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "И",
+"start": 13.94,
+"end": 14.01,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 14.01,
+"end": 14.0,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "пятницу",
+"start": 14.06,
+"end": 14.48,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "правда",
+"start": 14.537,
+"end": 14.88,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "отвечаю,",
+"start": 14.947,
+"end": 15.36,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "потому",
+"start": 15.486,
+"end": 15.76,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "что",
+"start": 15.8,
+"end": 15.92,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "это",
+"start": 16.0,
+"end": 16.24,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "уже",
+"start": 16.32,
+"end": 16.56,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "обещание.",
+"start": 16.64,
+"end": 17.28,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 17.58,
+"end": 17.82,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 17.9,
+"end": 18.14,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 18.39,
+"end": 18.54,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "у",
+"start": 18.58,
+"end": 18.62,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "тебя",
+"start": 18.668,
+"end": 18.86,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 18.908,
+"end": 19.1,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "висят",
+"start": 19.16,
+"end": 19.5,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "такие",
+"start": 19.54,
+"end": 19.74,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "письма.",
+"start": 19.804,
+"end": 20.14,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Это",
+"start": 20.44,
+"end": 20.51,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "письмо?",
+"start": 20.558,
+"end": 20.91,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Ответил",
+"start": 21.35,
+"end": 21.59,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "за",
+"start": 21.643,
+"end": 21.75,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "десять",
+"start": 21.782,
+"end": 21.99,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "секунд.",
+"start": 22.03,
+"end": 22.39,
+"line": 8,
+"speaker": "k"
+}
+]
