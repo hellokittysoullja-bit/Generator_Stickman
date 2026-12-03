@@ -1,0 +1,422 @@
+[
+{
+"word": "Сел",
+"start": 0.156,
+"end": 0.32,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 0.347,
+"end": 0.4,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "пять",
+"start": 0.432,
+"end": 0.56,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "минут",
+"start": 0.613,
+"end": 0.88,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "поправить",
+"start": 0.9,
+"end": 1.2,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "шрифт",
+"start": 1.28,
+"end": 1.6,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 1.84,
+"end": 1.91,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "очнулся",
+"start": 1.91,
+"end": 2.32,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 2.36,
+"end": 2.4,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 2.44,
+"end": 2.56,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "ночи!",
+"start": 2.64,
+"end": 2.96,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Шрифт",
+"start": 3.26,
+"end": 3.53,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "идеальный.",
+"start": 3.59,
+"end": 4.01,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Отчёт,",
+"start": 4.43,
+"end": 4.72,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "который",
+"start": 4.9,
+"end": 5.04,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "был",
+"start": 5.08,
+"end": 5.2,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "нужен",
+"start": 5.24,
+"end": 5.52,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "утром,",
+"start": 5.573,
+"end": 5.84,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "пустой.",
+"start": 6.31,
+"end": 6.64,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Так",
+"start": 6.94,
+"end": 7.05,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 7.09,
+"end": 7.13,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "«выпадаю»",
+"start": 7.21,
+"end": 7.69,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "почти",
+"start": 7.923,
+"end": 8.09,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "каждую",
+"start": 8.138,
+"end": 8.41,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "неделю.",
+"start": 8.45,
+"end": 8.81,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Гиперфокус",
+"start": 9.11,
+"end": 9.69,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 9.717,
+"end": 9.77,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "выбирает",
+"start": 9.816,
+"end": 10.25,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "важное,",
+"start": 10.31,
+"end": 10.65,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "он",
+"start": 11.01,
+"end": 11.05,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "выбирает",
+"start": 11.096,
+"end": 11.45,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "интересное.",
+"start": 11.51,
+"end": 12.17,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 12.47,
+"end": 12.62,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "у",
+"start": 12.66,
+"end": 12.7,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "меня",
+"start": 12.748,
+"end": 12.94,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "таймер",
+"start": 12.98,
+"end": 13.26,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 13.287,
+"end": 13.34,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "сорок",
+"start": 13.4,
+"end": 13.7,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "пять",
+"start": 13.81,
+"end": 13.88,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "минут",
+"start": 13.887,
+"end": 14.22,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 14.48,
+"end": 14.55,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "один",
+"start": 14.55,
+"end": 14.62,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "вопрос:",
+"start": 14.7,
+"end": 15.18,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "это",
+"start": 15.51,
+"end": 15.58,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "то,",
+"start": 15.66,
+"end": 15.82,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "что",
+"start": 15.92,
+"end": 15.98,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "нужно",
+"start": 16.02,
+"end": 16.22,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "сейчас?",
+"start": 16.3,
+"end": 16.78,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 17.08,
+"end": 17.4,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 17.56,
+"end": 17.8,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 18.08,
+"end": 18.28,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 18.328,
+"end": 18.52,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "выпадаешь",
+"start": 18.56,
+"end": 19.0,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 19.053,
+"end": 19.16,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "часы.",
+"start": 19.22,
+"end": 19.48,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 19.78,
+"end": 19.85,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "шрифт?",
+"start": 19.85,
+"end": 20.17,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Всё",
+"start": 20.56,
+"end": 20.7,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "ещё",
+"start": 20.76,
+"end": 20.94,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "идеальный.",
+"start": 21.02,
+"end": 21.58,
+"line": 7,
+"speaker": "k"
+}
+]
