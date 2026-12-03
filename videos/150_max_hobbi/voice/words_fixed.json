@@ -1,0 +1,534 @@
+[
+{
+"word": "Гитара,",
+"start": 0.236,
+"end": 0.56,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "бег,",
+"start": 0.76,
+"end": 0.96,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "японский,",
+"start": 1.16,
+"end": 1.6,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 1.72,
+"end": 1.76,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "всё",
+"start": 1.84,
+"end": 2.08,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "через",
+"start": 2.12,
+"end": 2.32,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 2.36,
+"end": 2.48,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "недели",
+"start": 2.526,
+"end": 2.8,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 2.82,
+"end": 2.84,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "шкафу!",
+"start": 2.86,
+"end": 3.2,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Каждый",
+"start": 3.5,
+"end": 3.7,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "раз",
+"start": 3.74,
+"end": 3.86,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 3.9,
+"end": 3.94,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "головой.",
+"start": 3.98,
+"end": 4.34,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Каждый",
+"start": 4.73,
+"end": 4.9,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "раз",
+"start": 4.92,
+"end": 4.98,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "потом",
+"start": 5.033,
+"end": 5.3,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "стыдно.",
+"start": 5.353,
+"end": 5.7,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Друг",
+"start": 6.0,
+"end": 6.17,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "сказал:",
+"start": 6.227,
+"end": 6.57,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "ну",
+"start": 6.94,
+"end": 7.01,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "ты",
+"start": 7.023,
+"end": 7.13,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "опять.",
+"start": 7.21,
+"end": 7.61,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 7.91,
+"end": 7.98,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "потом",
+"start": 7.98,
+"end": 8.13,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 8.17,
+"end": 8.21,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "заметил:",
+"start": 8.263,
+"end": 8.69,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "от",
+"start": 9.12,
+"end": 9.16,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "каждого",
+"start": 9.21,
+"end": 9.56,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "хобби",
+"start": 9.64,
+"end": 10.04,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "что-то",
+"start": 10.36,
+"end": 10.56,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "осталось.",
+"start": 10.62,
+"end": 11.04,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Три",
+"start": 11.47,
+"end": 11.54,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "аккорда.",
+"start": 11.553,
+"end": 11.98,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Привычка",
+"start": 12.6,
+"end": 13.02,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "бегать",
+"start": 13.06,
+"end": 13.34,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "по",
+"start": 13.367,
+"end": 13.42,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "субботам.",
+"start": 13.46,
+"end": 13.9,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Так",
+"start": 14.2,
+"end": 14.36,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "часто",
+"start": 14.413,
+"end": 14.68,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "бывает",
+"start": 14.72,
+"end": 15.08,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "при",
+"start": 15.24,
+"end": 15.31,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "СДВГ:",
+"start": 15.36,
+"end": 15.88,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "интерес",
+"start": 16.32,
+"end": 16.65,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "горит",
+"start": 16.69,
+"end": 16.89,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "ярко",
+"start": 16.97,
+"end": 17.45,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 17.75,
+"end": 17.82,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "коротко.",
+"start": 17.82,
+"end": 18.28,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Это",
+"start": 18.59,
+"end": 18.69,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "топливо,",
+"start": 18.75,
+"end": 19.17,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 19.59,
+"end": 19.66,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 19.66,
+"end": 19.65,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "провал.",
+"start": 19.698,
+"end": 20.05,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 20.35,
+"end": 20.52,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 20.6,
+"end": 20.68,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "беру",
+"start": 20.72,
+"end": 20.92,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "из",
+"start": 20.973,
+"end": 21.08,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "хобби",
+"start": 21.12,
+"end": 21.48,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "одну",
+"start": 21.544,
+"end": 21.8,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "вещь",
+"start": 21.88,
+"end": 22.2,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 22.37,
+"end": 22.44,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "оставляю",
+"start": 22.44,
+"end": 23.0,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "её",
+"start": 23.053,
+"end": 23.16,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "себе.",
+"start": 23.24,
+"end": 23.56,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 23.86,
+"end": 24.17,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 24.25,
+"end": 24.41,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 24.698,
+"end": 24.89,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "у",
+"start": 24.97,
+"end": 25.05,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "тебя",
+"start": 25.082,
+"end": 25.21,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 25.258,
+"end": 25.45,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "шкаф",
+"start": 25.49,
+"end": 25.77,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "хобби.",
+"start": 25.81,
+"end": 26.09,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Японский?",
+"start": 26.39,
+"end": 26.93,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 27.36,
+"end": 27.44,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "помню",
+"start": 27.5,
+"end": 27.76,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "«аригато».",
+"start": 27.84,
+"end": 28.4,
+"line": 8,
+"speaker": "k"
+}
+]
