@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
 sys.path.insert(0, HERE)
 import anim  # noqa: E402,F401  (влёт хука по правилам 28–29)
 import hero  # noqa: E402
-from hero import nikita  # noqa: E402,F401
+from hero import maks, nikita  # noqa: E402,F401
 
 nf_draw.SUB_CENTER = 1445
 PIC_H = 1358
@@ -68,8 +68,9 @@ def _word(i):
     return WD[i]["word"].strip().rstrip(".,:!…")
 
 
-def chunks(duration, keys=None, maxc=16):
-    """Субтитры по 2–3 слова: группа не переходит через конец фразы (. ? ! …) и реплику, ≤ maxc знаков."""
+def chunks(duration, keys=None, maxc=16, solo=False):
+    """Субтитры по 2–3 слова: группа не переходит через конец фразы (. ? ! …) и реплику, ≤ maxc знаков.
+    solo — слово одно в группе не остаётся (рилсы 145+): клеится к соседней группе той же реплики и через конец фразы."""
     keys = keys or {}
     groups, cur = [], []
     for i, w in enumerate(WD):
@@ -98,6 +99,8 @@ def chunks(duration, keys=None, maxc=16):
             out[-1] = out[-1] + g
         else:
             out.append(g)
+    if solo:                                           # реплику заново на группы 2–3 слова, каждая в одну строку субтитра
+        out = [g for ln in sorted({WD[g[0]]["line"] for g in out}) for g in _regroup([i for g in out if WD[g[0]]["line"] == ln for i in g])]
     last = len(WD) - 1
     res = []
     for g in out:
@@ -108,6 +111,42 @@ def chunks(duration, keys=None, maxc=16):
         nxt = res[k + 1]["t0"] if k + 1 < len(res) else duration
         c["t1"] = min(nxt, c["end"] + 0.6, E(last) + 0.06)
     return res
+
+
+SHORT_END = {"и", "не", "к", "у", "по", "про", "с", "в", "на", "до", "а", "но", "что", "за", "от", "из", "же", "ни", "его", "её"}
+
+
+def _regroup(ids):
+    """Разбить слова реплики на группы по 2–3 (одно — только если в реплике одно слово): группа в одну строку субтитра,
+    штраф за группу через конец фразы и за короткое служебное слово в конце группы."""
+    n = len(ids)
+    if n <= 1:
+        return [ids]
+    INF = 1e9
+    best = [INF] * (n + 1)
+    cut = [0] * (n + 1)
+    best[0] = 0.0
+    for j in range(1, n + 1):
+        for size in (2, 3, 1):
+            i = j - size
+            if i < 0 or best[i] >= INF:
+                continue
+            g = ids[i:j]
+            ws = [_word(x) for x in g]
+            if len(nf_draw.wrap([w.upper() for w in ws])) > 1:
+                continue
+            pen = 50.0 if size == 1 else 0.0
+            pen += 3.0 * sum(1 for x in g[:-1] if WD[x]["word"].rstrip("»").endswith((".", "?", "!", "…")))
+            if ws[-1].lower() in SHORT_END and j < n:
+                pen += 2.0
+            pen += 0.3 * (size == 3)
+            if best[i] + pen < best[j]:
+                best[j], cut[j] = best[i] + pen, i
+    res, j = [], n
+    while j > 0:
+        res.append(ids[cut[j]:j])
+        j = cut[j]
+    return res[::-1]
 
 
 def bump(t, t0, dur=0.35):
@@ -129,6 +168,8 @@ ZOOM_MIN, DRIFT = 0.45, 160.0
 SHAKE = 1.0
 ZOOM_OUT_MIN = None
 DUST_K = 2.6
+DUST_R = (8, 12, 17)           # радиусы пылинок; рилсы про Макса — как часть 1: (7, 10, 14) и DUST_K 1,6
+HERO = nikita                  # герой общих планов (side, face, p_kot); рилсы 145+ ставят maks
 
 
 def cam(content, t, t0, t1, z0=1.0, z1=1.2, fx=540, fy=700, dx=1.0, punches=(), sy=700, zmin=None):
@@ -192,7 +233,7 @@ def dust(t, n=26, seed=3, col="#cfe0ff", a=0.7):
         x0, y0, sp = r.uniform(-200, 1280), r.uniform(0, 1500), r.uniform(140, 300)
         y = (y0 - t * sp) % 1500 - 100
         x = x0 + 30 * math.sin(t * 0.9 + k)
-        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r.choice([8, 12, 17]) }" fill="{col}" opacity="{a * (0.4 + 0.6 * abs(math.sin(t * 2 + k))):.2f}"/>')
+        o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r.choice(DUST_R) }" fill="{col}" opacity="{a * (0.4 + 0.6 * abs(math.sin(t * 2 + k))):.2f}"/>')
     return "".join(o)
 
 
@@ -427,26 +468,34 @@ def cross_mark(x, y, r, a=1.0, col=RED):
 
 
 # ---------------------------------------------------------------- новые места (части 2–4)
-def office(t, clock="9:00", clock_col="#ffffff", lamp=1.0):
-    """Офис днём: гладкая стена, окно с городом, настенные часы с цифрами, стол с монитором, растение."""
+def office(t, clock="9:00", clock_col="#ffffff", lamp=1.0, night=False):
+    """Офис днём: гладкая стена, окно с городом, настенные часы с цифрами, стол с монитором, растение.
+    night — офис ночью (рилсы 145+): тёмная стена, ночное окно с огнями, настольная лампа даёт тёплое пятно; lamp 0…1."""
     px = 300 * (_PAR["u"] - 0.5) * _PAR["dir"]
     o = [f'<g transform="translate({px:.1f} 0)">',
-         '<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#owall)"/>', wall_light(),
-         '<rect x="-60" y="120" width="380" height="520" fill="#9fc3ff"/>']
+         f'<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#{"bwall" if night else "owall"})"/>', wall_light(),
+         f'<rect x="-60" y="120" width="380" height="520" fill="{"url(#nightsky)" if night else "#9fc3ff"}"/>']
     rr = random.Random(11)
     for k in range(7):
         x, top = -50 + k * 55, rr.randint(330, 520)
-        o.append(f'<rect x="{x}" y="{top}" width="50" height="{640 - top}" fill="#5f84c8"/>')
+        o.append(f'<rect x="{x}" y="{top}" width="50" height="{640 - top}" fill="{"#0a1128" if night else "#5f84c8"}"/>')
+        if night:
+            for j in range(3):
+                a = 0.45 + 0.4 * math.sin(t * (1.3 + 0.4 * j) + k * 1.7 + j)
+                o.append(f'<rect x="{x + 16}" y="{top + 20 + j * 40}" width="14" height="16" fill="#ffd27a" opacity="{a:.2f}"/>')
+    if night:
+        o.append(f'<ellipse cx="620" cy="900" rx="700" ry="520" fill="url(#lampg)" opacity="{0.9 * lamp:.2f}"/>')
     # машины за окном едут по улице — жизнь за окном
-    for k in range(4):
+    for k in range(4 if not night else 0):
         cx_ = (t * 520 + k * 260) % 700 - 160
         o.append(f'<rect x="{cx_:.0f}" y="{585 - (k % 2) * 30}" width="110" height="40" rx="14" fill="{BOOKS[k * 2 % 8]}"/>'
                  f'<circle cx="{cx_ + 24:.0f}" cy="{627 - (k % 2) * 30}" r="10" fill="#14121a"/><circle cx="{cx_ + 86:.0f}" cy="{627 - (k % 2) * 30}" r="10" fill="#14121a"/>')
     o.append('<rect x="-60" y="120" width="380" height="520" fill="none" stroke="#0a1128" stroke-width="18"/>'
              '<rect x="120" y="120" width="12" height="520" fill="#0a1128"/>')
     o.append(decor(t, "office"))
-    # настенные часы: цифрами (время — событие плана)
-    o.append(f'<rect data-ck="panel" data-n="wallclock" x="{OFFICE_X - 150}" y="150" width="300" height="140" rx="26" fill="#0c0e16" stroke="#3a4a80" stroke-width="8"/>'
+    # настенные часы: цифрами (время — событие плана); CLOCK[0] = False — часов нет (рилсы 145+, где они мешают якорю)
+    if CLOCK[0]:
+        o.append(f'<rect data-ck="panel" data-n="wallclock" x="{OFFICE_X - 150}" y="150" width="300" height="140" rx="26" fill="#0c0e16" stroke="#3a4a80" stroke-width="8"/>'
              + txt(OFFICE_X, 252, clock, 92, clock_col, 900))
     # растение
     sw = 6 * math.sin(t * 1.7)
@@ -488,6 +537,89 @@ def doctor_room(t):
     o.append('<g transform="translate(540 330)"><rect x="-22" y="-60" width="44" height="120" rx="8" fill="#3ddc84"/>'
              '<rect x="-60" y="-22" width="120" height="44" rx="8" fill="#3ddc84"/></g>')
     o.append('<rect x="-1500" y="1150" width="4080" height="900" fill="#0d1e2b"/><rect x="-1500" y="1146" width="4080" height="8" fill="#2a5068"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+MESS = [1.0]                   # беспорядок квартиры 0…1 (рилс 146): гора посуды, вещи на полу
+
+
+def flat(t):
+    """Квартира вечером (рилсы 145+): гостиная — окно с огнями города, торшер, диван, на полу вещи и коробка доставки.
+    Беспорядок — MESS[0]. Параллакс за план, как у остальных мест."""
+    px = 300 * (_PAR["u"] - 0.5) * _PAR["dir"]
+    o = [f'<g transform="translate({px:.1f} 0)">',
+         '<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#hwall)"/>', wall_light(),
+         '<rect x="640" y="130" width="400" height="470" fill="url(#nightsky)"/>']
+    rr = random.Random(17)
+    for k in range(8):
+        x, top = 645 + k * 50, rr.randint(330, 500)
+        o.append(f'<rect x="{x}" y="{top}" width="46" height="{600 - top}" fill="#0a1128"/>')
+        for j in range(3):
+            if rr.random() < 0.6:
+                a = 0.45 + 0.4 * math.sin(t * (1 + rr.random() * 2) + j + k)
+                o.append(f'<rect x="{x + 14}" y="{top + 18 + j * 36}" width="12" height="14" fill="#ffd27a" opacity="{a:.2f}"/>')
+    o.append('<rect x="640" y="130" width="400" height="470" fill="none" stroke="#070c1c" stroke-width="18"/><rect x="835" y="130" width="10" height="470" fill="#070c1c"/>')
+    # торшер слева: свет чуть дышит
+    fl = 0.85 + 0.1 * math.sin(t * 3.3) * math.sin(t * 1.1)
+    o.append(f'<rect x="96" y="380" width="10" height="760" fill="#070c1c"/><path d="M30,390 L172,390 L140,280 L62,280 Z" fill="#ffd890"/>'
+             f'<ellipse cx="100" cy="520" rx="420" ry="460" fill="url(#lampg)" opacity="{fl:.2f}"/>')
+    o.append(decor(t, "hall"))
+    o.append('<rect x="-1500" y="1180" width="4080" height="900" fill="#151a36"/><rect x="-1500" y="1176" width="4080" height="8" fill="#2c3870"/>')
+    m = MESS[0]
+    if m > 0:                                          # на полу: футболка, носок, коробка доставки
+        o.append(f'<g opacity="{m:.2f}"><path d="M120,1200 q60,-40 130,-10 l30,40 q-90,30 -170,0 Z" fill="#3d5fe0"/>'
+                 '<rect x="880" y="1080" width="210" height="130" rx="8" fill="#b9895a"/><rect x="880" y="1080" width="210" height="26" fill="#d9a873"/>'
+                 '<path d="M985,1080 l0,130" stroke="#8a6440" stroke-width="10"/></g>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def sofa(x, y, w=900, col="#4a3f6e"):
+    """Диван поперёк кадра (спинка выше сидящего, подлокотники)."""
+    return (f'<rect x="{x}" y="{y - 260}" width="{w}" height="300" rx="50" fill="{col}"/>'
+            f'<rect x="{x - 60}" y="{y - 120}" width="120" height="330" rx="44" fill="#3a3158"/>'
+            f'<rect x="{x + w - 60}" y="{y - 120}" width="120" height="330" rx="44" fill="#3a3158"/>'
+            f'<rect x="{x + 40}" y="{y}" width="{w - 80}" height="200" rx="30" fill="#5a4e82"/>')
+
+
+def kitchen(t):
+    """Кухня вечером: плитка-фартук без узора (гладкая полоса), шкафчики, холодильник, лампа над мойкой."""
+    px = 300 * (_PAR["u"] - 0.5) * _PAR["dir"]
+    o = [f'<g transform="translate({px:.1f} 0)">',
+         '<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#mwall)"/>', wall_light(),
+         '<rect x="-200" y="160" width="1500" height="300" fill="#1a2550"/>']
+    for k in range(5):
+        o.append(f'<rect x="{-180 + k * 300}" y="170" width="280" height="280" rx="14" fill="#243266" stroke="#0e1636" stroke-width="8"/>'
+                 f'<rect x="{-180 + k * 300 + 120}" y="400" width="40" height="12" rx="6" fill="#c9ccd4"/>')
+    sw = math.sin(t * 2.2) * 30
+    o.append(f'<path d="M560,-200 L{560 + sw:.0f},560" stroke="#070c1c" stroke-width="6"/><circle cx="{560 + sw:.0f}" cy="580" r="30" fill="#ffd890"/>'
+             f'<circle cx="{560 + sw:.0f}" cy="610" r="380" fill="url(#lampg)"/>')
+    o.append('<rect x="-1500" y="1180" width="4080" height="900" fill="#141a34"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def sink(x, y, t, dirty=1.0, clean=0.0, s=1.0):
+    """Мойка на столешнице: гора посуды (dirty 0…1 — сколько её осталось), clean 0…1 — чистая блестит, вода течёт."""
+    o = [f'<g transform="translate({x:.0f} {y:.0f}) scale({s:.2f})">',
+         '<rect x="-560" y="0" width="1120" height="60" rx="10" fill="#6b4a36"/><rect x="-560" y="60" width="1120" height="600" fill="#3a2a22"/>',
+         '<rect x="-240" y="-8" width="480" height="40" rx="14" fill="#9aa6b8"/><rect x="-220" y="4" width="440" height="22" rx="10" fill="#5f6b80"/>',
+         '<path d="M150,-8 L150,-210 Q150,-250 110,-250 L40,-250" stroke="#c9ccd4" stroke-width="22" fill="none" stroke-linecap="round"/>']
+    if clean > 0:                                      # струя воды и блики
+        for k in range(3):
+            ph = (t * 3 + k / 3) % 1.0
+            o.append(f'<rect x="32" y="{-236 + ph * 220:.0f}" width="16" height="60" rx="8" fill="#9fd4ff" opacity="{0.8 * clean * (1 - ph):.2f}"/>')
+        o.append(star(-120, -60, 40 * clean * (0.6 + 0.4 * math.sin(t * 9)), "#ffffff") + star(90, -90, 30 * clean * (0.6 + 0.4 * math.cos(t * 7)), "#ffffff"))
+    n = int(round(9 * dirty))
+    for k in range(n):                                 # тарелки и кружки стопкой, верх чуть качается
+        wob = 6 * math.sin(t * 4 + k) * (k / 9)
+        yy = -20 - k * 30
+        col = ["#e8edf3", "#d9e2ef", "#f4efe2"][k % 3]
+        o.append(f'<ellipse cx="{-60 + (k % 3) * 22 + wob:.0f}" cy="{yy}" rx="{150 - k * 6}" ry="22" fill="{col}" stroke="#9aa6b8" stroke-width="5"/>'
+                 f'<ellipse cx="{-40 + (k % 2) * 40 + wob:.0f}" cy="{yy - 4}" rx="24" ry="8" fill="#c08a4a" opacity=".7"/>')
+    if n >= 5:
+        o.append(f'<rect x="120" y="{-120 - 10 * math.sin(t * 3):.0f}" width="80" height="90" rx="10" fill="#d64545"/><path d="M200,{-100:.0f} q40,0 40,30 q0,30 -40,30" stroke="#d64545" stroke-width="12" fill="none"/>')
     o.append('</g>')
     return "".join(o)
 
@@ -725,24 +857,30 @@ PH = (410, 300, 560, 1040)          # панель телефона справа
 
 
 OFFICE = ["9:00", "#ffffff"]
+SIDE_X, SIDE_ZMIN = 262, 0.26  # герой и наезд плана «герой + телефон»; рилсы 145+ — ровнее, чтобы ничего не уходило к краю
 OFFICE_X = 790                 # центр настенных часов офиса
+CLOCK = [True]                 # часы офиса на стене (рилсы 145+ прячут их в планах, где время не событие)
+LAMP = [1.0]                   # свет настольной лампы ночного офиса (рилсы 145+)
 
 
 def place_bg(t, place):
     return {"bed": lambda: bedroom(t, False, 0.25), "morning": lambda: bedroom(t, True), "hall": lambda: hallway(t),
-            "office": lambda: office(t, *OFFICE), "doctor": lambda: doctor_room(t), "street": lambda: street(t, t * 0.6)}[place]()
+            "office": lambda: office(t, *OFFICE), "doctor": lambda: doctor_room(t), "street": lambda: street(t, t * 0.6),
+            "office_night": lambda: office(t, *OFFICE, lamp=LAMP[0], night=True), "flat": lambda: flat(t),
+            "kitchen": lambda: kitchen(t)}[place]()
 
 
-def side(t, t0, t1, screen, place="bed", mood="curious", look=(0.75, 0.25), z=(0.82, 1.04), dx=0.3, punches=(), ph=PH,
-         glow=0.6, buzz=0.0, extra="", hero_x=262, col="#9cc0ff", spk=None, seed=None):
-    """Никита слева (≥ 45 % кадра), панель телефона справа (как в части 1)."""
-    x, y, w, h = ph
-    o = [defs(), place_bg(t, place), dust(t, 18, int(t0 * 10))]
-    o.append(nikita(hero_x + 7 * math.sin(t * 5.3), 600, 1.3, t, mood, "stand", look=look, seed=t0 if seed is None else seed,
-                    light=(col, 0.10 * glow), shade=0.45, talk=talk(t, spk) if spk else 0.0))
+def side(t, t0, t1, screen, place="bed", mood="curious", look=(0.75, 0.25), z=(0.82, 1.04), dx=0.3, punches=(), ph=None,
+         glow=0.6, buzz=0.0, extra="", hero_x=None, col="#9cc0ff", spk=None, seed=None, pose="stand", hands=None, extra_back=""):
+    """Никита слева (≥ 45 % кадра), панель телефона справа (как в части 1). pose/hands — свои кисти (рилсы 145+)."""
+    x, y, w, h = PH if ph is None else ph
+    hero_x = SIDE_X if hero_x is None else hero_x
+    o = [defs(), place_bg(t, place), extra_back, dust(t, 18, int(t0 * 10))]
+    o.append(HERO(hero_x + 7 * math.sin(t * 5.3), 600, 1.3, t, mood, pose, look=look, seed=t0 if seed is None else seed,
+                    light=(col, 0.10 * glow), shade=0.45, talk=talk(t, spk) if spk else 0.0, hands=hands))
     o.append(extra)
     o.append(phone(x, y, w, h, t, screen(x, y, w, h), glow=glow, buzz=buzz, col=col))
-    return cam("".join(o), t, t0, t1, min(z[0], 1.04), min(z[1], 1.04), fx=540, fy=700, dx=0.3 * dx, punches=punches, zmin=0.26)
+    return cam("".join(o), t, t0, t1, min(z[0], 1.04), min(z[1], 1.04), fx=540, fy=700, dx=0.3 * dx, punches=punches, zmin=SIDE_ZMIN)
 
 
 def face(t, t0, t1, mood="sad", look=(0.0, 0.5), col="#cfe0ff", light=0.16, spk=None, z=(1.0, 1.16), punches=(), extra="", extra_back="",
@@ -750,7 +888,7 @@ def face(t, t0, t1, mood="sad", look=(0.0, 0.5), col="#cfe0ff", light=0.16, spk=
     """Крупно Никита (голова-грудь)."""
     top = cy - 92 * s * 1.5
     o = [defs(), place_bg(t, place), extra_back, dust(t, 22, int(t0 * 10)),
-         nikita(cx, cy, s, t, mood, pose, look=look, seed=t0 * 3, light=(col, light), shade=0.5, talk=talk(t, spk) if spk else 0.0,
+         HERO(cx, cy, s, t, mood, pose, look=look, seed=t0 * 3, light=(col, light), shade=0.5, talk=talk(t, spk) if spk else 0.0,
                 hands=hands, head_drop=head_drop, jacket=jacket), extra]
     return cam("".join(o), t, t0, t1, z[0], z[1], fx=cx, fy=top, dx=dx, punches=punches, sy=top + 10)
 

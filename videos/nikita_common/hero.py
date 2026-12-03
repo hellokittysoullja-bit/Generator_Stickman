@@ -23,6 +23,10 @@ JACKET, JACKET_SH = "#3a2f4f", "#261f36"
 PANTS, PANTS_SH = "#1f2129", "#15161c"
 SHOE = "#0d0e12"
 INK = "#14121a"
+# Макс (рилсы 145+): рубашка цвета вина с воротником и пуговицами, синие брюки, каштановые волосы с пробором
+SHIRT, SHIRT_SH, SHIRT_LINE = "#a8424f", "#76293a", "#d9727c"
+PANTS_MAX, PANTS_MAX_SH = "#2a3552", "#1d2540"
+HAIR_MAX, HAIR_MAX_SH, HAIR_MAX_HI = "#6b4226", "#4a2c18", "#8e5c38"
 
 # брови (угол внутреннего конца вверх, высота), рот: (тип, ширина, изгиб)
 MOODS = {
@@ -56,8 +60,9 @@ def _breath(t, seed):
     return math.sin(t * 2.2 + seed * 5.0)
 
 
-def face(cx, cy, s, t, mood="neutral", look=(0.0, 0.0), seed=0.0, shade=0.35, light=None, talk=0.0):
-    """Голова: волосы, лицо, тень, глаза, брови, рот. light — (цвет, сила) подсветки снизу (экран телефона)."""
+def face(cx, cy, s, t, mood="neutral", look=(0.0, 0.0), seed=0.0, shade=0.35, light=None, talk=0.0, hair="messy"):
+    """Голова: волосы, лицо, тень, глаза, брови, рот. light — (цвет, сила) подсветки снизу (экран телефона).
+    hair: messy — взъерошенные пряди Никиты (по умолчанию); side — гладкий пробор с чубом (Макс, рилсы 145+)."""
     m = MOODS.get(mood, MOODS["neutral"])
     R = 92 * s
     lx, ly = look[0] * 16 * s, look[1] * 12 * s
@@ -72,6 +77,31 @@ def face(cx, cy, s, t, mood="neutral", look=(0.0, 0.0), seed=0.0, shade=0.35, li
     if light:
         col, a = light
         o.append(f'<ellipse cx="{cx:.1f}" cy="{cy + R * 0.55:.1f}" rx="{R * 0.95:.1f}" ry="{R * 0.6:.1f}" fill="{col}" opacity="{a:.2f}"/>')
+    if hair == "side":
+        o.append(_side_hair(cx, cy, R, s, t, seed))
+    else:
+        o.append(_messy_hair(cx, cy, R, s, t, seed))
+    o.append(_eyes_mouth(cx, cy, s, t, m, lx, ly, seed, talk))
+    return "".join(o)
+
+
+def _side_hair(cx, cy, R, s, t, seed):
+    """Макс: гладкие каштановые волосы с пробором слева и чубом, зачёсанным вправо; чуб чуть пружинит."""
+    w = 0.03 * math.sin(t * 2.6 + seed)
+    pts = [(-1.04, -0.02), (-1.08, -0.56), (-0.86, -1.02), (-0.42, -1.26), (0.10, -1.36), (0.52 + w, -1.42), (0.90 + w, -1.22),
+           (1.10, -0.82), (1.06, -0.06), (0.94, -0.46), (0.70, -0.72), (0.30, -0.84), (-0.20, -0.78), (-0.44, -0.70),
+           (-0.62, -0.74), (-0.84, -0.50)]
+    d = [f"{cx + R * px:.1f},{cy + R * py:.1f}" for px, py in pts]
+    return (f'<path d="M{d[0]} L{" L".join(d[1:])} Z" fill="{HAIR_MAX}" stroke="{HAIR_MAX}" stroke-width="{12 * s:.1f}" stroke-linejoin="round"/>'
+            f'<path d="M{cx - R * 0.44:.1f},{cy - R * 0.72:.1f} Q{cx - R * 0.46:.1f},{cy - R * 1.0:.1f} {cx - R * 0.30:.1f},{cy - R * 1.22:.1f}" '
+            f'stroke="{HAIR_MAX_SH}" stroke-width="{5 * s:.1f}" fill="none" stroke-linecap="round"/>'
+            f'<path d="M{cx - R * 0.2:.1f},{cy - R * 1.12:.1f} Q{cx + R * 0.35:.1f},{cy - R * 1.32:.1f} {cx + R * (0.86 + w):.1f},{cy - R * 1.06:.1f} '
+            f'M{cx + R * 0.0:.1f},{cy - R * 0.94:.1f} Q{cx + R * 0.45:.1f},{cy - R * 1.08:.1f} {cx + R * 0.86:.1f},{cy - R * 0.70:.1f}" '
+            f'stroke="{HAIR_MAX_HI}" stroke-width="{6 * s:.1f}" fill="none" stroke-linecap="round"/>')
+
+
+def _messy_hair(cx, cy, R, s, t, seed):
+    o = []
     # волосы: взъерошенная шапка, пряди торчат в разные стороны и чуть пружинят
     w = 0.04 * math.sin(t * 3.1 + seed)
     pts = [(-1.02, -0.02), (-1.16, -0.48), (-0.96, -0.62), (-1.08, -1.02), (-0.70, -0.96), (-0.66, -1.40), (-0.34, -1.12),
@@ -86,6 +116,11 @@ def face(cx, cy, s, t, mood="neutral", look=(0.0, 0.0), seed=0.0, shade=0.35, li
              f'<path d="M{cx - R * 0.5:.1f},{cy - R * 0.98:.1f} Q{cx - R * 0.2:.1f},{cy - R * 1.12:.1f} {cx + R * 0.1:.1f},{cy - R * 0.96:.1f} '
              f'M{cx + R * 0.3:.1f},{cy - R * 1.0:.1f} Q{cx + R * 0.55:.1f},{cy - R * 1.08:.1f} {cx + R * 0.72:.1f},{cy - R * 0.9:.1f}" '
              f'stroke="{HAIR_HI}" stroke-width="{6 * s:.1f}" fill="none" stroke-linecap="round"/>')
+    return "".join(o)
+
+
+def _eyes_mouth(cx, cy, s, t, m, lx, ly, seed, talk):
+    o = []
     # глаза
     op = _blink(t, seed) * (1 - m.get("lids", 0.0) * 0.5)
     er = 9.5 * s * m.get("eye", 1.0)
@@ -153,11 +188,16 @@ def defs():
 
 
 def nikita(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0), seed=0.0, head_drop=0.0, hands=None,
-            phone=None, light=None, shade=0.35, walk=0.0, legs=True, talk=0.0, jacket=0.0):
+            phone=None, light=None, shade=0.35, walk=0.0, legs=True, talk=0.0, jacket=0.0, top="hoodie", hair="messy"):
     """Никита целиком. pose: stand | walk | sit (кисти на столе) | phone (телефон в руках у груди) | hands (свои кисти).
     head_drop 0…1 — голова опущена (взгляд вниз, голова ниже и наклонена). hands — [(dx, dy), (dx, dy)] кистей от
     центра головы в единицах s (для pose="hands"). phone — dict(glow, buzz, y, scale) для телефона в руках. walk — фаза шага.
-    talk 0…1 — рот открыт (речь по слогам). jacket 0…1 — куртка на левом рукаве, правая пола развевается за спиной."""
+    talk 0…1 — рот открыт (речь по слогам). jacket 0…1 — куртка на левом рукаве, правая пола развевается за спиной.
+    top: hoodie — худи Никиты (по умолчанию); shirt — рубашка Макса с воротником и пуговицами, заправленная под ремень.
+    hair: messy (по умолчанию) | side. По умолчанию кадр Никиты байт в байт прежний."""
+    shirt = top == "shirt"
+    TOP, TOP_SH, TOP_LINE = (SHIRT, SHIRT_SH, SHIRT_LINE) if shirt else (HOODIE, HOODIE_SH, HOODIE_LINE)
+    P0, P1 = (PANTS_MAX, PANTS_MAX_SH) if shirt else (PANTS, PANTS_SH)
     br = _breath(t, seed)
     sh_y = cy + 120 * s + br * 3 * s                    # плечи дышат
     hip_y = cy + 520 * s
@@ -174,12 +214,13 @@ def nikita(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0), 
             k = sw * side
             fx = cx + side * 46 * s + k * 70 * s
             fy = cy + 860 * s - (max(0, -k) * 26 * s if pose == "walk" else 0)
-            o.append(f'<path d="M{cx + side * 52 * s:.1f},{hip_y - 30 * s:.1f} L{fx:.1f},{fy:.1f}" stroke="{PANTS if side < 0 else PANTS_SH}" '
+            o.append(f'<path d="M{cx + side * 52 * s:.1f},{hip_y - 30 * s:.1f} L{fx:.1f},{fy:.1f}" stroke="{P0 if side < 0 else P1}" '
                      f'stroke-width="{80 * s:.1f}" stroke-linecap="round"/>'
                      f'<ellipse cx="{fx + 14 * s:.1f}" cy="{fy + 22 * s:.1f}" rx="{54 * s:.1f}" ry="{24 * s:.1f}" fill="{SHOE}"/>')
         o.append('</g>')
     # капюшон за головой
-    o.append(f'<path d="M{hx - 112 * s:.1f},{sh_y + 14 * s:.1f} Q{hx - 118 * s:.1f},{hy + 66 * s:.1f} {hx - 60 * s:.1f},{hy + 80 * s:.1f} '
+    if not shirt:
+        o.append(f'<path d="M{hx - 112 * s:.1f},{sh_y + 14 * s:.1f} Q{hx - 118 * s:.1f},{hy + 66 * s:.1f} {hx - 60 * s:.1f},{hy + 80 * s:.1f} '
              f'L{hx + 60 * s:.1f},{hy + 80 * s:.1f} Q{hx + 118 * s:.1f},{hy + 66 * s:.1f} {hx + 112 * s:.1f},{sh_y + 14 * s:.1f} Z" fill="{HOODIE_SH}"/>')
     if jacket > 0:                                     # пола куртки летит за спиной
         fl = math.sin(t * 9 + seed) * 30 * s
@@ -191,21 +232,29 @@ def nikita(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0), 
     o.append(f'<g data-ck="dima" data-n="hero_body" transform="translate({cx:.1f} {sh_y:.1f}) scale({sc:.4f} {sc:.4f}) translate({-cx:.1f} {-sh_y:.1f})">'
              f'<path d="M{cx - 128 * s:.1f},{sh_y + 40 * s:.1f} Q{cx - 130 * s:.1f},{sh_y - 6 * s:.1f} {cx - 80 * s:.1f},{sh_y - 8 * s:.1f} '
              f'L{cx + 80 * s:.1f},{sh_y - 8 * s:.1f} Q{cx + 130 * s:.1f},{sh_y - 6 * s:.1f} {cx + 128 * s:.1f},{sh_y + 40 * s:.1f} '
-             f'L{cx + 120 * s:.1f},{hip_y:.1f} Q{cx:.1f},{hip_y + 14 * s:.1f} {cx - 120 * s:.1f},{hip_y:.1f} Z" fill="{HOODIE}"/>'
+             f'L{cx + 120 * s:.1f},{hip_y:.1f} Q{cx:.1f},{hip_y + 14 * s:.1f} {cx - 120 * s:.1f},{hip_y:.1f} Z" fill="{TOP}"/>'
              f'<path d="M{cx + 30 * s:.1f},{sh_y - 8 * s:.1f} L{cx + 80 * s:.1f},{sh_y - 8 * s:.1f} Q{cx + 130 * s:.1f},{sh_y - 6 * s:.1f} '
              f'{cx + 128 * s:.1f},{sh_y + 40 * s:.1f} L{cx + 120 * s:.1f},{hip_y:.1f} Q{cx + 70 * s:.1f},{hip_y + 10 * s:.1f} {cx + 40 * s:.1f},{hip_y + 6 * s:.1f} Z" '
              f'fill="#000" opacity="{shade * 0.8:.2f}"/>'
-             f'<rect x="{cx - 120 * s:.1f}" y="{hip_y - 34 * s:.1f}" width="{240 * s:.1f}" height="{30 * s:.1f}" rx="{12 * s:.1f}" fill="{HOODIE_SH}"/>'
-             f'<path d="M{cx - 70 * s:.1f},{sh_y + 250 * s:.1f} L{cx + 70 * s:.1f},{sh_y + 250 * s:.1f} L{cx + 86 * s:.1f},{sh_y + 350 * s:.1f} '
-             f'L{cx - 86 * s:.1f},{sh_y + 350 * s:.1f} Z" fill="none" stroke="{HOODIE_LINE}" stroke-width="{5 * s:.1f}"/>'
-             f'<path d="M{cx - 22 * s:.1f},{sh_y + 4 * s:.1f} l{-4 * s:.1f},{90 * s:.1f} M{cx + 22 * s:.1f},{sh_y + 4 * s:.1f} l{4 * s:.1f},{86 * s:.1f}" '
-             f'stroke="#c9ccd4" stroke-width="{5 * s:.1f}" stroke-linecap="round" opacity=".8"/></g>')
+             + (_shirt_front(cx, sh_y, hip_y, s) if shirt else
+                f'<rect x="{cx - 120 * s:.1f}" y="{hip_y - 34 * s:.1f}" width="{240 * s:.1f}" height="{30 * s:.1f}" rx="{12 * s:.1f}" fill="{HOODIE_SH}"/>'
+                f'<path d="M{cx - 70 * s:.1f},{sh_y + 250 * s:.1f} L{cx + 70 * s:.1f},{sh_y + 250 * s:.1f} L{cx + 86 * s:.1f},{sh_y + 350 * s:.1f} '
+                f'L{cx - 86 * s:.1f},{sh_y + 350 * s:.1f} Z" fill="none" stroke="{HOODIE_LINE}" stroke-width="{5 * s:.1f}"/>'
+                f'<path d="M{cx - 22 * s:.1f},{sh_y + 4 * s:.1f} l{-4 * s:.1f},{90 * s:.1f} M{cx + 22 * s:.1f},{sh_y + 4 * s:.1f} l{4 * s:.1f},{86 * s:.1f}" '
+                f'stroke="#c9ccd4" stroke-width="{5 * s:.1f}" stroke-linecap="round" opacity=".8"/>') + '</g>')
     # шея-ворот
-    o.append(f'<path d="M{hx - 58 * s:.1f},{sh_y - 6 * s:.1f} Q{hx:.1f},{sh_y + 34 * s:.1f} {hx + 58 * s:.1f},{sh_y - 6 * s:.1f}" fill="none" '
-             f'stroke="{HOODIE_SH}" stroke-width="{16 * s:.1f}" stroke-linecap="round"/>')
+    if shirt:                                          # воротник рубашки: шея и два крыла
+        o.append(f'<rect x="{hx - 34 * s:.1f}" y="{sh_y - 40 * s:.1f}" width="{68 * s:.1f}" height="{56 * s:.1f}" fill="{SKIN_SH}"/>'
+                 f'<path d="M{hx - 66 * s:.1f},{sh_y - 14 * s:.1f} L{hx - 4 * s:.1f},{sh_y + 40 * s:.1f} L{hx - 30 * s:.1f},{sh_y + 64 * s:.1f} '
+                 f'L{hx - 78 * s:.1f},{sh_y + 18 * s:.1f} Z M{hx + 66 * s:.1f},{sh_y - 14 * s:.1f} L{hx + 4 * s:.1f},{sh_y + 40 * s:.1f} '
+                 f'L{hx + 30 * s:.1f},{sh_y + 64 * s:.1f} L{hx + 78 * s:.1f},{sh_y + 18 * s:.1f} Z" fill="{SHIRT_LINE}" stroke="{SHIRT_SH}" '
+                 f'stroke-width="{4 * s:.1f}" stroke-linejoin="round"/>')
+    else:
+        o.append(f'<path d="M{hx - 58 * s:.1f},{sh_y - 6 * s:.1f} Q{hx:.1f},{sh_y + 34 * s:.1f} {hx + 58 * s:.1f},{sh_y - 6 * s:.1f}" fill="none" '
+                 f'stroke="{HOODIE_SH}" stroke-width="{16 * s:.1f}" stroke-linecap="round"/>')
     # голова
     o.append(f'<g data-ck="dima" data-n="hero_head" transform="rotate({rot:.2f} {hx:.1f} {hy + 80 * s:.1f})">'
-             + face(hx, hy, s, t, mood, (look[0], look[1] + 0.8 * hd), seed, shade * 0.55, light, talk) + '</g>')
+             + face(hx, hy, s, t, mood, (look[0], look[1] + 0.8 * hd), seed, shade * 0.55, light, talk, hair) + '</g>')
     # руки
     lS, rS = (cx - 112 * s, sh_y + 30 * s), (cx + 112 * s, sh_y + 30 * s)
     ph = None
@@ -234,6 +283,26 @@ def nikita(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", look=(0.0, 0.0), 
         bends = (-0.3, 0.3)
     if ph is not None:
         o.append(phone_prop(cx, sh_y + ph.get("y", 210) * s, s * ph.get("scale", 1.0), ph.get("glow", 1.0), ph.get("buzz", 0.0), t))
-    o.append(_arm(*lS, *L, s, bends[0], JACKET if jacket > 0 else HOODIE))
-    o.append(_arm(*rS, *Rr, s, bends[1], HOODIE))
+    o.append(_arm(*lS, *L, s, bends[0], JACKET if jacket > 0 else TOP))
+    o.append(_arm(*rS, *Rr, s, bends[1], TOP))
     return "".join(o)
+
+
+def _shirt_front(cx, sh_y, hip_y, s):
+    """Рубашка Макса: планка с пуговицами, нагрудный карман, ремень с пряжкой."""
+    o = [f'<path d="M{cx:.1f},{sh_y + 40 * s:.1f} L{cx:.1f},{hip_y - 36 * s:.1f}" stroke="{SHIRT_SH}" stroke-width="{6 * s:.1f}"/>']
+    for k in range(4):
+        o.append(f'<circle cx="{cx + 12 * s:.1f}" cy="{sh_y + (90 + 85 * k) * s:.1f}" r="{7 * s:.1f}" fill="#f2e6e8"/>')
+    o.append(f'<path d="M{cx - 92 * s:.1f},{sh_y + 120 * s:.1f} h{56 * s:.1f} v{58 * s:.1f} q{-28 * s:.1f},{12 * s:.1f} {-56 * s:.1f},0 Z" '
+             f'fill="none" stroke="{SHIRT_LINE}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
+             f'<rect x="{cx - 120 * s:.1f}" y="{hip_y - 34 * s:.1f}" width="{240 * s:.1f}" height="{30 * s:.1f}" rx="{8 * s:.1f}" fill="#2a1d18"/>'
+             f'<rect x="{cx - 18 * s:.1f}" y="{hip_y - 38 * s:.1f}" width="{36 * s:.1f}" height="{38 * s:.1f}" rx="{6 * s:.1f}" fill="none" '
+             f'stroke="#d9b36a" stroke-width="{6 * s:.1f}"/>')
+    return "".join(o)
+
+
+def maks(cx, cy, s=1.0, t=0.0, mood="neutral", pose="stand", **kw):
+    """Макс (рилсы 145+): та же рисовка, что Никита, но рубашка и гладкая причёска с пробором."""
+    kw.setdefault("top", "shirt")
+    kw.setdefault("hair", "side")
+    return nikita(cx, cy, s, t, mood, pose, **kw)

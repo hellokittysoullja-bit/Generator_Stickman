@@ -1,0 +1,597 @@
+[
+{
+"word": "Сорок",
+"start": 0.09,
+"end": 0.32,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "задач",
+"start": 0.36,
+"end": 0.72,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "закрыл,",
+"start": 0.773,
+"end": 1.12,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "а",
+"start": 1.24,
+"end": 1.28,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "главное",
+"start": 1.328,
+"end": 1.76,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "опять",
+"start": 1.84,
+"end": 2.24,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 2.267,
+"end": 2.32,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "начал!",
+"start": 2.4,
+"end": 2.8,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Почта,",
+"start": 3.06,
+"end": 3.34,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "созвон,",
+"start": 3.46,
+"end": 3.98,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "отчёт,",
+"start": 4.14,
+"end": 4.62,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "ещё",
+"start": 4.78,
+"end": 5.02,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "созвон.",
+"start": 5.06,
+"end": 5.5,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 5.86,
+"end": 5.9,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "же",
+"start": 5.953,
+"end": 6.06,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "пашу!",
+"start": 6.1,
+"end": 6.46,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Двенадцать",
+"start": 6.76,
+"end": 7.38,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "часов.",
+"start": 7.427,
+"end": 7.66,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "Ноль",
+"start": 7.9,
+"end": 7.98,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "минут",
+"start": 8.06,
+"end": 8.46,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "на",
+"start": 8.54,
+"end": 8.7,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "проект,",
+"start": 8.757,
+"end": 9.1,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "ради",
+"start": 9.228,
+"end": 9.42,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "которого",
+"start": 9.473,
+"end": 9.9,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "его",
+"start": 9.96,
+"end": 10.14,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "наняли.",
+"start": 10.18,
+"end": 10.62,
+"line": 3,
+"speaker": "n"
+},
+{
+"word": "Завтра",
+"start": 10.88,
+"end": 11.19,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "точно",
+"start": 11.257,
+"end": 11.59,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "начну.",
+"start": 11.65,
+"end": 11.99,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Завтра",
+"start": 12.25,
+"end": 12.49,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "было",
+"start": 12.554,
+"end": 12.81,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "ещё",
+"start": 12.95,
+"end": 13.37,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "сорок",
+"start": 13.45,
+"end": 13.85,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "задач.",
+"start": 13.89,
+"end": 14.25,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "Мелкие",
+"start": 14.55,
+"end": 14.85,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "задачи",
+"start": 14.91,
+"end": 15.25,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "дают",
+"start": 15.303,
+"end": 15.57,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "галочку",
+"start": 15.63,
+"end": 16.05,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "сразу.",
+"start": 16.13,
+"end": 16.53,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "А",
+"start": 16.98,
+"end": 17.01,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "главная",
+"start": 17.09,
+"end": 17.57,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "даст",
+"start": 17.61,
+"end": 17.89,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "её",
+"start": 17.943,
+"end": 18.05,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "только",
+"start": 18.096,
+"end": 18.37,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "через",
+"start": 18.423,
+"end": 18.69,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "месяц.",
+"start": 18.754,
+"end": 19.09,
+"line": 6,
+"speaker": "n"
+},
+{
+"word": "Тогда",
+"start": 19.39,
+"end": 19.57,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "Макс",
+"start": 19.65,
+"end": 20.05,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "сделал",
+"start": 20.098,
+"end": 20.45,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "главное",
+"start": 20.514,
+"end": 21.01,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "первым",
+"start": 21.058,
+"end": 21.33,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "делом.",
+"start": 21.39,
+"end": 21.73,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "Двадцать",
+"start": 22.13,
+"end": 22.39,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "пять",
+"start": 22.438,
+"end": 22.63,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "минут,",
+"start": 22.71,
+"end": 23.11,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "до",
+"start": 23.41,
+"end": 23.48,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "почты.",
+"start": 23.51,
+"end": 23.91,
+"line": 7,
+"speaker": "n"
+},
+{
+"word": "Почта",
+"start": 24.21,
+"end": 24.4,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "никуда",
+"start": 24.453,
+"end": 24.8,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 24.853,
+"end": 24.96,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "делась.",
+"start": 25.02,
+"end": 25.44,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "А",
+"start": 25.66,
+"end": 25.73,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "проект",
+"start": 25.73,
+"end": 26.0,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "за",
+"start": 26.027,
+"end": 26.08,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "неделю",
+"start": 26.14,
+"end": 26.56,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "сдвинулся",
+"start": 26.68,
+"end": 27.2,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "больше,",
+"start": 27.257,
+"end": 27.6,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "чем",
+"start": 27.7,
+"end": 27.76,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "за",
+"start": 27.813,
+"end": 27.92,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "месяц.",
+"start": 28.0,
+"end": 28.4,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "Напиши",
+"start": 28.74,
+"end": 29.04,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "«КОТ»,",
+"start": 29.2,
+"end": 29.44,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "чтобы",
+"start": 29.7,
+"end": 29.84,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "завтра",
+"start": 29.897,
+"end": 30.24,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "начать",
+"start": 30.3,
+"end": 30.56,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "с",
+"start": 30.6,
+"end": 30.64,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "главного,",
+"start": 30.704,
+"end": 31.12,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "а",
+"start": 31.24,
+"end": 31.28,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "не",
+"start": 31.333,
+"end": 31.44,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "с",
+"start": 31.48,
+"end": 31.52,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "почты.",
+"start": 31.72,
+"end": 32.0,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "Сорок",
+"start": 32.3,
+"end": 32.47,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "первая",
+"start": 32.518,
+"end": 32.79,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "задача?",
+"start": 32.85,
+"end": 33.19,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Подождёт.",
+"start": 33.67,
+"end": 34.06,
+"line": 10,
+"speaker": "k"
+}
+]

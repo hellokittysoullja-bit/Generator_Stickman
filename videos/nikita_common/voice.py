@@ -36,7 +36,7 @@ def write_lines(vdir, ep):
     for k, (spk, text, voice) in enumerate(ep.LINES):
         d = os.path.join(vdir, "lines", f"{k + 1:02d}")
         os.makedirs(d, exist_ok=True)
-        j = {"_": f"{ep.TITLE}, реплика {k + 1}, говорит {NAMES[spk]}", "speaker": spk, "beats": [{"text": text, "voice": voice}]}
+        j = {"_": f"{ep.TITLE}, реплика {k + 1}, говорит {getattr(ep, 'NAMES', NAMES)[spk]}", "speaker": spk, "beats": [{"text": text, "voice": voice}]}
         if spk in VOICE:
             j["voice"] = VOICE[spk]
         p = os.path.join(d, "reel.json")
