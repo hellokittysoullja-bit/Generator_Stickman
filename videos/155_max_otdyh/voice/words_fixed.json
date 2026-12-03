@@ -1,0 +1,464 @@
+[
+{
+"word": "Выходной,",
+"start": 0.151,
+"end": 0.578,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "лежу",
+"start": 0.88,
+"end": 1.058,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 1.085,
+"end": 1.138,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "диване,",
+"start": 1.178,
+"end": 1.538,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 1.77,
+"end": 1.84,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "внутри",
+"start": 1.84,
+"end": 2.098,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "голос:",
+"start": 2.151,
+"end": 2.418,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "ты",
+"start": 2.76,
+"end": 2.83,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "должен",
+"start": 2.83,
+"end": 3.138,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "работать!",
+"start": 3.191,
+"end": 3.618,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Открыл",
+"start": 3.918,
+"end": 4.118,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "почту",
+"start": 4.178,
+"end": 4.438,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "«на",
+"start": 4.518,
+"end": 4.678,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "минутку».",
+"start": 4.705,
+"end": 4.998,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Минутка",
+"start": 5.518,
+"end": 5.768,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "заняла",
+"start": 5.808,
+"end": 6.088,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "час.",
+"start": 6.188,
+"end": 6.488,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "В",
+"start": 6.788,
+"end": 6.858,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "понедельник",
+"start": 6.858,
+"end": 7.208,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 7.248,
+"end": 7.288,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "уставший,",
+"start": 7.368,
+"end": 7.848,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "хотя",
+"start": 8.128,
+"end": 8.248,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "два",
+"start": 8.288,
+"end": 8.408,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "дня",
+"start": 8.448,
+"end": 8.568,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 8.595,
+"end": 8.648,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "работал.",
+"start": 8.715,
+"end": 9.128,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Отдых",
+"start": 9.428,
+"end": 9.728,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 9.988,
+"end": 10.058,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "работает,",
+"start": 10.03,
+"end": 10.528,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 10.738,
+"end": 10.848,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "ты",
+"start": 10.901,
+"end": 11.008,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "весь",
+"start": 11.056,
+"end": 11.248,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "отдых",
+"start": 11.328,
+"end": 11.648,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "себя",
+"start": 11.712,
+"end": 11.968,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "ругаешь.",
+"start": 12.008,
+"end": 12.448,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 12.748,
+"end": 12.938,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "отдых",
+"start": 12.978,
+"end": 13.258,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "у",
+"start": 13.298,
+"end": 13.338,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "меня",
+"start": 13.37,
+"end": 13.498,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 13.538,
+"end": 13.578,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "календаре.",
+"start": 13.618,
+"end": 14.058,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Как",
+"start": 14.498,
+"end": 14.568,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "задача,",
+"start": 14.568,
+"end": 14.968,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 15.238,
+"end": 15.308,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "галочкой.",
+"start": 15.288,
+"end": 15.728,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Поставил",
+"start": 16.028,
+"end": 16.358,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "галочку,",
+"start": 16.398,
+"end": 16.758,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "значит,",
+"start": 17.108,
+"end": 17.398,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "сделал.",
+"start": 17.542,
+"end": 17.798,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Ругать",
+"start": 18.208,
+"end": 18.438,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "себя",
+"start": 18.486,
+"end": 18.678,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 18.988,
+"end": 19.078,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "за",
+"start": 19.131,
+"end": 19.238,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "что.",
+"start": 19.298,
+"end": 19.478,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 19.778,
+"end": 20.038,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 20.198,
+"end": 20.438,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 20.698,
+"end": 20.918,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 20.982,
+"end": 21.238,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 21.265,
+"end": 21.318,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "умеешь",
+"start": 21.398,
+"end": 21.718,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "отдыхать",
+"start": 21.758,
+"end": 22.118,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "без",
+"start": 22.158,
+"end": 22.278,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "стыда.",
+"start": 22.305,
+"end": 22.598,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Суббота.",
+"start": 22.898,
+"end": 23.378,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Отдых.",
+"start": 23.788,
+"end": 24.168,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Выполнено.",
+"start": 24.478,
+"end": 25.038,
+"line": 8,
+"speaker": "k"
+}
+]
