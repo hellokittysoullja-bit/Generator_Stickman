@@ -1,0 +1,334 @@
+{
+ "duration": 22.88,
+ "voice_lufs": -16.4,
+ "music_gain_db": -13.5,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -35.4,
+ "final": {
+  "I": -16.0,
+  "LRA": 2.8,
+  "true_peak": -2.3
+ },
+ "sounds": [
+  {
+   "sound": "typing",
+   "at": 0.05,
+   "why": "часы летят с 0 с",
+   "file": "typing_mech.mp3",
+   "start": -0.05,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.55,
+   "why": "ползунок шрифта",
+   "file": "keyboard_soft.mp3",
+   "start": 0.46,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "typing",
+   "at": 0.95,
+   "why": "часы летят",
+   "file": "typing_mech.mp3",
+   "start": 0.85,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 1.38,
+   "why": "«шрифт» — удар камерой",
+   "file": "fast_glitch.mp3",
+   "start": 0.9,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.85,
+   "why": "склейка",
+   "file": "swoosh.mp3",
+   "start": 1.5,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 2.44,
+   "why": "часы 3:00",
+   "file": "shock.mp3",
+   "start": 2.24,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "riser",
+   "at": 2.74,
+   "why": "пик на «ночи»",
+   "file": "riser_metallic.mp3",
+   "start": 1.09,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 3.2,
+   "why": "склейка",
+   "file": "fast_whoosh.mp3",
+   "start": 3.07,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 3.64,
+   "why": "«Аа» сияет, галочка",
+   "file": "level_up.mp3",
+   "start": 3.46,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 4.37,
+   "why": "склейка",
+   "file": "swoosh_deep_low.wav",
+   "start": 3.67,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 5.573,
+   "why": "«нужен утром»",
+   "file": "keyboard_soft.mp3",
+   "start": 5.483,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "oof",
+   "at": 6.36,
+   "why": "печать «ПУСТОЙ»",
+   "file": "oof.mp3",
+   "start": 6.26,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 6.88,
+   "why": "склейка",
+   "file": "swoosh.mp3",
+   "start": 6.53,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 7.13,
+   "why": "красные ночи по неделям",
+   "file": "typing_mech.mp3",
+   "start": 7.03,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 8.078,
+   "why": "склейка",
+   "file": "fast_whoosh.mp3",
+   "start": 7.948,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 8.138,
+   "why": "«каждую неделю»",
+   "file": "fast_glitch.mp3",
+   "start": 7.658,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 9.05,
+   "why": "склейка",
+   "file": "swoosh_deep_low.wav",
+   "start": 8.35,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 9.21,
+   "why": "лупа",
+   "file": "keyboard_soft.mp3",
+   "start": 9.12,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "oof",
+   "at": 10.36,
+   "why": "важное гаснет",
+   "file": "oof.mp3",
+   "start": 10.26,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 10.95,
+   "why": "склейка",
+   "file": "swoosh.mp3",
+   "start": 10.6,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 11.15,
+   "why": "таймер 45:00",
+   "file": "typing_mech.mp3",
+   "start": 11.05,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "level_up",
+   "at": 11.56,
+   "why": "лупа на «интересное»",
+   "file": "level_up.mp3",
+   "start": 11.38,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.41,
+   "why": "склейка",
+   "file": "fast_whoosh.mp3",
+   "start": 12.28,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 12.46,
+   "why": "таймер звенит",
+   "file": "shock.mp3",
+   "start": 12.26,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 13.4,
+   "why": "45 минут",
+   "file": "keyboard_soft.mp3",
+   "start": 13.31,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 14.42,
+   "why": "склейка",
+   "file": "swoosh_deep_low.wav",
+   "start": 13.72,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 14.7,
+   "why": "«вопрос»",
+   "file": "fast_glitch.mp3",
+   "start": 14.22,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 15.96,
+   "why": "склейка",
+   "file": "swoosh.mp3",
+   "start": 15.61,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 16.35,
+   "why": "табличка с вопросом",
+   "file": "level_up.mp3",
+   "start": 16.17,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 17.02,
+   "why": "склейка",
+   "file": "fast_whoosh.mp3",
+   "start": 16.89,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 17.44,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 17.34,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 18.08,
+   "why": "сердечки",
+   "file": "keyboard_soft.mp3",
+   "start": 17.99,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 19.22,
+   "why": "кот прыгает",
+   "file": "level_up.mp3",
+   "start": 19.04,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 19.72,
+   "why": "склейка",
+   "file": "swoosh_deep_low.wav",
+   "start": 19.02,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 19.9,
+   "why": "«А шрифт?»",
+   "file": "keyboard_soft.mp3",
+   "start": 19.81,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.5,
+   "why": "склейка",
+   "file": "swoosh.mp3",
+   "start": 20.15,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 21.07,
+   "why": "«Аа» сияет",
+   "file": "level_up.mp3",
+   "start": 20.89,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 21.66,
+   "why": "якорь-петля",
+   "file": "shock.mp3",
+   "start": 21.46,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "level_up",
+   "at": 21.89,
+   "why": "золотая строка",
+   "file": "level_up.mp3",
+   "start": 21.71,
+   "gain_db": -4.0
+  }
+ ]
+}
