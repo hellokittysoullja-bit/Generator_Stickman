@@ -1,0 +1,415 @@
+[
+{
+"word": "Восемьдесят",
+"start": 0.141,
+"end": 0.628,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "семь",
+"start": 0.708,
+"end": 1.08,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "вкладок,",
+"start": 1.16,
+"end": 1.75,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 1.83,
+"end": 1.88,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "каждая",
+"start": 1.908,
+"end": 2.488,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "«потом",
+"start": 2.568,
+"end": 2.688,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "прочитаю»!",
+"start": 2.768,
+"end": 3.28,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "Рецепт.",
+"start": 3.58,
+"end": 4.37,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Статья",
+"start": 4.45,
+"end": 4.804,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "про",
+"start": 4.884,
+"end": 4.964,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "продуктивность.",
+"start": 5.044,
+"end": 6.01,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Билеты,",
+"start": 6.09,
+"end": 6.604,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "которые",
+"start": 6.684,
+"end": 7.097,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "уже",
+"start": 7.177,
+"end": 7.4,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "прошли.",
+"start": 7.48,
+"end": 7.9,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Ноутбук",
+"start": 8.2,
+"end": 8.55,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "гудит,",
+"start": 8.63,
+"end": 9.32,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 9.4,
+"end": 9.45,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "голова",
+"start": 9.484,
+"end": 9.87,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "гудит",
+"start": 9.95,
+"end": 10.27,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "вместе",
+"start": 10.35,
+"end": 10.664,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "с",
+"start": 10.744,
+"end": 10.837,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "ним.",
+"start": 10.917,
+"end": 11.07,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "Теперь",
+"start": 11.37,
+"end": 11.47,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 11.55,
+"end": 11.6,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "конце",
+"start": 11.65,
+"end": 11.897,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "дня",
+"start": 11.977,
+"end": 12.137,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "всё",
+"start": 12.217,
+"end": 12.37,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "ненужное",
+"start": 12.45,
+"end": 12.87,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "уходит",
+"start": 12.95,
+"end": 13.231,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 13.311,
+"end": 13.361,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "одну",
+"start": 13.417,
+"end": 13.59,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "папку",
+"start": 13.67,
+"end": 14.35,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "«Потом».",
+"start": 14.43,
+"end": 15.1,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "И",
+"start": 15.18,
+"end": 15.23,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "закрывается.",
+"start": 15.25,
+"end": 15.84,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "Из",
+"start": 16.14,
+"end": 16.19,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "папки",
+"start": 16.217,
+"end": 16.531,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "за",
+"start": 16.611,
+"end": 16.688,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "месяц",
+"start": 16.768,
+"end": 17.104,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "я",
+"start": 17.184,
+"end": 17.234,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "открыла",
+"start": 17.267,
+"end": 17.91,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "две.",
+"start": 17.99,
+"end": 18.24,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "Напиши",
+"start": 18.54,
+"end": 19.1,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "«КОТ»,",
+"start": 19.18,
+"end": 19.47,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "если",
+"start": 19.55,
+"end": 19.697,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "у",
+"start": 19.777,
+"end": 19.827,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "тебя",
+"start": 19.884,
+"end": 20.037,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "сейчас",
+"start": 20.117,
+"end": 20.537,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "больше",
+"start": 20.617,
+"end": 20.908,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "двадцати",
+"start": 20.988,
+"end": 21.437,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "вкладок.",
+"start": 21.517,
+"end": 21.98,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "Статья",
+"start": 22.28,
+"end": 22.57,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "про",
+"start": 22.65,
+"end": 22.731,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "продуктивность?",
+"start": 22.811,
+"end": 23.71,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "Она",
+"start": 23.79,
+"end": 23.904,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "тоже",
+"start": 23.984,
+"end": 24.131,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 24.211,
+"end": 24.261,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "папке.",
+"start": 24.31,
+"end": 24.65,
+"line": 7,
+"speaker": "l"
+}
+]
