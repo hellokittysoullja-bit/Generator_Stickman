@@ -1,0 +1,394 @@
+[
+{
+"word": "Зарплата",
+"start": 0.12,
+"end": 0.48,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "пришла",
+"start": 0.52,
+"end": 0.72,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 0.8,
+"end": 0.88,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "пятницу,",
+"start": 0.92,
+"end": 1.28,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 1.48,
+"end": 1.52,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 1.56,
+"end": 1.6,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "понедельник",
+"start": 1.64,
+"end": 2.16,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "денег",
+"start": 2.22,
+"end": 2.48,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "уже",
+"start": 2.52,
+"end": 2.64,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "нет!",
+"start": 2.74,
+"end": 3.04,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Наушники.",
+"start": 3.34,
+"end": 3.95,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Кофемашина.",
+"start": 4.41,
+"end": 4.99,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Курс.",
+"start": 5.43,
+"end": 5.72,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Всё",
+"start": 6.1,
+"end": 6.22,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "было",
+"start": 6.268,
+"end": 6.46,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "очень",
+"start": 6.527,
+"end": 6.86,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "нужно.",
+"start": 6.94,
+"end": 7.34,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Каждая",
+"start": 7.64,
+"end": 7.84,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "покупка",
+"start": 7.893,
+"end": 8.24,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "радует",
+"start": 8.3,
+"end": 8.64,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "ровно",
+"start": 8.68,
+"end": 8.96,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "до",
+"start": 9.04,
+"end": 9.2,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "открытия",
+"start": 9.24,
+"end": 9.68,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "коробки.",
+"start": 9.733,
+"end": 10.08,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 10.38,
+"end": 10.54,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "всё,",
+"start": 10.58,
+"end": 10.7,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "что",
+"start": 10.82,
+"end": 10.94,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "хочу,",
+"start": 11.004,
+"end": 11.26,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "лежит",
+"start": 11.46,
+"end": 11.74,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 11.78,
+"end": 11.82,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "корзине",
+"start": 11.84,
+"end": 12.22,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "сутки.",
+"start": 12.26,
+"end": 12.54,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Через",
+"start": 12.84,
+"end": 12.97,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "сутки",
+"start": 13.03,
+"end": 13.29,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "половина",
+"start": 13.33,
+"end": 13.69,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "вещей",
+"start": 13.73,
+"end": 14.01,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "уже",
+"start": 14.07,
+"end": 14.25,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 14.303,
+"end": 14.41,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "нужна.",
+"start": 14.45,
+"end": 14.73,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 15.03,
+"end": 15.37,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 15.57,
+"end": 15.69,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "чтобы",
+"start": 15.903,
+"end": 16.17,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "попробовать",
+"start": 16.21,
+"end": 16.73,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "сутки",
+"start": 16.79,
+"end": 17.13,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 17.17,
+"end": 17.21,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "корзине",
+"start": 17.25,
+"end": 17.61,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "со",
+"start": 17.637,
+"end": 17.69,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "своей",
+"start": 17.743,
+"end": 18.01,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "покупкой.",
+"start": 18.063,
+"end": 18.49,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Кофемашина?",
+"start": 18.79,
+"end": 19.43,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Её",
+"start": 19.81,
+"end": 20.06,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 20.1,
+"end": 20.14,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "всё-таки",
+"start": 20.18,
+"end": 20.54,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "купил.",
+"start": 20.6,
+"end": 20.94,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Через",
+"start": 21.31,
+"end": 21.47,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "сутки.",
+"start": 21.51,
+"end": 21.87,
+"line": 7,
+"speaker": "k"
+}
+]
