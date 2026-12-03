@@ -1,0 +1,506 @@
+[
+{
+"word": "Новая",
+"start": 0.11,
+"end": 0.418,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "жизнь",
+"start": 0.485,
+"end": 0.818,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 0.898,
+"end": 0.978,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "первого",
+"start": 1.008,
+"end": 1.218,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "января?",
+"start": 1.298,
+"end": 1.778,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "У",
+"start": 2.15,
+"end": 2.22,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "меня",
+"start": 2.22,
+"end": 2.368,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "их",
+"start": 2.421,
+"end": 2.528,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "было",
+"start": 2.576,
+"end": 2.768,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "уже",
+"start": 2.808,
+"end": 2.928,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "семь!",
+"start": 3.008,
+"end": 3.328,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "План",
+"start": 3.578,
+"end": 3.818,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 3.871,
+"end": 3.978,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "сорок",
+"start": 4.018,
+"end": 4.218,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "страниц.",
+"start": 4.288,
+"end": 4.778,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Спорт,",
+"start": 5.158,
+"end": 5.418,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "английский,",
+"start": 5.558,
+"end": 6.138,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "бизнес,",
+"start": 6.355,
+"end": 6.698,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "книги.",
+"start": 6.988,
+"end": 7.258,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "К",
+"start": 7.508,
+"end": 7.578,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "пятому",
+"start": 7.578,
+"end": 7.778,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "января",
+"start": 7.847,
+"end": 8.258,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "жизнь",
+"start": 8.668,
+"end": 8.898,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "становилась",
+"start": 8.944,
+"end": 9.458,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "старой.",
+"start": 9.506,
+"end": 9.858,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Ждать",
+"start": 10.158,
+"end": 10.328,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "понедельника",
+"start": 10.368,
+"end": 10.968,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 11.008,
+"end": 11.048,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Нового",
+"start": 11.088,
+"end": 11.368,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "года",
+"start": 11.432,
+"end": 11.688,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "проще,",
+"start": 11.768,
+"end": 12.168,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "чем",
+"start": 12.288,
+"end": 12.408,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "начать",
+"start": 12.448,
+"end": 12.648,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 12.688,
+"end": 12.728,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "среду.",
+"start": 12.792,
+"end": 13.128,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "В",
+"start": 13.428,
+"end": 13.498,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "этот",
+"start": 13.476,
+"end": 13.668,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "раз",
+"start": 13.748,
+"end": 13.988,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 14.068,
+"end": 14.148,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "начал",
+"start": 14.208,
+"end": 14.468,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "второго",
+"start": 14.516,
+"end": 14.788,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "декабря,",
+"start": 14.848,
+"end": 15.268,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 15.688,
+"end": 15.758,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "двух",
+"start": 15.758,
+"end": 15.908,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "минут",
+"start": 15.961,
+"end": 16.228,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "английского.",
+"start": 16.308,
+"end": 16.948,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "К",
+"start": 17.198,
+"end": 17.248,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Новому",
+"start": 17.278,
+"end": 17.448,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "году",
+"start": 17.512,
+"end": 17.768,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "уже",
+"start": 17.828,
+"end": 18.008,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "месяц.",
+"start": 18.072,
+"end": 18.488,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Без",
+"start": 18.888,
+"end": 19.068,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "всяких",
+"start": 19.108,
+"end": 19.468,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "планов.",
+"start": 19.495,
+"end": 19.868,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 20.168,
+"end": 20.438,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 20.518,
+"end": 20.758,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "чтобы",
+"start": 20.958,
+"end": 21.158,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "начать",
+"start": 21.218,
+"end": 21.478,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "своё",
+"start": 21.518,
+"end": 21.718,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "сегодня,",
+"start": 21.778,
+"end": 22.198,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 22.558,
+"end": 22.628,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 22.628,
+"end": 22.678,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 22.758,
+"end": 22.838,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "первого",
+"start": 22.858,
+"end": 22.998,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "января.",
+"start": 23.055,
+"end": 23.398,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Восьмая",
+"start": 23.698,
+"end": 24.008,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "новая",
+"start": 24.068,
+"end": 24.408,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "жизнь?",
+"start": 24.461,
+"end": 24.728,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Не",
+"start": 25.098,
+"end": 25.168,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "нужна.",
+"start": 25.158,
+"end": 25.518,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Хватает",
+"start": 25.928,
+"end": 26.268,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "этой.",
+"start": 26.332,
+"end": 26.588,
+"line": 8,
+"speaker": "k"
+}
+]
