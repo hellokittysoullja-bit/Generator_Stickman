@@ -1,0 +1,310 @@
+{
+ "duration": 27.55,
+ "voice_lufs": -16.1,
+ "music_gain_db": -14.4,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -35.1,
+ "final": {
+  "I": -16.0,
+  "LRA": 3.1,
+  "true_peak": -1.9
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры к столу на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 0.35,
+   "why": "ручка пишет пункт",
+   "file": "typing_mech.mp3",
+   "start": 0.25,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.9,
+   "why": "ещё пункт",
+   "file": "keyboard_soft.mp3",
+   "start": 0.81,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 1.588,
+   "why": "«третий» — удар камерой, плашка «3-й раз»",
+   "file": "fast_glitch.mp3",
+   "start": 1.108,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "riser",
+   "at": 4.738,
+   "why": "интрига с 0 с: пик на «ни одного»",
+   "file": "riser_metallic.mp3",
+   "start": 3.088,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 2.427,
+   "why": "склейка: лист в стикерах",
+   "file": "swoosh.mp3",
+   "start": 2.077,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 2.527,
+   "why": "стикер шлёп",
+   "file": "keyboard_soft.mp3",
+   "start": 2.437,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 2.767,
+   "why": "стикер шлёп",
+   "file": "keyboard_soft.mp3",
+   "start": 2.677,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 3.4,
+   "why": "склейка: «СДЕЛАНО: 0»",
+   "file": "fast_whoosh.mp3",
+   "start": 3.27,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 4.391,
+   "why": "красное «0»",
+   "file": "shock.mp3",
+   "start": 4.191,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 5.458,
+   "why": "три листа веером",
+   "file": "swoosh_deep_low.wav",
+   "start": 4.758,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 5.648,
+   "why": "листы встают",
+   "file": "typing_mech.mp3",
+   "start": 5.548,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 6.658,
+   "why": "маркеры",
+   "file": "fast_whoosh.mp3",
+   "start": 6.528,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 6.808,
+   "why": "маркеры встают в ряд",
+   "file": "keyboard_soft.mp3",
+   "start": 6.718,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 7.498,
+   "why": "стикеры по цветам",
+   "file": "swoosh.mp3",
+   "start": 7.148,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 7.698,
+   "why": "стикеры шлёпаются",
+   "file": "typing_mech.mp3",
+   "start": 7.598,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 8.698,
+   "why": "вечер: список растёт",
+   "file": "fast_whoosh.mp3",
+   "start": 8.568,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 9.858,
+   "why": "«длиннее»",
+   "file": "oof.mp3",
+   "start": 9.758,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 11.298,
+   "why": "всё красное",
+   "file": "swoosh_deep_low.wav",
+   "start": 10.598,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 11.918,
+   "why": "пункты вспыхивают красным",
+   "file": "fast_glitch.mp3",
+   "start": 11.438,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 12.548,
+   "why": "крупно: застыла",
+   "file": "fast_whoosh.mp3",
+   "start": 12.418,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "shock",
+   "at": 13.268,
+   "why": "«невозможно»",
+   "file": "shock.mp3",
+   "start": 13.068,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 14.158,
+   "why": "утро, чистый лист",
+   "file": "swoosh.mp3",
+   "start": 13.808,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 15.868,
+   "why": "пункт подсвечен",
+   "file": "keyboard_soft.mp3",
+   "start": 15.778,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 15.972,
+   "why": "третий пункт",
+   "file": "keyboard_soft.mp3",
+   "start": 15.882,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 16.728,
+   "why": "склейка: стикер «ПОТОМ»",
+   "file": "fast_whoosh.mp3",
+   "start": 16.598,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 18.108,
+   "why": "стикер закрывает остальное",
+   "file": "oof.mp3",
+   "start": 18.008,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 18.468,
+   "why": "склейка: галочки",
+   "file": "swoosh_deep_low.wav",
+   "start": 17.768,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 18.628,
+   "why": "первая галочка",
+   "file": "level_up.mp3",
+   "start": 18.448,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 3.798,
+   "why": "вторая",
+   "file": "typing_mech.mp3",
+   "start": 3.698,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "level_up",
+   "at": 20.078,
+   "why": "день засчитан, конфетти",
+   "file": "level_up.mp3",
+   "start": 19.898,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 20.938,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 20.588,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 21.498,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 21.398,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 23.438,
+   "why": "кот запрыгнул",
+   "file": "keyboard_soft.mp3",
+   "start": 23.348,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 23.858,
+   "why": "петля: тот же лист",
+   "file": "fast_whoosh.mp3",
+   "start": 23.728,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 25.038,
+   "why": "«Остались»",
+   "file": "oof.mp3",
+   "start": 24.938,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 25.736,
+   "why": "сердечко-стикер",
+   "file": "level_up.mp3",
+   "start": 25.556,
+   "gain_db": -4.0
+  }
+ ]
+}

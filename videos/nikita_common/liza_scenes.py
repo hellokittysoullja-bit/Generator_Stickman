@@ -37,7 +37,7 @@ def dust(t, seed=3, col="#cfe0ff"):
 # ---------------------------------------------------------------- места
 def home(t, evening=False, morning=False):
     """Комната со столом у окна: гладкая стена, окно (ночь / вечер / утро), полка, лампа; столешница поперёк кадра."""
-    px = 300 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
+    px = 400 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
     sky = "dawn" if morning else ("msky" if evening else "nightsky")
     o = [f'<g transform="translate({px:.1f} 0)">',
          f'<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#{"mwall" if morning else "hwall"})"/>', sr.wall_light(),
@@ -68,7 +68,7 @@ def table(y=1150, col="#5a3d2e", top="#7a5440"):
 
 def kitchen(t, mess=0.0, shine=0.0):
     """Кухня: плитка-фартук гладкой полосой, шкафчики, мойка, плита; mess 0…1 — грязная посуда и крошки, shine — блеск."""
-    px = 300 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
+    px = 400 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
     o = [f'<g transform="translate({px:.1f} 0)">',
          '<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#cwall)"/>', sr.wall_light(),
          '<rect x="-1500" y="560" width="4080" height="430" fill="#2b5a6e" opacity=".55"/>',
@@ -127,7 +127,7 @@ def wardrobe(x, y, s, t, open_=0.0, spill=0.0):
 
 def closet(t, spill=0.0, open_=1.0):
     """Спальня со шкафом: кровать слева, шкаф справа (дверцы, вещи на полу)."""
-    px = 300 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
+    px = 400 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
     return (f'<g transform="translate({px:.1f} 0)"><rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#bwall)"/>'
             + sr.wall_light() + '<rect x="-1500" y="1120" width="4080" height="900" fill="#141d3e"/>'
             '<rect x="-300" y="860" width="560" height="320" rx="30" fill="#2c3f7a"/><rect x="-300" y="820" width="560" height="70" rx="26" fill="#e8edf3"/>'
@@ -156,21 +156,23 @@ def stage(t, t0, t1, where="home", mood="neutral", look=(0.3, 0.1), x=300, y=600
           spk=True, light=None, bg=None, seed=None, jacket=0.0):
     """Лиза во весь рост (голова на y, по умолчанию 600 → ≥ 45 % кадра) в месте; extra — над ней, front — ещё выше (стол)."""
     o = [sr.defs(), bg if bg is not None else place(t, where), extra_back, dust(t, int(t0 * 7)),
-         liza(x + 5 * math.sin(t * 4.1), y, s, t, mood, pose, look=look, seed=t0 if seed is None else seed, head_drop=head_drop, hands=hands,
+         liza(x + 10 * math.sin(t * 3.4), y + 5 * math.sin(t * 5.1), s, t, mood, pose, look=look, seed=t0 if seed is None else seed, head_drop=head_drop, hands=hands,
               walk=walk, shade=0.42, light=light, talk=talk(t) if spk else 0.0, jacket=jacket), extra, front]
     return cam("".join(o), t, t0, t1, z[0], z[1], fx=fx, fy=fy, dx=dx, punches=punches, sy=sy, zmin=zmin)
 
 
-PANEL = (410, 300, 560, 1040)
+PANEL = (410, 300, 520, 1040)          # Лиза + панель шириной 820 px с центром 520: наезд и тряска не подводят их ближе 40 px к краю
 
 
 def side(t, t0, t1, panel, where="home", mood="curious", look=(0.75, 0.25), z=(0.86, 1.0), dx=0.3, punches=(), spk=True,
-         pose="stand", hands=None, extra="", extra_back="", hero_x=262, light=("#cfe0ff", 0.06), head_drop=0.0, hero_y=600):
-    """Лиза слева (≥ 45 % кадра; hero_y — центр головы, ниже под якорем хука), справа панель: panel — SVG, уже нарисованный в PANEL (лист, телефон, браузер)."""
+         pose="stand", hands=None, extra="", extra_back="", hero_x=280, light=("#cfe0ff", 0.06), head_drop=0.0, hero_y=590, fy=700):
+    """Лиза слева (≥ 45 % кадра; hero_y — центр головы, ниже под якорем хука), справа панель: panel — SVG, уже нарисованный в PANEL (лист, телефон, браузер).
+    fy — точка, вокруг которой камера наезжает (под якорем хука — макушка Лизы: наезд не опускает её ниже 45 % кадра)."""
     o = [sr.defs(), place(t, where), extra_back, dust(t, int(t0 * 10)),
-         liza(hero_x + 6 * math.sin(t * 5.1), hero_y, 1.3, t, mood, pose, look=look, seed=t0, shade=0.45, light=light,
+         liza(hero_x + 12 * math.sin(t * 3.7), hero_y + 6 * math.sin(t * 5.3), 1.3, t, mood, pose, look=look, seed=t0, shade=0.45, light=light,
               talk=talk(t) if spk else 0.0, hands=hands, head_drop=head_drop), panel, extra]
-    return cam("".join(o), t, t0, t1, min(z[0], 1.04), min(z[1], 1.04), fx=540, fy=700, dx=0.3 * dx, punches=punches, zmin=0.18)
+    z0, z1 = (max(0.9, min(v, 1.02)) for v in z)       # отход не мельчит Лизу (≥ 45 %), наезд не уводит панель к краю
+    return cam("".join(o), t, t0, t1, z0, z1, fx=520, fy=fy, dx=0.3 * dx, punches=punches, sy=fy, zmin=0.12)
 
 
 def face(t, t0, t1, mood="sad", look=(0.0, 0.3), where="home", spk=True, z=(1.0, 1.12), punches=(), extra="", extra_back="", s=2.6,
@@ -183,19 +185,45 @@ def face(t, t0, t1, mood="sad", look=(0.0, 0.3), where="home", spk=True, z=(1.0,
     return cam("".join(o), t, t0, t1, z[0], z[1], fx=cx, fy=top, dx=dx, punches=punches, sy=top + 10)
 
 
-def kot(t, t0, t1, kot_t, hit, where="home", mood="smirk"):
-    """Призыв: Лиза слева говорит, телефон с комментариями «КОТ», кот запрыгивает."""
+def comments(x, y, w, h, t, kot_t):
+    """Экран комментариев как sr.scr_comments, но заголовок кеглем 56 (текст на панелях не мельче 52, батч 20)."""
+    s = sr.scr_comments(x, y, w, h, t, kot_t)
+    return s.replace(txt(x + 44, y + 116, "Комментарии", 46, "#ffffff", 800, "start"), txt(x + 40, y + 112, "Комментарии", 56, "#ffffff", 900, "start"), 1)
+
+
+def heart(x, y, r, col=RED, a=1.0):
+    return (f'<path transform="translate({x:.0f} {y:.0f}) scale({r / 10:.3f})" opacity="{a:.2f}" fill="{col}" '
+            'd="M0,9 C-12,0 -12,-10 -5,-10 C-2,-10 0,-7 0,-5 C0,-7 2,-10 5,-10 C12,-10 12,0 0,9 Z"/>')
+
+
+def kot_busy(t, t0, x0=860, y0=1180, n=9):
+    """Сердечки всплывают из поля «КОТ» и качаются — движение весь план призыва (своя копия: series.py не трогаем)."""
+    o = []
+    for k in range(n):
+        st = t0 + 0.2 + k * 0.17
+        if t < st:
+            continue
+        u = (t - st) % 1.5
+        x = x0 - 60 * (k % 3) + 50 * math.sin(u * 5 + k)
+        y = y0 - 620 * ease_out(u / 1.5)
+        o.append(heart(x, y, 26 + 10 * (k % 2) + 8 * math.sin(u * 9), [RED, ORANGE, "#ff6fa8"][k % 3], clamp(1.4 * (1 - u / 1.5))))
+    return "".join(o)
+
+
+def kot(t, t0, t1, kot_t, hit, where="home", mood="smirk", beats=()):
+    """Призыв: Лиза слева говорит, телефон с комментариями «КОТ», кот запрыгивает, сердечки всплывают из поля (движение весь план),
+    толчки камеры на beats."""
     a = clamp(pop(t, t0 + 0.15, 0.4))
-    jump = 240 * (1 - a) + 20 * abs(math.sin(t * 7)) * a
+    jump = 240 * (1 - a) + 60 * abs(math.sin(t * 7)) * a
     x, y, w, h = PANEL
-    extra = f'<g transform="translate(0 {jump:.0f})" opacity="{a:.2f}">' + sr.cat(860, 1250, 0.42, t, look=-1) + '</g>'
-    panel = sr.phone(x, y, w, h, t, sr.scr_comments(x, y, w, h, t, kot_t), glow=0.9)
-    return side(t, t0, t1, panel, where, mood, (0.8, 0.5), (0.86, 1.0), 0.4, [(hit, 0.05)], extra=extra)
+    extra = kot_busy(t, t0, 880, 1120) + f'<g transform="translate(0 {jump:.0f})" opacity="{a:.2f}">' + sr.cat(860, 1250, 0.42, t, look=-1) + '</g>'
+    panel = sr.phone(x, y, w, h, t, comments(x, y, w, h, t, kot_t), glow=0.9)
+    return side(t, t0, t1, panel, where, mood, (0.8, 0.5), (0.86, 1.0), 0.4, [(hit, 0.06)] + [(b, 0.04) for b in beats], extra=extra)
 
 
 # ---------------------------------------------------------------- предметы
 def paper(x, y, w, h, t, items, shown=None, title=None, done=(), red=0.0, cover=0.0, cover_text="ПОТОМ", keep=3, rot=-2.0,
-          scroll=0.0, size=42, colors=None, name="paper", strike=()):
+          scroll=0.0, size=52, colors=None, name="paper", strike=()):
     """Лист списка (панель): items — строки; shown(k) → 0…1 сколько строки дописано; done[k] → 0…1 галочка; red 0…1 — все
     пункты горят красным; cover 0…1 — жёлтый стикер «ПОТОМ» закрывает всё, кроме первых keep строк; scroll — список
     уезжает вверх (строк); colors — цвет маркера строки."""
@@ -267,9 +295,9 @@ def pen(x, y, s, col, rot=30.0):
             f'<path d="M-4,40 L0,52 L4,40 Z" fill="{INKP}"/></g>')
 
 
-def chat(x, y, w, h, t, msgs, title="Чаты", col="#9cc0ff", buzz=0.0, name="chat", size=42):
+def chat(x, y, w, h, t, msgs, title="Чаты", col="#9cc0ff", buzz=0.0, name="chat", size=52):
     """Телефон с перепиской: msgs — [(t_in, текст, mine)] сверху вниз; чужое слева серым, своё справа синим."""
-    o = [f'<rect x="{x}" y="{y}" width="{w}" height="150" fill="#1c2236"/>', txt(x + 44, y + 112, title, 48, "#ffffff", 900, "start")]
+    o = [f'<rect x="{x}" y="{y}" width="{w}" height="150" fill="#1c2236"/>', txt(x + 44, y + 112, title, 56, "#ffffff", 900, "start")]
     yy = y + 200
     for t_in, text, mine in msgs:
         a = clamp(pop(t, t_in, 0.25))
@@ -279,7 +307,8 @@ def chat(x, y, w, h, t, msgs, title="Чаты", col="#9cc0ff", buzz=0.0, name="c
         bw = min(w - 70, max(160, max(sr.nf_draw.font(size).getlength(ln) for ln in sr.lines_of(text, size, (w - 170) * 0.92)) * 0.95 + 70))
         bx = x + w - 30 - bw if mine else x + 30
         sc = 0.6 + 0.4 * ease_out(a)
-        o.append(f'<g opacity="{a:.2f}" transform="translate({bx + (bw if mine else 0):.0f} {yy:.0f}) scale({sc:.3f}) translate({-(bw if mine else 0):.0f} 0)">'
+        bob = 5 * math.sin(t * 4.5 + yy * 0.01)                  # пузыри чуть покачиваются: экран живой и между сообщениями
+        o.append(f'<g opacity="{a:.2f}" transform="translate({bx + (bw if mine else 0):.0f} {yy + bob:.1f}) scale({sc:.3f}) translate({-(bw if mine else 0):.0f} 0)">'
                  f'<rect x="0" y="0" width="{bw:.0f}" height="{hh + 46:.0f}" rx="32" fill="{"#3d5fe0" if mine else "#2f3446"}"/>'
                  f'<g transform="translate(32 {size + 10})">{body}</g></g>')
         yy += hh + 70
@@ -360,3 +389,61 @@ def big_word(x, y, text, size, col, t, t0, name="word", rot=0.0, a_out=None):
 def sparkle(x, y, r, t, seed=0.0, col="#ffffff"):
     a = 0.5 + 0.5 * math.sin(t * 6 + seed)
     return sr.star(x, y, r * (0.6 + 0.4 * a), col, t * 60 + seed * 40)
+
+
+def water(t, level, a=1.0, bubbles=0.0):
+    """Вода поднимается (утонула в делах): волна по верху на уровне level, пузыри; рисуется поверх сцены."""
+    if a <= 0:
+        return ""
+    pts = [f"M-400,{level + 14 * math.sin(t * 4):.0f}"]
+    for k in range(13):
+        x = -400 + (k + 1) * 160
+        pts.append(f"Q{x - 80},{level - 30 * math.sin(t * 5 + k):.0f} {x},{level + 14 * math.sin(t * 4 + k * 1.3):.0f}")
+    d = " ".join(pts) + " L1680,2200 L-400,2200 Z"
+    o = [f'<g opacity="{a:.2f}"><path d="{d}" fill="#2f6fd6" opacity=".55"/>',
+         f'<path d="{" ".join(pts)}" stroke="#bfe0ff" stroke-width="10" fill="none" opacity=".8"/>']
+    if bubbles > 0:
+        r = random.Random(7)
+        for k in range(10):
+            x0, sp = r.uniform(60, 1020), r.uniform(0.6, 1.2)
+            u = (t * sp + k * 0.13) % 1.0
+            y = 1340 - (1340 - level) * u
+            o.append(f'<circle cx="{x0 + 14 * math.sin(t * 6 + k):.0f}" cy="{y:.0f}" r="{8 + 6 * (k % 3)}" fill="none" stroke="#dff0ff" '
+                     f'stroke-width="5" opacity="{bubbles * (1 - u):.2f}"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def no_solo(subs):
+    """Субтитры без одиночных слов: группа из одного слова (длинное слово не влезло в строку к соседу) сливается с соседней
+    группой той же реплики — тогда субтитр в две строки; реплика из одного слова — с предыдущей группой."""
+    line = {round(w["start"], 3): w["line"] for w in sr.WD}
+
+    def ln(c):
+        return line.get(round(c["words"][0][1], 3))
+
+    def merge(a, b):
+        n = len(a["words"])
+        return dict(t0=a["t0"], words=a["words"] + b["words"], key={**a["key"], **{i + n: v for i, v in b["key"].items()}},
+                    end=b["end"], t1=b["t1"])
+    out = [dict(c) for c in subs]
+    k = 0
+    while k < len(out):
+        c = out[k]
+        if len(c["words"]) > 1:
+            k += 1
+            continue
+        prev = out[k - 1] if k > 0 else None
+        nxt = out[k + 1] if k + 1 < len(out) else None
+        same_p = prev is not None and ln(prev) == ln(c)
+        same_n = nxt is not None and ln(nxt) == ln(c)
+        if same_n and (not same_p or len(nxt["words"]) <= len(prev["words"])):
+            out[k:k + 2] = [merge(c, nxt)]
+        elif same_p or (prev is not None and not same_n):
+            out[k - 1:k + 1] = [merge(prev, c)]
+            k -= 1
+        elif nxt is not None:
+            out[k:k + 2] = [merge(c, nxt)]
+        else:
+            k += 1
+    return out
