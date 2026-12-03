@@ -1,1 +1,4 @@
 videos/L04_ambicii/final.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/L01_potom/final.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/L02_otvlechenie/final.mp4 filter=lfs diff=lfs merge=lfs -text
+videos/L03_vnimanie/final.mp4 filter=lfs diff=lfs merge=lfs -text
