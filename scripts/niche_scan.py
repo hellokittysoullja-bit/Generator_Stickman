@@ -27,6 +27,19 @@ QUERIES = [
     "как учиться", "память и мозг", "режим дня", "утро продуктивное", "одиночество и прокрастинация",
     "почему я ничего не делаю", "психология лени",
 ]
+# Срез 03.12 (владелец: «не только СДВГ, а именно симптомы СДВГ, фокус и т. д.»): симптомы и соседние темы.
+# 44 запроса × 2 длины × 100 = 8 800 единиц + карточки ≈ 8 900 — в пределах 9 000.
+QUERIES_0312 = [
+    "не могу сосредоточиться", "рассеянность", "концентрация внимания", "как улучшить внимание", "фокус внимания",
+    "как вернуть фокус", "клиповое мышление", "прокрастинация", "как перестать прокрастинировать", "не могу начать",
+    "почему я ничего не делаю", "лень", "как побороть лень", "выгорание", "эмоциональное выгорание", "хроническая усталость",
+    "нет сил ничего делать", "гиперфокус", "дофамин", "дофаминовая яма", "забываю всё", "плохая память", "вечно опаздываю",
+    "тревожность", "перфекционизм", "синдром самозванца", "продуктивность", "тайм менеджмент", "как всё успевать",
+    "мотивация", "дисциплина", "сила воли", "привычки", "как изменить жизнь", "сдвг у взрослых", "признаки сдвг",
+    "сдвг", "сдвг или лень", "достигаторство", "достигатор", "зависимость от телефона", "перегруз мозга",
+    "откладываю на потом", "хаос в голове",
+]
+QUERY_SETS = {"0311": QUERIES, "0312": QUERIES_0312}
 
 
 def key():
@@ -56,11 +69,16 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--days", type=int, default=60)
     ap.add_argument("--queries", help="свои запросы через «;» вместо запросов ниши (например, формат «я неделю…»)")
+    ap.add_argument("--set", default="0311", choices=sorted(QUERY_SETS), help="набор запросов (по умолчанию прежний 0311)")
+    ap.add_argument("--after", help="дата публикации «не раньше», ГГГГ-ММ-ДД (вместо --days)")
+    ap.add_argument("--extra", action="store_true",
+                    help="в строку — начало описания, язык, страна канала (для отсева нерелевантного)")
     a = ap.parse_args()
     KEY = key()
-    after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    after = (dt.datetime.fromisoformat(a.after).replace(tzinfo=dt.timezone.utc) if a.after else
+             dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
-    queries = [q.strip() for q in a.queries.split(";") if q.strip()] if a.queries else QUERIES
+    queries = [q.strip() for q in a.queries.split(";") if q.strip()] if a.queries else QUERY_SETS[a.set]
     for q in queries:
         for dur in ("medium", "long"):
             try:
@@ -75,14 +93,16 @@ def main():
             continue
         break
     ids = list(found)
-    vids, chans = {}, {}
+    vids, chans, ccountry = {}, {}, {}
     for i in range(0, len(ids), 50):
         for v in call("videos", part="snippet,statistics,contentDetails", id=",".join(ids[i:i+50])).get("items", []):
             vids[v["id"]] = v
     cids = list({v["snippet"]["channelId"] for v in vids.values()})
     for i in range(0, len(cids), 50):
-        for c in call("channels", part="statistics", id=",".join(cids[i:i+50])).get("items", []):
+        for c in call("channels", part="statistics,snippet" if a.extra else "statistics",
+                      id=",".join(cids[i:i+50])).get("items", []):
             chans[c["id"]] = int(c["statistics"].get("subscriberCount", 0) or 0)
+            ccountry[c["id"]] = c.get("snippet", {}).get("country", "")
     now = dt.datetime.now(dt.timezone.utc)
     rows = []
     for vid, v in vids.items():
@@ -95,6 +115,10 @@ def main():
                          likes=int(st.get("likes", st.get("likeCount", 0)) or 0),
                          comments=int(st.get("commentCount", 0) or 0), q=sorted(found[vid]),
                          lang=sn.get("defaultAudioLanguage", "")))
+        if a.extra:
+            rows[-1].update(desc=sn.get("description", "")[:300], tlang=sn.get("defaultLanguage", ""),
+                            country=ccountry.get(sn["channelId"], ""), cid=sn["channelId"],
+                            date=sn["publishedAt"][:10])
     rows.sort(key=lambda r: -r["views"])
     json.dump(rows, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"роликов {len(rows)}, каналов {len(chans)}, запросов {len(queries)}")
