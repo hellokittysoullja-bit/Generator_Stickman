@@ -1,0 +1,1494 @@
+{
+ "model": "cx/gpt-image-2.5",
+ "size": "1536x1024",
+ "quality": "medium",
+ "look": "3cfec47a0ec211f8",
+ "judge_model": null,
+ "spent_this_run": 197550,
+ "gateway": {
+  "base_url": "https://anymodel.org/v1",
+  "calls": 0,
+  "failures": 0,
+  "lost_bodies": 0,
+  "empty_answers": 0,
+  "spent": 0,
+  "spend_cap": 300000,
+  "dead": null,
+  "pause_wait_sec": 0.0,
+  "reasked": 0,
+  "empty_answer_reasked": 0
+ },
+ "frames": [
+  {
+   "index": 0,
+   "key": "ed0508f208199aae",
+   "sig": "23955d4a131c955be45e",
+   "plan_sig": "cd6196dd66a514419ee6",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character lies on a sofa on its back with a dreamy happy smile and closed eyes; above its head floats one huge thought cloud with a thick comic book with a bright orange cover and a short queue of three tiny people waiting with open notebooks; on a small table beside the sofa lies one blank sheet of paper and a pencil. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/001.png",
+   "status": "unchecked",
+   "chosen": "860c7091117d045e2c7d.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "860c7091117d045e2c7d.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "860c7091117d045e2c7d.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      330,
+      370,
+      760,
+      660
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "key": "3d573d9200067c4e",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-05_owner_sleep_blanket_e1e88816.png",
+   "path": "frames/002.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      340,
+      200,
+      910,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "964f5da6fa48a5381ce2"
+  },
+  {
+   "index": 3,
+   "key": "bc6ed28c8eb77453",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-25_videos_05_ustal_reel_gen_u1_floor_9396085a.png",
+   "path": "frames/004.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      440,
+      400,
+      1060,
+      880
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "5f14fff1f649dc00ac76"
+  },
+  {
+   "index": 4,
+   "key": "dd1b85c84263ff7d",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_aac5ac83.png",
+   "path": "frames/005.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      270,
+      180,
+      780,
+      720
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "24cb11bb62652433fccf"
+  },
+  {
+   "index": 5,
+   "key": "3fd7298fd3f9607f",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_95cfbf7f.png",
+   "path": "frames/006.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      130,
+      820,
+      520,
+      1150
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "77fd54799853322c6afb"
+  },
+  {
+   "index": 6,
+   "key": "b802987836e37567",
+   "sig": "764886bb110f4128854e",
+   "plan_sig": "d8b83660e2866606c065",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character sits up in bed at night with a proud dreamy face, eyes half closed; above it a big thought cloud shows the same character on a small stage speaking into a microphone and holding up a thick comic book with an orange cover, two tiny people clapping; the room is dark blue only behind the window. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/007.png",
+   "status": "unchecked",
+   "chosen": "d1e40a5fd1e7a2dd5c4a.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "d1e40a5fd1e7a2dd5c4a.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "d1e40a5fd1e7a2dd5c4a.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      340,
+      370,
+      720,
+      760
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "key": "b095064bd9cce7dc",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_29cd1aa8.png",
+   "path": "frames/008.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      820,
+      300,
+      1220,
+      580
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "6a7698e117cc9a792790"
+  },
+  {
+   "index": 8,
+   "key": "37d9dcf58910db17",
+   "sig": "4b544870cdae581981fb",
+   "plan_sig": "1c3b9ef68b8f6b0381e2",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character stands proudly next to a wall where twelve finished comic pages are pinned in three neat rows of four, each page full of small drawn panels with pictures only; the character holds a pencil like a trophy, chest out, happy closed eyes. the flame on the tip of the main character's tail burns tall and golden with small bright sparks flying off it. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/009.png",
+   "status": "unchecked",
+   "chosen": "e0da747c9707fd8f14c7.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "e0da747c9707fd8f14c7.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "e0da747c9707fd8f14c7.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      770,
+      160,
+      1230,
+      570
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "key": "c75b2b8cb310d2d3",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
+   "path": "frames/011.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      330,
+      1080,
+      1260,
+      1620
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "25b38739dbef9d4408af"
+  },
+  {
+   "index": 11,
+   "key": "a55d7969955a1a23",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_a25265fc.png",
+   "path": "frames/012.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      380,
+      730,
+      710,
+      1010
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "04fb41bb65d1f1886e61"
+  },
+  {
+   "index": 12,
+   "key": "18c53241ea611847",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
+   "path": "frames/013.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      370,
+      280,
+      790,
+      610
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "454fef6fd53301f2fd2d"
+  },
+  {
+   "index": 13,
+   "key": "bb61d8dfa3ca6e98",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-25_videos_04_noch_reel_gen_n4_tea_day_40bdbf52.png",
+   "path": "frames/014.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      330,
+      190,
+      880,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "a168a000b685e097c614"
+  },
+  {
+   "index": 14,
+   "key": "a4d68b3c77c940c6",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "same:1",
+   "chosen": "860c7091117d045e2c7d.png",
+   "path": "frames/015.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      330,
+      370,
+      760,
+      660
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "2b6f4de178ef60ed42d4"
+  },
+  {
+   "index": 15,
+   "key": "bc51fa166a053e6e",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_02e06ff8.png",
+   "path": "frames/016.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      280,
+      170,
+      760,
+      620
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "7dacfde216cddebbe8a3"
+  },
+  {
+   "index": 16,
+   "key": "d1ae0ba9f5292d9f",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-03_gen_cx_gpt-image-2_5_cef54cb4.png",
+   "path": "frames/017.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      270,
+      700,
+      750,
+      1080
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "1c97b359817d5b75842e"
+  },
+  {
+   "index": 17,
+   "key": "cca4305874dbfade",
+   "sig": "88cbd1f9eeeb60f3542c",
+   "plan_sig": "1f84b51c38df3a896191",
+   "kind": "scene",
+   "labels": [],
+   "hero": false,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). SCENE: a woman scientist with a clipboard watches a young man who sits relaxed in an armchair with closed eyes and a smile, a small dream cloud with a trophy above his head; on his arm a blood pressure cuff with a tube to a simple monitor on a side table whose blank screen shows one gently falling line. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/018.png",
+   "status": "unchecked",
+   "chosen": "5bfa76f2150da68771db.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "5bfa76f2150da68771db.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "5bfa76f2150da68771db.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
+  },
+  {
+   "index": 18,
+   "key": "543ecc0bc2fffc8a",
+   "sig": "38f63a20bb1505085527",
+   "plan_sig": "6c6b56bdcff660b48fd5",
+   "kind": "scene",
+   "labels": [],
+   "hero": false,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). SCENE: two young graduates in square graduation caps stand side by side; the left one gazes up at a big dream cloud with a mansion and holds one thin envelope; the right one, without any cloud, holds a tall stack of four envelopes and a small bag of coins. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/019.png",
+   "status": "unchecked",
+   "chosen": "f94f340aa257041a0f8f.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "f94f340aa257041a0f8f.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "f94f340aa257041a0f8f.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
+  },
+  {
+   "index": 19,
+   "key": "199089145905b3c7",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-05_owner_fish_hug_13982999.png",
+   "path": "frames/020.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      400,
+      30,
+      1050,
+      640
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "242b5517429b6a9bae9b"
+  },
+  {
+   "index": 20,
+   "key": "2897e2b8bc68c559",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_d24d5468.png",
+   "path": "frames/021.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      600,
+      320,
+      880,
+      620
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "74f27f1beecec50cebf9"
+  },
+  {
+   "index": 21,
+   "key": "389cc56ad6d2b178",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_a9c39817.png",
+   "path": "frames/022.png",
+   "objects": [],
+   "plan_sig": "80c4fdae88e09c853b01"
+  },
+  {
+   "index": 22,
+   "key": "fdc8e867468c7888",
+   "sig": "e7e2eca054e8d95c62f8",
+   "plan_sig": "a7f161551a3b21191c0c",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: in a sunny courtyard the main character stands on a wooden box and proudly shows an imaginary book shape with its paws; below it three ordinary cats of different colours, grey, ginger and white, sit in a row looking up with eager curious faces. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/023.png",
+   "status": "unchecked",
+   "chosen": "b5c189ede813a620dbb9.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "b5c189ede813a620dbb9.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "b5c189ede813a620dbb9.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      800,
+      30,
+      1260,
+      500
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "key": "272dc3a67d276cae",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_70875f79.png",
+   "path": "frames/025.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      250,
+      400,
+      780,
+      900
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "587cd5e44f3599c31f00"
+  },
+  {
+   "index": 25,
+   "key": "ac8d7bc38bdf9eca",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-25_gen_cx_gpt-image-2_53e40c7b.png",
+   "path": "frames/026.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      480,
+      150,
+      1100,
+      620
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "af30408db94ab2e96c61"
+  },
+  {
+   "index": 26,
+   "key": "25c5f7ffbb20a114",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_ea458ed6.png",
+   "path": "frames/027.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      500,
+      130,
+      1100,
+      540
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "20d770c3313b8ae7b1d8"
+  },
+  {
+   "index": 27,
+   "key": "8d4274925ec02b3f",
+   "sig": "f3c8663c0477979ab605",
+   "plan_sig": "3b6f2794313206f787fd",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character sits on the floor surrounded by twelve different pens and markers laid out in a fan, holding a phone whose screen shows only a picture of a drawing tablet; beside it an empty cardboard delivery box; the character looks thoughtful with one paw on its chin. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/028.png",
+   "status": "unchecked",
+   "chosen": "c97d3c22fa85ade75e3e.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "c97d3c22fa85ade75e3e.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "c97d3c22fa85ade75e3e.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      380,
+      100,
+      940,
+      560
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "key": "e649e6f533dab9d7",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-22_videos_03_sdvg_klyuchi_frames_001_7674f11d.png",
+   "path": "frames/029.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      270,
+      150,
+      820,
+      600
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "d860b792c33cde0664cc"
+  },
+  {
+   "index": 29,
+   "key": "be650246eb679ce5",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_1f5944d1.jpg",
+   "path": "frames/030.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      420,
+      1180,
+      1260,
+      1800
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "5cff1e20137bf9984169"
+  },
+  {
+   "index": 30,
+   "key": "f3e38bf969fedf7d",
+   "sig": "c354a53e3e002986e434",
+   "plan_sig": "c6ff0e576ea88da70316",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character stands at the bottom of a staircase whose very first step is as tall as the character's chest; the character looks up at the step with tense wide eyes, front paws resting on its edge, not climbing; the rest of the stairs rise behind it into light clouds. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/031.png",
+   "status": "unchecked",
+   "chosen": "bfe44f3525fce486abe6.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "bfe44f3525fce486abe6.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "bfe44f3525fce486abe6.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      290,
+      100,
+      800,
+      620
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "key": "ee4ce9c3f7fd6824",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
+   "path": "frames/033.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      380,
+      250,
+      800,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "809a9e79971925561f08"
+  },
+  {
+   "index": 33,
+   "key": "073e74708b31aa7c",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_acb84422.png",
+   "path": "frames/034.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      310,
+      250,
+      560,
+      520
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    },
+    {
+     "role": "hero_head",
+     "box": [
+      1070,
+      250,
+      1340,
+      520
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "9f0bf95c7e02ed6f9d94"
+  },
+  {
+   "index": 34,
+   "key": "72b04b691e4f675e",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_333bbf4e.png",
+   "path": "frames/035.png",
+   "objects": [],
+   "plan_sig": "1d968ded0475640b7d9f"
+  },
+  {
+   "index": 35,
+   "key": "ca662ccb3ff2d831",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-02_gen_cx_gpt-image-2_8b2a0848.png",
+   "path": "frames/036.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      120,
+      630,
+      550,
+      960
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "d2a62810a44dc45b040b"
+  },
+  {
+   "index": 36,
+   "key": "b7690e54700ab7e0",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "same:31",
+   "chosen": "bfe44f3525fce486abe6.png",
+   "path": "frames/037.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      290,
+      100,
+      800,
+      620
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "5b86d42a7d10cebb759f"
+  },
+  {
+   "index": 37,
+   "key": "849dd7dadad229d5",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_951cdf03.jpg",
+   "path": "frames/038.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      410,
+      470,
+      1200,
+      1200
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "26f95feaa0aeb1385f06"
+  },
+  {
+   "index": 39,
+   "key": "ae46f24f17fb88e0",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
+   "path": "frames/040.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      360,
+      690,
+      650,
+      970
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "67188e0f4585696bc045"
+  },
+  {
+   "index": 40,
+   "key": "2f337637bb46ce36",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-11_gen_cx_gpt-image-2_5_c10b7880.png",
+   "path": "frames/041.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      60,
+      400,
+      650,
+      840
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "6b4370ecc969fca88d67"
+  },
+  {
+   "index": 42,
+   "key": "cf401fcc9c310d92",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_f38744e8.png",
+   "path": "frames/043.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      440,
+      90,
+      1060,
+      640
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "33cc8bcb7fab15d1e7c0"
+  },
+  {
+   "index": 44,
+   "key": "3d97199be08b9a1a",
+   "sig": "ec5c79744a883b3ba493",
+   "plan_sig": "3dd4dbd1d31a046e3fc4",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character stands on a winding path and looks ahead; far ahead on a small hill a thick comic book with an orange cover glows softly; between the character and the hill a large grey boulder blocks the path; the character points its paw at the boulder with a calm serious face. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/045.png",
+   "status": "unchecked",
+   "chosen": "9b82795bd676ef9fce5e.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "9b82795bd676ef9fce5e.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "9b82795bd676ef9fce5e.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      280,
+      150,
+      840,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "key": "ccd9650d0e60b0a0",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_f5f85512.png",
+   "path": "frames/046.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      340,
+      320,
+      780,
+      800
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "f3ca19e07f1e3c29cdb0"
+  },
+  {
+   "index": 46,
+   "key": "336de697e8b36f06",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_a766fbb0.png",
+   "path": "frames/047.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      410,
+      150,
+      1000,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "56f50769e2572066f858"
+  },
+  {
+   "index": 47,
+   "key": "a7618bc1957f1efd",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-26_gen_cx_gpt-image-2_4e7b9837.png",
+   "path": "frames/048.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      160,
+      540,
+      650,
+      960
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "9cbccf825f4f1c6a38b8"
+  },
+  {
+   "index": 48,
+   "key": "d12c355d45bf08ae",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_daf6b085.jpg",
+   "path": "frames/049.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      380,
+      700,
+      1200,
+      1650
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "63622e36a01dd916af1a"
+  },
+  {
+   "index": 49,
+   "key": "cb12d86c0f177bd0",
+   "sig": "1c22cdc08b27d79f2b40",
+   "plan_sig": "65b46db6ea2222912209",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character easily steps up onto a small low step only as high as its knee, one back paw already on it, relaxed smile; on the step stands a round orange kitchen timer with a blank face; behind, far away, the tall chest-high step from before stands empty. the flame on the tip of the main character's tail burns tall and golden with small bright sparks flying off it. LAYOUT: the main character is drawn big, at least a third of the image height. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/050.png",
+   "status": "unchecked",
+   "chosen": "fabadd665945af8c894c.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "fabadd665945af8c894c.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "fabadd665945af8c894c.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      400,
+      120,
+      970,
+      640
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "key": "8900d2ea6081f718",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_923b8fc1.png",
+   "path": "frames/051.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      410,
+      150,
+      900,
+      640
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "08e57929d1768410c91a"
+  },
+  {
+   "index": 51,
+   "key": "9d81307da974d953",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "same:12",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_a25265fc.png",
+   "path": "frames/052.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      380,
+      730,
+      710,
+      1010
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "8c3a51e9fbc21052ae89"
+  },
+  {
+   "index": 52,
+   "key": "88d7c6c3ceb751bf",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
+   "path": "frames/053.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      250,
+      190,
+      650,
+      640
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "1f86455c722f5034f54d"
+  },
+  {
+   "index": 53,
+   "key": "f8feae4bb53ea4be",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-03_gen_cx_gpt-image-2_5_4acbc328.png",
+   "path": "frames/054.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      150,
+      520,
+      720,
+      860
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "59848f5982da7d37f812"
+  },
+  {
+   "index": 55,
+   "key": "2a6d373d9b6179dd",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_70857920.png",
+   "path": "frames/056.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      350,
+      150,
+      930,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "f89d64e854e30ff1fef6"
+  },
+  {
+   "index": 56,
+   "key": "71f708f6b7e8cfdd",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_dadb483d.png",
+   "path": "frames/057.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      440,
+      120,
+      1000,
+      700
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "4c76839781703798773c"
+  },
+  {
+   "index": 57,
+   "key": "40d25c22a72ad09e",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "same:9",
+   "chosen": "e0da747c9707fd8f14c7.png",
+   "path": "frames/058.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      770,
+      160,
+      1230,
+      570
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "5c78c2ac70e818cf6fe9"
+  },
+  {
+   "index": 58,
+   "key": "4c386b5c8dd16b52",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "same:50",
+   "chosen": "fabadd665945af8c894c.png",
+   "path": "frames/059.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      400,
+      120,
+      970,
+      640
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "310b7107a79f7071514e"
+  },
+  {
+   "index": 61,
+   "key": "3a7b461966fde30e",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
+   "path": "frames/062.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      410,
+      600,
+      1300,
+      1450
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "54ac2a621875590c6f5e"
+  },
+  {
+   "index": 62,
+   "key": "6eeb455a87db3e88",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "library",
+   "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
+   "path": "frames/063.png",
+   "objects": [
+    {
+     "role": "hero_head",
+     "box": [
+      410,
+      700,
+      1150,
+      1350
+     ],
+     "why": "рамка головы кота по сетке рисунка (оркестратор)"
+    }
+   ],
+   "plan_sig": "4db2a2a326526f2dc806"
+  }
+ ]
+}

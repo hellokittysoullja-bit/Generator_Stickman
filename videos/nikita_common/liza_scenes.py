@@ -35,9 +35,12 @@ def dust(t, seed=3, col="#cfe0ff"):
 
 
 # ---------------------------------------------------------------- места
+PARALLAX = 400                         # ход фона за план, px (рилс со статичными сценами может поднять)
+
+
 def home(t, evening=False, morning=False):
     """Комната со столом у окна: гладкая стена, окно (ночь / вечер / утро), полка, лампа; столешница поперёк кадра."""
-    px = 400 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
+    px = PARALLAX * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
     sky = "dawn" if morning else ("msky" if evening else "nightsky")
     o = [f'<g transform="translate({px:.1f} 0)">',
          f'<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#{"mwall" if morning else "hwall"})"/>', sr.wall_light(),
@@ -68,7 +71,7 @@ def table(y=1150, col="#5a3d2e", top="#7a5440"):
 
 def kitchen(t, mess=0.0, shine=0.0):
     """Кухня: плитка-фартук гладкой полосой, шкафчики, мойка, плита; mess 0…1 — грязная посуда и крошки, shine — блеск."""
-    px = 400 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
+    px = PARALLAX * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
     o = [f'<g transform="translate({px:.1f} 0)">',
          '<rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#cwall)"/>', sr.wall_light(),
          '<rect x="-1500" y="560" width="4080" height="430" fill="#2b5a6e" opacity=".55"/>',
@@ -127,7 +130,7 @@ def wardrobe(x, y, s, t, open_=0.0, spill=0.0):
 
 def closet(t, spill=0.0, open_=1.0):
     """Спальня со шкафом: кровать слева, шкаф справа (дверцы, вещи на полу)."""
-    px = 400 * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
+    px = PARALLAX * (sr._PAR["u"] - 0.5) * sr._PAR["dir"]
     return (f'<g transform="translate({px:.1f} 0)"><rect data-ck="scene" x="-1500" y="-1500" width="4080" height="4400" fill="url(#bwall)"/>'
             + sr.wall_light() + '<rect x="-1500" y="1120" width="4080" height="900" fill="#141d3e"/>'
             '<rect x="-300" y="860" width="560" height="320" rx="30" fill="#2c3f7a"/><rect x="-300" y="820" width="560" height="70" rx="26" fill="#e8edf3"/>'
@@ -151,12 +154,15 @@ def talk(t):
     return sr.talk(t, "l")
 
 
+SWAY = 1.0                             # размах покачивания Лизы в stage (рилс может поднять, если кадру не хватает движения)
+
+
 def stage(t, t0, t1, where="home", mood="neutral", look=(0.3, 0.1), x=300, y=600, s=1.3, pose="stand", hands=None, walk=0.0,
           head_drop=0.0, extra="", extra_back="", front="", z=(0.92, 1.04), fx=540, fy=700, dx=0.4, punches=(), sy=700, zmin=0.16,
           spk=True, light=None, bg=None, seed=None, jacket=0.0):
     """Лиза во весь рост (голова на y, по умолчанию 600 → ≥ 45 % кадра) в месте; extra — над ней, front — ещё выше (стол)."""
     o = [sr.defs(), bg if bg is not None else place(t, where), extra_back, dust(t, int(t0 * 7)),
-         liza(x + 10 * math.sin(t * 3.4), y + 5 * math.sin(t * 5.1), s, t, mood, pose, look=look, seed=t0 if seed is None else seed, head_drop=head_drop, hands=hands,
+         liza(x + 10 * SWAY * math.sin(t * 3.4), y + 5 * SWAY * math.sin(t * 5.1), s, t, mood, pose, look=look, seed=t0 if seed is None else seed, head_drop=head_drop, hands=hands,
               walk=walk, shade=0.42, light=light, talk=talk(t) if spk else 0.0, jacket=jacket), extra, front]
     return cam("".join(o), t, t0, t1, z[0], z[1], fx=fx, fy=fy, dx=dx, punches=punches, sy=sy, zmin=zmin)
 

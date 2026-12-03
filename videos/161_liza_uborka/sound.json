@@ -1,0 +1,366 @@
+{
+ "duration": 30.61,
+ "voice_lufs": -15.8,
+ "music_gain_db": -13.9,
+ "music_below_voice_lu": 19.0,
+ "music_lufs_in_mix": -34.8,
+ "final": {
+  "I": -16.1,
+  "LRA": 2.9,
+  "true_peak": -2.3
+ },
+ "sounds": [
+  {
+   "sound": "swoosh_deep",
+   "at": 0.1,
+   "why": "влёт камеры на 0 с",
+   "file": "swoosh_deep_low.wav",
+   "start": -0.6,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 0.05,
+   "why": "губка скрипит",
+   "file": "typing_mech.mp3",
+   "start": -0.05,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 0.5,
+   "why": "тарелка звякнула",
+   "file": "keyboard_soft.mp3",
+   "start": 0.41,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 0.83,
+   "why": "«кухню» — удар камерой",
+   "file": "fast_glitch.mp3",
+   "start": 0.35,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "riser",
+   "at": 2.963,
+   "why": "интрига с 0 с: пик на «в спальне»",
+   "file": "riser_metallic.mp3",
+   "start": 1.313,
+   "gain_db": -10.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 1.51,
+   "why": "склейка: спальня",
+   "file": "swoosh.mp3",
+   "start": 1.16,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 2.63,
+   "why": "дверцы шкафа",
+   "file": "oof.mp3",
+   "start": 2.53,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "typing",
+   "at": 2.93,
+   "why": "вещи летят",
+   "file": "typing_mech.mp3",
+   "start": 2.83,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 3.55,
+   "why": "чашка",
+   "file": "fast_whoosh.mp3",
+   "start": 3.42,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 3.85,
+   "why": "чашка звякнула",
+   "file": "keyboard_soft.mp3",
+   "start": 3.76,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 5.12,
+   "why": "носок",
+   "file": "swoosh.mp3",
+   "start": 4.77,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 5.55,
+   "why": "носок вспыхнул",
+   "file": "level_up.mp3",
+   "start": 5.37,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 6.27,
+   "why": "понесла носок",
+   "file": "fast_whoosh.mp3",
+   "start": 6.14,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 6.72,
+   "why": "шаги",
+   "file": "keyboard_soft.mp3",
+   "start": 6.63,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 7.43,
+   "why": "шкаф",
+   "file": "swoosh_deep_low.wav",
+   "start": 6.73,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "shock",
+   "at": 7.87,
+   "why": "шкаф светится",
+   "file": "shock.mp3",
+   "start": 7.67,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 8.47,
+   "why": "кухня грязная",
+   "file": "fast_whoosh.mp3",
+   "start": 8.34,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "oof",
+   "at": 8.863,
+   "why": "посуда качается",
+   "file": "oof.mp3",
+   "start": 8.763,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 9.77,
+   "why": "спальня",
+   "file": "swoosh.mp3",
+   "start": 9.42,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_glitch",
+   "at": 10.73,
+   "why": "вещь вылетела",
+   "file": "fast_glitch.mp3",
+   "start": 10.25,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 11.29,
+   "why": "вещи зовут",
+   "file": "swoosh_deep_low.wav",
+   "start": 10.59,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 11.44,
+   "why": "чашка",
+   "file": "keyboard_soft.mp3",
+   "start": 11.35,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 11.69,
+   "why": "носок",
+   "file": "keyboard_soft.mp3",
+   "start": 11.6,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "shock",
+   "at": 12.79,
+   "why": "стрелки тянут",
+   "file": "shock.mp3",
+   "start": 12.59,
+   "gain_db": -6.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 14.48,
+   "why": "корзина",
+   "file": "fast_whoosh.mp3",
+   "start": 14.35,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "level_up",
+   "at": 15.39,
+   "why": "корзина выпрыгнула",
+   "file": "level_up.mp3",
+   "start": 15.21,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 16.46,
+   "why": "кладу в корзину",
+   "file": "swoosh.mp3",
+   "start": 16.11,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 16.76,
+   "why": "вещи падают",
+   "file": "typing_mech.mp3",
+   "start": 16.66,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 17.26,
+   "why": "ещё вещь",
+   "file": "keyboard_soft.mp3",
+   "start": 17.17,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "oof",
+   "at": 18.43,
+   "why": "«не ухожу» — стою",
+   "file": "oof.mp3",
+   "start": 18.33,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "swoosh_deep",
+   "at": 19.71,
+   "why": "кухня чистая",
+   "file": "swoosh_deep_low.wav",
+   "start": 19.01,
+   "gain_db": -5.0
+  },
+  {
+   "sound": "level_up",
+   "at": 20.1,
+   "why": "блеск",
+   "file": "level_up.mp3",
+   "start": 19.92,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 20.95,
+   "why": "таймер",
+   "file": "fast_whoosh.mp3",
+   "start": 20.82,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 22.474,
+   "why": "таймер 5:00",
+   "file": "typing_mech.mp3",
+   "start": 22.374,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 23.29,
+   "why": "склейка на комментарии",
+   "file": "swoosh.mp3",
+   "start": 22.94,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "typing",
+   "at": 23.88,
+   "why": "«КОТ» печатается",
+   "file": "typing_mech.mp3",
+   "start": 23.78,
+   "gain_db": -1.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 26.43,
+   "why": "кот запрыгнул",
+   "file": "keyboard_soft.mp3",
+   "start": 26.34,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "fast_whoosh",
+   "at": 27.05,
+   "why": "петля: корзина",
+   "file": "fast_whoosh.mp3",
+   "start": 26.92,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "keyboard_soft",
+   "at": 27.11,
+   "why": "носок выглядывает",
+   "file": "keyboard_soft.mp3",
+   "start": 27.02,
+   "gain_db": 0.0
+  },
+  {
+   "sound": "level_up",
+   "at": 28.93,
+   "why": "носок ждёт, конфетти",
+   "file": "level_up.mp3",
+   "start": 28.75,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 13.364,
+   "why": "толчок камеры",
+   "file": "swoosh.mp3",
+   "start": 13.014,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 21.83,
+   "why": "толчок камеры",
+   "file": "swoosh.mp3",
+   "start": 21.48,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 24.75,
+   "why": "толчок камеры",
+   "file": "swoosh.mp3",
+   "start": 24.4,
+   "gain_db": -4.0
+  },
+  {
+   "sound": "swoosh",
+   "at": 27.85,
+   "why": "толчок камеры",
+   "file": "swoosh.mp3",
+   "start": 27.5,
+   "gain_db": -4.0
+  }
+ ]
+}

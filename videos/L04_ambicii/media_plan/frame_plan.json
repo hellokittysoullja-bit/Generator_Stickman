@@ -1,0 +1,1417 @@
+{
+ "version": 15,
+ "model": "orchestrator",
+ "has_hero": true,
+ "frames": [
+  {
+   "index": 0,
+   "section": "HOOK",
+   "text": "Амбиций много, а дел ноль? Это не лень.",
+   "key": "ed0508f208199aae",
+   "spec": {
+    "focus": "Амбиций много, а дел ноль? Это не лень.",
+    "subject": "the dream cloud with the comic book",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the dream cloud with the comic book is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character lies on a sofa on its back with a dreamy happy smile and closed eyes; above its head floats one huge thought cloud with a thick comic book with a bright orange cover and a short queue of three tiny people waiting with open notebooks; on a small table beside the sofa lies one blank sheet of paper and a pencil",
+   "fallback": false,
+   "details": [
+    "the dream cloud with the comic book",
+    "the blank sheet on the table"
+   ],
+   "hero_state": "ember",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "anim": "dream_hf"
+  },
+  {
+   "index": 1,
+   "section": "HOOK",
+   "text": "И даже не мотивация: силы у тебя забирает то, от чего тебе каждый вечер хорошо.",
+   "key": "3d573d9200067c4e",
+   "spec": {
+    "focus": "И даже не мотивация: силы у тебя забирает то, от чего тебе каждый вечер хорошо.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«то, от чего тебе каждый вечер хорошо» — кот уютно спит под пледом (цвет, владелец 05.11); ответа (мечта) не выдаёт",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 2,
+   "section": "HOOK",
+   "text": "Угадаешь, что это?",
+   "key": "036d2c4b0304d5f5",
+   "spec": {
+    "focus": "Угадаешь, что это?",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«Угадаешь, что это?» — 1,3 с, время кадру 2; в edit.json наезд на морду",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 3,
+   "section": "HOOK",
+   "text": "Весь день носишь в голове большое дело, а вечером нет сил даже на маленькое.",
+   "key": "bc6ed28c8eb77453",
+   "spec": {
+    "focus": "Весь день носишь в голове большое дело, а вечером нет сил даже на маленькое.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«весь день носишь большое дело, а вечером нет сил даже на маленькое» — кот без сил лежит на полу, рядом маленький конверт",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 4,
+   "section": "HOOK",
+   "text": "Под одним роликом кто-то написал про свои «гиперамбициозные мечты, которые прерывались спустя пять минут попытки».",
+   "key": "dd1b85c84263ff7d",
+   "spec": {
+    "focus": "Под одним роликом кто-то написал про свои «гиперамбициозные мечты, которые преры",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "цитата «гиперамбициозные мечты прерывались через пять минут» — кот рядом с брошенными гитарой, блокнотом, кроссовками",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 5,
+   "section": "HOOK",
+   "text": "Обычно советуют мечтать ещё ярче: представляй успех каждый день, и силы сами появятся.",
+   "key": "3fd7298fd3f9607f",
+   "spec": {
+    "focus": "Обычно советуют мечтать ещё ярче: представляй успех каждый день, и силы сами поя",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«мечтать ещё ярче, представляй успех» — над котом парят картинки мечты: кубок, пляж, флаг на вершине (вертикальный, кадрировать)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 6,
+   "section": "HOOK",
+   "text": "Я так и делал. Целый год я мечтал нарисовать комикс про себя и даже придумал, что скажу в интервью.",
+   "key": "b802987836e37567",
+   "spec": {
+    "focus": "Я так и делал. Целый год я мечтал нарисовать комикс про себя и даже придумал, чт",
+    "subject": "the microphone in the dream",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the microphone in the dream is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character sits up in bed at night with a proud dreamy face, eyes half closed; above it a big thought cloud shows the same character on a small stage speaking into a microphone and holding up a thick comic book with an orange cover, two tiny people clapping; the room is dark blue only behind the window",
+   "fallback": false,
+   "details": [
+    "the microphone in the dream",
+    "the comic book in the dream"
+   ],
+   "hero_state": "ember",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 7,
+   "section": "HOOK",
+   "text": "И за этот год не нарисовал ни одной линии.",
+   "key": "b095064bd9cce7dc",
+   "spec": {
+    "focus": "И за этот год не нарисовал ни одной линии.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«за этот год не нарисовал ни одной линии» — кот рядом с огромным чистым листом",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 8,
+   "section": "HOOK",
+   "text": "Сейчас у меня двенадцать готовых страниц, и рисую я их без всякой силы воли.",
+   "key": "37d9dcf58910db17",
+   "spec": {
+    "focus": "Сейчас у меня двенадцать готовых страниц, и рисую я их без всякой силы воли.",
+    "subject": "the twelve pinned pages",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the twelve pinned pages is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character stands proudly next to a wall where twelve finished comic pages are pinned in three neat rows of four, each page full of small drawn panels with pictures only; the character holds a pencil like a trophy, chest out, happy closed eyes",
+   "fallback": false,
+   "details": [
+    "the twelve pinned pages",
+    "the proud character"
+   ],
+   "hero_state": "golden",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 9,
+   "section": "HOOK",
+   "text": "За восемь минут покажу три ловушки: почему мечта о большом забирает силы, почему с большой цели невозможно начать и какой план ломается уже на второй день.",
+   "key": "813de2b60da93feb",
+   "spec": {
+    "focus": "За восемь минут покажу три ловушки: почему мечта о большом забирает силы, почему",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "обещание трёх ловушек — кот-ведущий перед размытым кадром 9, жирная строка «три ловушки» (fx.json narrator; ~48 с, не в первые 10 с)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 10,
+   "section": "HOOK",
+   "text": "И покажу, как уже сегодня сдвинуть свою мечту на десять минут. Одна из ловушек точно твоя.",
+   "key": "c75b2b8cb310d2d3",
+   "spec": {
+    "focus": "И покажу, как уже сегодня сдвинуть свою мечту на десять минут. Одна из ловушек т",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«сдвинуть мечту на десять минут» — кот отмечает маленькие карточки по одной (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 11,
+   "section": "HOOK",
+   "text": "А пока вспомни свою самую большую цель. Представь, что она уже сбылась, и заметь, что ты чувствуешь прямо сейчас. Это пригодится через минуту.",
+   "key": "a55d7969955a1a23",
+   "spec": {
+    "focus": "А пока вспомни свою самую большую цель. Представь, что она уже сбылась, и заметь",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«вспомни самую большую цель» — кот у двери с пустым облаком мысли: зритель кладёт туда свою цель; вернётся в 52",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 12,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Помнишь свою большую цель из начала? Что было внутри, пока она сбывалась у тебя в голове?",
+   "key": "18c53241ea611847",
+   "spec": {
+    "focus": "Помнишь свою большую цель из начала? Что было внутри, пока она сбывалась у тебя ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«что было внутри, пока цель сбывалась в голове» — кот на кровати, в облаке мысли он сам блаженно зевает",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 13,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Скорее всего, стало тепло и даже захотелось прилечь. Вот она, первая ловушка.",
+   "key": "bb61d8dfa3ca6e98",
+   "spec": {
+    "focus": "Скорее всего, стало тепло и даже захотелось прилечь. Вот она, первая ловушка.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«стало тепло и захотелось прилечь» — кот уютно греется с кружкой; карандашом «первая ловушка»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib",
+   "key_thought": "первая ловушка"
+  },
+  {
+   "index": 14,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "У меня так было каждый вечер. Я ложился и представлял свой комикс: толстая книжка, яркая обложка, очередь за автографом. Засыпал счастливым, будто полдела уже позади.",
+   "key": "a4d68b3c77c940c6",
+   "spec": {
+    "focus": "У меня так было каждый вечер. Я ложился и представлял свой комикс: толстая книжк",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«ложился и представлял комикс: книжка, обложка, очередь» — рисунок хука, планы по деталям облака: книжка, обложка, очередь (каждый план — новое)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 15,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "А утром смотрел на чистый лист и чувствовал, что очень устал, хотя ещё ничего не начинал.",
+   "key": "bc51fa166a053e6e",
+   "spec": {
+    "focus": "А утром смотрел на чистый лист и чувствовал, что очень устал, хотя ещё ничего не",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«утром смотрел на чистый лист и устал» — кот за столом над пустым листом с карандашом",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 16,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Кто-то написал под роликом: «в своей голове я уже всё сделала, и сделала на отлично, и в реальности делать уже не охота».",
+   "key": "d1ae0ba9f5292d9f",
+   "spec": {
+    "focus": "Кто-то написал под роликом: «в своей голове я уже всё сделала, и сделала на отли",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "цитата «в голове уже всё сделала, в реальности делать не охота» — кот распластался на полу у стола с чистым листом",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 17,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Психолог Габриэле Эттинген проверила это приборами. Пока люди ярко представляли успех, тело расслаблялось и сил становилось меньше, как будто дело уже закончено.",
+   "key": "cca4305874dbfade",
+   "spec": {
+    "focus": "Психолог Габриэле Эттинген проверила это приборами. Пока люди ярко представляли ",
+    "subject": "the blood pressure cuff and monitor",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the blood pressure cuff and monitor is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "a woman scientist with a clipboard watches a young man who sits relaxed in an armchair with closed eyes and a smile, a small dream cloud with a trophy above his head; on his arm a blood pressure cuff with a tube to a simple monitor on a side table whose blank screen shows one gently falling line",
+   "fallback": false,
+   "details": [
+    "the blood pressure cuff and monitor",
+    "the relaxed dreamer"
+   ],
+   "hero_state": null,
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 18,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "А выпускники, которые ярче всех мечтали о хорошей работе, через два года получали меньше предложений и меньше денег.",
+   "key": "543ecc0bc2fffc8a",
+   "spec": {
+    "focus": "А выпускники, которые ярче всех мечтали о хорошей работе, через два года получал",
+    "subject": "the single envelope",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the single envelope is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "two young graduates in square graduation caps stand side by side; the left one gazes up at a big dream cloud with a mansion and holds one thin envelope; the right one, without any cloud, holds a tall stack of four envelopes and a small bag of coins",
+   "fallback": false,
+   "details": [
+    "the single envelope",
+    "the stack of envelopes"
+   ],
+   "hero_state": null,
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 19,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Мечта отдаёт награду заранее, и на само дело её уже не остаётся.",
+   "key": "199089145905b3c7",
+   "spec": {
+    "focus": "Мечта отдаёт награду заранее, и на само дело её уже не остаётся.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«мечта отдаёт награду заранее» — кот уже обнимает свою награду-рыбу (цвет); мысль карандашом «награда заранее»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib",
+   "key_thought": "награда заранее"
+  },
+  {
+   "index": 20,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "А с тобой бывало, что рассказываешь друзьям о большом плане, а потом план тихо умирает?",
+   "key": "2897e2b8bc68c559",
+   "spec": {
+    "focus": "А с тобой бывало, что рассказываешь друзьям о большом плане, а потом план тихо у",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«рассказываешь друзьям о большом плане» — кот на скамье среди людей, у всех облака мыслей",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 21,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Это та же ловушка. У психолога Питера Голльвитцера студенты, чью цель заметил другой человек, потом работали над ней меньше тех, кто промолчал. Внутри уже стоит галочка: все знают, значит, сделано.",
+   "key": "389cc56ad6d2b178",
+   "spec": {
+    "focus": "Это та же ловушка. У психолога Питера Голльвитцера студенты, чью цель заметил др",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "Голльвитцер: студенты, исследователь с планшетом (L02/L03 — та же аудитория, другое исследование); подпись «Голльвитцер»; мысль «галочка»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 22,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Я, кстати, про комикс рассказал всем котам во дворе. Они до сих пор спрашивают, когда выйдет вторая часть, хотя не было и первой.",
+   "key": "fdc8e867468c7888",
+   "spec": {
+    "focus": "Я, кстати, про комикс рассказал всем котам во дворе. Они до сих пор спрашивают, ",
+    "subject": "the main character on the box",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the main character on the box is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "in a sunny courtyard the main character stands on a wooden box and proudly shows an imaginary book shape with its paws; below it three ordinary cats of different colours, grey, ginger and white, sit in a row looking up with eager curious faces",
+   "fallback": false,
+   "details": [
+    "the main character on the box",
+    "the three listening cats"
+   ],
+   "hero_state": "bright",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 23,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Получается, тебя держит не лень. Ленивому мечта вообще не нужна, а ты устаёшь от дела, которое уже прожито в голове.",
+   "key": "2cfb991f04512240",
+   "spec": {
+    "focus": "Получается, тебя держит не лень. Ленивому мечта вообще не нужна, а ты устаёшь от",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«тебя держит не лень» — кот-ведущий перед размытым кадром 23 (~2:47, через ~2 мин после первого), жирная строка «не лень»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 24,
+   "section": "BLOCK 1: МЕЧТА УЖЕ СДЕЛАНА",
+   "text": "Тогда, может, просто перестать мечтать и сразу начать? Я попробовал, и меня ждала вторая ловушка.",
+   "key": "272dc3a67d276cae",
+   "spec": {
+    "focus": "Тогда, может, просто перестать мечтать и сразу начать? Я попробовал, и меня ждал",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«перестать мечтать и сразу начать» — кот за столом бодро поднял карандаш (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 25,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Бывало, что садишься за большое дело и через час встаёшь, не сделав ни строчки?",
+   "key": "ac8d7bc38bdf9eca",
+   "spec": {
+    "focus": "Бывало, что садишься за большое дело и через час встаёшь, не сделав ни строчки?",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«садишься за большое дело и через час встаёшь, ни строчки» — уставший кот над пустым листом, ночь",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 26,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Я решил больше не мечтать и сесть рисовать. Создал файл «Комикс про кота» и сорок минут выбирал шрифт для названия.",
+   "key": "25c5f7ffbb20a114",
+   "spec": {
+    "focus": "Я решил больше не мечтать и сесть рисовать. Создал файл «Комикс про кота» и соро",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«создал файл и сорок минут выбирал шрифт» — кот за ноутбуком с кружкой",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 27,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Потом читал, какими ручками рисуют настоящие художники, а потом понял, что для начала мне нужен новый планшет.",
+   "key": "8d4274925ec02b3f",
+   "spec": {
+    "focus": "Потом читал, какими ручками рисуют настоящие художники, а потом понял, что для н",
+    "subject": "the fan of pens",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the fan of pens is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character sits on the floor surrounded by twelve different pens and markers laid out in a fan, holding a phone whose screen shows only a picture of a drawing tablet; beside it an empty cardboard delivery box; the character looks thoughtful with one paw on its chin",
+   "fallback": false,
+   "details": [
+    "the fan of pens",
+    "the phone with the tablet picture"
+   ],
+   "hero_state": "ember",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 28,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Вечер прошёл, линий в комиксе по-прежнему ноль, а я весь вечер был занят.",
+   "key": "e649e6f533dab9d7",
+   "spec": {
+    "focus": "Вечер прошёл, линий в комиксе по-прежнему ноль, а я весь вечер был занят.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«вечер прошёл, линий ноль, а я весь вечер был занят» — кот в разгроме из ящиков и бумаг",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 29,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Знакомо? Кто-то написал про это так: «всё как будто в приоритете, выбрать что-то невозможно, и хочется просто забиться в уголок».",
+   "key": "be650246eb679ce5",
+   "spec": {
+    "focus": "Знакомо? Кто-то написал про это так: «всё как будто в приоритете, выбрать что-то",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "цитата «всё в приоритете… хочется забиться в уголок» — кот спрятался под одеялом (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 30,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Представь лестницу, у которой первая ступенька тебе по грудь. Ты стоишь внизу, смотришь на неё и не можешь шагнуть.",
+   "key": "f3e38bf969fedf7d",
+   "spec": {
+    "focus": "Представь лестницу, у которой первая ступенька тебе по грудь. Ты стоишь внизу, с",
+    "subject": "the chest-high first step",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the chest-high first step is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character stands at the bottom of a staircase whose very first step is as tall as the character's chest; the character looks up at the step with tense wide eyes, front paws resting on its edge, not climbing; the rest of the stairs rise behind it into light clouds",
+   "fallback": false,
+   "details": [
+    "the chest-high first step",
+    "the tense face"
+   ],
+   "hero_state": "ember",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 31,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Со стороны ты просто стоишь, а внутри всё напряжено, и силы уходят.",
+   "key": "602052409e3864c4",
+   "spec": {
+    "focus": "Со стороны ты просто стоишь, а внутри всё напряжено, и силы уходят.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«со стороны просто стоишь, внутри напряжено» — время кадру 31, крупно морда",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 32,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Большая цель так и выглядит. «Нарисовать комикс», «выучить язык», «открыть своё дело» это не шаг, это сразу весь подъём. Непонятно, с чего начать, и руки сами находят, чем заняться: шрифтом, ручками, планшетом.",
+   "key": "ee4ce9c3f7fd6824",
+   "spec": {
+    "focus": "Большая цель так и выглядит. «Нарисовать комикс», «выучить язык», «открыть своё ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«большая цель — сразу весь подъём» — кот у бесконечной лестницы в облака",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 33,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "А пока у цели нет первого шага, она ещё и шумит в голове.",
+   "key": "073e74708b31aa7c",
+   "spec": {
+    "focus": "А пока у цели нет первого шага, она ещё и шумит в голове.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«цель без шага шумит в голове» — кот за ноутбуком, вокруг множатся облака мыслей (две панели)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 34,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Психологи Масикампо и Баумайстер это проверили: незаконченная цель всё время лезет в мысли и мешает любому другому делу. А стоило людям записать конкретный план, что, когда и где они сделают, мысли утихли, хотя ничего ещё не сделано.",
+   "key": "72b04b691e4f675e",
+   "spec": {
+    "focus": "Психологи Масикампо и Баумайстер это проверили: незаконченная цель всё время лез",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "Масикампо и Баумайстер: «записали план — мысли утихли» — человек спокойно пишет план за столом; подпись «план» со стрелкой",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 35,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Кто-то в комментариях написал: «на мысли о том, что нужно что-то сделать, тратятся реальные силы, и ты устаёшь уже тупо лёжа».",
+   "key": "ca662ccb3ff2d831",
+   "spec": {
+    "focus": "Кто-то в комментариях написал: «на мысли о том, что нужно что-то сделать, тратят",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "цитата «устаёшь уже тупо лёжа» — кот без сил свисает с дивана (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 36,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Значит, ты не ленишься, ты стоишь перед ступенькой выше тебя ростом. Это вторая ловушка.",
+   "key": "b7690e54700ab7e0",
+   "spec": {
+    "focus": "Значит, ты не ленишься, ты стоишь перед ступенькой выше тебя ростом. Это вторая ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«стоишь перед ступенькой выше тебя ростом. Вторая ловушка» — отсылка к 31; карандашом «вторая ловушка»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 37,
+   "section": "BLOCK 2: СТУПЕНЬКА ВЫШЕ ТЕБЯ",
+   "text": "Нужно не тянуться выше, а построить ступеньку пониже. Только сначала я построил её неправильно, и это была третья ловушка.",
+   "key": "849dd7dadad229d5",
+   "spec": {
+    "focus": "Нужно не тянуться выше, а построить ступеньку пониже. Только сначала я построил ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«построить ступеньку пониже» — кот кладёт кирпичи",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 38,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Так как сдвинуть свою мечту, если сила воли не помогает?",
+   "key": "7f009fd1de9269e7",
+   "spec": {
+    "focus": "Так как сдвинуть свою мечту, если сила воли не помогает?",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«Так как сдвинуть мечту?» — время кадру 38",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 39,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Сначала я написал план на месяц: каждый день по странице, подъём в шесть утра, без выходных.",
+   "key": "ae46f24f17fb88e0",
+   "spec": {
+    "focus": "Сначала я написал план на месяц: каждый день по странице, подъём в шесть утра, б",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«план на месяц: каждый день страница, подъём в шесть» — кот на табурете отмечает огромный календарь",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 40,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "В первый день я нарисовал полстраницы, во второй проспал, а на третий мне было так стыдно, что я не открывал альбом месяц.",
+   "key": "2f337637bb46ce36",
+   "spec": {
+    "focus": "В первый день я нарисовал полстраницы, во второй проспал, а на третий мне было т",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«во второй проспал, на третий стыдно» — хмурый кот в кровати, будильник",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 41,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "У тебя тоже был такой идеальный план, который сломался на второй день?",
+   "key": "0a30fcaa6b4bb326",
+   "spec": {
+    "focus": "У тебя тоже был такой идеальный план, который сломался на второй день?",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«У тебя тоже был идеальный план?» — кот-ведущий перед размытым кадром 41 (~5:12, через ~2,5 мин), жирная строка «план на месяц»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 42,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Я снова поставил ступеньку выше себя, просто разрезал её на тридцать кусков, и каждый кусок всё равно был мне по грудь.",
+   "key": "cf401fcc9c310d92",
+   "spec": {
+    "focus": "Я снова поставил ступеньку выше себя, просто разрезал её на тридцать кусков, и к",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«разрезал на тридцать кусков» — кот режет длинную ленту бумаги на куски",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 43,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Получилось у меня, когда я сделал три вещи.",
+   "key": "a61497aefff9936b",
+   "spec": {
+    "focus": "Получилось у меня, когда я сделал три вещи.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«сделал три вещи» — время кадру 43",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 44,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Первая: мечтать и сразу честно смотреть на то, что мешает. Эттинген называет это мысленным контрастом. Сначала представляешь цель, а потом главное препятствие внутри себя.",
+   "key": "3d97199be08b9a1a",
+   "spec": {
+    "focus": "Первая: мечтать и сразу честно смотреть на то, что мешает. Эттинген называет это",
+    "subject": "the boulder on the path",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the boulder on the path is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character stands on a winding path and looks ahead; far ahead on a small hill a thick comic book with an orange cover glows softly; between the character and the hill a large grey boulder blocks the path; the character points its paw at the boulder with a calm serious face",
+   "fallback": false,
+   "details": [
+    "the boulder on the path",
+    "the glowing comic book on the hill"
+   ],
+   "hero_state": "bright",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 45,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "У меня это был страх, что на бумаге выйдет хуже, чем в голове. Стоило этот страх назвать, и мечта перестала отдавать награду заранее, она начала толкать.",
+   "key": "ccd9650d0e60b0a0",
+   "spec": {
+    "focus": "У меня это был страх, что на бумаге выйдет хуже, чем в голове. Стоило этот страх",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«страх, что на бумаге выйдет хуже» — кот пугается огромной тени",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 46,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Вторая вещь: план «когда, тогда». Вместо «буду рисовать» говоришь себе «когда после ужина мою миску, тогда открываю альбом».",
+   "key": "336de697e8b36f06",
+   "spec": {
+    "focus": "Вторая вещь: план «когда, тогда». Вместо «буду рисовать» говоришь себе «когда по",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«когда после ужина мою миску, тогда открываю альбом» — кот моет посуду у раковины; карандашом «когда → тогда»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib",
+   "key_thought": "когда, тогда"
+  },
+  {
+   "index": 47,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Голльвитцер с коллегами собрал почти сто исследований таких планов: с ними до цели доходят заметно чаще, чем с одним желанием.",
+   "key": "a7618bc1957f1efd",
+   "spec": {
+    "focus": "Голльвитцер с коллегами собрал почти сто исследований таких планов: с ними до це",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«почти сто исследований» — кот лезет на высоченную стопку бумаг (вертикальный); подпись «≈100 исследований»",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 48,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Третья вещь: шаг на десять минут сегодня. Не страница, а то, что успеешь за десять минут: набросать одну лапу, написать первую строчку, прочитать один абзац учебника.",
+   "key": "d12c355d45bf08ae",
+   "spec": {
+    "focus": "Третья вещь: шаг на десять минут сегодня. Не страница, а то, что успеешь за деся",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«шаг на десять минут: одна лапа» — кот рисует в блокноте при лампе, рядом кухонный таймер (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 49,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Десять минут это ступенька по колено. На неё не нужно решаться, на неё просто шагаешь.",
+   "key": "cb12d86c0f177bd0",
+   "spec": {
+    "focus": "Десять минут это ступенька по колено. На неё не нужно решаться, на неё просто ша",
+    "subject": "the knee-high step with the timer",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the knee-high step with the timer is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character easily steps up onto a small low step only as high as its knee, one back paw already on it, relaxed smile; on the step stands a round orange kitchen timer with a blank face; behind, far away, the tall chest-high step from before stands empty",
+   "fallback": false,
+   "details": [
+    "the knee-high step with the timer",
+    "the relaxed step"
+   ],
+   "hero_state": "golden",
+   "absorb": false,
+   "board": "new",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   }
+  },
+  {
+   "index": 50,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Мне сначала казалось, что за десять минут я даже не успею втянуться. Но они нужны не для результата, а чтобы начать, и после них можно честно встать.",
+   "key": "8900d2ea6081f718",
+   "spec": {
+    "focus": "Мне сначала казалось, что за десять минут я даже не успею втянуться. Но они нужн",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«не успею втянуться… можно честно встать» — кот за столом с карандашом у окна",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 51,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Хочешь попробовать прямо сейчас? Назови про себя главное, что тебе мешает, и одно дело на десять минут для своей цели.",
+   "key": "9d81307da974d953",
+   "spec": {
+    "focus": "Хочешь попробовать прямо сейчас? Назови про себя главное, что тебе мешает, и одн",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«назови про себя, что мешает, и дело на десять минут» — то же пустое облако мысли, что в 12: теперь его заполняет зритель",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 52,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "С десятью минутами проще, когда рядом кто-то есть, и для этого есть «Напарник». Ставишь таймер, я сижу рядом, пока ты делаешь, ничего не проверяю и ни за что не ругаю.",
+   "key": "88d7c6c3ceb751bf",
+   "spec": {
+    "focus": "С десятью минутами проще, когда рядом кто-то есть, и для этого есть «Напарник». ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«Напарник: ставишь таймер, я сижу рядом» — кот и человек пишут рядом за одним столом",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 53,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Это бесплатно, ссылка в описании. «Напарник» не лечит СДВГ, он помогает начать, с диагнозом или без.",
+   "key": "f8feae4bb53ea4be",
+   "spec": {
+    "focus": "Это бесплатно, ссылка в описании. «Напарник» не лечит СДВГ, он помогает начать, ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«это бесплатно, ссылка в описании» — кот с телефоном и сердечком (цвет)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 54,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "А теперь про комикс.",
+   "key": "d944f69bfa5a157c",
+   "spec": {
+    "focus": "А теперь про комикс.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«А теперь про комикс» — время кадру 54, склейка на 56",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 55,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "В первый вечер после ужина я сел на десять минут и нарисовал одну лапу, кривую.",
+   "key": "2a6d373d9b6179dd",
+   "spec": {
+    "focus": "В первый вечер после ужина я сел на десять минут и нарисовал одну лапу, кривую.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«сел на десять минут и нарисовал одну лапу» — кот рисует за столом",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 56,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "На следующий вечер нарисовал вторую, а потом целую голову, и сам не заметил, как сидел уже полчаса.",
+   "key": "71f708f6b7e8cfdd",
+   "spec": {
+    "focus": "На следующий вечер нарисовал вторую, а потом целую голову, и сам не заметил, как",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«нарисовал вторую, потом голову, сидел полчаса» — кот увлечённо рисует, телефон отложен",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 57,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Через три месяца у меня было двенадцать страниц. Не толстая книжка с очередью за автографом, а двенадцать настоящих страниц.",
+   "key": "40d25c22a72ad09e",
+   "spec": {
+    "focus": "Через три месяца у меня было двенадцать страниц. Не толстая книжка с очередью за",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«через три месяца двенадцать страниц» — отсылка к кадру «стало» хука",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 58,
+   "section": "BLOCK 3: ДЕСЯТЬ МИНУТ ВМЕСТО МЕЧТЫ",
+   "text": "Мечту не делают целиком, делают только следующие десять минут.",
+   "key": "4c386b5c8dd16b52",
+   "spec": {
+    "focus": "Мечту не делают целиком, делают только следующие десять минут.",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "кульминация «делают только следующие десять минут» — ступенька по колено; мысль карандашом",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "same",
+   "key_thought": "следующие 10 минут"
+  },
+  {
+   "index": 59,
+   "section": "FINAL",
+   "text": "Награда заранее, ступенька по грудь, план на месяц: какая из трёх твоя, теперь видно.",
+   "key": "cb1e3d20195e6a53",
+   "spec": {
+    "focus": "Награда заранее, ступенька по грудь, план на месяц: какая из трёх твоя, теперь в",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "сцена на бумаге edit.json stage: три стикера phrase:20 (награда), phrase:31 (ступенька), phrase:40 (календарь), каждый на своём слове",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 60,
+   "section": "FINAL",
+   "text": "А против всех трёх хватает мечты с честным препятствием, плана «когда, тогда» и десяти минут сегодня, и силы воли тут не нужно.",
+   "key": "7a96e49202eacd01",
+   "spec": {
+    "focus": "А против всех трёх хватает мечты с честным препятствием, плана «когда, тогда» и ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "сцена на бумаге stage: три стикера phrase:45 (камень), phrase:47 (миска), phrase:50 (таймер)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 61,
+   "section": "FINAL",
+   "text": "А амбиции у тебя не лишние, это сила хотеть большого, ей просто нужна ступенька пониже.",
+   "key": "3a7b461966fde30e",
+   "spec": {
+    "focus": "А амбиции у тебя не лишние, это сила хотеть большого, ей просто нужна ступенька ",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "«амбиции не лишние, это сила хотеть большого» — спокойный кот на балконе на закате (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 62,
+   "section": "FINAL",
+   "text": "Но бывает, что и десять минут переносишь на понедельник, потом на после праздников. Про это мой ролик «Ты никогда не начнёшь жить», он уже здесь.",
+   "key": "6eeb455a87db3e88",
+   "spec": {
+    "focus": "Но бывает, что и десять минут переносишь на понедельник, потом на после праздник",
+    "subject": "the main character",
+    "claims": []
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "хук на следующий ролик «переносишь на понедельник» — кот на диване, календарь с зачёркнутыми днями (вертикальный)",
+   "fallback": false,
+   "details": [],
+   "hero_state": null,
+   "absorb": false,
+   "board": "lib"
+  }
+ ],
+ "stats": {
+  "planned": 63,
+  "note": "план собран из раскадровки оркестратора (storyboard.json), планировщик модели не нужен"
+ },
+ "errors": {}
+}

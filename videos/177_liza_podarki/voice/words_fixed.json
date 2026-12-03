@@ -1,0 +1,506 @@
+[
+{
+"word": "Тридцать",
+"start": 0.12,
+"end": 0.352,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "первое",
+"start": 0.416,
+"end": 0.752,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "декабря,",
+"start": 0.822,
+"end": 1.312,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "девять",
+"start": 1.532,
+"end": 1.792,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "вечера,",
+"start": 1.872,
+"end": 2.272,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "а",
+"start": 2.52,
+"end": 2.59,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "подарков",
+"start": 2.572,
+"end": 3.152,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "нет",
+"start": 3.232,
+"end": 3.472,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "ни",
+"start": 3.552,
+"end": 3.712,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "одного!",
+"start": 3.792,
+"end": 4.272,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "Носки",
+"start": 4.572,
+"end": 4.802,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "маме.",
+"start": 4.882,
+"end": 5.202,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Свечка",
+"start": 5.652,
+"end": 5.922,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "коллеге.",
+"start": 5.962,
+"end": 6.402,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Опять",
+"start": 6.892,
+"end": 7.202,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "носки.",
+"start": 7.242,
+"end": 7.602,
+"line": 2,
+"speaker": "l"
+},
+{
+"word": "Каждый",
+"start": 7.902,
+"end": 8.182,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "год",
+"start": 8.262,
+"end": 8.502,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "клянусь",
+"start": 8.542,
+"end": 9.022,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "купить",
+"start": 9.052,
+"end": 9.222,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "заранее.",
+"start": 9.262,
+"end": 9.782,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "Каждый",
+"start": 10.142,
+"end": 10.622,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "год",
+"start": 10.672,
+"end": 10.822,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "одно",
+"start": 11.002,
+"end": 11.222,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 11.262,
+"end": 11.302,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "то",
+"start": 11.382,
+"end": 11.542,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "же.",
+"start": 11.622,
+"end": 11.782,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "«Заранее»",
+"start": 12.082,
+"end": 12.562,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "не",
+"start": 12.669,
+"end": 12.722,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "написано",
+"start": 12.789,
+"end": 13.282,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 13.322,
+"end": 13.362,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "календаре,",
+"start": 13.382,
+"end": 13.842,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "вот",
+"start": 14.252,
+"end": 14.422,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "его",
+"start": 14.502,
+"end": 14.742,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 14.782,
+"end": 14.822,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "не",
+"start": 14.875,
+"end": 14.982,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "бывает.",
+"start": 15.022,
+"end": 15.462,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "Теперь",
+"start": 15.762,
+"end": 16.042,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "сегодня",
+"start": 16.102,
+"end": 16.522,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "пишу",
+"start": 16.602,
+"end": 16.922,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "пять",
+"start": 17.142,
+"end": 17.322,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "имён.",
+"start": 17.375,
+"end": 17.642,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "И",
+"start": 18.022,
+"end": 18.092,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "одному",
+"start": 18.079,
+"end": 18.422,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "человеку",
+"start": 18.482,
+"end": 18.982,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "один",
+"start": 19.292,
+"end": 19.542,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "подарок",
+"start": 19.602,
+"end": 20.022,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 20.062,
+"end": 20.102,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "день.",
+"start": 20.15,
+"end": 20.342,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "К",
+"start": 20.642,
+"end": 20.712,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "двадцатому",
+"start": 20.686,
+"end": 21.262,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "всё",
+"start": 21.362,
+"end": 21.662,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "куплено.",
+"start": 21.722,
+"end": 22.142,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "И",
+"start": 22.612,
+"end": 22.682,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "это",
+"start": 22.702,
+"end": 22.942,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "не",
+"start": 23.242,
+"end": 23.342,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "носки.",
+"start": 23.422,
+"end": 23.822,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "Напиши",
+"start": 24.122,
+"end": 24.442,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "«КОТ»,",
+"start": 24.602,
+"end": 24.762,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "чтобы",
+"start": 25.042,
+"end": 25.242,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "сегодня",
+"start": 25.312,
+"end": 25.802,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "записать",
+"start": 25.855,
+"end": 26.282,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "свои",
+"start": 26.572,
+"end": 26.842,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "пять",
+"start": 27.092,
+"end": 27.242,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "имён.",
+"start": 27.322,
+"end": 27.642,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "Тридцать",
+"start": 27.942,
+"end": 28.132,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "первое.",
+"start": 28.362,
+"end": 28.612,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "Девять",
+"start": 29.042,
+"end": 29.392,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "вечера.",
+"start": 29.492,
+"end": 29.952,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "Я",
+"start": 30.282,
+"end": 30.352,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "ем",
+"start": 30.459,
+"end": 30.672,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "мандарины.",
+"start": 30.712,
+"end": 31.392,
+"line": 8,
+"speaker": "l"
+}
+]
