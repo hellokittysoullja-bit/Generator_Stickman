@@ -5,6 +5,25 @@ VD = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(VD))
 sb = json.load(open(os.path.join(VD, "storyboard.json"), encoding="utf-8"))["frames"]
 pp = os.path.join(VD, "media_plan", "frame_plan.json")
+if not os.path.exists(pp):
+    # план собирается из раскадровки оркестратора, без модели-планировщика (как L03): фразы — script_parser,
+    # ключ фразы — frame_planner.unit_key
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import script_parser
+    from frame_planner import unit_key, PLAN_VERSION
+    blocks = script_parser.parse_blocks(os.path.join(VD, "script.txt"))
+    assert len(blocks) == len(sb), (len(blocks), len(sb))
+    fr = []
+    for i, b in enumerate(blocks):
+        d = sb[str(i + 1)]
+        fr.append({"index": i, "section": b["section"], "text": b["text"], "key": unit_key(b["text"]),
+                   "spec": {"focus": b["text"][:80], "subject": "the main character", "claims": []},
+                   "kind": "scene", "hero": True, "labels": [], "picture": d.get("note", ""), "fallback": False,
+                   "details": [], "hero_state": None, "key_thought": None, "accent": None})
+    json.dump({"version": PLAN_VERSION, "model": "orchestrator", "has_hero": True, "frames": fr,
+               "stats": {"planned": len(fr), "note": "план собран из раскадровки оркестратора (storyboard.json), "
+                         "планировщик модели не нужен"}, "errors": {}},
+              open(pp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 plan = json.load(open(pp, encoding="utf-8"))
 for f in plan["frames"]:
     d = sb[str(f["index"] + 1)]

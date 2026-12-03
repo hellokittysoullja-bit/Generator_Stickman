@@ -1,0 +1,2000 @@
+{
+ "punch_gap_sec": 15.0,
+ "key_gap_sec": 10.0,
+ "clips": [
+  {
+   "index": 0,
+   "duration": 3.708,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.44,
+     "manual"
+    ],
+    [
+     2.56,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 1,
+   "duration": 8.25,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.79,
+     "manual"
+    ],
+    [
+     4.19,
+     "manual"
+    ],
+    [
+     6.43,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 3,
+   "duration": 5.083,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.73,
+     "manual"
+    ],
+    [
+     4.17,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: деталь не помещается в план"
+   ]
+  },
+  {
+   "index": 4,
+   "duration": 7.292,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.29,
+     "manual"
+    ],
+    [
+     4.65,
+     "manual"
+    ],
+    [
+     5.73,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "5 минут",
+     4.11,
+     "стрелка",
+     5.79
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
+    "подпись «5 минут»: слово в конце кадра — пишется с 4.11 с, раньше слова"
+   ]
+  },
+  {
+   "index": 5,
+   "duration": 6.375,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.87,
+     "manual"
+    ],
+    [
+     3.63,
+     "manual"
+    ],
+    [
+     5.39,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 6,
+   "duration": 7.167,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.2,
+     "manual"
+    ],
+    [
+     3.04,
+     "manual"
+    ],
+    [
+     4.68,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 7,
+   "duration": 3.25,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.09,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 8,
+   "duration": 15.833,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.62,
+     "manual"
+    ],
+    [
+     2.62,
+     "manual"
+    ],
+    [
+     4.01,
+     "manual"
+    ],
+    [
+     5.37,
+     "manual"
+    ],
+    [
+     8.13,
+     "manual"
+    ],
+    [
+     10.65,
+     "manual"
+    ],
+    [
+     13.21,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "12 страниц",
+     0.61,
+     "без стрелки",
+     2.13
+    ]
+   ],
+   "narrator": [
+    [
+     5.37,
+     15.83
+    ]
+   ],
+   "stage": [],
+   "notes": [
+    "подпись «12 страниц»: без стрелки — древко пошло бы по рисунку (0.92)"
+   ]
+  },
+  {
+   "index": 10,
+   "duration": 6.5,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.73,
+     "manual"
+    ],
+    [
+     3.93,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "10 минут",
+     2.68,
+     "стрелка",
+     4.79
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 11,
+   "duration": 10.25,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.85,
+     "manual"
+    ],
+    [
+     3.13,
+     "manual"
+    ],
+    [
+     4.41,
+     "manual"
+    ],
+    [
+     5.45,
+     "manual"
+    ],
+    [
+     8.33,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: деталь мелкая даже на пределе зума"
+   ]
+  },
+  {
+   "index": 12,
+   "duration": 5.75,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.5,
+     "manual"
+    ],
+    [
+     3.98,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 13,
+   "duration": 6.542,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.4,
+     "manual"
+    ],
+    [
+     3.16,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "главная мысль не успевает дописаться и постоять к концу кадра — не пишется",
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 14,
+   "duration": 13.333,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.16,
+     "manual"
+    ],
+    [
+     3.92,
+     "manual"
+    ],
+    [
+     6.16,
+     "manual"
+    ],
+    [
+     7.63,
+     "manual"
+    ],
+    [
+     9.35,
+     "manual"
+    ],
+    [
+     11.11,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 15,
+   "duration": 6.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.42,
+     "manual"
+    ],
+    [
+     2.5,
+     "manual"
+    ],
+    [
+     4.65,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 16,
+   "duration": 8.333,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.17,
+     "manual"
+    ],
+    [
+     4.65,
+     "manual"
+    ],
+    [
+     5.73,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 17,
+   "duration": 11.5,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.13,
+     "manual"
+    ],
+    [
+     2.57,
+     "manual"
+    ],
+    [
+     4.61,
+     "manual"
+    ],
+    [
+     6.3,
+     "manual"
+    ],
+    [
+     8.25,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "Эттинген",
+     1.08,
+     "стрелка",
+     3.11
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 18,
+   "duration": 8.167,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.97,
+     "manual"
+    ],
+    [
+     4.49,
+     "manual"
+    ],
+    [
+     6.81,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "план 0.0-8.2 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 19,
+   "duration": 5.375,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.04,
+     "manual"
+    ],
+    [
+     2.96,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: деталь не помещается в план",
+    "главной мысли «награда заранее» нет места на кадре — не пишется"
+   ]
+  },
+  {
+   "index": 20,
+   "duration": 5.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.89,
+     "manual"
+    ],
+    [
+     4.33,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 21,
+   "duration": 13.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.8,
+     "manual"
+    ],
+    [
+     4.8,
+     "manual"
+    ],
+    [
+     6.64,
+     "manual"
+    ],
+    [
+     8.4,
+     "manual"
+    ],
+    [
+     10.51,
+     "manual"
+    ],
+    [
+     12.31,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "Голльвитцер",
+     2.75,
+     "стрелка",
+     5.02
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 22,
+   "duration": 16.458,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.96,
+     "manual"
+    ],
+    [
+     3.76,
+     "manual"
+    ],
+    [
+     5.88,
+     "manual"
+    ],
+    [
+     7.84,
+     "manual"
+    ],
+    [
+     10.4,
+     "manual"
+    ],
+    [
+     13.12,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [
+    [
+     7.84,
+     16.45
+    ]
+   ],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: деталь не помещается в план"
+   ]
+  },
+  {
+   "index": 24,
+   "duration": 6.75,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.34,
+     "manual"
+    ],
+    [
+     3.77,
+     "manual"
+    ],
+    [
+     5.77,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 25,
+   "duration": 5.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.98,
+     "manual"
+    ],
+    [
+     3.38,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 26,
+   "duration": 8.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.92,
+     "manual"
+    ],
+    [
+     3.64,
+     "manual"
+    ],
+    [
+     5.68,
+     "manual"
+    ],
+    [
+     6.96,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 27,
+   "duration": 7.542,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.01,
+     "manual"
+    ],
+    [
+     3.97,
+     "manual"
+    ],
+    [
+     6.53,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 28,
+   "duration": 5.708,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.28,
+     "manual"
+    ],
+    [
+     3.92,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 29,
+   "duration": 9.542,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.41,
+     "manual"
+    ],
+    [
+     3.92,
+     "manual"
+    ],
+    [
+     5.8,
+     "manual"
+    ],
+    [
+     7.8,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 30,
+   "duration": 13.042,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.97,
+     "manual"
+    ],
+    [
+     3.73,
+     "manual"
+    ],
+    [
+     5.01,
+     "manual"
+    ],
+    [
+     7.77,
+     "manual"
+    ],
+    [
+     9.8,
+     "manual"
+    ],
+    [
+     11.84,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "по грудь",
+     2.92,
+     "стрелка",
+     4.5
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
+    "план 0.0-13.0 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 32,
+   "duration": 15.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.0,
+     "manual"
+    ],
+    [
+     3.36,
+     "manual"
+    ],
+    [
+     4.56,
+     "manual"
+    ],
+    [
+     7.44,
+     "manual"
+    ],
+    [
+     9.28,
+     "manual"
+    ],
+    [
+     10.96,
+     "manual"
+    ],
+    [
+     13.16,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     13.16,
+     15.96
+    ]
+   ],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 33,
+   "duration": 4.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.85,
+     "manual"
+    ],
+    [
+     3.21,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 34,
+   "duration": 17.0,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.33,
+     "manual"
+    ],
+    [
+     5.25,
+     "manual"
+    ],
+    [
+     6.77,
+     "manual"
+    ],
+    [
+     9.21,
+     "manual"
+    ],
+    [
+     11.29,
+     "manual"
+    ],
+    [
+     13.61,
+     "manual"
+    ],
+    [
+     14.89,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "Масикампо",
+     0.49,
+     "стрелка",
+     2.69
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 35,
+   "duration": 8.333,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.02,
+     "manual"
+    ],
+    [
+     4.22,
+     "manual"
+    ],
+    [
+     6.13,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 36,
+   "duration": 6.417,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.52,
+     "manual"
+    ],
+    [
+     4.4,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
+    "план 0.0-6.4 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 37,
+   "duration": 12.667,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.76,
+     "manual"
+    ],
+    [
+     3.84,
+     "manual"
+    ],
+    [
+     5.52,
+     "manual"
+    ],
+    [
+     7.2,
+     "manual"
+    ],
+    [
+     9.77,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 39,
+   "duration": 6.375,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.49,
+     "manual"
+    ],
+    [
+     3.97,
+     "manual"
+    ],
+    [
+     5.25,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 40,
+   "duration": 12.208,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.13,
+     "manual"
+    ],
+    [
+     5.41,
+     "manual"
+    ],
+    [
+     8.23,
+     "manual"
+    ],
+    [
+     10.62,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [
+    [
+     8.23,
+     12.21
+    ]
+   ],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 42,
+   "duration": 11.5,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.92,
+     "manual"
+    ],
+    [
+     4.96,
+     "manual"
+    ],
+    [
+     7.94,
+     "manual"
+    ],
+    [
+     9.78,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 44,
+   "duration": 12.417,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     0.77,
+     "manual"
+    ],
+    [
+     3.65,
+     "manual"
+    ],
+    [
+     4.77,
+     "manual"
+    ],
+    [
+     7.65,
+     "manual"
+    ],
+    [
+     10.25,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "мысленный контраст",
+     6.56,
+     "без стрелки",
+     9.53
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: деталь не помещается в план",
+    "подпись «мысленный контраст»: без стрелки — древко пошло бы по рисунку (0.67)"
+   ]
+  },
+  {
+   "index": 45,
+   "duration": 10.042,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.54,
+     "manual"
+    ],
+    [
+     3.94,
+     "manual"
+    ],
+    [
+     4.86,
+     "manual"
+    ],
+    [
+     6.74,
+     "manual"
+    ],
+    [
+     8.45,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 46,
+   "duration": 9.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.22,
+     "manual"
+    ],
+    [
+     3.68,
+     "manual"
+    ],
+    [
+     6.56,
+     "manual"
+    ],
+    [
+     7.92,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": 4.69,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
+    "key «когда, тогда» не пишется: в ручном плане нет места"
+   ]
+  },
+  {
+   "index": 47,
+   "duration": 8.25,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.0,
+     "manual"
+    ],
+    [
+     5.2,
+     "manual"
+    ],
+    [
+     6.16,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "≈100 исследований",
+     1.95,
+     "стрелка",
+     5.07
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 48,
+   "duration": 12.833,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.84,
+     "manual"
+    ],
+    [
+     3.76,
+     "manual"
+    ],
+    [
+     5.28,
+     "manual"
+    ],
+    [
+     7.76,
+     "manual"
+    ],
+    [
+     10.04,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 49,
+   "duration": 6.0,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.16,
+     "manual"
+    ],
+    [
+     3.48,
+     "manual"
+    ],
+    [
+     5.16,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 50,
+   "duration": 9.75,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.08,
+     "manual"
+    ],
+    [
+     5.08,
+     "manual"
+    ],
+    [
+     6.56,
+     "manual"
+    ],
+    [
+     8.24,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 51,
+   "duration": 8.083,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.02,
+     "manual"
+    ],
+    [
+     3.81,
+     "manual"
+    ],
+    [
+     5.62,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: деталь мелкая даже на пределе зума"
+   ]
+  },
+  {
+   "index": 52,
+   "duration": 11.458,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.81,
+     "manual"
+    ],
+    [
+     4.09,
+     "manual"
+    ],
+    [
+     6.41,
+     "manual"
+    ],
+    [
+     8.69,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 53,
+   "duration": 9.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.06,
+     "manual"
+    ],
+    [
+     3.73,
+     "manual"
+    ],
+    [
+     4.97,
+     "manual"
+    ],
+    [
+     6.49,
+     "manual"
+    ],
+    [
+     8.32,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 55,
+   "duration": 6.667,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.41,
+     "manual"
+    ],
+    [
+     4.49,
+     "manual"
+    ],
+    [
+     5.29,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 56,
+   "duration": 7.292,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.45,
+     "manual"
+    ],
+    [
+     3.38,
+     "manual"
+    ],
+    [
+     5.38,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 57,
+   "duration": 8.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.52,
+     "manual"
+    ],
+    [
+     3.28,
+     "manual"
+    ],
+    [
+     6.0,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 58,
+   "duration": 20.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.0,
+     "manual"
+    ],
+    [
+     4.52,
+     "manual"
+    ],
+    [
+     9.4,
+     "manual"
+    ],
+    [
+     11.3,
+     "manual"
+    ],
+    [
+     13.74,
+     "manual"
+    ],
+    [
+     18.62,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.52,
+     9.4
+    ],
+    [
+     13.74,
+     18.62
+    ]
+   ],
+   "notes": [
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
+    "главной мысли «следующие 10 минут» нет места на кадре — не пишется"
+   ]
+  },
+  {
+   "index": 61,
+   "duration": 6.625,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.26,
+     "manual"
+    ],
+    [
+     4.98,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the head of the hero» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 62,
+   "duration": 9.125,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.4,
+     "manual"
+    ],
+    [
+     5.36,
+     "manual"
+    ],
+    [
+     8.64,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  }
+ ]
+}
