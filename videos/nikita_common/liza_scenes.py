@@ -165,12 +165,13 @@ PANEL = (410, 300, 560, 1040)
 
 
 def side(t, t0, t1, panel, where="home", mood="curious", look=(0.75, 0.25), z=(0.86, 1.0), dx=0.3, punches=(), spk=True,
-         pose="stand", hands=None, extra="", extra_back="", hero_x=262, light=("#cfe0ff", 0.06), head_drop=0.0, hero_y=600):
-    """Лиза слева (≥ 45 % кадра; hero_y — центр головы, ниже под якорем хука), справа панель: panel — SVG, уже нарисованный в PANEL (лист, телефон, браузер)."""
+         pose="stand", hands=None, extra="", extra_back="", hero_x=262, light=("#cfe0ff", 0.06), head_drop=0.0, hero_y=600, fy=700):
+    """Лиза слева (≥ 45 % кадра; hero_y — центр головы, ниже под якорем хука), справа панель: panel — SVG, уже нарисованный в PANEL (лист, телефон, браузер).
+    fy — точка, вокруг которой камера наезжает (под якорем хука — макушка Лизы: наезд не опускает её ниже 45 % кадра)."""
     o = [sr.defs(), place(t, where), extra_back, dust(t, int(t0 * 10)),
          liza(hero_x + 6 * math.sin(t * 5.1), hero_y, 1.3, t, mood, pose, look=look, seed=t0, shade=0.45, light=light,
               talk=talk(t) if spk else 0.0, hands=hands, head_drop=head_drop), panel, extra]
-    return cam("".join(o), t, t0, t1, min(z[0], 1.04), min(z[1], 1.04), fx=540, fy=700, dx=0.3 * dx, punches=punches, zmin=0.18)
+    return cam("".join(o), t, t0, t1, min(z[0], 1.04), min(z[1], 1.04), fx=540, fy=fy, dx=0.3 * dx, punches=punches, sy=fy, zmin=0.18)
 
 
 def face(t, t0, t1, mood="sad", look=(0.0, 0.3), where="home", spk=True, z=(1.0, 1.12), punches=(), extra="", extra_back="", s=2.6,
@@ -183,19 +184,26 @@ def face(t, t0, t1, mood="sad", look=(0.0, 0.3), where="home", spk=True, z=(1.0,
     return cam("".join(o), t, t0, t1, z[0], z[1], fx=cx, fy=top, dx=dx, punches=punches, sy=top + 10)
 
 
-def kot(t, t0, t1, kot_t, hit, where="home", mood="smirk"):
-    """Призыв: Лиза слева говорит, телефон с комментариями «КОТ», кот запрыгивает."""
+def comments(x, y, w, h, t, kot_t):
+    """Экран комментариев как sr.scr_comments, но заголовок кеглем 56 (текст на панелях не мельче 52, батч 20)."""
+    s = sr.scr_comments(x, y, w, h, t, kot_t)
+    return s.replace(txt(x + 44, y + 116, "Комментарии", 46, "#ffffff", 800, "start"), txt(x + 40, y + 112, "Комментарии", 56, "#ffffff", 900, "start"), 1)
+
+
+def kot(t, t0, t1, kot_t, hit, where="home", mood="smirk", beats=()):
+    """Призыв: Лиза слева говорит, телефон с комментариями «КОТ», кот запрыгивает, сердечки всплывают из поля (движение весь план),
+    толчки камеры на beats."""
     a = clamp(pop(t, t0 + 0.15, 0.4))
-    jump = 240 * (1 - a) + 20 * abs(math.sin(t * 7)) * a
+    jump = 240 * (1 - a) + 60 * abs(math.sin(t * 7)) * a
     x, y, w, h = PANEL
-    extra = f'<g transform="translate(0 {jump:.0f})" opacity="{a:.2f}">' + sr.cat(860, 1250, 0.42, t, look=-1) + '</g>'
-    panel = sr.phone(x, y, w, h, t, sr.scr_comments(x, y, w, h, t, kot_t), glow=0.9)
-    return side(t, t0, t1, panel, where, mood, (0.8, 0.5), (0.86, 1.0), 0.4, [(hit, 0.05)], extra=extra)
+    extra = sr.kot_busy(t, t0, 880, 1120) + f'<g transform="translate(0 {jump:.0f})" opacity="{a:.2f}">' + sr.cat(860, 1250, 0.42, t, look=-1) + '</g>'
+    panel = sr.phone(x, y, w, h, t, comments(x, y, w, h, t, kot_t), glow=0.9)
+    return side(t, t0, t1, panel, where, mood, (0.8, 0.5), (0.86, 1.0), 0.4, [(hit, 0.06)] + [(b, 0.04) for b in beats], extra=extra)
 
 
 # ---------------------------------------------------------------- предметы
 def paper(x, y, w, h, t, items, shown=None, title=None, done=(), red=0.0, cover=0.0, cover_text="ПОТОМ", keep=3, rot=-2.0,
-          scroll=0.0, size=42, colors=None, name="paper", strike=()):
+          scroll=0.0, size=52, colors=None, name="paper", strike=()):
     """Лист списка (панель): items — строки; shown(k) → 0…1 сколько строки дописано; done[k] → 0…1 галочка; red 0…1 — все
     пункты горят красным; cover 0…1 — жёлтый стикер «ПОТОМ» закрывает всё, кроме первых keep строк; scroll — список
     уезжает вверх (строк); colors — цвет маркера строки."""
