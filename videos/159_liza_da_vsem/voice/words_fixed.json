@@ -1,0 +1,394 @@
+[
+{
+"word": "Сказала",
+"start": 0.208,
+"end": 0.495,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "«да»",
+"start": 0.575,
+"end": 0.82,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "трём",
+"start": 0.9,
+"end": 1.028,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "проектам",
+"start": 1.108,
+"end": 1.493,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "за",
+"start": 1.573,
+"end": 1.661,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "один",
+"start": 1.741,
+"end": 1.928,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "день",
+"start": 2.008,
+"end": 2.488,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 2.568,
+"end": 2.618,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "утонула!",
+"start": 2.613,
+"end": 3.12,
+"line": 1,
+"speaker": "l"
+},
+{
+"word": "Лиз,",
+"start": 3.42,
+"end": 3.795,
+"line": 2,
+"speaker": "f"
+},
+{
+"word": "поможешь",
+"start": 3.875,
+"end": 4.088,
+"line": 2,
+"speaker": "f"
+},
+{
+"word": "с",
+"start": 4.168,
+"end": 4.218,
+"line": 2,
+"speaker": "f"
+},
+{
+"word": "презентацией?",
+"start": 4.241,
+"end": 5.0,
+"line": 2,
+"speaker": "f"
+},
+{
+"word": "Конечно!",
+"start": 5.3,
+"end": 5.9,
+"line": 3,
+"speaker": "l"
+},
+{
+"word": "«Да»",
+"start": 6.2,
+"end": 6.528,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "говорится",
+"start": 6.608,
+"end": 6.888,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "за",
+"start": 6.968,
+"end": 7.06,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "секунду.",
+"start": 7.14,
+"end": 7.91,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "А",
+"start": 7.99,
+"end": 8.04,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "делать",
+"start": 8.075,
+"end": 8.388,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "его",
+"start": 8.468,
+"end": 8.577,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "потом",
+"start": 8.657,
+"end": 9.2,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "месяц.",
+"start": 9.28,
+"end": 9.79,
+"line": 4,
+"speaker": "l"
+},
+{
+"word": "Теперь",
+"start": 10.09,
+"end": 10.295,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "на",
+"start": 10.375,
+"end": 10.428,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "любую",
+"start": 10.508,
+"end": 10.755,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "просьбу",
+"start": 10.835,
+"end": 11.163,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "отвечаю",
+"start": 11.243,
+"end": 11.588,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "одинаково:",
+"start": 11.668,
+"end": 12.53,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "посмотрю",
+"start": 12.61,
+"end": 13.095,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "и",
+"start": 13.175,
+"end": 13.255,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "скажу",
+"start": 13.335,
+"end": 13.679,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "завтра.",
+"start": 13.759,
+"end": 14.17,
+"line": 5,
+"speaker": "l"
+},
+{
+"word": "За",
+"start": 14.47,
+"end": 14.561,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "ночь",
+"start": 14.641,
+"end": 14.873,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "половина",
+"start": 14.953,
+"end": 15.644,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "«конечно»",
+"start": 15.724,
+"end": 16.49,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "превращается",
+"start": 16.57,
+"end": 17.525,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 17.605,
+"end": 17.67,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "«не",
+"start": 17.67,
+"end": 17.72,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "в",
+"start": 17.747,
+"end": 17.797,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "этот",
+"start": 17.853,
+"end": 18.08,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "раз».",
+"start": 18.16,
+"end": 18.34,
+"line": 6,
+"speaker": "l"
+},
+{
+"word": "Напиши",
+"start": 18.64,
+"end": 19.16,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "«КОТ»,",
+"start": 19.24,
+"end": 19.767,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "если",
+"start": 19.847,
+"end": 19.964,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "тоже",
+"start": 20.044,
+"end": 20.28,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "соглашаешься",
+"start": 20.36,
+"end": 21.35,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "быстрее,",
+"start": 21.43,
+"end": 21.834,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "чем",
+"start": 21.914,
+"end": 21.964,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "думаешь.",
+"start": 22.028,
+"end": 22.46,
+"line": 7,
+"speaker": "l"
+},
+{
+"word": "Помочь",
+"start": 22.76,
+"end": 22.94,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "с",
+"start": 23.02,
+"end": 23.07,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "презентацией?",
+"start": 23.12,
+"end": 24.17,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "Скажу",
+"start": 24.25,
+"end": 24.449,
+"line": 8,
+"speaker": "l"
+},
+{
+"word": "завтра.",
+"start": 24.529,
+"end": 24.94,
+"line": 8,
+"speaker": "l"
+}
+]

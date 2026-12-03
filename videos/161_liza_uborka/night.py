@@ -17,7 +17,7 @@ from liza_scenes import GREEN, ORANGE, RED, YEL, bump, clamp, ease_out, pop  # n
 
 sr.setup(HERE)
 sr.SHAKE = 2.0
-lz.SWAY = 2.6
+lz.SWAY = 3.4
 lz.PARALLAX = 1800
 sr.JUMP_Z = 1.0                                # толчок-склейка сдвигом вбок, без отхода: Лиза не мельчает ниже 45 %
 sr.JUMP_DX = 25                                # сдвиг толчка вдвое меньше: панель не подходит к краю
@@ -107,7 +107,7 @@ def p_wardrobe(t, t0, t1):
     """«Увидела шкаф»: дверца шкафа приоткрывается, оттуда свет, Лиза замирает."""
     op = 0.15 + 0.5 * ease_out(clamp((t - S(F("шкаф", 2))) / 0.5))
     glow = f'<ellipse cx="860" cy="760" rx="{300 * op:.0f}" ry="420" fill="{YEL}" opacity="{0.35 * op:.2f}"/>'
-    return lz.stage(t, t0, t1, "closet", "wide", (0.9, 0.0), x=300, y=590, extra_back=glow, bg=lz.closet(t, 0.0, op), z=(0.92, 1.02), dx=0.5,
+    return lz.stage(t, t0, t1, "closet", "wide", (0.9, 0.0), x=325, y=590, extra_back=glow, bg=lz.closet(t, 0.0, op), z=(0.92, 1.02), dx=0.5,
                     punches=[(S(F("шкаф", 2)), 0.06)])
 
 
@@ -116,14 +116,14 @@ def p_dirty(t, t0, t1):
     fly = f'<g transform="translate({760 + 120 * math.cos(t * 6):.0f} {820 + 60 * math.sin(t * 9):.0f})"><circle r="10" fill="#14121a"/>' \
           f'<ellipse cx="-8" cy="-10" rx="10" ry="6" fill="#ffffff" opacity=".6"/><ellipse cx="8" cy="-10" rx="10" ry="6" fill="#ffffff" opacity=".6"/></g>'
     stack = "".join(plate(820 + 20 * (k % 2), 1180 - k * 46, 0.9, 6 * math.sin(t * 8 + k)) for k in range(6))
-    return lz.stage(t, t0, t1, "kitchen", "sad", (0.8, 0.5), x=300, y=590, extra=stack + fly, z=(0.92, 1.02), dx=0.5,
+    return lz.stage(t, t0, t1, "kitchen", "sad", (0.8, 0.5), x=325, y=590, extra=stack + fly, z=(0.92, 1.02), dx=0.5,
                     punches=[(S(F("грязная")), 0.06)])
 
 
 def p_bedroom(t, t0, t1):
     """«Спальня теперь тоже»: в спальне вещи на полу, ещё одна вылетает из шкафа."""
-    return lz.stage(t, t0, t1, "closet", "tired", (0.8, 0.3), x=300, y=590, head_drop=0.2, bg=lz.closet(t, 0.6 + 0.4 * clamp((t - t0) / 0.8), 1.0),
-                    z=(1.02, 0.92), dx=-0.5, punches=[(S(F("тоже")), 0.06)])
+    return lz.stage(t, t0, t1, "closet", "tired", (0.8, 0.3), x=325, y=590, head_drop=0.2, bg=lz.closet(t, 0.6 + 0.4 * clamp((t - t0) / 0.8), 1.0),
+                    z=(1.04, 0.98), dx=-0.5, punches=[(S(F("тоже")), 0.06)])
 
 
 def arrow(x0, y0, x1, y1, t, col, a=1.0):
@@ -149,7 +149,7 @@ def p_call(t, t0, t1):
         o.append(f'<g transform="translate({wig:.1f} {-14 * abs(math.sin(t * 7 + d * 5)) * a:.1f})">' + svg + '</g>')
         o.append(arrow(x0 + 40, y0, x1 - 40, y1, t, col, a * (0.6 + 0.4 * bump(t, tz, 0.5))))
     look = (0.9 * math.sin(t * 5), 0.3 * math.cos(t * 5))
-    return lz.stage(t, t0, t1, "home", "panic", look, x=325 + 18 * math.sin(t * 6), y=590, extra="".join(o), z=(0.96, 1.04), dx=0.5,
+    return lz.stage(t, t0, t1, "home", "panic", look, x=345 + 18 * math.sin(t * 6), y=590, extra="".join(o), z=(1.0, 1.05), dx=0.5,
                     punches=[(tz, 0.06)])
 
 
@@ -157,7 +157,7 @@ def p_basket(t, t0, t1):
     """«Теперь у меня корзина»: корзина выпрыгивает на пол кухни, Лиза показывает на неё."""
     a = clamp(pop(t, S(F("корзина")) - 0.05, 0.35))
     b = (f'<g transform="translate(0 {-260 * (1 - ease_out(a)):.0f}) rotate({6 * math.sin(t * 6) * a:.1f} 780 1170)" opacity="{clamp(a * 2):.2f}">' + lz.basket(780, 1170, 1.35 + 0.12 * bump(t, S(F("корзина")), 0.4), 0.0) + '</g>')
-    return lz.stage(t, t0, t1, "kitchen", "smirk", (0.8, 0.6), x=300, y=590, pose="hands", hands=[(-150, 430), (220, 300 + 30 * math.sin(t * 6))],
+    return lz.stage(t, t0, t1, "kitchen", "smirk", (0.8, 0.6), x=340, y=590, pose="hands", hands=[(-150, 430), (220, 300 + 30 * math.sin(t * 6))],
                     front=b, z=(0.92, 1.02), dx=0.5, punches=[(S(F("корзина")), 0.06)])
 
 
@@ -181,7 +181,7 @@ def p_drop(t, t0, t1):
     pin = (f'<g transform="translate(150 1290) scale({0.8 + 0.2 * ease_out(stay):.2f})" opacity="{stay:.2f}"><ellipse rx="170" ry="34" fill="{GREEN}" opacity=".35"/>'
            f'<ellipse rx="170" ry="34" fill="none" stroke="{GREEN}" stroke-width="8"/></g>') if stay > 0 else ""
     hands = [(-150, 430), (200 + 40 * abs(math.sin(t * 6)), 260 + 60 * abs(math.sin(t * 6)))]
-    return lz.stage(t, t0, t1, "kitchen", "focused", (0.8, 0.6), x=300, y=590, pose="hands", hands=hands, extra_back=pin,
+    return lz.stage(t, t0, t1, "kitchen", "focused", (0.8, 0.6), x=325, y=590, pose="hands", hands=hands, extra_back=pin,
                     front=lz.basket(780, 1170, 1.35 + 0.08 * bump(t, t0 + 0.6 + 0.45 * max(0, n_in - 1), 0.3), 0.25 * n_in) + "".join(o),
                     z=(1.02, 0.92), dx=-0.5, punches=[(S(F("кладу")), 0.05), (S(F("ухожу")), 0.05)])
 
@@ -189,7 +189,7 @@ def p_drop(t, t0, t1):
 def p_clean(t, t0, t1):
     """«Кухня чистая»: кухня блестит, тарелки стопкой чистые, Лиза довольна."""
     stack = "".join(plate(820, 1180 - k * 40, 0.9, 0, 0.0) for k in range(4))
-    return lz.stage(t, t0, t1, "kitchen_clean", "smirk", (0.8, 0.3), x=300, y=590, extra=stack + lz.sparkle(860, 980, 40, t, 2.0),
+    return lz.stage(t, t0, t1, "kitchen_clean", "smirk", (0.8, 0.3), x=350, y=590, extra=stack + lz.sparkle(860, 980, 40, t, 2.0),
                     z=(0.92, 1.02), dx=0.5, punches=[(S(F("чистая")), 0.06)], extra_back=sr.rays(820, 900, t, GREEN, 0.12))
 
 
@@ -200,7 +200,7 @@ def p_five(t, t0, t1):
     tm = (f'<g transform="translate(790 720) scale({0.7 + 0.3 * ease_out(a):.2f})" opacity="{a:.2f}">'
           + lz.timer_ring(0, 0, 150, t, tf + 0.3, 5 * 60, 30) + '</g>') if a > 0 else ""
     bk = f'<g transform="rotate({6 * math.sin(t * 5):.1f} 780 1170)">' + lz.basket(780, 1170, 1.35, 1.0) + '</g>'
-    return lz.stage(t, t0, t1, "kitchen_clean", "smirk", (0.8, 0.4), x=300, y=590, front=bk + tm, z=(1.02, 0.92), dx=-0.5,
+    return lz.stage(t, t0, t1, "kitchen_clean", "smirk", (0.8, 0.4), x=345, y=590, front=bk + tm, z=(1.02, 0.92), dx=-0.5,
                     extra_back=sr.rays(790, 760, -t * 1.6, YEL, 0.08 * a),
                     punches=[(tf, 0.06)])
 
@@ -212,7 +212,7 @@ def p_loop(t, t0, t1):
     sock = lz.sock(800, 1060 - 170 * peek - 25 * abs(math.sin(t * 5)), 1.0, 28 * math.sin(t * 5) + 15 * bump(t, tw, 0.5))
     bk = f'<g transform="rotate({5 * math.sin(t * 4.5):.1f} 780 1170)">' + sock + lz.basket(780, 1170, 1.35 + 0.06 * bump(t, tw, 0.4), 1.0) + '</g>'
     glow = sr.rays(790, 1060, t * 2.2, GREEN, 0.10 + 0.08 * bump(t, tw, 0.5))   # корзина светится: вещь на месте
-    return lz.stage(t, t0, t1, "kitchen_clean", "smirk", (0.8, 0.6), x=300, y=590, front=bk + sr.confetti(t, tw, 60), extra_back=glow, z=(0.92, 1.02), dx=-0.3,
+    return lz.stage(t, t0, t1, "kitchen_clean", "smirk", (0.8, 0.6), x=325, y=590, front=bk + sr.confetti(t, tw, 60), extra_back=glow, z=(0.92, 1.02), dx=-0.3,
                     punches=[(S(F("корзине")), 0.05), (tw, 0.05)])
 
 
@@ -248,8 +248,10 @@ _frame = sr.make_frame(PLAN, DURATION, SUBS, overlay, JUMPS)
 
 def frame(t):
     """Под якорем хука тряска камеры слабее: макушка Лизы не заходит под якорь и не опускается ниже 45 % кадра."""
-    sr.SHAKE = 1.3 if t < T_ANCHOR else 3.3 - 1.2 * max([0.0] + [min(1.0, (t - a + 0.3) / 0.3, (b + 0.3 - t) / 0.3)
-                                                                 for a, b in [(26.2, 26.9), (29.7, 30.7)]])
+    ramp = min(1.0, max(0.0, (t - T_ANCHOR) / 0.4))      # после якоря тряска и покачивание разгоняются за 0,4 с, без скачка
+    lz.SWAY = 2.6 + 0.8 * ramp                           # под якорем покачивание мягче: голова не заходит под надпись
+    sr.SHAKE = 1.3 + ramp * (2.6 - 1.8 * max([0.0] + [min(1.0, (t - a + 0.3) / 0.3, (b + 0.3 - t) / 0.3)
+                                              for a, b in [(24.6, 25.2), (26.2, 26.9), (29.7, 30.7)]]))
     return _frame(t)
 
 
