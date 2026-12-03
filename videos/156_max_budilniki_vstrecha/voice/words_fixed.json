@@ -1,0 +1,436 @@
+[
+{
+"word": "Шесть",
+"start": 0.077,
+"end": 0.16,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "напоминаний",
+"start": 0.2,
+"end": 0.64,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 0.667,
+"end": 0.72,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "встречу,",
+"start": 0.76,
+"end": 1.2,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 1.32,
+"end": 1.36,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 1.4,
+"end": 1.44,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "всё",
+"start": 1.5,
+"end": 1.68,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "равно",
+"start": 1.733,
+"end": 2.0,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "опоздал!",
+"start": 2.027,
+"end": 2.48,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Напоминание",
+"start": 2.78,
+"end": 3.18,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "звенит:",
+"start": 3.233,
+"end": 3.58,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "встреча",
+"start": 3.94,
+"end": 4.22,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 4.26,
+"end": 4.3,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "три.",
+"start": 4.36,
+"end": 4.54,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 4.96,
+"end": 5.03,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 5.01,
+"end": 5.05,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "думаю:",
+"start": 5.11,
+"end": 5.45,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "ещё",
+"start": 5.85,
+"end": 5.98,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "куча",
+"start": 6.06,
+"end": 6.3,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "времени.",
+"start": 6.35,
+"end": 6.7,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 7.0,
+"end": 7.07,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "до",
+"start": 7.07,
+"end": 7.04,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "встречи",
+"start": 7.08,
+"end": 7.52,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "двадцать",
+"start": 7.84,
+"end": 8.08,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "пять",
+"start": 8.112,
+"end": 8.24,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "минут",
+"start": 8.293,
+"end": 8.56,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "дороги.",
+"start": 8.6,
+"end": 8.96,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 9.26,
+"end": 9.33,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "напоминал",
+"start": 9.32,
+"end": 9.68,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "себе",
+"start": 9.728,
+"end": 9.92,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "про",
+"start": 9.96,
+"end": 10.08,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "встречу.",
+"start": 10.12,
+"end": 10.64,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 11.03,
+"end": 11.1,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "надо",
+"start": 11.1,
+"end": 11.2,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "было",
+"start": 11.248,
+"end": 11.44,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "про",
+"start": 11.81,
+"end": 11.84,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "выход.",
+"start": 11.907,
+"end": 12.24,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 12.54,
+"end": 12.67,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "считаю",
+"start": 12.718,
+"end": 12.99,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "назад",
+"start": 13.043,
+"end": 13.31,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "от",
+"start": 13.337,
+"end": 13.39,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "встречи",
+"start": 13.43,
+"end": 13.87,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 13.91,
+"end": 13.95,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "ставлю",
+"start": 13.998,
+"end": 14.35,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "одно:",
+"start": 14.414,
+"end": 14.67,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "«Выходить».",
+"start": 15.09,
+"end": 15.57,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 15.87,
+"end": 16.08,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "«КОТ»,",
+"start": 16.24,
+"end": 16.48,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 16.68,
+"end": 16.8,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 16.864,
+"end": 17.12,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "опаздываешь",
+"start": 17.2,
+"end": 17.76,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "с",
+"start": 17.88,
+"end": 18.0,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "кучей",
+"start": 18.04,
+"end": 18.32,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "напоминаний.",
+"start": 18.36,
+"end": 18.88,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Встреча",
+"start": 19.18,
+"end": 19.43,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 19.45,
+"end": 19.47,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "три.",
+"start": 19.53,
+"end": 19.71,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 20.09,
+"end": 20.16,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 20.163,
+"end": 20.27,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "месте",
+"start": 20.323,
+"end": 20.59,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "без",
+"start": 20.88,
+"end": 20.99,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "пяти.",
+"start": 21.03,
+"end": 21.23,
+"line": 7,
+"speaker": "k"
+}
+]
