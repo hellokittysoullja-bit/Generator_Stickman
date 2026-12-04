@@ -259,7 +259,14 @@ def check(video_dir, final=False, items=None):
 # имеются ли все sfx… субтитры не надо, но не забывай про все надписи поясняющие»). Действует с раскадровки
 # (storyboard.json) для всех длинных роликов, кроме двух уже собранных (LEGACY): у L01/L02 влёт без удара и 5 звуков за
 # первые 10 с — ниже эталона рилс 17. Пороги — те же, что у рилсов (reel_rules, правила 28–29), без своих чисел.
-LEGACY = {"L01_potom"}       # L02 переделан по правилам 05.11 (владелец: «улучши видео 2») и проверяется как новый
+LEGACY = set()              # L01 перемонтируется по правилам 04.12 (владелец: «работай плотно с L01»), L02 — по 05.11
+# Звук длинного ролика 04.12 (владелец по L01: «звуки ещё уменьшить, 1–2 на каждые 10 секунд… если звук вообще не
+# подходит, лучше его не делать ради какого-то правила… свуши должны быть разными, никогда два одинаковых подряд»):
+# в среднем не больше SFX_0412_MEAN_MAX на 10 с (и в хуке, и после), нижней планки и лимита тишины нет; два одинаковых
+# звука подряд — ошибка. Кот-ведущий — только по смыслу: «не реже раза в 3 мин» снято. Ролики, собранные до 04.12,
+# проверяются прежними порогами (OLD_SFX_0412) — владелец: «L02, L03 и L04 не трогай».
+OLD_SFX_0412 = {"L02_otvlechenie", "L03_vnimanie", "L04_ambicii"}
+SFX_0412_MEAN_MAX = 2.0
 EST_WPS = 2.4               # темп L02 до озвучки (слов в секунду); после озвучки — время слов из alignment
 LONG_SFX_PER_10S = 2.0      # звуков в длинном ролике — не меньше 2 в каждом куске 10 с (владелец 05.11 по L02: «звуков
 LONG_SFX_WINDOW = 10.0      # 2–3 на каждые 10 с по смыслу», для всех длинных; 04.11 вечером было 3–4, утром — 4)
@@ -763,6 +770,7 @@ def hook_build(video_dir):
     sp = os.path.join(video_dir, "sfx.json")
     ev = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else []
     peaks, hook_kinds, motion = [], set(), []
+    peaks_named = []               # (время, звук) — для правила 04.12 «два одинаковых подряд»
     for e in ev:
         i = int(e.get("phrase", 0)) - 1
         if not 0 <= i < len(blocks):
@@ -784,12 +792,14 @@ def hook_build(video_dir):
             err.append(f"SFX: «{e.get('name')}»: слова «{e['word']}» нет во фразе {i + 1}")
             continue
         peaks.append(t + e.get("offset", 0.0))
+        peaks_named.append((t + e.get("offset", 0.0), e.get("name")))
         if e.get("name") in MOTION_SOUNDS:
             motion.append((t + e.get("offset", 0.0), i, e))
         if i < hook_n:
             hook_kinds.add(e.get("name"))
     for t, i, name in edit_sounds(video_dir, blocks, frames, starts, ends):   # звуки склеек из монтажа
         peaks.append(t)
+        peaks_named.append((t, name))
         if i < hook_n:
             hook_kinds.add(name)
     for t, i, name in text_sounds(video_dir, blocks, starts, ends):          # звуки надписей (fx.json "sound")
@@ -800,19 +810,24 @@ def hook_build(video_dir):
                            f"(его звук уже есть), а не влетает — свист без движения; звук смысла — можно")
                 continue
         peaks.append(t)
+        peaks_named.append((t, name))
         if i < hook_n:
             hook_kinds.add(name)
     err += motion_sounds(video_dir, blocks, frames, starts, ends, motion)
     total = ends[-1] if ends else 0.0
+    std0412 = os.path.basename(os.path.normpath(video_dir)) not in OLD_SFX_0412
+    if std0412:
+        err += sfx_0412(peaks_named, hook_end, total)
     thin = []
-    for a in range(0, int(math.ceil(total / LONG_SFX_WINDOW))):
+    chunks = 0 if std0412 else int(math.ceil(total / LONG_SFX_WINDOW))   # 04.12: нижней планки на кусок нет
+    for a in range(chunks):
         lo, hi = a * LONG_SFX_WINDOW, min(total, (a + 1) * LONG_SFX_WINDOW)
         need = LONG_SFX_PER_10S * (hi - lo) / LONG_SFX_WINDOW
         got = sum(lo <= p < hi for p in peaks)
         if hi - lo >= 3 and got < math.floor(need):
             thin.append(f"{int(lo // 60)}:{int(lo % 60):02d}–{int(hi // 60)}:{int(hi % 60):02d} ({got})")
     body = sorted(p for p in peaks if hook_end <= p < total)
-    if total - hook_end >= LONG_SFX_WINDOW:
+    if total - hook_end >= LONG_SFX_WINDOW and not std0412:
         mean = len(body)/(total - hook_end)*LONG_SFX_WINDOW
         cap = SFX_MEAN_0411.get(os.path.basename(os.path.normpath(video_dir)), LONG_SFX_MEAN_MAX)
         if mean > cap + 1e-9:
@@ -826,7 +841,7 @@ def hook_build(video_dir):
         err.append(f"SFX: звуков меньше {LONG_SFX_PER_10S:.0f} на 10 с в {len(thin)} кусках из "
                    f"{int(math.ceil(total / LONG_SFX_WINDOW))}: {', '.join(thin[:8])}{' …' if len(thin) > 8 else ''} — "
                    "свист на смене картинки и плана, удар на событии рисунка, звук на смысловом слове (sfx.json, why)")
-    if hook_end:
+    if hook_end and not std0412:
         if len(hook_kinds) < SOUND_KINDS_MIN:
             err.append(f"HOOK-SFX: разных звуков в хуке {len(hook_kinds)} < {SOUND_KINDS_MIN}")
         pts = [0.0] + sorted(p for p in peaks if p < hook_end) + [hook_end]
@@ -851,8 +866,26 @@ def hook_build(video_dir):
     fp = os.path.join(video_dir, "fx.json")
     fx = (json.load(open(fp, encoding="utf-8")).get("phrases") or {}) if os.path.exists(fp) else {}
     err += label_density(video_dir, blocks, frames, fx, starts, ends, hook_end)
-    err += narrator_rhythm(fx, starts, ends)
+    err += narrator_rhythm(fx, starts, ends, max_gap=os.path.basename(os.path.normpath(video_dir)) in OLD_SFX_0412)
     err += text_share(frames, fx)
+    return err
+
+
+def sfx_0412(peaks_named, hook_end, total):
+    """Звук длинного ролика по правилу 04.12: в среднем не больше SFX_0412_MEAN_MAX на 10 с — отдельно в хуке и после
+    него (где звук не подходит, его нет: нижней планки и лимита тишины нет); два одинаковых звука подряд — ошибка
+    (свисты переходов разные, владелец 04.12). Звуки ближе 0,05 с друг к другу — один составной звук события."""
+    err = []
+    pts = sorted(peaks_named)
+    for name, lo, hi in (("в хуке", 0.0, hook_end), ("после хука", hook_end, total)):
+        n = sum(lo <= t < hi for t, _ in pts)
+        if hi - lo >= LONG_SFX_WINDOW and n / (hi - lo) * LONG_SFX_WINDOW > SFX_0412_MEAN_MAX + 1e-9:
+            err.append(f"SFX: {name} в среднем {n / (hi - lo) * LONG_SFX_WINDOW:.1f} звука на 10 с > "
+                       f"{SFX_0412_MEAN_MAX:.0f} (владелец 04.12: 1–2 на 10 с, лишний звук не ставить)")
+    for (a, na), (b, nb) in zip(pts, pts[1:]):
+        if na == nb and b - a >= 0.05:
+            err.append(f"SFX: «{na}» дважды подряд ({int(a // 60)}:{a % 60:04.1f} и {int(b // 60)}:{b % 60:04.1f}) — "
+                       f"владелец 04.12: два одинаковых звука подряд никогда, свисты переходов разные")
     return err
 
 
@@ -912,7 +945,7 @@ NARRATOR_NOT_BEFORE = 10.0                 # кот-ведущий (размыт
 NARRATOR_MIN_GAP, NARRATOR_MAX_GAP = 90.0, 180.0   # не чаще раза в 1,5 мин и не реже раза в 3 мин (владелец 04.11)
 
 
-def narrator_rhythm(fx, starts, ends):
+def narrator_rhythm(fx, starts, ends, max_gap=True):
     """Кот-ведущий перед размытой сценой (fx.json narrator): не раньше 10-й секунды, между выходами не меньше 1,5 мин и
     не больше 3 мин (и от начала ролика до первого, и от последнего до конца). Где именно — по смыслу: прямое
     обращение к зрителю (why обязателен, long_fx.load)."""
@@ -932,7 +965,7 @@ def narrator_rhythm(fx, starts, ends):
         if b - a < NARRATOR_MIN_GAP:
             err.append(f"NARRATOR: выходы на {mmss(a)} и {mmss(b)} — через {b - a:.0f} с, чаще раза в "
                        f"{NARRATOR_MIN_GAP / 60:.1f} мин")
-    if total > NARRATOR_MAX_GAP:
+    if max_gap and total > NARRATOR_MAX_GAP:   # 04.12: у новых роликов кот-ведущий только по смыслу, без «не реже»
         for a, b in zip([0.0] + ts, ts + [total]):
             if b - a > NARRATOR_MAX_GAP:
                 err.append(f"NARRATOR: с {mmss(a)} до {mmss(b)} нет кота-ведущего {b - a:.0f} с — реже раза в "
