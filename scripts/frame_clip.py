@@ -575,7 +575,7 @@ def _overlay(f, seg, t):
     if key not in _OVERLAYS:
         import long_motion
         _OVERLAYS[key] = long_motion.Meter(box=tuple(ov["box"]), hits=ov["hits_t"], steps=ov.get("steps"),
-                                           tone=ov.get("tone", "red"), t_in=ov["in_t"])
+                                           tone=ov.get("tone", "red"), t_in=ov["in_t"], label=ov.get("label"))
     return _OVERLAYS[key].frame(t - seg["t0"], np.ascontiguousarray(f, np.float32))
 
 

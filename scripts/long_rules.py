@@ -459,8 +459,14 @@ def _stage_beats(p, blocks, starts, ends, idx, video_dir):
     if not sp:
         return []
     els = sp.get("items") or sp.get("cards") or []
+    extra = []
+    if sp.get("type") == "draw":                     # рисунок тушью: элементы и события на своих словах (long_draw)
+        import long_draw
+        els = long_draw._elements(sp)
+        extra = [sp.get("fill_at"), sp.get("tip_at"), sp.get("loop_at"), sp.get("at")] + \
+                [e.get("check_at") for e in els]
     out = []
-    for at in [e.get("at") for e in els] + [sp.get("focus_at"), sp.get("overview_at")]:
+    for at in [e.get("at") for e in els] + [sp.get("focus_at"), sp.get("overview_at")] + extra:
         if at:
             t = _shot_t(video_dir, blocks, starts, ends, idx, at)     # тем же поиском слова, что у сборщика
             if t is not None:
@@ -701,7 +707,7 @@ def draw_checks(video_dir, blocks):
                     err.append(f"OVERLAY: {where}: нужна рамка box [x0, y0, x1, y1] на экране 1920×1080")
                 if not ov.get("hits"):
                     err.append(f"OVERLAY: {where}: у шкалы нет ударов hits — слов, на которых она меняется")
-                if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|растёт|растет|сильнее|больше|кажд", text.lower()):
+                if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|пропа|растёт|растет|сильнее|больше|кажд", text.lower()):
                     err.append(f"OVERLAY: {where}: шкала не по смыслу — в тексте не звучит, что что-то убывает или растёт")
             tr = p.get("transition") or {}
             if tr.get("kind") in long_joints.KINDS:

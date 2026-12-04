@@ -361,7 +361,7 @@ class Battery:
     """Батарейка: контур рисуется пером, деления встают по одному (pop) на свои моменты.
     fills — [(t, tone)] на каждое деление; label — функция t -> строка счётчика (или None)."""
 
-    def __init__(self, cx=W/2, cy=H*0.56, bw=900, bh=330, n=10, t_draw=0.0, fills=(), seed=11):
+    def __init__(self, cx=W/2, cy=H*0.56, bw=1240, bh=440, n=10, t_draw=0.0, fills=(), seed=11):
         self.cx, self.cy, self.bw, self.bh, self.n = cx, cy, bw, bh, n
         self.t_draw, self.fills, self.seed = t_draw, list(fills), seed
 
@@ -474,7 +474,7 @@ class Graph:
         if k >= 1:
             ink_line(f, [(x1 + 6, y1 - 16), (x1 + 32, y1), (x1 + 6, y1 + 16)], s + 2, thick=6, amp=0.8)
             ink_line(f, [(x0 - 16, y0 - 4), (x0, y0 - 32), (x0 + 16, y0 - 4)], s + 3, thick=6, amp=0.8)
-            hand_text(f, self.xlabel, x1 - 10, y1 + 52, 58, t, self.t_axes + 0.45, anchor="rm")
+            hand_text(f, self.xlabel, x1 - 10, y1 + 56, 68, t, self.t_axes + 0.45, anchor="rm")
         for j, c in enumerate(self.curves):
             u = (t - c["t0"])/(c["t1"] - c["t0"])
             if u <= 0:
@@ -487,7 +487,7 @@ class Graph:
                 cv2.circle(f, (int(tip[0]), int(tip[1])), 13, tuple(float(v) for v in INK), -1, cv2.LINE_AA)
             if c.get("label") and u > 0.6:
                 lx, ly = self._px(c["at"])
-                hand_text(f, c["label"], lx, ly, 62, t, c["t0"] + 0.6*(c["t1"] - c["t0"]), anchor="lm")
+                hand_text(f, c["label"], lx, ly, 74, t, c["t0"] + 0.6*(c["t1"] - c["t0"]), anchor="lm")
         return f
 
 
@@ -508,8 +508,9 @@ class Meter:
     """Шкала поверх рисунка: убывает рывками на ударах hits=[t…]; на ударе — вспышка бумагой, лучи тушью у
     кромки, встряска шкалы. Подпись — жирным словом (BoldWords) снаружи."""
 
-    def __init__(self, box=(560, 70, 1360, 140), hits=(), steps=None, tone="red", seed=41, t_in=0.0):
+    def __init__(self, box=(560, 70, 1360, 140), hits=(), steps=None, tone="red", seed=41, t_in=0.0, label=None):
         self.box, self.hits, self.tone, self.seed, self.t_in = box, list(hits), tone, seed, t_in
+        self.label = label
         self.steps = steps or [1 - (i + 1)/(len(self.hits) + 1) for i in range(len(self.hits))]
 
     def level(self, t):
@@ -545,6 +546,8 @@ class Meter:
         if self.level(t) > 0.01:
             ink_fill(f, inner, TONE[self.tone])
         ink_line(f, bg, s, thick=7, closed=True, amp=1.4)
+        if self.label:                                  # подпись шкалы от руки над ней, слева
+            hand_text(f, self.label, x0 + 6, y0 - 46, 72, t, self.t_in + 0.1, anchor="lm")
         for th in self.hits:
             u = t - th
             if 0 <= u < 0.22:
@@ -599,7 +602,7 @@ class Bars:
                 ink_fill(f, wobble(pts, s + i, amp=1.0, closed=True), TONE[b.get("tone", "grey")])
                 ink_line(f, pts, s + 10 + i, thick=6, closed=True, amp=1.2)
             if b.get("label"):
-                hand_text(f, b["label"], cx, y1 + 60, 64, t, b["t"] + 0.15, anchor="mm")
+                hand_text(f, b["label"], cx, y1 + 66, 80, t, b["t"] + 0.15, anchor="mm")
         return f
 
 
@@ -665,7 +668,7 @@ class Scales:
             ink_fill(f, bowl, TONE[side.get("tone", "white")])
             ink_line(f, bowl, s + 7 + k, thick=7, closed=True, amp=1.0)
             if side.get("label"):
-                hand_text(f, side["label"], px, bowl_y + 120, 68, t, side.get("t", 0.0), anchor="mm")
+                hand_text(f, side["label"], px, bowl_y + 125, 84, t, side.get("t", 0.0), anchor="mm")
         return f
 
 
@@ -695,7 +698,7 @@ class Timeline:
             up = i % 2 == 0
             ly = self.y - 110 if up else self.y + 110
             ink_line(f, [(x, self.y + (-30 if up else 30)), (x, ly + (40 if up else -40))], s + 10 + i, thick=4, amp=0.6)
-            hand_text(f, m["label"], x, ly, 66, t, m["t"] + 0.1, anchor="mm")
+            hand_text(f, m["label"], x, ly, 80, t, m["t"] + 0.1, anchor="mm")
         return f
 
 
@@ -703,7 +706,7 @@ class Cycle:
     """Замкнутый круг: узлы по кругу встают на своих словах, стрелки-дуги между ними ведёт перо; когда круг замкнут,
     по нему бежит точка — «снова и снова». nodes — [{"label", "t"}], t_loop — когда побежит точка."""
 
-    def __init__(self, nodes, t_loop=None, cx=W/2, cy=H*0.56, r=330, seed=91):
+    def __init__(self, nodes, t_loop=None, cx=W/2, cy=H*0.55, r=360, seed=91):
         self.nodes, self.t_loop, self.cx, self.cy, self.r, self.seed = list(nodes), t_loop, cx, cy, r, seed
 
     def _p(self, a, r=None):
@@ -732,12 +735,13 @@ class Cycle:
             if sc <= 0:
                 continue
             x, y = self._p(angs[i])
-            w, h = 300*sc, 120*sc
+            fw = ImageFont.truetype(HAND_FONT, 76).getlength(nd["label"])
+            w, h = max(300, fw + 70)*sc, 130*sc
             box = rrect(x - w/2, y - h/2, x + w/2, y + h/2, 30*sc)
             ink_fill(f, box, TONE[nd.get("tone", "white")])
             ink_line(f, box, s + 40 + i, thick=6, closed=True, amp=1.0)
             if sc >= 0.95:
-                hand_text(f, nd["label"], x, y, 62, t, nd["t"] + 0.12, anchor="mm")
+                hand_text(f, nd["label"], x, y, 76, t, nd["t"] + 0.12, anchor="mm")
         if self.t_loop is not None and t >= self.t_loop:
             a = -math.pi/2 + (t - self.t_loop)*2.6
             x, y = self._p(a)
@@ -769,7 +773,7 @@ class Steps:
         for i, st in enumerate(self.steps):
             if t >= st["t"]:
                 cur = i
-                hand_text(f, st["label"], x0 + sw*(i + 0.5), y1 - sh*(i + 1) + 58, 58, t, st["t"] + 0.12, anchor="mm")
+                hand_text(f, st["label"], x0 + sw*(i + 0.5), y1 - sh*(i + 1) + 62, 70, t, st["t"] + 0.12, anchor="mm")
         if cur >= 0:                                   # огонёк перепрыгивает на ступень по дуге
             u = min(1.0, (t - self.steps[cur]["t"])/0.3)
             pa = (x0 + sw*(cur - 0.5), y1 - sh*cur) if cur > 0 else (x0 - 40, y1)
