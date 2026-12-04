@@ -940,6 +940,8 @@ def hook_build(video_dir):
     err += head_cuts(video_dir)
     err += stage_checks(video_dir)
     err += draw_checks(video_dir, blocks)
+    import long_draw_plan               # 04.12: рисунок вместо платной картинки — решение в раскадровке до заказа
+    err += long_draw_plan.check(video_dir, blocks)
     import long_montage                 # переходы по смыслу (edit.json "transition") — форма, why, звук; без поля — ничего
     err += long_montage.transition_checks(video_dir)
     err += hook_soft_checks(video_dir)
@@ -1092,6 +1094,15 @@ def main():
     err = check(vd, final=a.final)
     for e in err:
         print("✗", e)
+    try:                                # советы: где текст просит рисунок тушью, а заказана картинка (не останавливают)
+        import long_draw_plan
+        for n, paid, c in long_draw_plan.hints(vd):
+            if paid:
+                kinds = ", ".join(f"{k} («{w}»)" for k, w in c)
+                print(f"· DRAW-HINT: фраза {n} — текст просит рисунок {kinds}, а заказана картинка и рисунка в монтаже нет: "
+                      f"может, тут рисунок понятнее и бесплатно (storyboard \"draw\")")
+    except Exception as e:              # совет не должен ломать проверку
+        print(f"· DRAW-HINT: не посчитан ({e})")
     print(f"Структура длинного ролика: {'соблюдена' if not err else f'{len(err)} дыр'}")
     sys.exit(1 if err else 0)
 

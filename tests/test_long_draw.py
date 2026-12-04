@@ -125,3 +125,24 @@ def test_bold_word_styles_reveal_word_by_word():
         one = bt.composite(f.copy(), 0.15)
         both = bt.composite(f.copy(), 0.9)
         assert np.abs(both - f).sum() > np.abs(one - f).sum() > 0   # сначала одно слово, потом оба
+
+
+def test_draw_plan_finds_what_the_text_asks_for():
+    import long_draw_plan as P
+    kinds = lambda t: {k for k, _ in P.candidates(t)}  # noqa: E731
+    assert "bars" in kinds("студенты приходят в зал на треть чаще обычного")
+    assert "cycle" in kinds("почему мы снова и снова в него верим?")
+    assert "timer" in kinds("посмотрю ровно две минуты и закрою")
+    assert "battery" not in kinds("делаю зарядку и пью чай")             # «зарядка» — не заряд
+    assert "people" not in kinds("шаг почти всегда маленький")           # «почти всегда» — не «почти все»
+    assert not P.candidates("кот сидит у окна")
+
+
+def test_draw_plan_check_refuses_double_payment_and_missing_drawing(tmp_path):
+    import long_draw_plan as P
+    (tmp_path / "script.txt").write_text("=== HOOK ===\nСтуденты приходят на треть чаще обычного.\n", encoding="utf-8")
+    sb = {"frames": {"1": {"new": "a cat", "draw": {"kind": "bars", "why": "на треть чаще — столбики"}}}}
+    (tmp_path / "storyboard.json").write_text(json.dumps(sb, ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "edit.json").write_text('{"frames": {"1": {"shots": [{"why": "т т"}]}}}', encoding="utf-8")
+    err = P.check(str(tmp_path))
+    assert any("два раза платим" in e for e in err) and any("в edit.json его нет" in e for e in err)
