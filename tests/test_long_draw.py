@@ -73,8 +73,9 @@ def test_draw_checks_refuse_a_drawing_without_meaning(tmp_path):
 
 def test_same_transition_twice_in_a_row_is_an_error(tmp_path):
     import long_rules
-    sh = lambda at, k: {"at": at, "why": "т т т", "sound": "swoosh", "transition": {"kind": k, "why": "поворот мысли тут",
-                                                                                   "screen": [900, 500]}}
+    def sh(at, k):
+        return {"at": at, "why": "т т т", "sound": "swoosh",
+                "transition": {"kind": k, "why": "поворот мысли тут", "screen": [900, 500]}}
     ed = {"frames": {"1": {"shots": [{"why": "т т т"}, sh("б", "iris"), sh("в", "iris"), sh("г", "slash")]}}}
     (tmp_path / "edit.json").write_text(json.dumps(ed, ensure_ascii=False), encoding="utf-8")
     err = long_rules.draw_checks(str(tmp_path), [{"text": "а б в г"}])
