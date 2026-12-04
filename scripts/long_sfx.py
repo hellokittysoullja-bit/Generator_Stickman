@@ -64,8 +64,8 @@ def track(events, total, voice_wav):
         x = reel.sfx(name) * (10 ** ((vp + tgt - lvl) / 20))
         t0 = e["t"] - peak if e.get("align", "peak") in ("peak", "end") else e["t"]
         i = int(t0 * reel.SR)
-        if i < 0:
-            x, i = x[-i:], 0
+        if i < 0:               # владелец 04.12 (L01): «райзер на 0 с обрезанный… должен быть полный, с 0 с весь звук»:
+            i = 0               # звук, не помещающийся до начала ролика, не режется, а встаёт целиком с 0 с
         m = min(len(x), n - i)
         if m > 0:
             st[i:i + m] += x[:m]

@@ -526,7 +526,52 @@ def edit_sounds(video_dir, blocks, frames, starts, ends):
                 t = _word_t(blocks, starts, ends, list(range(i, nxt)), p.get("at", 0.0))
             if t is not None:
                 out.append((t, i, p["sound"]))
+                if p.get("transition") or p.get("whip") or p.get("tear"):   # звук перехода — всегда (владелец 04.12)
+                    _TRANSITION_SOUND_T.setdefault(os.path.abspath(video_dir), set()).add(round(t, 3))
     return out
+
+
+_TRANSITION_SOUND_T = {}
+# 04.12, владелец по L01: приёмы (рисунок тушью, сцена на бумаге, переход на оба кадра, рваная бумага, шкала) — «не по
+# количеству… равномерно по всему ролику… в хуке вообще не было никаких переходов… первая минута слишком скучно».
+# Не планка числа, а предел пустоты: дольше этого без приёма — дыра (в хуке строже, там решают секунды).
+TECH_GAP_HOOK = 12.0
+TECH_GAP_BODY = 30.0
+
+
+def technique_gaps(video_dir, blocks, frames, starts, ends, hook_end):
+    """TECH-GAP: участки без единого приёма монтажа длиннее TECH_GAP_HOOK в хуке и TECH_GAP_BODY после него."""
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    import long_edit
+    edit = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    wt = _WORD_TIMES.get(os.path.abspath(video_dir))
+    pic = [i for i in range(len(blocks)) if {"new", "lib", "same", "plan", "anim"} & set(frames.get(str(i + 1)) or {})]
+    marks = []
+    for n, i in enumerate(pic):
+        nxt = pic[n + 1] if n + 1 < len(pic) else len(blocks)
+        ws = [dict(word=w["word"], start=w["start"] - starts[i]) for k in range(i, nxt) for w in wt[k]] if wt else None
+        for k, p in enumerate((edit.get(str(i + 1)) or {}).get("shots") or []):
+            if not (p.get("stage") or p.get("transition") or p.get("tear") or p.get("overlay")):
+                continue
+            if k == 0:
+                marks.append(starts[i])
+            elif ws is not None:
+                try:
+                    marks.append(starts[i] + long_edit.word_time(p.get("at", 0.0), ws))
+                except ValueError:
+                    pass
+    total = ends[-1] if ends else 0.0
+    pts = sorted([0.0] + marks + [total])
+    err = []
+    for a, b in zip(pts, pts[1:]):
+        lim = TECH_GAP_HOOK if a < hook_end else TECH_GAP_BODY
+        if b - a > lim + 1e-6:
+            err.append(f"TECH-GAP: с {int(a // 60)}:{a % 60:04.1f} {b - a:.0f} с без единого приёма (рисунок тушью, сцена, "
+                       f"переход, рваная бумага, шкала) > {lim:.0f} с — владелец 04.12: равномерно по всему ролику, по "
+                       f"смыслу; найти здесь то, что текст просит показать (long_draw_plan) или поворот мысли для перехода")
+    return err
 
 
 def motion_events(video_dir, blocks, frames, starts, ends):
@@ -683,6 +728,9 @@ def draw_checks(video_dir, blocks):
     frames = json.load(open(ep, encoding="utf-8")).get("frames") or {}
     keys = sorted(int(n) for n in frames)
     err, draws, joints = [], [], []
+    # монтаж нового набора (переходы на оба кадра): у любого перехода, и у хлёста, свой звук (владелец 04.12)
+    new_kit = any((p.get("transition") or {}).get("kind") in long_joints.KINDS
+                  for v in frames.values() for p in v.get("shots") or [])
     for j, n in enumerate(keys):
         nxt = keys[j + 1] if j + 1 < len(keys) else len(blocks) + 1
         text = " ".join(blocks[i - 1]["text"] for i in range(n, nxt) if 0 < i <= len(blocks))
@@ -709,6 +757,9 @@ def draw_checks(video_dir, blocks):
                     err.append(f"OVERLAY: {where}: у шкалы нет ударов hits — слов, на которых она меняется")
                 if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|пропа|растёт|растет|сильнее|больше|кажд", text.lower()):
                     err.append(f"OVERLAY: {where}: шкала не по смыслу — в тексте не звучит, что что-то убывает или растёт")
+            if new_kit and (p.get("whip") or (p.get("transition") or {}).get("kind") in ("move", "through")) \
+                    and not p.get("sound"):
+                err.append(f"JOINT: {where}: переход без звука — на переходе звук есть всегда (владелец 04.12)")
             tr = p.get("transition") or {}
             if tr.get("kind") in long_joints.KINDS:
                 joints.append((n, k, tr["kind"]))
@@ -898,7 +949,8 @@ def hook_build(video_dir):
     total = ends[-1] if ends else 0.0
     std0412 = os.path.basename(os.path.normpath(video_dir)) not in OLD_SFX_0412
     if std0412:
-        err += sfx_0412(peaks_named, hook_end, total)
+        err += sfx_0412(peaks_named, hook_end, total, _TRANSITION_SOUND_T.get(os.path.abspath(video_dir), ()))
+        err += technique_gaps(video_dir, blocks, frames, starts, ends, hook_end)
     thin = []
     chunks = 0 if std0412 else int(math.ceil(total / LONG_SFX_WINDOW))   # 04.12: нижней планки на кусок нет
     for a in range(chunks):
@@ -955,14 +1007,17 @@ def hook_build(video_dir):
     return err
 
 
-def sfx_0412(peaks_named, hook_end, total):
+def sfx_0412(peaks_named, hook_end, total, exempt=()):
     """Звук длинного ролика по правилу 04.12: в среднем не больше SFX_0412_MEAN_MAX на 10 с — отдельно в хуке и после
     него (где звук не подходит, его нет: нижней планки и лимита тишины нет); два одинаковых звука подряд — ошибка
-    (свисты переходов разные, владелец 04.12). Звуки ближе 0,05 с друг к другу — один составной звук события."""
+    (свисты переходов разные, владелец 04.12). Звуки ближе 0,05 с друг к другу — один составной звук события.
+    exempt — времена звуков переходов: они есть всегда и в лимит не входят (владелец 04.12: «все равно… на переходах
+    всегда делай звук»)."""
     err = []
     pts = sorted(peaks_named)
+    ex = {round(t, 3) for t in exempt}
     for name, lo, hi in (("в хуке", 0.0, hook_end), ("после хука", hook_end, total)):
-        n = sum(lo <= t < hi for t, _ in pts)
+        n = sum(lo <= t < hi and round(t, 3) not in ex for t, _ in pts)
         if hi - lo >= LONG_SFX_WINDOW and n / (hi - lo) * LONG_SFX_WINDOW > SFX_0412_MEAN_MAX + 1e-9:
             err.append(f"SFX: {name} в среднем {n / (hi - lo) * LONG_SFX_WINDOW:.1f} звука на 10 с > "
                        f"{SFX_0412_MEAN_MAX:.0f} (владелец 04.12: 1–2 на 10 с, лишний звук не ставить)")

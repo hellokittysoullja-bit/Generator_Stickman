@@ -146,3 +146,24 @@ def test_draw_plan_check_refuses_double_payment_and_missing_drawing(tmp_path):
     (tmp_path / "edit.json").write_text('{"frames": {"1": {"shots": [{"why": "т т"}]}}}', encoding="utf-8")
     err = P.check(str(tmp_path))
     assert any("два раза платим" in e for e in err) and any("в edit.json его нет" in e for e in err)
+
+
+def test_riser_at_zero_is_never_cut(tmp_path):
+    """Владелец 04.12: «райзер на 0 с обрезанный… должен быть полный» — звук, пик которого раньше своей длины,
+    встаёт целиком с 0 с, а не срезается."""
+    import long_sfx
+    import reel
+    voice = str(tmp_path / "v.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=200:duration=4", voice], check=True)
+    st, _ = long_sfx.track([{"name": "riser", "t": 0.0, "why": "т", "role": "whoosh"}], 4.0, voice)
+    full = reel.sfx("riser")
+    head = np.abs(st[:int(0.6 * reel.SR)]).max()
+    assert head < np.abs(full).max() * 0.5                    # с 0 с звучит начало звука (тихое), а не его пик
+    assert np.abs(st).max() > 0
+
+
+def test_transition_sounds_do_not_count_against_the_cap():
+    import long_rules
+    peaks = [(t, n) for t, n in zip([1, 2, 3, 4, 5, 6], ["swoosh", "oof", "fast_whoosh", "level_up", "swoosh_deep", "shock"])]
+    assert long_rules.sfx_0412(peaks, 0.0, 10.0)                       # 6 на 10 с — много
+    assert not long_rules.sfx_0412(peaks, 0.0, 10.0, exempt=[1, 3, 5, 6])   # переходы не в счёт: 2 на 10 с
