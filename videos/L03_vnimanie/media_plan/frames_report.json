@@ -430,7 +430,7 @@
    "status": "ok",
    "check": "eyes",
    "source": "library",
-   "chosen": "lib_2026-10-20_videos_02_sdvg_vremya_frames_001_f008509c.png",
+   "chosen": "lib_2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png",
    "path": "frames/023.png",
    "objects": [],
    "plan_sig": "f22f0e12a80a4a587365"
@@ -490,7 +490,7 @@
    "status": "ok",
    "check": "eyes",
    "source": "library",
-   "chosen": "lib_2026-11-05_gen_cx_gpt-image-2_lenta_fixed_38d3cbe9.png",
+   "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/026.png",
    "objects": [],
    "plan_sig": "478fbbde7eead932be08"
