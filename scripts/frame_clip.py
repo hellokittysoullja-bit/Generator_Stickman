@@ -638,13 +638,24 @@ def _roll(f, deg):
                           borderMode=cv2.BORDER_REFLECT)
 
 
-def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, look=None):
+def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, look=None, pics=None):
     """Клип в out. Возвращает [(t0, t1, kind)] штрихов карандаша (от начала клипа).
     anim — сцена движения внутри рисунка (videos/NN/anim/<имя>.py, класс Scene): frame(t, world) -> world с
     движущимися слоями, cam(t) -> {zoom, dx, dy, rot} поверх камеры плана (хук длинного ролика, 27.10).
     fx — события long_fx (кот-ведущий с размытием сцены, жирные строки) поверх готового кадра (28.10)."""
     SW, SH = fr["SW"], fr["SH"]
     track = None
+
+    def pic_screen(seg, t, with_win=False):
+        """Экран плана с другой картинкой (edit.json "pic", 04.12): её мир, окно — по её холсту."""
+        fp = pics[seg["pic"]]
+        w = long_edit.window_at(seg, t)
+        w = camera.window((w[0] + w[2])/2, (w[1] + w[3])/2, w[2] - w[0], fp["SW"], fp["SH"])
+        dx, dy = long_edit.shake_px(seg, t)
+        f = _screen(fp["world"], w, UPSCALE)
+        if dx or dy:
+            f = np.roll(f, (int(round(dy)), int(round(dx))), axis=(0, 1))
+        return (f, w) if with_win else f
     full = fr["world"].copy()                  # рисунок целиком (и подписи, когда появятся)
     assemble = p.get("assemble") and len(fr["recs"]) >= 2
     if assemble:
@@ -659,6 +670,9 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
         import long_fx
         fx = final_fx(p, fx, fps, writes)
         def peek(tt):                                  # кадр плана в момент tt без надписей — куда встанет строка
+            s2 = next((x for x in p["segments"] if x["t0"] <= tt < x["t1"]), p["segments"][-1])
+            if s2.get("pic"):
+                return pic_screen(s2, tt)
             return _screen(world, shots.window_at(p, tt, SW, SH), UPSCALE)
         track = long_fx.Track(fx, D, peek=peek)
     doll = None
@@ -747,6 +761,18 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
                 win = _cam_window(win, cam, SW, SH)
             seg = next((s_ for s_ in p["segments"] if s_["t0"] <= t < s_["t1"]), p["segments"][-1])
             manual = seg.get("kind") == "manual"
+            if seg.get("pic"):                         # 04.12: план с другой картинкой — её мир и окно, без карандаша
+                f, pwin = pic_screen(seg, t, with_win=True)
+                f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, pwin, W, H), seg, t, W, H), seg, t)
+                if track is not None:
+                    f = track.apply(np.asarray(f, np.float32), t)
+                if look and look.get("grade"):
+                    f = long_edit.grade(f, look["grade"])
+                if end_fade and t > D - END_FADE_SEC:
+                    a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
+                    f = f*(1 - a) + canvas.CREAM*a
+                emit(f, seg, t)
+                continue
             if seg.get("stage"):                       # сцена на бумаге (long_stage) вместо окна рисунка
                 f = _stage_frame(seg, t)
                 f = long_edit.whip(f, seg, t)

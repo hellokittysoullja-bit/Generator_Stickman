@@ -193,8 +193,16 @@ def _prepare(job):
                               tex=_tex(job["tex"]))
 
 
+def _prepare_pics(job):
+    """Картинки планов "pic" этого клипа (edit.json, 04.12): {spec: кадр frame_clip.prepare}; нет — {}."""
+    import frame_clip
+    return {spec: frame_clip.prepare(path, [], [], job["work"], seed=job["seed"], tex=_tex(job["tex"]))
+            for spec, path in (job.get("pics") or {}).items()}
+
+
 def _warm(job):
     _prepare(job)
+    _prepare_pics(job)
     return True
 
 
@@ -300,7 +308,7 @@ def _render(job):
     writeon.SPEED_BOOST = float((job.get("look") or {}).get("hand_speed", 1.0))
     with soft:
         cues = frame_clip.render(fr, job["plan"], job["dur"], tmp, fps=FPS, end_fade=job["end_fade"], crf=CRF,
-                                 anim=scene, fx=job.get("fx"), look=job.get("look"))
+                                 anim=scene, fx=job.get("fx"), look=job.get("look"), pics=_prepare_pics(job) or None)
     d = probe_duration(tmp)
     if d is None or abs(d - round(job["dur"]*FPS)/FPS) > CLIP_TOLERANCE + 1e-6:
         os.remove(tmp)
@@ -498,6 +506,14 @@ def main(video_dir):
         if film_look:                                           # 04.12: вид ролика (opt-in), без поля — ключа нет
             jobs[-1]["look"] = film_look
 
+    import long_edit as _le                             # 04.12: картинки планов "pic" — до прогрева (увеличение с кэшем)
+    _edits0 = _le.load(video_dir)
+    for k, i in enumerate(kept):
+        specs = sorted({sh["pic"] for sh in (_edits0.get(i) or {}).get("shots") or [] if sh.get("pic")})
+        if specs:
+            import long_stage
+            jobs[k]["pics"] = {sp: long_stage.resolve_src(
+                sp, video_dir, lambda n: frame_source(video_dir, n - 1, report.get(n - 1) or {})[0]) for sp in specs}
     workers = int(os.environ.get("RENDER_WORKERS", str(max(1, min(4, (os.cpu_count() or 2) - 1)))))
     with ProcessPoolExecutor(workers) as ex:              # увеличение рисунков — дорого, параллельно и с кэшем
         list(ex.map(_warm, jobs))
@@ -518,6 +534,9 @@ def main(video_dir):
                                                                         + open(easing.__file__, "rb").read()).hexdigest()[:12]]
         if job.get("hook_soft") is not None:                  # без поля hook_soft — прежний ключ кэша
             head += [["hook_soft", job["hook_soft"]]]
+        if job.get("pics"):                                   # 04.12: картинки планов "pic" — по содержимому файла
+            head += [["pics", {sp: hashlib.sha256(open(pp, "rb").read()).hexdigest()[:12]
+                               for sp, pp in sorted(job["pics"].items())}]]
         if job.get("look"):                                   # без поля look — прежний ключ кэша
             head += [["look", {k: v for k, v in job["look"].items() if k != "why"}]]
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
@@ -549,7 +568,8 @@ def main(video_dir):
             written.append((job["T0"] + p["accent_time"], len(p["accent"]["text"].split())))
         if kept[k] in edits:                               # ручной монтаж оркестратора (edit.json)
             import long_edit
-            p["segments"] = long_edit.segments(fr, edits[kept[k]]["shots"], job["words"], job["dur"])
+            p["segments"] = long_edit.segments(fr, edits[kept[k]]["shots"], job["words"], job["dur"],
+                                               pics=_prepare_pics(job))
             p["punch_at"] = None
             long_edit.relayout_text(fr, p, frame_clip)
         if job.get("hand"):                                # рукописные подписи со стрелкой (fx.json hand, 04.11)

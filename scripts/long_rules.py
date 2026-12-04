@@ -267,6 +267,7 @@ LEGACY = set()              # L01 перемонтируется по прави
 # проверяются прежними порогами (OLD_SFX_0412) — владелец: «L02, L03 и L04 не трогай».
 OLD_SFX_0412 = {"L02_otvlechenie", "L03_vnimanie", "L04_ambicii"}
 SFX_0412_MEAN_MAX = 2.0
+HOOK_PICTURE_EVERY_0412 = 5.0   # владелец 04.12: «в хуке… хотя бы 5 секунд уже должна точно другая картинка быть»
 EST_WPS = 2.4               # темп L02 до озвучки (слов в секунду); после озвучки — время слов из alignment
 LONG_SFX_PER_10S = 2.0      # звуков в длинном ролике — не меньше 2 в каждом куске 10 с (владелец 05.11 по L02: «звуков
 LONG_SFX_WINDOW = 10.0      # 2–3 на каждые 10 с по смыслу», для всех длинных; 04.11 вечером было 3–4, утром — 4)
@@ -346,6 +347,7 @@ def _video_hook_montage(video_dir, blocks, frames, starts, ends, hook_n, fx_path
     ep = os.path.join(video_dir, "edit.json")
     edit = (json.load(open(ep, encoding="utf-8")).get("frames") or {}) if os.path.exists(ep) else {}
     cuts, acc, missing = [], [], False
+    srcs = []                                  # (время, что на экране) — смена картинки (04.12: «раз в 5 с другая»)
     for n, i in enumerate(pic):
         nxt = pic[n + 1] if n + 1 < len(pic) else zn[-1] + 1
         sh = (edit.get(str(i + 1)) or {}).get("shots") or []
@@ -363,12 +365,19 @@ def _video_hook_montage(video_dir, blocks, frames, starts, ends, hook_n, fx_path
                 err.append(f"VIDEO-HOOK: фраза {i + 1}, план {k + 1}: слова «{p.get('at')}» нет во фразе")
                 continue
             cuts.append(t)
+            srcs.append((t, p.get("pic") or ("stage", i, k) if p.get("stage") else p.get("pic") or ("phrase", i)))
             cuts += _stage_beats(p, blocks, starts, ends, list(range(i, nxt)), video_dir)
             if p.get("stage"):
                 acc.append(("stage", t))
             for kind in ("punch", "shake", "spot", "whip", "parallax"):
                 if p.get(kind):
                     acc.append((kind, t))
+    if os.path.basename(os.path.normpath(video_dir)) not in OLD_SFX_0412 and srcs:
+        ch = [t for k, (t, src) in enumerate(srcs) if k == 0 or src != srcs[k - 1][1]] + [zone]
+        long_ = [(a, b) for a, b in zip(ch, ch[1:]) if b - a > HOOK_PICTURE_EVERY_0412 + 0.25]
+        for a, b in long_:
+            err.append(f"VIDEO-HOOK: с {a:.1f} с одна картинка {b - a:.1f} с > {HOOK_PICTURE_EVERY_0412:.0f} — владелец "
+                       f"04.12: в хуке не реже раза в 5 с другая картинка (план \"pic\", сцена или новая фраза)")
     if (frames.get("1") or {}).get("anim"):
         acc.append(("anim", 0.0))
     for i in zn:
@@ -658,7 +667,9 @@ def head_cuts(video_dir):
     heads = {r["index"] + 1: [o["box"] for o in (r.get("objects") or []) if o.get("role") == "hero_head" and o.get("box")]
              for r in json.load(open(rp, encoding="utf-8")).get("frames", [])}
     err = []
-    for n, v in (json.load(open(ep, encoding="utf-8")).get("frames") or {}).items():
+    ed = json.load(open(ep, encoding="utf-8"))
+    pic_heads = ed.get("pic_heads") or {}          # 04.12: рамки головы на картинках планов "pic" (её пиксели)
+    for n, v in (ed.get("frames") or {}).items():
         for k, p in enumerate(v.get("shots") or []):
             for key in ("win", "to"):
                 w = p.get(key)
@@ -666,7 +677,7 @@ def head_cuts(video_dir):
                     continue
                 cx, cy, ww = w; hh = ww*9/16
                 x0, y0, x1, y1 = cx - ww/2, cy - hh/2, cx + ww/2, cy + hh/2
-                for b in heads.get(int(n), []):
+                for b in (pic_heads.get(p["pic"], []) if p.get("pic") else heads.get(int(n), [])):
                     inter = max(0, min(x1, b[2]) - max(x0, b[0]))*max(0, min(y1, b[3]) - max(y0, b[1]))
                     area = max(1.0, (b[2] - b[0])*(b[3] - b[1]))
                     share = inter/area

@@ -14,6 +14,9 @@
           чистая бумага или стол (владелец 02.11: «на очень малом количестве кадров, где реально подходит»);
   "transition" {"kind": "move"|"through"|"light", "why", …} — переход по смыслу на склейке к этому плану
           (long_transitions.py; только по желанию — без поля сборка прежняя);
+  "pic"   "lib:<файл>" | "phrase:N" — план показывает другую картинку целиком (окна — в её пикселях; 04.12, владелец по
+          L01: «в хуке хотя бы раз в 5 секунд другая картинка»); без надписей карандашом и без перехода move/through;
+  "vignette" 0,03–0,10 — слабая виньетка только на этом плане (04.12, «только там, где выделить»);
   "why"   зачем этот план — обязательно (монтаж со смыслом, а не ради склейки).
 Поле ролика (рядом с "frames"): "hook_soft" {"k": 0.10–0.20, "why"} — влёт камеры на 0 с на долю k медленнее и слабее
 (только длинный ролик, владелец 03.12; anim.hook_soft, проверка — long_rules.hook_soft_checks); нет поля — влёт рилсов.
@@ -92,8 +95,9 @@ def _stage(spec, words, t0):
     return long_stage.times(copy.deepcopy(spec), lambda at: word_time(at, words), t0)
 
 
-def segments(fr, shots, words, D):
-    """Ручные планы -> сегменты камеры (kind="manual") в координатах холста."""
+def segments(fr, shots, words, D, pics=None):
+    """Ручные планы -> сегменты камеры (kind="manual") в координатах холста. План с "pic" (04.12) — другая картинка
+    (lib:<файл> | phrase:N) целиком, окно — в её пикселях; pics — {spec: подготовленный кадр frame_clip.prepare}."""
     if not shots:
         return []
     for s in shots:
@@ -102,36 +106,42 @@ def segments(fr, shots, words, D):
     ts = [0.0] + [word_time(s["at"], words) for s in shots[1:]]
     if any(b <= a for a, b in zip(ts, ts[1:])) or ts[-1] >= D:
         raise ValueError(f"планы не по порядку или за концом клипа: {[round(t, 2) for t in ts]} при длине {D:.2f}")
-    ox, oy = fr["off"]
-    segs, prev = [], None
+    segs, prev, prev_pic = [], None, None
     for i, (s, t0) in enumerate(zip(shots, ts)):
         t1 = ts[i + 1] if i + 1 < len(ts) else D
+        fs = (pics or {}).get(s["pic"]) if s.get("pic") else fr   # 04.12: окна плана — в пикселях его картинки
+        if fs is None:
+            raise ValueError(f"план {s.get('at')}: картинка {s['pic']} не подготовлена")
+        ox, oy = fs["off"]
         if s.get("stage") and not s.get("win"):            # сцена на бумаге рисуется сама, камера рисунка ей не нужна
             win = win_to = camera.full_window(fr["SW"], fr["SH"])
         else:
-            win = _win(fr, s["win"])
+            win = _win(fs, s["win"])
         if s.get("stage") and not s.get("win"):
             pass
         elif s.get("to"):
-            win_to = _win(fr, s["to"])
+            win_to = _win(fs, s["to"])
         else:
             cx, cy = camera.center(win)
-            win_to = camera.window(cx, cy, (win[2] - win[0])/(1 + PUSH), fr["SW"], fr["SH"])
+            win_to = camera.window(cx, cy, (win[2] - win[0])/(1 + PUSH), fs["SW"], fs["SH"])
         sp = s.get("spot")
+        same_pic = s.get("pic") == prev_pic                  # удар-наезд — только внутри одной картинки
         seg = dict(t0=t0, t1=t1, kind="manual", win=win, win_to=win_to, why=s["why"],
-                   punch_from=prev if s.get("punch") and prev is not None else None,
+                   punch_from=prev if s.get("punch") and prev is not None and same_pic else None,
                    shake=float(s.get("shake", 0)), whip=s.get("whip"),
                    spot=(sp[0] + ox, sp[1] + oy, sp[2]) if sp else None,
                    parallax=_parallax(s.get("parallax")),
                    sound=s.get("sound"), sound_gain=float(s.get("sound_gain", 0.0)), sound_why=s.get("sound_why"),
                    stage=_stage(s.get("stage"), words, t0), tear=_tear(s.get("tear")))
+        if s.get("pic"):                               # 04.12: другая картинка в плане (без поля — ключа нет)
+            seg["pic"] = s["pic"]
         if s.get("vignette"):                          # 04.12: слабая виньетка только там, где выделяет (владелец по L01);
             seg["vignette"] = min(VIGNETTE_MAX, float(s["vignette"]))   # без поля — ключа нет, подпись клипа прежняя
         if s.get("transition"):                        # переход по смыслу (long_transitions); без поля — ключа нет,
             import long_transitions                    # и подпись клипа прежняя
             seg["trans"] = long_transitions.spec(s)
         segs.append(seg)
-        prev = win_to
+        prev, prev_pic = win_to, s.get("pic")
     for a, b in zip(segs, segs[1:]):          # хлёст смазывает и уходящий план
         if b.get("whip"):
             a["whip_out"] = b["whip"]

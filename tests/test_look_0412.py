@@ -53,3 +53,18 @@ def test_bold_center_flag_only_when_asked():
     src = inspect.getsource(long_fx)
     assert 'if e.get("center"):' in src and '{"center": True} if b.get("center") else {}' in src
     assert writeon.SPEED_BOOST == 1.0
+
+
+def test_pic_shot_uses_its_own_picture_and_no_punch_across_pictures():
+    fr = {"off": (100, 0), "SW": 1920, "SH": 1080}
+    other = {"off": (0, 50), "SW": 1600, "SH": 900}
+    words = [{"word": "а", "start": 0.0, "end": 0.3}, {"word": "кот", "start": 1.0, "end": 1.4},
+             {"word": "дом", "start": 2.0, "end": 2.4}]
+    shots = [{"win": [800, 500, 1200], "why": "т"},
+             {"at": "кот", "pic": "lib:x.png", "win": [400, 300, 800], "punch": True, "why": "т"},
+             {"at": "дом", "pic": "lib:x.png", "win": [500, 300, 600], "punch": True, "why": "т"}]
+    segs = long_edit.segments(fr, shots, words, 3.0, pics={"lib:x.png": other})
+    assert "pic" not in segs[0] and segs[1]["pic"] == "lib:x.png"
+    assert abs((segs[1]["win"][0] + segs[1]["win"][2])/2 - 400) < 1       # окно — в пикселях своей картинки (сдвиг 0)
+    assert segs[1]["punch_from"] is None                                    # с другой картинки удар не летит
+    assert segs[2]["punch_from"] is not None                                # внутри одной картинки — летит
