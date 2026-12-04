@@ -7,7 +7,7 @@
 эффектами). Как выглядит — на согласование владельцу до встраивания в ролик.
 
 Встройка в сборку (28.10, L02): videos/NN/fx.json — {"phrases": {"<номер фразы с 1>": {"narrator": {"why": …},
-"bold": [{"text": "строка", "word": "слово фразы", "style": "letters|slam|rise", "why": …}]}}}. Кот-ведущий стоит всю
+"bold": [{"text": "строка", "word": "слово фразы", "style": "letters|slam|rise|focus|pop|drop", "why": …}]}}}. Кот-ведущий стоит всю
 фразу (выходит через ENTER_SEC после её начала, уходит склейкой или, если склейки нет, обратным ростом); жирная строка
 встаёт на слове и стоит до следующей строки той же фразы или до конца фразы (без кота — не дольше BOLD_HOLD_SEC);
 место строки — по самому кадру (free_spot), мимо кота. Без why событие не ставится: эффект со смыслом, а не украшение."""
@@ -25,6 +25,8 @@ FONT_AXES = {"Weight": 900}
 STROKE = 6                 # владелец 04.11 по образцу канала Дани: «чуть сильнее обводку, на постоянке»: 3 → 6 px
 STROKE_ALPHA = 1.0         # и чёрная, не полупрозрачная (28.10: 0.55 → 0.72 → 0.84; 04.11: 1.0)
 SHADOW = (0, 7, 8, 0.65)   # dx, dy, blur, alpha: мягкая тень под буквами
+WORD_STYLES = ("focus", "pop", "drop")   # 04.12: жирная строка по словам (образцы владельца), цвет один — белый
+WORD_STEP = 0.2            # с, между словами строки, если своих времён слов нет
 GLOW = (14, 0.38)          # размытие и сила тёмного ореола: белое на кремовой бумаге без него не читается (пробник 28.10)
 
 
@@ -288,6 +290,44 @@ class BoldText:
             self.cache[ch] = _glyph_rgba(ch, self.f, self.size)
         return self.cache[ch]
 
+    def _words(self, f, u0, sk, fade):
+        """Строка по словам: слово i встаёт через i*WORD_STEP с начала строки (или на своём времени word_times).
+        focus — проступает из расфокуса и чуть крупнее; pop — выпрыгивает с отскоком; drop — падает и встаёт с тряской."""
+        if not hasattr(self, "_wl"):
+            words, x, pos = self.text.split(" "), self.cx - self.width/2, []
+            sp = self.f.getlength(" ")
+            for w in words:
+                lw = self.f.getlength(w)
+                pos.append(x + lw/2)
+                x += lw + sp
+            self._wl = [(w, p) for w, p in zip(words, pos) if w]
+            self._wb = {}
+        for i, (w, x) in enumerate(self._wl):
+            d = u0 - (self.word_times[i] - self.t0 if self.word_times and i < len(self.word_times) else i*WORD_STEP)
+            if d <= 0:
+                continue
+            g, _ = self._g(w)
+            gx = self.cx + (x - self.cx)*sk
+            if self.style == "focus":
+                v = min(1.0, d/0.18)
+                v = 1 - (1 - v)**3
+                s = int(9*(1 - v))
+                if s > 0:
+                    key = (i, s)
+                    if key not in self._wb:
+                        self._wb[key] = cv2.GaussianBlur(g, (0, 0), s)
+                    g = self._wb[key]
+                f = _paste(f, g, gx, self.cy, scale=(1.14 - 0.14*v)*sk, alpha=min(1.0, v*1.6)*fade)
+            elif self.style == "pop":
+                v = min(1.0, d/0.2)
+                f = _paste(f, g, gx, self.cy + 10*(1 - v), scale=max(0.05, back_out(v, 2.0))*sk,
+                           rot=(6 if i % 2 else -6)*(1 - v), alpha=fade)
+            else:
+                v = min(1.0, d/0.16)
+                jit = 0.0 if d < 0.16 else 6*math.exp(-(d - 0.16)/0.07)*math.sin(2*math.pi*18*(d - 0.16))
+                f = _paste(f, g, gx, self.cy - 120*(1 - (1 - (1 - v)**2)) + jit, scale=sk, alpha=min(1.0, v*2)*fade)
+        return f
+
     def composite(self, f, t, t_end=None):
         if t < self.t0:
             return f
@@ -326,6 +366,8 @@ class BoldText:
                 f = _paste(f, g, self.cx + (left + x + w/2 - self.cx)*sk, self.cy + 70*(1 - ease_out(u)), scale=sk,
                            alpha=ease_out(u)*fade)
             return f
+        if self.style in WORD_STYLES:                # 04.12: по словам (образцы владельца): focus | pop | drop
+            return self._words(f, u0, sk, fade)
         # letters: каждая буква выпрыгивает из маленькой с отскоком и лёгким поворотом (как в образце)
         for i, (ch, x, w) in enumerate(self.xs):
             if ch == " ":
@@ -392,6 +434,24 @@ def _sound(d):
     return dict(sound=d["sound"], sound_gain=float(d.get("sound_gain", 0.0)), sound_why=d.get("sound_why") or d.get("why"))
 
 
+def _spoken_times(text, words, anchor, at):
+    """Время каждого слова жирной строки: на его звучании после якоря, иначе через WORD_STEP за прошлым."""
+    def stem(x):
+        return "".join(ch for ch in x.lower() if ch.isalnum())[:4]
+    i0 = next((k for k, x in enumerate(words) if x is anchor), 0)
+    out, j, prev = [], i0, at - WORD_STEP
+    for tw in text.split():
+        hit = next((k for k in range(j, min(len(words), j + 6)) if stem(words[k]["word"]) == stem(tw) and stem(tw)), None)
+        if hit is not None:
+            t = max(prev + 0.08, words[hit]["start"] - 0.05)
+            j = hit + 1
+        else:
+            t = prev + WORD_STEP
+        out.append(t)
+        prev = t
+    return out
+
+
 def events(spec, t0, t1, words, text, seed=0):
     """События одной фразы в секундах клипа. words — слова фразы (start/end от начала клипа)."""
     ev = []
@@ -405,8 +465,11 @@ def events(spec, t0, t1, words, text, seed=0):
         if b.get("word"):
             w = next(iter(wordmatch.occurrences(b["word"], words)), None)
         at = w["start"] - 0.05 if w else t0 + 0.3          # немое превью без alignment: в начале фразы
+        extra = {"center": True} if b.get("center") else {}   # 04.12: строка ровно по центру сверху
+        if b.get("style") in WORD_STYLES and w:            # 04.12: слова строки встают, когда их говорит голос
+            extra["word_times"] = _spoken_times(b["text"], words, w, at)
         bold.append(dict(kind="bold", text=b["text"], t0=max(t0, at), style=b.get("style", "letters"), **_sound(b),
-                         **({"center": True} if b.get("center") else {})))   # 04.12: строка ровно по центру сверху
+                         **extra))
     bold.sort(key=lambda e: e["t0"])
     for i in range(1, len(bold)):                          # строка не сменяется недопечатанной (критик L02, финал:
         bold[i]["t0"] = max(bold[i]["t0"], bold[i - 1]["t0"] + BOLD_MIN_SEC)   # «маленький ш» 0,7 с)
@@ -510,6 +573,6 @@ class Track:
                                               top_band=BOLD_TOP_BAND)
                     if e.get("center"):        # владелец 04.12: «жирная строка сверху посередине, по центру»
                         cx = W/2
-                e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"])
+                e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"], word_times=e.get("word_times"))
             f = e["obj"].composite(f, t, t_end=e["t1"])
         return f

@@ -549,6 +549,10 @@ def _stage_frame(seg, t):
     key = id(seg)
     if key not in _STAGES:
         sp = seg["stage"]
+        if sp["type"] == "draw":                       # 04.12: рисунок-объяснялка тушью (long_draw)
+            import long_draw
+            _STAGES[key] = long_draw.Draw(sp, seg["t1"] - seg["t0"])
+            return _STAGES[key].frame(t - seg["t0"])
         items = sp["items"] if sp["type"] == "items" else sp["cards"]
         assets = [np.asarray(Image.open(it["_png"]).convert("RGBA")) for it in items]
         if sp["type"] == "board":                      # доска расследования (long_board, владелец 04.11)
@@ -557,6 +561,22 @@ def _stage_frame(seg, t):
         else:
             _STAGES[key] = long_stage.Stage(sp, assets, seg["t1"] - seg["t0"])
     return _STAGES[key].frame(t - seg["t0"])
+
+
+_OVERLAYS = {}
+
+
+def _overlay(f, seg, t):
+    """Слой поверх рисунка плана (edit.json "overlay", long_draw: шкала meter) — только где задан."""
+    ov = seg.get("overlay")
+    if not ov:
+        return f
+    key = id(seg)
+    if key not in _OVERLAYS:
+        import long_motion
+        _OVERLAYS[key] = long_motion.Meter(box=tuple(ov["box"]), hits=ov["hits_t"], steps=ov.get("steps"),
+                                           tone=ov.get("tone", "red"), t_in=ov["in_t"])
+    return _OVERLAYS[key].frame(t - seg["t0"], np.ascontiguousarray(f, np.float32))
 
 
 def _screen_pad(world, win, scale):
@@ -764,6 +784,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
             if seg.get("pic"):                         # 04.12: план с другой картинкой — её мир и окно, без карандаша
                 f, pwin = pic_screen(seg, t, with_win=True)
                 f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, pwin, W, H), seg, t, W, H), seg, t)
+                f = _overlay(f, seg, t)
                 if track is not None:
                     f = track.apply(np.asarray(f, np.float32), t)
                 if look and look.get("grade"):
@@ -847,6 +868,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
             if manual:                                 # прожектор и хлёст — поверх картинки, под затемнением конца
                 f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, win, W, H), seg, t, W, H), seg, t)
                 f = with_transition(f, seg, t, win, moved=mwin is not None)
+            f = _overlay(f, seg, t)
             if track is not None:                      # кот-ведущий и жирный текст — поверх всего, под затемнением конца
                 f = track.apply(np.asarray(f, np.float32), t)
             if look and look.get("grade"):              # 04.12: цветокоррекция всего ролика (opt-in, edit.json look)

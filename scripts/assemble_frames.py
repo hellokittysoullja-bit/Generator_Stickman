@@ -113,7 +113,7 @@ def prepare_stages(video_dir, edits, report):
     for v in edits.values():
         for sh in v.get("shots") or []:
             sp = sh.get("stage")
-            if not sp:
+            if not sp or sp.get("type") == "draw":         # рисунок-объяснялка тушью (long_draw): вырезок нет, рисует код
                 continue
             sp["_code"] = code
             items = sp["items"] if sp["type"] == "items" else sp["cards"]
@@ -542,6 +542,11 @@ def main(video_dir):
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]
+        if any((s_.get("stage") or {}).get("type") == "draw" or s_.get("overlay") for s_ in p["segments"]):
+            import long_draw                                  # 04.12: рисунки тушью — по коду рисования (без них ключ прежний)
+            import long_motion
+            head += [["draw", hashlib.sha256(b"".join(open(m.__file__, "rb").read()
+                                                      for m in (long_draw, long_motion))).hexdigest()[:12]]]
         sig = hashlib.sha256(json.dumps(head + [job["recs"], job["objects"], frame_clip.plan_record(p), job["dur"],
                                          job["end_fade"], job["seed"], FPS, CRF, frame_clip.RENDER_VERSION,
                                          canvas.TEXTURE, frame_clip.UPSCALE, frame_clip.upscale_sig()],
@@ -680,6 +685,18 @@ def main(video_dir):
             fh.writelines(f"file '{c}'\n" for c in clips)
         video = os.path.join(work, "video.mp4")
         run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video])
+        joints, at = [], 0.0                               # 04.12: переходы на оба кадра (long_joints) — вторым проходом
+        for k, job in enumerate(jobs):
+            for sg in job["plan"]["segments"]:
+                if (sg.get("trans") or {}).get("joint"):
+                    joints.append((round(at + math.ceil(sg["t0"]*FPS - 1e-6)/FPS, 4), sg["trans"]))
+            at += durs[k]
+        if joints:
+            import long_joints
+            jv = os.path.join(work, "video_joints.mp4")
+            long_joints.apply(video, jv, joints, FPS, W, H)
+            video = jv
+            print(f"  Переходы на оба кадра: {len(joints)} ({', '.join(sorted({j[1]['kind'] for j in joints}))})")
 
     # --- звук: цепочка старого генератора
     voice = am.process_voice(audio, os.path.join(work, "voice_processed.wav"))

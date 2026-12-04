@@ -137,6 +137,11 @@ def segments(fr, shots, words, D, pics=None):
             seg["pic"] = s["pic"]
         if s.get("vignette"):                          # 04.12: слабая виньетка только там, где выделяет (владелец по L01);
             seg["vignette"] = min(VIGNETTE_MAX, float(s["vignette"]))   # без поля — ключа нет, подпись клипа прежняя
+        if s.get("overlay"):                           # 04.12: слой поверх рисунка (long_draw, шкала meter) — по словам
+            ov = dict(s["overlay"])
+            ov["hits_t"] = [word_time(w, words) - t0 for w in ov.get("hits") or []]
+            ov["in_t"] = word_time(ov["at"], words) - t0 if ov.get("at") else 0.0
+            seg["overlay"] = ov
         if s.get("transition"):                        # переход по смыслу (long_transitions); без поля — ключа нет,
             import long_transitions                    # и подпись клипа прежняя
             seg["trans"] = long_transitions.spec(s)

@@ -81,7 +81,7 @@ def wobble(pts, seed, amp=1.6, step=14.0, closed=False):
     s = np.concatenate([[0], np.cumsum(seg)])
     q = np.linspace(0, L, n)
     x, y = np.interp(q, s, pts[:, 0]), np.interp(q, s, pts[:, 1])
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(abs(int(seed)))
     k = max(3, n//6)
     nodes = rng.normal(0, amp, (k, 2))
     off = np.stack([np.interp(np.linspace(0, k - 1, n), np.arange(k), nodes[:, i]) for i in range(2)], 1)
@@ -559,6 +559,297 @@ class Meter:
                     r0, r1 = 40 + 50*(1 - fl), 95 + 110*(1 - fl)
                     ink_line(f, [(xe + r0*math.cos(a), cy + r0*math.sin(a)), (xe + r1*math.cos(a), cy + r1*math.sin(a))],
                              int(a*100), thick=6, amp=0.5)
+        return f
+
+
+def _pop(t, t0, sec=0.18, s=2.0):
+    """Масштаб появления с отскоком (0 до t0)."""
+    return 0.0 if t < t0 else back_out(min(1.0, (t - t0)/sec), s)
+
+
+def _arrow_head(f, tip, ang, seed, size=26, thick=6, color=INK):
+    a1, a2 = ang + math.radians(150), ang - math.radians(150)
+    ink_line(f, [(tip[0] + size*math.cos(a1), tip[1] + size*math.sin(a1)), tip,
+                 (tip[0] + size*math.cos(a2), tip[1] + size*math.sin(a2))], seed, thick=thick, amp=0.6, color=color)
+
+
+class Bars:
+    """Столбики сравнения: растут со дна до своей доли на своём слове; подпись под столбиком от руки.
+    bars — [{"value": 0..1, "tone", "label", "t"}]."""
+
+    def __init__(self, bars, box=(360, 230, 1560, 880), seed=51):
+        self.bars, self.box, self.seed = list(bars), box, seed
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        x0, y0, x1, y1 = self.box
+        n = len(self.bars)
+        slot = (x1 - x0)/n
+        bw = min(260, slot*0.55)
+        ink_line(f, [(x0 - 30, y1), (x1 + 30, y1)], s, thick=7, amp=1.4)
+        for i, b in enumerate(self.bars):
+            u = ease_out((t - b["t"])/0.55, 3)
+            if t < b["t"]:
+                continue
+            cx = x0 + slot*(i + 0.5)
+            top = y1 - (y1 - y0)*b["value"]*min(1.0, u*1.04 if u < 0.96 else 1.0)
+            if y1 - top > 6:
+                pts = rrect(cx - bw/2, top, cx + bw/2, y1, 12)
+                ink_fill(f, wobble(pts, s + i, amp=1.0, closed=True), TONE[b.get("tone", "grey")])
+                ink_line(f, pts, s + 10 + i, thick=6, closed=True, amp=1.2)
+            if b.get("label"):
+                hand_text(f, b["label"], cx, y1 + 60, 64, t, b["t"] + 0.15, anchor="mm")
+        return f
+
+
+class Pie:
+    """Доля кругом: круг рисуется пером, потом сектор заполняется от 12 часов до share на своём слове."""
+
+    def __init__(self, share, t_fill, tone="orange", label=None, cx=W/2, cy=H*0.56, r=300, t_draw=0.0, seed=61):
+        self.share, self.t_fill, self.tone, self.label = share, t_fill, tone, label
+        self.cx, self.cy, self.r, self.t_draw, self.seed = cx, cy, r, t_draw, seed
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        u = ease_io((t - self.t_fill)/0.8)
+        if u > 0:
+            a1 = -math.pi/2 + 2*math.pi*self.share*u
+            pts = [(self.cx, self.cy)] + [(self.cx + self.r*math.cos(a), self.cy + self.r*math.sin(a))
+                                           for a in np.linspace(-math.pi/2, a1, max(3, int(80*self.share*u)))]
+            ink_fill(f, pts, TONE[self.tone])
+            ink_line(f, [(self.cx, self.cy), (self.cx, self.cy - self.r)], s + 3, thick=5, amp=0.8)
+            ink_line(f, [(self.cx, self.cy), pts[-1]], s + 4, thick=5, amp=0.8)
+        ink_line(f, circle_pts(self.cx, self.cy, self.r, 72), s, thick=8, closed=True, amp=1.8,
+                 upto=ease_out((t - self.t_draw)/0.6, 2))
+        if self.label and u >= 1:
+            a = -math.pi/2 + math.pi*self.share
+            hand_text(f, self.label, self.cx + (self.r + 70)*math.cos(a), self.cy + (self.r + 40)*math.sin(a), 70, t,
+                      self.t_fill + 0.8, anchor="lm" if math.cos(a) >= 0 else "rm")
+        return f
+
+
+class Scales:
+    """Весы: стойка и коромысло, на чашах подписи от руки (на своих словах); на tip_t коромысло перевешивает в сторону
+    tip (-1 влево, 1 вправо) с перелётом и покачиванием."""
+
+    def __init__(self, left, right, tip=1, tip_t=None, cx=W/2, cy=H*0.40, seed=71):
+        self.left, self.right, self.tip, self.tip_t = left, right, tip, tip_t
+        self.cx, self.cy, self.seed = cx, cy, seed
+
+    def angle(self, t):
+        if self.tip_t is None or t < self.tip_t:
+            return 2.0*math.sin(t*2.2)                    # пока не решено — чуть качается
+        u = t - self.tip_t
+        target = 14*self.tip
+        return target*(1 - math.exp(-u/0.12)*math.cos(2*math.pi*2.2*u))
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        cx, cy, L = self.cx, self.cy, 520
+        ink_line(f, [(cx, cy), (cx, cy + 430)], s, thick=9, amp=1.0)
+        ink_line(f, [(cx - 170, cy + 440), (cx + 170, cy + 440)], s + 1, thick=9, amp=1.2)
+        cv2.circle(f, (int(cx), int(cy)), 16, tuple(float(c) for c in INK), -1, cv2.LINE_AA)
+        a = math.radians(self.angle(t))
+        ends = [(cx - L*math.cos(a), cy - L*math.sin(a)), (cx + L*math.cos(a), cy + L*math.sin(a))]
+        ink_line(f, ends, s + 2, thick=10, amp=1.2)
+        for k, (side, e) in enumerate(((self.left, ends[0]), (self.right, ends[1]))):
+            px, py = e
+            bowl_y = py + 190
+            ink_line(f, [(px, py), (px - 120, bowl_y)], s + 3 + k, thick=4, amp=0.6)
+            ink_line(f, [(px, py), (px + 120, bowl_y)], s + 5 + k, thick=4, amp=0.6)
+            bowl = [(px - 160, bowl_y)] + [(px + 160*math.cos(q), bowl_y + 60*math.sin(q))
+                                           for q in np.linspace(math.pi, 0, 18)[::-1]][::-1] + [(px + 160, bowl_y)]
+            ink_fill(f, bowl, TONE[side.get("tone", "white")])
+            ink_line(f, bowl, s + 7 + k, thick=7, closed=True, amp=1.0)
+            if side.get("label"):
+                hand_text(f, side["label"], px, bowl_y + 120, 68, t, side.get("t", 0.0), anchor="mm")
+        return f
+
+
+class Timeline:
+    """Линия времени: стрелка ведётся пером, отметки встают на своих словах точкой с подписью (сверху и снизу через
+    одну). marks — [{"x": 0..1, "label", "t", "tone"?}]."""
+
+    def __init__(self, marks, y=H*0.58, x0=200, x1=1720, t_draw=0.0, seed=81):
+        self.marks, self.y, self.x0, self.x1, self.t_draw, self.seed = list(marks), y, x0, x1, t_draw, seed
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        k = ease_out((t - self.t_draw)/0.6, 2)
+        ink_line(f, [(self.x0, self.y), (self.x1, self.y)], s, thick=8, amp=1.6, upto=k)
+        if k >= 1:
+            _arrow_head(f, (self.x1 + 4, self.y), 0.0, s + 1, size=34, thick=7)
+        for i, m in enumerate(self.marks):
+            sc = _pop(t, m["t"])
+            if sc <= 0:
+                continue
+            x = self.x0 + (self.x1 - self.x0)*m["x"]
+            r = 20*sc
+            cv2.circle(f, (int(x), int(self.y)), int(r + 6), tuple(float(c) for c in INK), -1, cv2.LINE_AA)
+            cv2.circle(f, (int(x), int(self.y)), max(1, int(r)), tuple(float(c) for c in TONE[m.get("tone", "orange")]),
+                       -1, cv2.LINE_AA)
+            up = i % 2 == 0
+            ly = self.y - 110 if up else self.y + 110
+            ink_line(f, [(x, self.y + (-30 if up else 30)), (x, ly + (40 if up else -40))], s + 10 + i, thick=4, amp=0.6)
+            hand_text(f, m["label"], x, ly, 66, t, m["t"] + 0.1, anchor="mm")
+        return f
+
+
+class Cycle:
+    """Замкнутый круг: узлы по кругу встают на своих словах, стрелки-дуги между ними ведёт перо; когда круг замкнут,
+    по нему бежит точка — «снова и снова». nodes — [{"label", "t"}], t_loop — когда побежит точка."""
+
+    def __init__(self, nodes, t_loop=None, cx=W/2, cy=H*0.56, r=330, seed=91):
+        self.nodes, self.t_loop, self.cx, self.cy, self.r, self.seed = list(nodes), t_loop, cx, cy, r, seed
+
+    def _p(self, a, r=None):
+        r = self.r if r is None else r
+        return (self.cx + r*math.cos(a), self.cy + r*math.sin(a))
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        n = len(self.nodes)
+        angs = [-math.pi/2 + 2*math.pi*i/n for i in range(n)]
+        gap = 0.42 if n <= 4 else 0.32
+        for i in range(n):
+            t_arc = self.nodes[(i + 1) % n]["t"] if i + 1 < n else (self.t_loop or self.nodes[-1]["t"] + 0.6)
+            u = ease_io((t - (t_arc - 0.45))/0.45)
+            if u <= 0:
+                continue
+            a0, a1 = angs[i] + gap, angs[i] + 2*math.pi/n - gap
+            pts = [self._p(a) for a in np.linspace(a0, a0 + (a1 - a0)*u, 30)]
+            ink_line(f, pts, s + i, thick=7, amp=0.9)
+            if u >= 1:
+                tip = pts[-1]
+                _arrow_head(f, tip, a1 + math.pi/2, s + 20 + i)
+        for i, nd in enumerate(self.nodes):
+            sc = _pop(t, nd["t"])
+            if sc <= 0:
+                continue
+            x, y = self._p(angs[i])
+            w, h = 300*sc, 120*sc
+            box = rrect(x - w/2, y - h/2, x + w/2, y + h/2, 30*sc)
+            ink_fill(f, box, TONE[nd.get("tone", "white")])
+            ink_line(f, box, s + 40 + i, thick=6, closed=True, amp=1.0)
+            if sc >= 0.95:
+                hand_text(f, nd["label"], x, y, 62, t, nd["t"] + 0.12, anchor="mm")
+        if self.t_loop is not None and t >= self.t_loop:
+            a = -math.pi/2 + (t - self.t_loop)*2.6
+            x, y = self._p(a)
+            cv2.circle(f, (int(x), int(y)), 22, tuple(float(c) for c in INK), -1, cv2.LINE_AA)
+            cv2.circle(f, (int(x), int(y)), 15, tuple(float(c) for c in TONE["orange"]), -1, cv2.LINE_AA)
+        return f
+
+
+class Steps:
+    """Лестница шагов: ступени рисуются, подпись на ступени — на её слове, огонёк кота прыгает на ступень.
+    steps — [{"label", "t"}] снизу вверх."""
+
+    def __init__(self, steps, box=(300, 260, 1620, 900), seed=101):
+        self.steps, self.box, self.seed = list(steps), box, seed
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        x0, y0, x1, y1 = self.box
+        n = len(self.steps)
+        sw, sh = (x1 - x0)/n, (y1 - y0)/n
+        pts = [(x0, y1)]
+        for i in range(n):
+            pts += [(x0 + sw*i, y1 - sh*(i + 1)), (x0 + sw*(i + 1), y1 - sh*(i + 1))]
+        pts += [(x1, y1)]
+        ink_line(f, pts, s, thick=8, amp=1.4, upto=ease_out(t/0.7, 2))
+        ink_line(f, [(x0 - 20, y1), (x1 + 20, y1)], s + 1, thick=6, amp=1.0)
+        cur = -1
+        for i, st in enumerate(self.steps):
+            if t >= st["t"]:
+                cur = i
+                hand_text(f, st["label"], x0 + sw*(i + 0.5), y1 - sh*(i + 1) + 58, 58, t, st["t"] + 0.12, anchor="mm")
+        if cur >= 0:                                   # огонёк перепрыгивает на ступень по дуге
+            u = min(1.0, (t - self.steps[cur]["t"])/0.3)
+            pa = (x0 + sw*(cur - 0.5), y1 - sh*cur) if cur > 0 else (x0 - 40, y1)
+            pb = (x0 + sw*(cur + 0.5), y1 - sh*(cur + 1))
+            x = pa[0] + (pb[0] - pa[0])*ease_io(u)
+            y = pa[1] + (pb[1] - pa[1])*ease_io(u) - 90*math.sin(math.pi*u)
+            _flame(f, x, y - 60, 1.7 + 0.12*math.sin(t*9))
+        return f
+
+
+def _flame(f, x, y, sc=1.0):
+    """Огонёк кота (палитра: тёплое — только кот и огонёк)."""
+    h, w = 70*sc, 44*sc
+    outer = [(x, y - h)] + [(x + w/2*math.sin(q), y - h*0.1 + h*0.35*(1 - math.cos(q))) for q in np.linspace(0.3, math.pi, 12)] + \
+            [(x - w/2*math.sin(q), y - h*0.1 + h*0.35*(1 - math.cos(q))) for q in np.linspace(math.pi, 0.3, 12)]
+    ink_fill(f, outer, TONE["orange"])
+    inner = [(x, y - h*0.55)] + [(x + w/4*math.sin(q), y - h*0.05 + h*0.2*(1 - math.cos(q))) for q in np.linspace(0.3, math.pi, 8)] + \
+            [(x - w/4*math.sin(q), y - h*0.05 + h*0.2*(1 - math.cos(q))) for q in np.linspace(math.pi, 0.3, 8)]
+    ink_fill(f, inner, TONE["yellow"])
+
+
+class Timer:
+    """Таймер: циферблат рисуется, на слове стрелка обегает share круга за run_sec, за ней — заливка тоном; в
+    конце — встряска (звон). label — от руки под часами."""
+
+    def __init__(self, share, t_run, run_sec=2.0, tone="green", label=None, cx=W/2, cy=H*0.55, r=290, seed=111):
+        self.share, self.t_run, self.run_sec, self.tone, self.label = share, t_run, run_sec, tone, label
+        self.cx, self.cy, self.r, self.seed = cx, cy, r, seed
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        u = ease_io((t - self.t_run)/self.run_sec)
+        done = t - (self.t_run + self.run_sec)
+        jx = 8*math.exp(-done/0.08)*math.sin(2*math.pi*20*done) if 0 <= done < 0.4 else 0.0
+        cx, cy, r = self.cx + jx, self.cy, self.r
+        if u > 0:
+            a1 = -math.pi/2 + 2*math.pi*self.share*u
+            pts = [(cx, cy)] + [(cx + (r - 14)*math.cos(a), cy + (r - 14)*math.sin(a))
+                                for a in np.linspace(-math.pi/2, a1, max(3, int(80*self.share*u)))]
+            ink_fill(f, pts, TONE[self.tone])
+        ink_line(f, circle_pts(cx, cy, r, 72), s, thick=9, closed=True, amp=1.6, upto=ease_out(t/0.6, 2))
+        for i in range(12):
+            a = -math.pi/2 + 2*math.pi*i/12
+            ink_line(f, [(cx + (r - 40)*math.cos(a), cy + (r - 40)*math.sin(a)), (cx + (r - 14)*math.cos(a), cy + (r - 14)*math.sin(a))],
+                     s + 5 + i, thick=5, amp=0.4)
+        ink_line(f, [(cx - 30, cy - r - 30), (cx + 30, cy - r - 30)], s + 30, thick=9, amp=0.6)   # кнопка сверху
+        ink_line(f, [(cx, cy - r - 30), (cx, cy - r)], s + 31, thick=9, amp=0.4)
+        a = -math.pi/2 + 2*math.pi*self.share*max(0.0, u)
+        ink_line(f, [(cx, cy), (cx + (r - 60)*math.cos(a), cy + (r - 60)*math.sin(a))], s + 32, thick=9, amp=0.4)
+        cv2.circle(f, (int(cx), int(cy)), 16, tuple(float(c) for c in INK), -1, cv2.LINE_AA)
+        if self.label:
+            hand_text(f, self.label, self.cx, cy + r + 75, 74, t, self.t_run, anchor="mm")
+        return f
+
+
+class Checklist:
+    """Список: строка — квадратик и подпись от руки на своём слове; галочку перо ставит на check_t (или сразу).
+    items — [{"label", "t", "check_t"?}]."""
+
+    def __init__(self, items, x=560, y0=300, dy=175, seed=121):
+        self.items, self.x, self.y0, self.dy, self.seed = list(items), x, y0, dy, seed
+
+    def frame(self, t, base=None):
+        f = paper() if base is None else base.copy()
+        s = boil_seed(t, self.seed)
+        for i, it in enumerate(self.items):
+            sc = _pop(t, it["t"])
+            if sc <= 0:
+                continue
+            y = self.y0 + self.dy*i
+            b = 56*sc
+            box = rrect(self.x - b, y - b, self.x + b, y + b, 10)
+            ink_line(f, box, s + i, thick=6, closed=True, amp=1.0)
+            hand_text(f, it["label"], self.x + 105, y, 92, t, it["t"] + 0.1, anchor="lm")
+            ct = it.get("check_t")
+            if ct is not None and t >= ct:
+                u = min(1.0, (t - ct)/0.22)
+                tick = [(self.x - 40, y - 2), (self.x - 8, y + 36), (self.x + 62, y - 62)]
+                ink_line(f, tick, s + 50 + i, thick=11, amp=0.8, upto=u, color=TONE["green"])
         return f
 
 

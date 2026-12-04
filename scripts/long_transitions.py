@@ -23,6 +23,9 @@ import numpy as np
 
 VERSION = 1
 KINDS = ("move", "through", "light")
+# 04.12: переходы, которым нужны оба кадра (long_joints: push, slash, iris, split, defocus, paper) — кладутся вторым
+# проходом по склеенному видео; внутри клипа они ничего не делают
+JOINT_KINDS = ("push", "slash", "iris", "split", "defocus", "paper")
 DIRS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 MOVE_SEC = 0.2            # на каждую сторону стыка
 MOVE_SHIFT = 0.42         # на сколько ширины экрана уезжает картинка за полперехода
@@ -39,8 +42,16 @@ def spec(shot):
     tr = shot.get("transition")
     if not tr:
         return None
-    if tr.get("kind") not in KINDS:
-        raise ValueError(f"transition.kind «{tr.get('kind')}» — один из {', '.join(KINDS)}")
+    if tr.get("kind") in JOINT_KINDS:
+        out = {k: v for k, v in tr.items() if k not in ("why",)}
+        if tr["kind"] == "push" and tr.get("dir", "left") not in DIRS:
+            raise ValueError(f"transition push: dir «{tr.get('dir')}» — left/right/up/down")
+        if tr["kind"] == "iris" and not (isinstance(tr.get("screen"), list) and len(tr["screen"]) == 2):
+            raise ValueError("transition iris: нужна точка screen [x, y] на экране 1920×1080 — откуда растёт круг")
+        out["joint"] = True
+        return out
+    if tr.get("kind") not in KINDS + JOINT_KINDS:
+        raise ValueError(f"transition.kind «{tr.get('kind')}» — один из {', '.join(KINDS + JOINT_KINDS)}")
     out = {"kind": tr["kind"], "v": VERSION}
     if tr["kind"] == "move":
         if tr.get("dir") not in DIRS:
@@ -56,6 +67,8 @@ def spec(shot):
 def _sides(seg, t, fps):
     """(сторона, u) — 'in' с u от 0 у стыка, 'out' с u от 0 у стыка (u растёт ОТ стыка), или (None, None)."""
     tin, tout = seg.get("trans"), seg.get("trans_out")
+    tin = None if (tin or {}).get("joint") else tin          # переходы long_joints — вторым проходом, не здесь
+    tout = None if (tout or {}).get("joint") else tout
     if tin:
         d = {"move": MOVE_SEC, "through": THROUGH_IN_SEC, "light": LIGHT_FRAMES/fps}[tin["kind"]]
         if t - seg["t0"] < d - 1e-9:

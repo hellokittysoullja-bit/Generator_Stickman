@@ -473,6 +473,9 @@ def times(spec, word_time, t0):
     if spec["type"] == "board":                       # доска расследования — свой модуль
         import long_board
         return long_board.times(spec, word_time, t0)
+    if spec["type"] == "draw":                        # 04.12: рисунок-объяснялка тушью (long_draw)
+        import long_draw
+        return long_draw.times(spec, word_time, t0)
     key = "items" if spec["type"] == "items" else "cards"
     for k, it in enumerate(spec[key]):
         it["t"] = max(0.0, word_time(it["at"]) - t0) if it.get("at") else 0.0 + 0.15*k
@@ -487,6 +490,9 @@ def beats(spec):
     if spec["type"] == "board":
         import long_board
         return long_board.beats(spec)
+    if spec["type"] == "draw":
+        import long_draw
+        return long_draw.beats(spec)
     key = "items" if spec["type"] == "items" else "cards"
     out = [it["t"] for it in spec[key] if "t" in it]
     if spec.get("focus_t") is not None:
@@ -499,6 +505,9 @@ def sounds(spec):
     if spec["type"] == "board":
         import long_board
         return long_board.sounds(spec)
+    if spec["type"] == "draw":
+        import long_draw
+        return long_draw.sounds(spec)
     out = []
     key = "items" if spec["type"] == "items" else "cards"
     for it in spec[key]:

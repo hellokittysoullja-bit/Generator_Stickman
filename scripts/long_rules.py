@@ -493,6 +493,11 @@ def edit_sounds(video_dir, blocks, frames, starts, ends):
             if sp and ws is not None:                     # появления и сдвиги сцены на бумаге — на своих словах
                 els = sp.get("items") or sp.get("cards") or []
                 marks = [(e.get("at"), e.get("sound")) for e in els] + [(sp.get("focus_at"), sp.get("focus_sound"))]
+                if sp.get("type") == "draw":          # рисунок тушью: звуки элементов и событий (long_draw.sounds)
+                    import long_draw
+                    marks = [(e.get("at"), e.get("sound")) for e in long_draw._elements(sp)] + \
+                            [(sp.get(f"{x}_at"), sp.get(f"{x}_sound")) for x in ("fill", "tip", "loop")] + \
+                            ([(sp.get("at"), sp.get("sound"))] if sp.get("kind") in ("pie", "timer") else [])
                 if sp.get("type") == "board":         # доска: звук на каждом переезде камеры (long_board.sounds)
                     marks = [(c.get("at"), c.get("sound", "fast_whoosh")) for c in els[1:]] + \
                             [(sp.get("overview_at"), sp.get("overview_sound", "swoosh_deep"))]
@@ -621,6 +626,8 @@ def stage_checks(video_dir):
                 continue
             where = f"STAGE: фраза {n}, план {k}"
             kind = sp.get("type")
+            if kind == "draw":                        # рисунок-объяснялка тушью — draw_checks (нужен текст фраз)
+                continue
             if kind == "board":                       # доска расследования (long_board)
                 cards = sp.get("cards") or []
                 if not 2 <= len(cards) <= 5:
@@ -652,6 +659,63 @@ def stage_checks(video_dir):
                     err.append(f"{where}: в библиотеке нет {src[4:]}")
                 if len((e.get("label") or "").split()) > 3:
                     err.append(f"{where}: подпись «{e['label']}» длиннее трёх слов")
+    return err
+
+
+def draw_checks(video_dir, blocks):
+    """04.12, владелец: рисованные приёмы (long_draw, long_joints) — только по смыслу, «не использовать просто так где
+    угодно батарейку, если ничего не сказано о том, что именно этим надо показать». Кодом:
+      DRAW      — форма сцены (long_draw.check) и смысл: в тексте фраз картинки звучит то, что рисунок показывает
+                  (long_draw.MEANING); один и тот же вид рисунка не идёт двумя сценами подряд;
+      OVERLAY   — шкала поверх рисунка: why, рамка, удары на словах, «убывает/растёт» звучит в тексте;
+      JOINT     — переходы на оба кадра: why по смыслу, со своим звуком, два одинаковых подряд — нельзя."""
+    import long_draw
+    import long_joints
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    frames = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    keys = sorted(int(n) for n in frames)
+    err, draws, joints = [], [], []
+    for j, n in enumerate(keys):
+        nxt = keys[j + 1] if j + 1 < len(keys) else len(blocks) + 1
+        text = " ".join(blocks[i - 1]["text"] for i in range(n, nxt) if 0 < i <= len(blocks))
+        for k, p in enumerate(frames[str(n)].get("shots") or [], 1):
+            where = f"фраза {n}, план {k}"
+            sp = p.get("stage") or {}
+            if sp.get("type") == "draw":
+                for e in long_draw.check(sp):
+                    err.append(f"DRAW: {where}: {e}")
+                kd = sp.get("kind")
+                if kd in long_draw.MEANING and not long_draw.meaning_ok(kd, text):
+                    err.append(f"DRAW: {where}: рисунок «{kd}» не по смыслу — в тексте картинки не звучит "
+                               f"{long_draw.MEANING[kd][1]}; без этого рисунок ставить нельзя (владелец 04.12)")
+                draws.append((n, k, kd))
+            ov = p.get("overlay")
+            if ov:
+                if ov.get("kind") != "meter":
+                    err.append(f"OVERLAY: {where}: вид слоя «{ov.get('kind')}» — пока только meter")
+                if len((ov.get("why") or "").split()) < 3:
+                    err.append(f"OVERLAY: {where}: нет why по смыслу")
+                if not (isinstance(ov.get("box"), list) and len(ov["box"]) == 4):
+                    err.append(f"OVERLAY: {where}: нужна рамка box [x0, y0, x1, y1] на экране 1920×1080")
+                if not ov.get("hits"):
+                    err.append(f"OVERLAY: {where}: у шкалы нет ударов hits — слов, на которых она меняется")
+                if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|растёт|растет|сильнее|больше|кажд", text.lower()):
+                    err.append(f"OVERLAY: {where}: шкала не по смыслу — в тексте не звучит, что что-то убывает или растёт")
+            tr = p.get("transition") or {}
+            if tr.get("kind") in long_joints.KINDS:
+                joints.append((n, k, tr["kind"]))
+                if not p.get("sound"):
+                    err.append(f"JOINT: {where}: переход «{tr['kind']}» — движение, ему нужен свой \"sound\" у плана")
+                if p.get("whip") or p.get("tear"):
+                    err.append(f"JOINT: {where}: переход «{tr['kind']}» вместе с whip/tear — один переход на стык")
+    for a, b in zip(draws, draws[1:]):
+        if a[2] == b[2] and (a[0], a[1] + 1) == (b[0], b[1]):
+            err.append(f"DRAW: фраза {b[0]}, план {b[1]}: тот же рисунок «{b[2]}» второй сценой подряд")
+    for i in long_joints.same_in_a_row([j[2] for j in joints]):
+        err.append(f"JOINT: фраза {joints[i][0]}, план {joints[i][1]}: переход «{joints[i][2]}» второй раз подряд — "
+                   f"переходы разные (владелец 04.12)")
     return err
 
 
@@ -869,6 +933,7 @@ def hook_build(video_dir):
     err += generic_whys(video_dir)
     err += head_cuts(video_dir)
     err += stage_checks(video_dir)
+    err += draw_checks(video_dir, blocks)
     import long_montage                 # переходы по смыслу (edit.json "transition") — форма, why, звук; без поля — ничего
     err += long_montage.transition_checks(video_dir)
     err += hook_soft_checks(video_dir)
