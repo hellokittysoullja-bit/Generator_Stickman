@@ -296,9 +296,11 @@ def _render(job):
     import contextlib
     import anim as anim_mod                              # «мягче влёт» длинного (edit.json hook_soft, владелец 03.12)
     soft = anim_mod.hook_soft(job["hook_soft"]) if job.get("hook_soft") is not None else contextlib.nullcontext()
+    import writeon                                       # 04.12: рукописный чуть быстрее (edit.json look.hand_speed)
+    writeon.SPEED_BOOST = float((job.get("look") or {}).get("hand_speed", 1.0))
     with soft:
         cues = frame_clip.render(fr, job["plan"], job["dur"], tmp, fps=FPS, end_fade=job["end_fade"], crf=CRF,
-                                 anim=scene, fx=job.get("fx"))
+                                 anim=scene, fx=job.get("fx"), look=job.get("look"))
     d = probe_duration(tmp)
     if d is None or abs(d - round(job["dur"]*FPS)/FPS) > CLIP_TOLERANCE + 1e-6:
         os.remove(tmp)
@@ -456,6 +458,10 @@ def main(video_dir):
     jobs = []
     import long_edit
     soft_k = long_edit.hook_soft(video_dir)             # «мягче влёт» хука длинного (владелец 03.12), без поля — None
+    film_look = long_edit.look(video_dir)               # вид ролика (владелец 04.12): скорость пера, цветокоррекция
+    if film_look and film_look.get("hand_speed"):       # и в главном процессе: время письма считают и для звука
+        import writeon
+        writeon.SPEED_BOOST = float(film_look["hand_speed"])
     for k, i in enumerate(kept):
         rec = report.get(i) or {}
         src, recs = frame_source(video_dir, i, rec)
@@ -489,6 +495,8 @@ def main(video_dir):
                          anim=os.path.join(video_dir, "anim", pf["anim"] + ".py") if pf.get("anim") else None))
         if soft_k is not None and pf.get("anim") and k == 0:     # только сцена хука на 0 с
             jobs[-1]["hook_soft"] = soft_k
+        if film_look:                                           # 04.12: вид ролика (opt-in), без поля — ключа нет
+            jobs[-1]["look"] = film_look
 
     workers = int(os.environ.get("RENDER_WORKERS", str(max(1, min(4, (os.cpu_count() or 2) - 1)))))
     with ProcessPoolExecutor(workers) as ex:              # увеличение рисунков — дорого, параллельно и с кэшем
@@ -510,6 +518,8 @@ def main(video_dir):
                                                                         + open(easing.__file__, "rb").read()).hexdigest()[:12]]
         if job.get("hook_soft") is not None:                  # без поля hook_soft — прежний ключ кэша
             head += [["hook_soft", job["hook_soft"]]]
+        if job.get("look"):                                   # без поля look — прежний ключ кэша
+            head += [["look", {k: v for k, v in job["look"].items() if k != "why"}]]
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]

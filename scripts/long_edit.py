@@ -125,6 +125,8 @@ def segments(fr, shots, words, D):
                    parallax=_parallax(s.get("parallax")),
                    sound=s.get("sound"), sound_gain=float(s.get("sound_gain", 0.0)), sound_why=s.get("sound_why"),
                    stage=_stage(s.get("stage"), words, t0), tear=_tear(s.get("tear")))
+        if s.get("vignette"):                          # 04.12: слабая виньетка только там, где выделяет (владелец по L01);
+            seg["vignette"] = min(VIGNETTE_MAX, float(s["vignette"]))   # без поля — ключа нет, подпись клипа прежняя
         if s.get("transition"):                        # переход по смыслу (long_transitions); без поля — ключа нет,
             import long_transitions                    # и подпись клипа прежняя
             seg["trans"] = long_transitions.spec(s)
@@ -169,6 +171,44 @@ def spot(f, s, t, win, W, H):
     d = np.sqrt((X - sx)**2 + (Y - sy)**2)
     m = np.clip((d - rr)/(rr*1.2), 0, 1).astype(np.float32)[..., None]*SPOT_DARK*u
     return f*(1 - m)
+
+
+VIGNETTE_MAX = 0.10      # 04.12, владелец: «слабенькую виньетку, только в каких-то местах»: края темнее не больше 10 %
+VIGNETTE_IN = 0.35       # проявляется за 0,35 с, чтобы склейка не «мигала» темнотой
+
+
+def vignette(f, s, t, W, H):
+    """Слабая виньетка плана (edit.json "vignette": доля 0,03–0,10): края кадра темнее к углам, центр не трогается."""
+    k = min(VIGNETTE_MAX, float(s.get("vignette") or 0.0))
+    if not k:
+        return f
+    u = camera.ease_out(min(1.0, (t - s["t0"])/VIGNETTE_IN))
+    Y, X = np.ogrid[:H, :W]
+    r = np.sqrt(((X - W/2)/(W/2))**2 + ((Y - H/2)/(H/2))**2)/np.sqrt(2)
+    m = (np.clip((r - 0.35)/0.65, 0, 1)**1.6).astype(np.float32)[..., None]*k*u
+    return f*(1 - m)
+
+
+def grade(f, g):
+    """Минималистичная цветокоррекция всего ролика (edit.json look.grade, владелец 04.12): lift — насколько поднять
+    самый чёрный (0–255: тушь и чёрный кот мягче, склейка «чёрный кот → бумага» бьёт меньше), warm — лёгкое тепло
+    (доля: красный чуть вверх, синий чуть вниз). Бумага (белое) остаётся бумагой: подъём идёт только снизу."""
+    lift, warm = float(g.get("lift", 0.0)), float(g.get("warm", 0.0))
+    f = np.asarray(f, np.float32)
+    if lift:
+        f = lift + f*(1 - lift/255.0)
+    if warm:
+        f = f*np.array([1 + warm, 1.0, 1 - warm], np.float32)
+    return np.clip(f, 0, 255)
+
+
+def look(video_dir):
+    """Вид ролика (edit.json "look": {"hand_speed", "grade": {"lift", "warm"}, "why"}, владелец 04.12) или None."""
+    path = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(path):
+        return None
+    spec = json.load(open(path, encoding="utf-8")).get("look")
+    return spec if isinstance(spec, dict) else None
 
 
 def whip(f, s, t):

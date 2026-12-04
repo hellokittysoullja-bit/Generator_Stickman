@@ -29,6 +29,8 @@ from skimage.morphology import skeletonize
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, "assets", "fonts", "Caveat-Variable.ttf")
 WEIGHT = 480
+SPEED_BOOST = 1.0             # 04.12: edit.json look.hand_speed (владелец по L01: «рукописный чуть-чуть быстрее»);
+                              # сборщик ставит его на ролик, без поля — 1.0, штрихи прежние
 SPEED_PER_SIZE = 9.5          # px/с на 1 px кегля: ~0.8 с на слово (владелец 20.10: «чуть быстрее»; было 7.0 — 1.1 с)
 STEMS_FIRST = set("ркнжфРКНЖФ")
 LOOP_FIRST = set("дяаДЯА")
@@ -257,7 +259,7 @@ def plan(letters, fps, t0=0.0, speed=None, seed=1, factor=1.0):
     rng = np.random.default_rng(seed)
     ev, t, prev_word = [], 0.0, None
     for L in letters:
-        sp = (speed or SPEED_PER_SIZE*L["size"])*factor
+        sp = (speed or SPEED_PER_SIZE*L["size"])*factor*SPEED_BOOST
         # штрихи буквы — чистая функция её раскладки (не зависят от fps/t0/скорости): считаются один раз на
         # букву, план берёт копии (ревью 08.10: четыре пересчёта на клип с мыслью — 57% времени планирования)
         if "_strokes" not in L:

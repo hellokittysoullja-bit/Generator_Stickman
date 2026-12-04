@@ -638,7 +638,7 @@ def _roll(f, deg):
                           borderMode=cv2.BORDER_REFLECT)
 
 
-def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
+def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, look=None):
     """Клип в out. Возвращает [(t0, t1, kind)] штрихов карандаша (от начала клипа).
     anim — сцена движения внутри рисунка (videos/NN/anim/<имя>.py, класс Scene): frame(t, world) -> world с
     движущимися слоями, cam(t) -> {zoom, dx, dy, rot} поверх камеры плана (хук длинного ролика, 27.10).
@@ -753,6 +753,8 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
                 f = with_transition(f, seg, t, win)
                 if track is not None:
                     f = track.apply(np.asarray(f, np.float32), t)
+                if look and look.get("grade"):          # 04.12: тот же вид, что у рисунков (иначе сцена «другого тона»)
+                    f = long_edit.grade(f, look["grade"])
                 if end_fade and t > D - END_FADE_SEC:
                     a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                     f = f*(1 - a) + canvas.CREAM*a
@@ -817,10 +819,12 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
             if cam.get("rot"):
                 f = _roll(f, cam["rot"])
             if manual:                                 # прожектор и хлёст — поверх картинки, под затемнением конца
-                f = long_edit.whip(long_edit.spot(f, seg, t, win, W, H), seg, t)
+                f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, win, W, H), seg, t, W, H), seg, t)
                 f = with_transition(f, seg, t, win, moved=mwin is not None)
             if track is not None:                      # кот-ведущий и жирный текст — поверх всего, под затемнением конца
                 f = track.apply(np.asarray(f, np.float32), t)
+            if look and look.get("grade"):              # 04.12: цветокоррекция всего ролика (opt-in, edit.json look)
+                f = long_edit.grade(f, look["grade"])
             if end_fade and t > D - END_FADE_SEC:
                 a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                 f = f*(1 - a) + canvas.CREAM*a

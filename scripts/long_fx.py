@@ -405,7 +405,8 @@ def events(spec, t0, t1, words, text, seed=0):
         if b.get("word"):
             w = next(iter(wordmatch.occurrences(b["word"], words)), None)
         at = w["start"] - 0.05 if w else t0 + 0.3          # немое превью без alignment: в начале фразы
-        bold.append(dict(kind="bold", text=b["text"], t0=max(t0, at), style=b.get("style", "letters"), **_sound(b)))
+        bold.append(dict(kind="bold", text=b["text"], t0=max(t0, at), style=b.get("style", "letters"), **_sound(b),
+                         **({"center": True} if b.get("center") else {})))   # 04.12: строка ровно по центру сверху
     bold.sort(key=lambda e: e["t0"])
     for i in range(1, len(bold)):                          # строка не сменяется недопечатанной (критик L02, финал:
         bold[i]["t0"] = max(bold[i]["t0"], bold[i - 1]["t0"] + BOLD_MIN_SEC)   # «маленький ш» 0,7 с)
@@ -507,6 +508,8 @@ class Track:
                             g = np.minimum(g, np.asarray(self.peek(min(tt, self.D - 1e-3)), np.float32))
                     cx, cy, sz, _ = free_spot(g, e["text"], SIZE_PLAIN, prefer=(W/2, H*0.16), avoid=box,
                                               top_band=BOLD_TOP_BAND)
+                    if e.get("center"):        # владелец 04.12: «жирная строка сверху посередине, по центру»
+                        cx = W/2
                 e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"])
             f = e["obj"].composite(f, t, t_end=e["t1"])
         return f
