@@ -1,5 +1,5 @@
 {
- "note": "Раскадровка L01, решения оркестратора 27.10 (владелец: судья и автопроверки временно выключены, каждый кадр принимается глазами). new — рисунок GPT-Image-2 medium по picture; lib — файл из library/cat/originals; same — тот же рисунок, что у фразы N (намеренная отсылка); absorb — своей картинки нет, время отдаётся предыдущей.",
+ "note": "Раскадровка L01, решения оркестратора 27.10 (владелец: судья и автопроверки временно выключены, каждый кадр принимается глазами). new — рисунок GPT-Image-2 medium по picture; lib — файл из library/cat/originals; same — тот же рисунок, что у фразы N (намеренная отсылка); absorb — своей картинки нет, время отдаётся предыдущей. | 04.12: акценты карандашом сняты (надписи редко и по делу — fx.json), мысли — только 41, 44, 55; наезды — в ручном монтаже edit.json.",
  "frames": {
   "1": {
    "new": "medium shot: the main character sits upright on a wooden chair in the middle of an empty waiting room, both paws on its knees, staring at a closed door with a tired, hopeful face; a tall drift of torn-off blank calendar pages is piled around the chair legs up to the seat; one wall calendar hangs on the wall beside the door, its top page half torn off; a thin cobweb stretches from the chair back to the wall; plain grey wall",
@@ -20,8 +20,7 @@
    "details": [
     "the rails fading into the fog",
     "the suitcase under the character"
-   ],
-   "accent": "никогда"
+   ]
   },
   "3": {
    "new": "close-up: one phone lies flat on a wooden table, a layer of grey dust on its dark blank screen and a thick cobweb stretching from the phone to a table lamp; the main character peeks over the far edge of the table at the phone with guilty sideways eyes, one paw half raised",
@@ -30,8 +29,7 @@
    "details": [
     "the cobweb on the phone",
     "the guilty eyes"
-   ],
-   "accent": "два года"
+   ]
   },
   "4": {
    "new": "a long plain shelf across the middle of the picture with five white candles standing in a row with even gaps; from left to right: the first is tall with a big bright flame, the second is shorter with a smaller flame, the third is a short stub with a tiny flame, the fourth and the fifth are only flat puddles of melted wax with a thin wisp of smoke; the main character sits on the floor below the right end of the shelf, looking up at the puddles with a disappointed face",
@@ -50,8 +48,7 @@
     "the small closed door",
     "the torn calendar page",
     "the kitchen timer"
-   ],
-   "accent": "восемь минут"
+   ]
   },
   "6": {
    "new": "two equal panels side by side with a plain gap between them, the same desk in both: in the left panel the room is dim grey and the main character slumps at the desk with its head on its paws beside a stack of papers, its tail flame a dim ember with a wisp of smoke; in the right panel the room is bright and the same main character sits upright at the same desk writing in an open notebook with a pencil, a calm small smile, its tail flame big and bright",
@@ -90,8 +87,7 @@
    "details": [
     "the turnstile with the clicker counter",
     "the short line of waiting students"
-   ],
-   "accent": "на треть чаще"
+   ]
   },
   "11": {
    "absorb": true
@@ -103,8 +99,7 @@
    "details": [
     "the crumpled paper balls in the dark room",
     "the hopeful face"
-   ],
-   "key": "нового начала"
+   ]
   },
   "13": {
    "lib": "2026-10-27_gen_cx_gpt-image-2_6143dac1.png",
@@ -170,11 +165,7 @@
    "details": [
     "the crumpled sheet on the floor",
     "the tired face in the fridge light"
-   ],
-   "zoom": {
-    "object": "open fridge",
-    "word": "холодильник"
-   }
+   ]
   },
   "17": {
    "new": "wide shot of a gym locker room: five young adults in plain sportswear sit in a row on one long bench, all slumped the same way, shoulders down, towels around their necks, heads hanging; the main character sits at the end of the same bench in exactly the same slumped pose with a small towel around its neck",
@@ -192,8 +183,7 @@
    "details": [
     "the melting lower edge of the sheet",
     "the puddle on the floor"
-   ],
-   "accent": "чистого листа"
+   ]
   },
   "19": {
    "new": "wide shot: the main character stands at the near end of a long empty corridor with a packed bag at its feet, looking down the corridor, small and tired; along the wall hangs a row of blank wall calendars, each one farther and smaller than the last, until the corridor fades into grey fog",
@@ -209,8 +199,7 @@
    "details": [
     "the phone glowing in the paws",
     "the night window with the moon"
-   ],
-   "accent": "одиннадцать лет"
+   ]
   },
   "21": {
    "new": "medium shot: a tall heap of unfinished things stands in a room: a pile of laundry, a stack of papers, a dirty mug and an unopened box; one empty wooden chair stands right beside the heap as if waiting for someone; the main character stands in front of the heap looking at the empty chair, scratching its head with one paw, puzzled",
@@ -245,8 +234,7 @@
     "the bright spot in the left brain",
     "the faint spot in the right brain",
     "the old face"
-   ],
-   "accent": "десять лет"
+   ]
   },
   "25": {
    "new": "close-up on a long wooden table: in the left half the main character grabs one small coin with its paw, eyes fixed on it; in the right half, far away at the other end of the table, a tall stack of coins stands in a soft grey haze, ignored",
@@ -308,11 +296,11 @@
    "objects_note": "рамки крупных планов заданы оркестратором 27.10: модель зрения дала слишком мелкие детали, кадр стоял одним планом"
   },
   "26": {
-   "done": true,
    "details": [
     "the apron on the hook",
     "the dirty plates in the sink"
-   ]
+   ],
+   "lib": "2026-10-27_gen_cx_gpt-image-2_a4bc168b.png"
   },
   "27": {
    "new": "medium shot of the same small kitchen in the morning: the main character stands at the kitchen sink, sleepy, eyes half closed, fur ruffled and flattened on one side, shoulders slumped; the sink is overflowing with a much taller pile of dirty plates and cups; one empty apron hangs on a hook on the wall with a sponge in its pocket",
@@ -321,8 +309,7 @@
    "details": [
     "the overflowing pile of dishes",
     "the sleepy ruffled face"
-   ],
-   "accent": "тот же я"
+   ]
   },
   "28": {
    "new": "medium shot: the main character holds out a tall wobbling stack of dirty plates toward a tall pale grey figure with a smooth blank oval head and no face, who stands beside it with empty open hands; the character looks away with a careless face",
@@ -342,11 +329,7 @@
    "details": [
     "the old face in the photograph",
     "the coin dropping into the jar"
-   ],
-   "zoom": {
-    "object": "framed photograph",
-    "word": "лица"
-   }
+   ]
   },
   "31": {
    "new": "medium shot of a dim bedroom at night: the main character sits on the edge of its bed looking up with soft pity at a pale dream bubble above it; inside the bubble the same main character in the morning, ruffled and sleepy, with heavy eyelids and a big yawn",
@@ -364,11 +347,7 @@
    "details": [
     "the three clean plates",
     "the happy face"
-   ],
-   "zoom": {
-    "object": "drying rack with three clean plates",
-    "word": "три"
-   }
+   ]
   },
   "33": {
    "same": 2
@@ -415,8 +394,7 @@
    "details": [
     "the kitchen timer in the paws",
     "the phone on the cushion"
-   ],
-   "accent": "две минуты"
+   ]
   },
   "40": {
    "new": "medium shot: the main character lies relaxed on the same sofa watching a phone with a blank glowing screen held in one paw, a content smile; the small round kitchen timer lies forgotten on the cushion",
@@ -491,8 +469,7 @@
    "details": [
     "the bending desk with the heavy stack",
     "the cup of tea"
-   ],
-   "accent": "минут пять"
+   ]
   },
   "43": {
    "new": "medium shot: the main character leans its whole body against a tall closet door, holding it shut with both paws, face strained; a dark grey fog seeps out from the gap under the door",
@@ -553,8 +530,7 @@
    "details": [
     "the small sheet under the pencil",
     "the towering stack pushed away"
-   ],
-   "accent": "двух минут"
+   ]
   },
   "46": {
    "new": "medium shot: the main character sits at a desk with one sheet and a pencil, relaxed; right beside the desk a door stands wide open onto a bright garden; the character glances at the open door with a calm small smile",
@@ -595,8 +571,7 @@
    "details": [
     "the empty cushion",
     "the kitchen timer"
-   ],
-   "accent": "две минуты"
+   ]
   },
   "51": {
    "new": "close-up: the main character pulls one thick dusty folder half out of an open drawer packed with other folders, a small puff of dust in the air, a determined squint; on the desk beside the drawer stands one small round kitchen timer",

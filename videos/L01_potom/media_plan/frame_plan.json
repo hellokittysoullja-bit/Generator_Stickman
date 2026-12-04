@@ -71,8 +71,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "никогда"
+   "absorb": false
   },
   {
    "index": 2,
@@ -106,8 +105,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "два года"
+   "absorb": false
   },
   {
    "index": 3,
@@ -176,8 +174,7 @@
    },
    "board": "new",
    "hero_state": "bright",
-   "absorb": false,
-   "accent": "восемь минут"
+   "absorb": false
   },
   {
    "index": 5,
@@ -243,7 +240,7 @@
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
    },
-   "board": "new",
+   "board": "lib",
    "hero_state": null,
    "absorb": false
   },
@@ -360,8 +357,7 @@
    },
    "board": "new",
    "hero_state": null,
-   "absorb": false,
-   "accent": "на треть чаще"
+   "absorb": false
   },
   {
    "index": 10,
@@ -438,8 +434,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "key_thought": "нового начала"
+   "absorb": false
   },
   {
    "index": 12,
@@ -602,11 +597,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "zoom": {
-    "object": "open fridge",
-    "word": "холодильник"
-   }
+   "absorb": false
   },
   {
    "index": 16,
@@ -674,8 +665,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "чистого листа"
+   "absorb": false
   },
   {
    "index": 18,
@@ -756,8 +746,7 @@
     "original": "close-up: the main character's two paws hold one phone with a blank glowing screen; a small heart shape glows at the bottom of the screen; above the phone the character's tired half-lidded eyes; the phone is large in the right half of the frame, plain dark background on the left"
    },
    "board": "lib",
-   "absorb": false,
-   "accent": "одиннадцать лет"
+   "absorb": false
   },
   {
    "index": 20,
@@ -896,8 +885,7 @@
    },
    "board": "new",
    "hero_state": null,
-   "absorb": false,
-   "accent": "десять лет"
+   "absorb": false
   },
   {
    "index": 24,
@@ -977,7 +965,7 @@
     ],
     "original": "medium shot: the main character sets a dirty plate onto a stack of dirty plates in the sink, a small hopeful smile, one paw still on the plate; on the wall beside the sink the apron hangs on a hook, clean and empty, a sponge tucked in its pocket; the apron is in the right third of the frame, plain light wall around it"
    },
-   "board": "done",
+   "board": "lib",
    "absorb": false
   },
   {
@@ -1012,8 +1000,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "тот же я"
+   "absorb": false
   },
   {
    "index": 27,
@@ -1124,11 +1111,7 @@
    },
    "board": "new",
    "hero_state": null,
-   "absorb": false,
-   "zoom": {
-    "object": "framed photograph",
-    "word": "лица"
-   }
+   "absorb": false
   },
   {
    "index": 30,
@@ -1196,11 +1179,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "zoom": {
-    "object": "drying rack with three clean plates",
-    "word": "три"
-   }
+   "absorb": false
   },
   {
    "index": 32,
@@ -1494,8 +1473,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "две минуты"
+   "absorb": false
   },
   {
    "index": 39,
@@ -1617,8 +1595,7 @@
    },
    "board": "new",
    "hero_state": "ember",
-   "absorb": false,
-   "accent": "минут пять"
+   "absorb": false
   },
   {
    "index": 42,
@@ -1722,8 +1699,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "двух минут"
+   "absorb": false
   },
   {
    "index": 45,
@@ -1919,8 +1895,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "board": "new",
-   "absorb": false,
-   "accent": "две минуты"
+   "absorb": false
   },
   {
    "index": 50,

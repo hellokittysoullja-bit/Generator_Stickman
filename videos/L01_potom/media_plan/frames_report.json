@@ -3724,66 +3724,14 @@
    "path": "frames/047.png",
    "objects": [
     {
-     "name": "a face",
-     "role": "subject",
-     "word": null,
-     "box": [
-      382.8,
-      308.1,
-      612.4,
-      513.5
-     ],
-     "why": null
-    },
-    {
-     "name": "the hourglass",
-     "role": "detail",
-     "word": null,
-     "box": [
-      750.2,
-      287.6,
-      979.8,
-      534.0
-     ],
-     "why": null
-    },
-    {
-     "name": "the open envelope",
-     "role": "detail",
-     "word": null,
-     "box": null,
-     "why": "внутри пустая бумага"
-    },
-    {
-     "name": "the flame on the tip of the tail of a black cartoon cat",
-     "role": "detail",
-     "word": null,
-     "box": null,
-     "why": "внутри пустая бумага"
-    },
-    {
-     "name": "the head of a black cartoon cat",
      "role": "hero_head",
-     "word": null,
      "box": [
-      290.9,
-      123.2,
-      704.3,
-      338.9
+      180,
+      140,
+      640,
+      560
      ],
-     "why": null
-    },
-    {
-     "name": "a black cartoon cat",
-     "role": "hero",
-     "word": null,
-     "box": [
-      61.2,
-      123.2,
-      826.7,
-      534.0
-     ],
-     "why": null
+     "why": "04.12: рамка головы по сетке (прежняя брала только уши)"
     }
    ],
    "plan_sig": "332568498895fe8adb86"
