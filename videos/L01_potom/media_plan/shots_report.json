@@ -15,11 +15,11 @@
      "manual"
     ],
     [
-     3.2,
+     3.12,
      "manual"
     ],
     [
-     4.36,
+     4.28,
      "manual"
     ],
     [
@@ -33,6 +33,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the closed door» не делается: деталь не помещается в план",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -42,53 +45,18 @@
   },
   {
    "index": 1,
-   "duration": 5.083,
+   "duration": 5.167,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.88,
+     1.96,
      "manual"
     ],
     [
-     2.92,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": "никогда",
-   "notes": [
-    "крупный план «the suitcase under the character» не делается: почти совпадает с другим планом",
-    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the rails fading into the fog» не делается: деталь не помещается в план",
-    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом",
-    "план 0.0-5.1 с без смены: другого плана без разреза рисунка нет"
-   ]
-  },
-  {
-   "index": 2,
-   "duration": 6.333,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     1.82,
-     "manual"
-    ],
-    [
-     4.1,
-     "manual"
-    ],
-    [
-     5.06,
+     3.0,
      "manual"
     ]
    ],
@@ -98,23 +66,72 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
-    "крупный план «the guilty eyes» не делается: разрезал бы голову или тело героя",
-    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: разрезал бы голову или тело героя",
-    "крупный план «the head of a black cartoon cat» не делается: разрезал бы голову или тело героя",
-    "акценту «два года» нет места — не пишется"
+    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
+    "крупный план «the rails fading into the fog» не делается: деталь не помещается в план",
+    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
    ]
   },
   {
-   "index": 3,
-   "duration": 7.833,
+   "index": 2,
+   "duration": 6.25,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.54,
+     1.74,
+     "manual"
+    ],
+    [
+     4.02,
+     "manual"
+    ],
+    [
+     4.98,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "2 года",
+     0.85,
+     "стрелка",
+     2.42
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "крупный план «the guilty eyes» не делается: разрезал бы голову или тело героя",
+    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: разрезал бы голову или тело героя",
+    "крупный план «the head of a black cartoon cat» не делается: разрезал бы голову или тело героя"
+   ]
+  },
+  {
+   "index": 3,
+   "duration": 7.75,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.1,
+     "manual"
+    ],
+    [
+     3.62,
      "manual"
     ],
     [
@@ -128,6 +145,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the tall first candle» не делается: почти совпадает с другим планом"
@@ -135,7 +155,7 @@
   },
   {
    "index": 4,
-   "duration": 8.375,
+   "duration": 8.333,
    "views": [
     [
      0.0,
@@ -152,6 +172,10 @@
     [
      5.76,
      "manual"
+    ],
+    [
+     6.88,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -160,15 +184,17 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом",
-    "акценту «восемь минут» нет места — не пишется"
+    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
    ]
   },
   {
    "index": 5,
-   "duration": 5.25,
+   "duration": 5.167,
    "views": [
     [
      0.0,
@@ -179,7 +205,7 @@
      "manual"
     ],
     [
-     3.2,
+     3.12,
      "manual"
     ]
    ],
@@ -189,6 +215,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the slumped character in the dim panel» не делается: почти совпадает с другим планом",
     "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
@@ -196,34 +225,42 @@
   },
   {
    "index": 6,
-   "duration": 14.875,
+   "duration": 14.625,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.1,
+     2.03,
      "manual"
     ],
     [
-     4.18,
+     4.07,
      "manual"
     ],
     [
-     5.82,
+     5.75,
      "manual"
     ],
     [
-     7.37,
+     7.3,
      "manual"
     ],
     [
-     10.61,
+     9.06,
      "manual"
     ],
     [
-     11.57,
+     10.42,
+     "manual"
+    ],
+    [
+     11.42,
+     "manual"
+    ],
+    [
+     12.82,
      "manual"
     ]
    ],
@@ -233,21 +270,21 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
-   "notes": [
-    "крупный план «the heap of blank cards» не делается: разрезал бы голову или тело героя",
-    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
-   ]
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
   },
   {
    "index": 8,
-   "duration": 3.208,
+   "duration": 3.417,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.77,
+     1.95,
      "manual"
     ]
    ],
@@ -257,6 +294,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the determined grin» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -265,31 +305,23 @@
   },
   {
    "index": 9,
-   "note": "акцент «на треть чаще» пропущен: лимит рукописных слов"
-  },
-  {
-   "index": 9,
-   "duration": 12.0,
+   "duration": 11.917,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.47,
-     "drift"
+     3.52,
+     "manual"
     ],
     [
-     4.87,
-     "drift"
+     6.32,
+     "manual"
     ],
     [
-     6.43,
-     "drift"
-    ],
-    [
-     9.55,
-     "drift"
+     9.84,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -298,50 +330,66 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     9.84,
+     11.92
+    ]
+   ],
    "notes": [
     "крупный план «the turnstile with the clicker counter» не делается: деталь не помещается в план"
    ]
   },
   {
    "index": 11,
-   "duration": 7.167,
+   "duration": 7.25,
    "views": [
     [
      0.0,
-     "lean"
+     "manual"
     ],
     [
-     4.4,
-     "drift"
+     1.12,
+     "manual"
+    ],
+    [
+     3.56,
+     "manual"
     ]
    ],
    "labels_at": [],
    "punch": null,
-   "key": "нового начала",
-   "key_at": 1.44,
-   "key_hold_until": 4.9,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
-    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: разрезал бы голову или тело героя",
-    "крупный план «the crumpled paper balls in the dark room» не делается: разрезал бы голову или тело героя",
+    "крупный план «the hopeful face» не делается: почти совпадает с другим планом",
+    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
+    "крупный план «the crumpled paper balls in the dark room» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
    ]
   },
   {
    "index": 12,
-   "duration": 7.917,
+   "duration": 8.5,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.6,
-     "drift"
+     2.72,
+     "manual"
     ],
     [
-     4.52,
-     "drift"
+     6.16,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -350,23 +398,31 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     2.72,
+     6.16
+    ]
+   ],
    "notes": []
   },
   {
    "index": 13,
-   "duration": 6.417,
+   "duration": 6.333,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.81,
-     "drift"
+     1.65,
+     "manual"
     ],
     [
-     4.41,
-     "drift"
+     2.85,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -375,6 +431,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     2.85,
+     6.33
+    ]
+   ],
    "notes": [
     "крупный план «the open notebook» не делается: разрезал бы голову или тело героя",
     "крупный план «the desk lamp» не делается: деталь не помещается в план",
@@ -383,23 +447,23 @@
   },
   {
    "index": 14,
-   "duration": 8.667,
+   "duration": 8.625,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.05,
-     "drift"
+     2.81,
+     "manual"
     ],
     [
-     4.57,
-     "drift"
+     4.29,
+     "manual"
     ],
     [
-     6.57,
-     "drift"
+     6.49,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -408,6 +472,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the forgotten dumbbell» не делается: разрезал бы голову или тело героя",
     "крупный план «the pile of opened envelopes» не делается: деталь не помещается в план",
@@ -417,19 +484,23 @@
   },
   {
    "index": 15,
-   "duration": 8.583,
+   "duration": 8.625,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.69,
-     "drift"
+     1.69,
+     "manual"
     ],
     [
-     5.89,
-     "drift"
+     2.97,
+     "manual"
+    ],
+    [
+     6.61,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -438,6 +509,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "наезд на «open fridge» не делается: предмет и так крупный",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -447,27 +521,27 @@
   },
   {
    "index": 16,
-   "duration": 11.833,
+   "duration": 12.042,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.8,
-     "drift"
+     1.84,
+     "manual"
     ],
     [
-     5.2,
-     "drift"
+     3.92,
+     "manual"
     ],
     [
-     8.22,
-     "drift"
+     6.63,
+     "manual"
     ],
     [
-     10.14,
-     "drift"
+     10.31,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -476,6 +550,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     6.63,
+     10.31
+    ]
+   ],
    "notes": [
     "крупный план «the row of slumped people» не делается: деталь не помещается в план",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -485,27 +567,23 @@
   },
   {
    "index": 17,
-   "duration": 10.917,
+   "duration": 11.167,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.05,
-     "drift"
+     3.56,
+     "manual"
     ],
     [
-     4.25,
-     "drift"
+     6.27,
+     "manual"
     ],
     [
-     7.01,
-     "lean"
-    ],
-    [
-     9.01,
-     "drift"
+     8.79,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -514,31 +592,34 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     3.56
+    ]
+   ],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the melting lower edge of the sheet» не делается: почти совпадает с другим планом",
-    "акценту «чистого листа» нет места — не пишется"
+    "крупный план «the melting lower edge of the sheet» не делается: почти совпадает с другим планом"
    ]
   },
   {
    "index": 18,
-   "duration": 8.75,
+   "duration": 8.625,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.32,
-     "drift"
+     3.64,
+     "manual"
     ],
     [
-     4.96,
-     "drift"
-    ],
-    [
-     6.96,
-     "drift"
+     4.48,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -547,6 +628,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.48,
+     8.62
+    ]
+   ],
    "notes": [
     "крупный план «the corridor fading into fog» не делается: деталь не помещается в план",
     "крупный план «the nearest blank calendar» не делается: деталь не помещается в план"
@@ -554,19 +643,23 @@
   },
   {
    "index": 19,
-   "duration": 9.542,
+   "duration": 9.167,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.39,
-     "drift"
+     1.84,
+     "manual"
     ],
     [
-     6.27,
-     "drift"
+     5.6,
+     "manual"
+    ],
+    [
+     7.84,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -575,32 +668,41 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [
+    [
+     "6 500 лайков",
+     3.39,
+     "стрелка",
+     5.58
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the phone glowing in the paws» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the night window with the moon» не делается: деталь не помещается в план",
-    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "акценту «одиннадцать лет» нет места — не пишется"
+    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума"
    ]
   },
   {
    "index": 20,
-   "duration": 8.792,
+   "duration": 9.0,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.18,
-     "drift"
+     2.11,
+     "manual"
     ],
     [
-     5.21,
-     "drift"
+     5.15,
+     "manual"
     ],
     [
-     6.97,
-     "drift"
+     6.59,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -609,6 +711,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the heap of unfinished things» не делается: деталь не помещается в план",
     "крупный план «the empty chair» не делается: деталь не помещается в план"
@@ -616,15 +721,19 @@
   },
   {
    "index": 21,
-   "duration": 5.458,
+   "duration": 5.625,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.83,
-     "drift"
+     1.84,
+     "manual"
+    ],
+    [
+     2.92,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -633,6 +742,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the stranger-shaped shadow» не делается: деталь не помещается в план",
@@ -641,19 +753,23 @@
   },
   {
    "index": 22,
-   "duration": 8.667,
+   "duration": 8.917,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.71,
-     "drift"
+     0.82,
+     "manual"
     ],
     [
-     5.59,
-     "drift"
+     3.33,
+     "manual"
+    ],
+    [
+     5.73,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -662,36 +778,46 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [
+    [
+     "Хэл Хершфилд",
+     0.77,
+     "стрелка",
+     3.14
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the student's head in the scanner opening» не делается: деталь мелкая даже на пределе зума"
    ]
   },
   {
    "index": 23,
-   "duration": 11.458,
+   "duration": 11.25,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.33,
+     2.28,
      "manual"
     ],
     [
-     3.81,
+     3.8,
      "manual"
     ],
     [
-     4.61,
+     4.6,
      "manual"
     ],
     [
-     6.69,
+     6.68,
      "manual"
     ],
     [
-     7.89,
+     7.8,
      "manual"
     ]
    ],
@@ -700,7 +826,17 @@
    "key": null,
    "key_at": null,
    "key_hold_until": null,
-   "accent": "десять лет",
+   "accent": null,
+   "hand": [
+    [
+     "через 10 лет",
+     5.75,
+     "стрелка",
+     7.7
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the faint spot in the right brain» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the bright spot in the left brain» не делается: деталь мелкая даже на пределе зума"
@@ -708,19 +844,15 @@
   },
   {
    "index": 24,
-   "duration": 6.75,
+   "duration": 7.042,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.05,
-     "drift"
-    ],
-    [
-     4.57,
-     "drift"
+     3.0,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -729,6 +861,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.0,
+     7.04
+    ]
+   ],
    "notes": [
     "крупный план «the small coin under the paw» не делается: разрезал бы голову или тело героя",
     "крупный план «the head of a black cartoon cat» не делается: разрезал бы голову или тело героя"
@@ -736,19 +876,23 @@
   },
   {
    "index": 25,
-   "duration": 8.417,
+   "duration": 8.083,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.56,
-     "drift"
+     1.08,
+     "manual"
     ],
     [
-     5.12,
-     "drift"
+     5.36,
+     "manual"
+    ],
+    [
+     6.12,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -757,6 +901,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the apron on the hook» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума"
@@ -764,23 +911,19 @@
   },
   {
    "index": 26,
-   "note": "акцент «тот же я» пропущен: лимит рукописных слов"
-  },
-  {
-   "index": 26,
-   "duration": 7.917,
+   "duration": 7.333,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.08,
-     "drift"
+     1.96,
+     "manual"
     ],
     [
-     4.52,
-     "drift"
+     5.16,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -789,6 +932,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the overflowing pile of dishes» не делается: разрезал бы голову или тело героя",
     "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
@@ -796,27 +942,23 @@
   },
   {
    "index": 27,
-   "duration": 14.083,
+   "duration": 13.958,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     1.6,
-     "drift"
+     3.13,
+     "manual"
     ],
     [
-     4.44,
-     "drift"
+     3.85,
+     "manual"
     ],
     [
-     7.42,
-     "drift"
-    ],
-    [
-     10.79,
-     "drift"
+     7.38,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -825,6 +967,21 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [
+    [
+     "чужой",
+     3.8,
+     "стрелка",
+     5.1
+    ]
+   ],
+   "narrator": [
+    [
+     7.38,
+     13.94
+    ]
+   ],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the faceless figure» не делается: деталь не помещается в план",
@@ -837,15 +994,15 @@
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.56,
-     "drift"
+     2.8,
+     "manual"
     ],
     [
-     5.2,
-     "drift"
+     5.28,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -854,6 +1011,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "наезд на «framed photograph» не делается: предмет и так крупный",
     "крупный план «the coin dropping into the jar» не делается: деталь мелкая даже на пределе зума",
@@ -862,19 +1022,19 @@
   },
   {
    "index": 30,
-   "duration": 7.458,
+   "duration": 7.667,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     1.68,
-     "drift"
+     3.2,
+     "manual"
     ],
     [
-     4.48,
-     "drift"
+     6.48,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -883,6 +1043,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the sleepy cat in the dream bubble» не делается: деталь не помещается в план",
     "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
@@ -890,27 +1053,19 @@
   },
   {
    "index": 31,
-   "duration": 7.333,
+   "duration": 7.542,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     0.48,
-     "punch"
+     0.56,
+     "manual"
     ],
     [
-     0.81,
-     "hold"
-    ],
-    [
-     2.4,
-     "lean"
-    ],
-    [
-     4.12,
-     "drift"
+     2.8,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -919,6 +1074,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the happy face» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -927,15 +1085,11 @@
   },
   {
    "index": 32,
-   "duration": 4.833,
+   "duration": 4.708,
    "views": [
     [
      0.0,
-     "drift"
-    ],
-    [
-     2.2,
-     "drift"
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -944,6 +1098,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     4.71
+    ]
+   ],
    "notes": [
     "крупный план «the empty road stretching away» не делается: деталь не помещается в план",
     "крупный план «the small bag at its feet» не делается: почти совпадает с другим планом",
@@ -957,7 +1119,11 @@
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
+    ],
+    [
+     2.03,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -966,6 +1132,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the dusty guitar» не делается: деталь не помещается в план",
@@ -974,35 +1143,27 @@
   },
   {
    "index": 34,
-   "duration": 16.75,
+   "duration": 17.583,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.03,
-     "drift"
+     3.05,
+     "manual"
     ],
     [
-     5.03,
-     "drift"
+     6.41,
+     "manual"
     ],
     [
-     7.29,
-     "drift"
+     7.61,
+     "manual"
     ],
     [
-     9.95,
-     "drift"
-    ],
-    [
-     12.27,
-     "drift"
-    ],
-    [
-     13.87,
-     "drift"
+     14.21,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1011,6 +1172,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the bookmarks with tiny drawings» не делается: разрезал бы голову или тело героя",
     "крупный план «the head of a black cartoon cat» не делается: деталь не помещается в план"
@@ -1018,19 +1182,15 @@
   },
   {
    "index": 36,
-   "duration": 7.792,
+   "duration": 8.208,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.0,
-     "drift"
-    ],
-    [
-     4.88,
-     "drift"
+     4.72,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1039,6 +1199,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.72,
+     8.21
+    ]
+   ],
    "notes": [
     "крупный план «the envelope on the floor» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: разрезал бы голову или тело героя",
@@ -1047,19 +1215,19 @@
   },
   {
    "index": 37,
-   "duration": 7.667,
+   "duration": 7.75,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.08,
-     "drift"
+     0.74,
+     "manual"
     ],
     [
-     5.2,
-     "drift"
+     4.46,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1068,6 +1236,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the tail flame in the paws» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -1076,19 +1247,15 @@
   },
   {
    "index": 38,
-   "note": "акцент «две минуты» пропущен: лимит рукописных слов"
-  },
-  {
-   "index": 38,
-   "duration": 6.458,
+   "duration": 6.792,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.13,
-     "drift"
+     4.09,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1097,6 +1264,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.09,
+     6.79
+    ]
+   ],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the kitchen timer in the paws» не делается: деталь мелкая даже на пределе зума"
@@ -1104,15 +1279,15 @@
   },
   {
    "index": 39,
-   "duration": 5.958,
+   "duration": 5.792,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.25,
-     "drift"
+     3.41,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1121,6 +1296,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the forgotten timer» не делается: разрезал бы голову или тело героя",
     "крупный план «the head of a black cartoon cat» не делается: разрезал бы голову или тело героя"
@@ -1128,44 +1306,41 @@
   },
   {
    "index": 40,
-   "duration": 13.25,
+   "duration": 13.125,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.8,
-     "drift"
+     6.89,
+     "manual"
     ],
     [
-     4.32,
-     "lean"
-    ],
-    [
-     9.69,
-     "drift"
-    ],
-    [
-     11.36,
-     "drift"
+     9.57,
+     "manual"
     ]
    ],
    "labels_at": [],
    "punch": null,
-   "key": "неприятное чувство",
-   "key_at": 6.2,
-   "key_hold_until": 10.49,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": 10.3,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     9.57,
+     13.12
+    ]
+   ],
    "notes": [
     "крупный план «the stained envelope» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
+    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом",
+    "key «неприятное чувство» не пишется: в ручном плане нет места"
    ]
-  },
-  {
-   "index": 41,
-   "note": "акцент «минут пять» пропущен: лимит рукописных слов"
   },
   {
    "index": 41,
@@ -1173,19 +1348,11 @@
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.36,
-     "drift"
-    ],
-    [
-     5.12,
-     "drift"
-    ],
-    [
-     7.4,
-     "drift"
+     3.44,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1194,6 +1361,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.44,
+     9.29
+    ]
+   ],
    "notes": [
     "крупный план «the cup of tea» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the bending desk with the heavy stack» не делается: деталь не помещается в план"
@@ -1201,19 +1376,19 @@
   },
   {
    "index": 42,
-   "duration": 7.5,
+   "duration": 7.333,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.27,
-     "drift"
+     3.79,
+     "manual"
     ],
     [
-     4.91,
-     "drift"
+     5.83,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1222,6 +1397,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
@@ -1229,63 +1407,65 @@
   },
   {
    "index": 43,
-   "note": "главная мысль «после действия» пропущена: за 30 с на экране уже 2 рукописных слов"
-  },
-  {
-   "index": 43,
-   "duration": 13.292,
+   "duration": 13.417,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.05,
-     "drift"
+     5.21,
+     "manual"
     ],
     [
-     6.09,
-     "drift"
+     6.25,
+     "manual"
     ],
     [
-     8.25,
-     "drift"
-    ],
-    [
-     10.73,
-     "drift"
+     8.33,
+     "manual"
     ]
    ],
    "labels_at": [],
    "punch": null,
    "key": null,
    "key_at": null,
-   "key_hold_until": null,
+   "key_hold_until": 9.86,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the walking character with the bright flame» не делается: деталь не помещается в план",
-    "крупный план «the character taking the first step» не делается: почти совпадает с другим планом"
+    "крупный план «the character taking the first step» не делается: почти совпадает с другим планом",
+    "склейка 9.49 с отменена: скачок",
+    "план 3.9-11.8 с без смены: другого плана без разреза рисунка нет",
+    "key «после действия» не пишется: в ручном плане нет места"
    ]
   },
   {
    "index": 44,
-   "duration": 10.125,
+   "duration": 9.958,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
      1.68,
-     "drift"
+     "manual"
     ],
     [
-     4.4,
-     "drift"
+     2.92,
+     "manual"
+    ],
+    [
+     3.56,
+     "manual"
     ],
     [
      6.72,
-     "drift"
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1294,11 +1474,13 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the small sheet under the pencil» не делается: разрезал бы голову или тело героя",
-    "крупный план «the head of a black cartoon cat» не делается: разрезал бы голову или тело героя",
-    "акценту «двух минут» нет места — не пишется"
+    "крупный план «the head of a black cartoon cat» не делается: разрезал бы голову или тело героя"
    ]
   },
   {
@@ -1307,15 +1489,19 @@
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.23,
-     "drift"
+     1.6,
+     "manual"
     ],
     [
-     5.87,
-     "drift"
+     3.88,
+     "manual"
+    ],
+    [
+     5.2,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1324,6 +1510,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the sheet and pencil» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -1332,23 +1521,23 @@
   },
   {
    "index": 46,
-   "duration": 9.542,
+   "duration": 9.5,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.2,
-     "drift"
+     2.97,
+     "manual"
     ],
     [
-     6.0,
-     "drift"
+     4.68,
+     "manual"
     ],
     [
-     8.0,
-     "drift"
+     8.29,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1357,10 +1546,12 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
-    "крупный план «the hourglass» не делается: почти совпадает с другим планом",
-    "крупный план «a face» не делается: почти совпадает с другим планом",
-    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
+    "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
+    "план 0.0-9.5 с без смены: другого плана без разреза рисунка нет"
    ]
   },
   {
@@ -1369,23 +1560,15 @@
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.01,
-     "drift"
+     2.37,
+     "manual"
     ],
     [
-     3.77,
-     "drift"
-    ],
-    [
-     6.47,
-     "drift"
-    ],
-    [
-     8.15,
-     "drift"
+     4.25,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1394,6 +1577,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.25,
+     10.12
+    ]
+   ],
    "notes": [
     "крупный план «the staircase into the clouds» не делается: деталь не помещается в план",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -1402,19 +1593,23 @@
   },
   {
    "index": 48,
-   "duration": 8.417,
+   "duration": 8.667,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.81,
-     "drift"
+     2.88,
+     "manual"
     ],
     [
-     5.29,
-     "drift"
+     4.8,
+     "manual"
+    ],
+    [
+     7.08,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1423,6 +1618,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the character writing» не делается: почти совпадает с другим планом",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -1431,19 +1629,23 @@
   },
   {
    "index": 49,
-   "duration": 8.75,
+   "duration": 8.5,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.0,
-     "drift"
+     3.47,
+     "manual"
     ],
     [
-     5.36,
-     "drift"
+     6.35,
+     "manual"
+    ],
+    [
+     7.19,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1452,35 +1654,29 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the kitchen timer» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "акценту «две минуты» нет места — не пишется"
+    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума"
    ]
   },
   {
    "index": 50,
-   "duration": 12.917,
+   "duration": 12.75,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.64,
-     "drift"
+     5.85,
+     "manual"
     ],
     [
-     5.96,
-     "drift"
-    ],
-    [
-     8.84,
-     "drift"
-    ],
-    [
-     11.16,
-     "drift"
+     9.91,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1489,6 +1685,14 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [
+    [
+     0.0,
+     9.91
+    ]
+   ],
+   "stage": [],
    "notes": [
     "крупный план «the kitchen timer» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -1497,27 +1701,23 @@
   },
   {
    "index": 52,
-   "duration": 12.125,
+   "duration": 12.25,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     3.12,
-     "drift"
+     4.27,
+     "manual"
     ],
     [
-     5.68,
-     "drift"
+     5.71,
+     "manual"
     ],
     [
-     8.56,
-     "drift"
-    ],
-    [
-     10.24,
-     "drift"
+     10.91,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1526,6 +1726,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the knowing smile» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
@@ -1534,19 +1737,15 @@
   },
   {
    "index": 53,
-   "duration": 7.5,
+   "duration": 7.458,
    "views": [
     [
      0.0,
-     "drift"
+     "manual"
     ],
     [
-     2.62,
-     "drift"
-    ],
-    [
-     4.7,
-     "drift"
+     4.12,
+     "manual"
     ]
    ],
    "labels_at": [],
@@ -1555,32 +1754,35 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
    ]
   },
   {
    "index": 54,
-   "duration": 9.458,
+   "duration": 9.25,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.84,
+     1.4,
      "manual"
     ],
     [
-     4.44,
+     4.24,
      "manual"
     ],
     [
-     5.72,
+     5.52,
      "manual"
     ],
     [
-     6.96,
+     6.76,
      "manual"
     ]
    ],
@@ -1590,6 +1792,9 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": [
     "крупный план «the pushed-away sheet» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the lifted calendar page» не делается: деталь не помещается в план",
