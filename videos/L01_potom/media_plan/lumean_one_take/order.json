@@ -1,7 +1,7 @@
 {
  "section": "ONE TAKE",
  "order_id": "01a242f4-bbfb-7273-a1ea-e772442eb6f0",
- "status": null,
- "audio_path": null,
- "reason": "заказ 01a242f4-bbfb-7273-a1ea-e772442eb6f0 не завершился за 1200с (последний статус: in_progress)"
+ "status": "completed",
+ "audio_path": "/home/user/generator_stickman/videos/L01_potom/media_plan/lumean_one_take/section_00.mp3",
+ "reason": null
 }
