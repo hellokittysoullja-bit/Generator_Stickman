@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-12-04T22:21:27",
+  "measured_at": "2026-12-04T22:47:26",
   "video": "final.mp4",
   "peak_ratio": 4.0,
   "match_window_sec": 0.6,
@@ -11,14 +11,13 @@
     "ложный пик на контрастном Ken Burns попадает в unmatched_detected"
   ],
   "phrase_lock": true,
-  "detected_cuts": 160,
+  "detected_cuts": 184,
   "silence_spans": 122,
   "silence_source": "voice_stem",
   "cuts_in_silence_share": 0.9189,
-  "cuts_inside_words_share": 0.0244,
+  "cuts_inside_words_share": 0.0136,
   "cuts_inside_words_sec": [
     341.79,
-    418.75,
     435.62
   ],
   "expected_cuts": 49,
@@ -50,14 +49,14 @@
     21.458,
     22.958,
     25.583,
-    28.792,
+    29.417,
     32.792,
     36.875,
     38.917,
     43.125,
     45.125,
     46.833,
-    48.458,
+    49.25,
     52.667,
     54.042,
     57.5,
@@ -66,6 +65,7 @@
     68.75,
     71.75,
     74.375,
+    75.667,
     80.667,
     84.0,
     88.083,
@@ -76,15 +76,14 @@
     102.75,
     103.917,
     107.417,
-    111.083,
-    113.125
+    111.083
   ],
   "drift": {
     "median_ms": 11.0,
-    "p90_ms": 67.3,
+    "p90_ms": 39.9,
     "max_ms": 156.7,
-    "signed_mean_ms": 5.2,
-    "trend_ms_per_min": 1.0
+    "signed_mean_ms": -1.4,
+    "trend_ms_per_min": -2.4
   },
   "verdict": "ok"
 }
