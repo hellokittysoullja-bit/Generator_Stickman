@@ -104,7 +104,7 @@ def times(spec, word_time, t0):
     spec["t_in"] = wt(spec.get("at"), 0.0)
     for key in ("fills", "curves", "bars", "marks", "nodes", "steps", "items"):
         for i, e in enumerate(spec.get(key) or []):
-            e["t"] = wt(e.get("at"), 0.3 + 0.4*i)
+            e["t"] = wt(e.get("at"), -0.3 if i == 0 else 0.4*i)   # первый без слова — уже стоит: сцена не пустая
             if e.get("check_at"):
                 e["check_t"] = wt(e["check_at"])
     for side in ("left", "right"):
