@@ -44,3 +44,5 @@ videos/*/media_plan/sfx_report_preview.json
 videos/*/preview*_silent.mp4
 videos/*/reel/explain_preview.mp4
 videos/*/reel/voice/*.wav
+videos/*/media_plan/lumean_one_take/*.mp3
+videos/*/media_plan/lumean_one_take/section_*
