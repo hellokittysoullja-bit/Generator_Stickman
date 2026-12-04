@@ -190,12 +190,6 @@
 | ![](thumbs/2026-12-03_gen_cx_gpt-image-2_5_eac1aa0e.jpg) | [2026-12-03_gen_cx_gpt-image-2_5_eac1aa0e.png](originals/2026-12-03_gen_cx_gpt-image-2_5_eac1aa0e.png)<br>1536×1024, 2026-12-03 | scripts/frame_generator.py videos/L04_ambicii --only | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the m… |
 | ![](thumbs/2026-12-03_gen_cx_gpt-image-2_5_f5c753dc.jpg) | [2026-12-03_gen_cx_gpt-image-2_5_f5c753dc.png](originals/2026-12-03_gen_cx_gpt-image-2_5_f5c753dc.png)<br>1199×1312, 2026-12-03 | scripts/frame_generator.py videos/L04_ambicii --only | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). SCENE: two young graduates… |
 
-## генерация (исправлена владельцем) (1)
-
-| превью | оригинал | где | промпт |
-|---|---|---|---|
-| ![](thumbs/2026-11-05_gen_cx_gpt-image-2_lenta_fixed_38d3cbe9.jpg) | [2026-11-05_gen_cx_gpt-image-2_lenta_fixed_38d3cbe9.png](originals/2026-11-05_gen_cx_gpt-image-2_lenta_fixed_38d3cbe9.png)<br>1672×941, 2026-11-05 | `videos/L02_otvlechenie (фраза 4), videos/L03_vnimanie (фраза 26)` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
-
 ## герой: состояние (3)
 
 | превью | оригинал | где | промпт |
@@ -210,7 +204,14 @@
 |---|---|---|---|
 | ![](thumbs/2026-10-07_look_hero_95243e7a.jpg) | [2026-10-07_look_hero_95243e7a.png](originals/2026-10-07_look_hero_95243e7a.png)<br>1264×848, 2026-10-07 | `look/hero.png` |  |
 
-## кадр эпизода (18)
+## исправлена владельцем (2)
+
+| превью | оригинал | где | промпт |
+|---|---|---|---|
+| ![](thumbs/2026-12-04_owner_kot_lenta_telefon_d7931da1.jpg) | [2026-12-04_owner_kot_lenta_telefon_d7931da1.png](originals/2026-12-04_owner_kot_lenta_telefon_d7931da1.png)<br>1671×941, 2026-12-04 | `videos/L02_otvlechenie (фраза 4), videos/L03_vnimanie (фраза 26)`<br>`videos/L01_potom (фраза 7)` |  |
+| ![](thumbs/2026-12-04_owner_kot_za_stolom_telefon_3929cffd.jpg) | [2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png](originals/2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png)<br>1535×1024, 2026-12-04 | `videos/02_sdvg_vremya/frames/001.png`<br>`videos/L01_potom/frames/020.png`<br>`videos/L01_potom (фраза 20)` |  |
+
+## кадр эпизода (17)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -219,7 +220,6 @@
 | ![](thumbs/2026-10-20_videos_01_sdvg_pismo_frames_003_274b368a.jpg) | [2026-10-20_videos_01_sdvg_pismo_frames_003_274b368a.png](originals/2026-10-20_videos_01_sdvg_pismo_frames_003_274b368a.png)<br>1264×848, 2026-10-20 | `videos/01_sdvg_pismo/frames/003.png`<br>`videos/L01_potom/frames/041.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
 | ![](thumbs/2026-10-20_videos_01_sdvg_pismo_frames_004_91a321a2.jpg) | [2026-10-20_videos_01_sdvg_pismo_frames_004_91a321a2.png](originals/2026-10-20_videos_01_sdvg_pismo_frames_004_91a321a2.png)<br>1264×848, 2026-10-20 | `videos/01_sdvg_pismo/frames/004.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
 | ![](thumbs/2026-10-20_videos_01_sdvg_pismo_frames_005_8d288020.jpg) | [2026-10-20_videos_01_sdvg_pismo_frames_005_8d288020.png](originals/2026-10-20_videos_01_sdvg_pismo_frames_005_8d288020.png)<br>1264×848, 2026-10-20 | `videos/01_sdvg_pismo/frames/005.png`<br>`videos/L01_potom/frames/054.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
-| ![](thumbs/2026-10-20_videos_02_sdvg_vremya_frames_001_f008509c.jpg) | [2026-10-20_videos_02_sdvg_vremya_frames_001_f008509c.png](originals/2026-10-20_videos_02_sdvg_vremya_frames_001_f008509c.png)<br>1536×1024, 2026-10-20 | `videos/02_sdvg_vremya/frames/001.png`<br>`videos/L01_potom/frames/020.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
 | ![](thumbs/2026-10-20_videos_02_sdvg_vremya_frames_002_c465cc76.jpg) | [2026-10-20_videos_02_sdvg_vremya_frames_002_c465cc76.png](originals/2026-10-20_videos_02_sdvg_vremya_frames_002_c465cc76.png)<br>1914×822, 2026-10-20 | `videos/02_sdvg_vremya/frames/002.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. SCENE: a hand-drawn horizontal line across the middle of the frame: a den… |
 | ![](thumbs/2026-10-20_videos_02_sdvg_vremya_frames_003_6235af10.jpg) | [2026-10-20_videos_02_sdvg_vremya_frames_003_6235af10.png](originals/2026-10-20_videos_02_sdvg_vremya_frames_003_6235af10.png)<br>2057×765, 2026-10-20 | `videos/02_sdvg_vremya/frames/003.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
 | ![](thumbs/2026-10-20_videos_02_sdvg_vremya_frames_004_f22b41a9.jpg) | [2026-10-20_videos_02_sdvg_vremya_frames_004_f22b41a9.png](originals/2026-10-20_videos_02_sdvg_vremya_frames_004_f22b41a9.png)<br>1536×1024, 2026-10-20 | `videos/02_sdvg_vremya/frames/004.png` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
