@@ -19,28 +19,34 @@ def _pts(pts):
 
 
 def _beziers(pts, closed, tension=0.5):
+    """Векторно (оптимизация 05.12): те же операции в том же порядке, что у прежних tan_out/tan_in по точке, —
+    поэлементно те же числа, SVG байт в байт тот же (сверено по всем кадрам рилсов)."""
     P, C = _pts(pts)
     n = len(P)
-
-    def tan_out(k):
-        if C[k] or (not closed and k == 0):
-            return (P[(k + 1) % n] - P[k]) * 2 * tension * 0.6
-        return (P[(k + 1) % n] - P[(k - 1) % n]) * tension
-
-    def tan_in(k):
-        if C[k] or (not closed and k == n - 1):
-            return (P[k] - P[(k - 1) % n]) * 2 * tension * 0.6
-        return (P[(k + 1) % n] - P[(k - 1) % n]) * tension
-
-    segs = []
-    for i in (range(n) if closed else range(n - 1)):
-        a, b = i, (i + 1) % n
-        segs.append((P[a], P[a] + tan_out(a) / 3, P[b] - tan_in(b) / 3, P[b]))
-    return segs
+    if n == 0:
+        return []
+    C = np.array(C, bool)
+    nxt, prv = np.roll(P, -1, 0), np.roll(P, 1, 0)
+    corner_out = C.copy()
+    corner_in = C.copy()
+    if not closed:
+        corner_out[0] = True
+        corner_in[n - 1] = True
+    smooth = (nxt - prv) * tension
+    t_out = np.where(corner_out[:, None], (((nxt - P) * 2) * tension) * 0.6, smooth)
+    t_in = np.where(corner_in[:, None], (((P - prv) * 2) * tension) * 0.6, smooth)
+    A = P
+    B = np.roll(P, -1, 0)
+    C1 = A + t_out / 3
+    C2 = B - np.roll(t_in, -1, 0) / 3
+    m = n if closed else n - 1
+    return [(A[i], C1[i], C2[i], B[i]) for i in range(m)]
 
 
 def f(v):
-    return f"{v:.1f}".rstrip("0").rstrip(".")
+    # то же, что f"{v:.1f}".rstrip("0").rstrip("."): у .1f ровно одна цифра после точки — снимается только «.0»
+    s = "%.1f" % v
+    return s[:-2] if s.endswith(".0") else s
 
 
 def fill_d(pts, closed=True):
@@ -53,16 +59,33 @@ def fill_d(pts, closed=True):
     return "".join(d)
 
 
+_BERN = {}
+
+
+def _bern(m):
+    """Коэффициенты Безье для m точек — те же выражения, что были в sample, посчитанные один раз на m."""
+    r = _BERN.get(m)
+    if r is None:
+        t = np.linspace(0, 1, m, endpoint=False)[:, None]
+        r = _BERN[m] = ((1 - t) ** 3, 3 * ((1 - t) ** 2) * t, 3 * (1 - t) * t * t, t ** 3)
+    return r
+
+
+def _len(d):
+    return np.sqrt(d.dot(d))        # ровно то, что делает np.linalg.norm для одномерного вектора (numpy 2.x)
+
+
 def sample(pts, closed=True, step=2.5):
     out = []
-    for a, c1, c2, b in _beziers(pts, closed):
-        L = np.linalg.norm(c1 - a) + np.linalg.norm(c2 - c1) + np.linalg.norm(b - c2)
+    segs = _beziers(pts, closed)
+    for a, c1, c2, b in segs:
+        L = _len(c1 - a) + _len(c2 - c1) + _len(b - c2)
         m = max(2, int(L / step))
-        t = np.linspace(0, 1, m, endpoint=False)[:, None]
-        q = ((1 - t) ** 3) * a + 3 * ((1 - t) ** 2) * t * c1 + 3 * (1 - t) * t * t * c2 + t ** 3 * b
+        k0, k1, k2, k3 = _bern(m)
+        q = k0 * a + k1 * c1 + k2 * c2 + k3 * b
         out.append(q)
     if not closed:
-        out.append(np.array([_beziers(pts, closed)[-1][3]]))
+        out.append(np.array([segs[-1][3]]))
     S = np.vstack(out)
     # убрать совпадающие подряд
     keep = np.ones(len(S), bool)
@@ -79,7 +102,20 @@ def _normals(S, closed):
     return np.stack([-T[:, 1], T[:, 0]], 1)
 
 
+_NOISE = {}
+
+
 def _noise(n, seed, scale=0.06):
+    key = (n, seed, scale)
+    r = _NOISE.get(key)
+    if r is None:
+        if len(_NOISE) > 20000:
+            _NOISE.clear()
+        r = _NOISE[key] = _noise_raw(n, seed, scale)
+    return r.copy()
+
+
+def _noise_raw(n, seed, scale=0.06):
     rs = np.random.RandomState(seed)
     k = max(3, int(n * scale))
     ctrl = rs.uniform(-1, 1, k + 3)
@@ -92,7 +128,7 @@ def _noise(n, seed, scale=0.06):
 
 def _poly(L, R):
     pts = np.vstack([L, R[::-1]])
-    return "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts) + "Z"
+    return "M" + "L".join(f"{f(x)} {f(y)}" for x, y in pts.tolist()) + "Z"
 
 
 LIGHT = np.array([-0.45, -0.9])  # свет сверху-слева: теневая сторона — низ и право
