@@ -115,8 +115,7 @@ def pack1():
     def s_under(t):
         f = bw.composite(drift(pic(1), t/2.6), t)
         return P.pencil_underline(f, t, xl - lw/2 - 6, xl + lw/2 + 10, 198, 1.0)
-    S.append((2.6, s_under, "10. карандаш подчёркивает главное слово на ударении голоса",
-              [(1.05, os.path.join("..", "pencil_a.mp3"), -10, 0, 0)]))
+    S.append((2.6, s_under, "10. карандаш подчёркивает главное слово на ударении голоса", []))
     g1 = P.glyph("Сколько лет ты ждёшь?", 120)
     g2 = P.glyph("Сколько лет ты ждёшь?", 120, fill=P.MILK, stroke=P.GRAPHITE)
 
@@ -182,8 +181,7 @@ def pack2():
     S.append((2.0, lambda t: drift(dr.frame(t), t/2, z=0.02), "6. документ: полоса цензуры сползает и открывает",
               [(0.85, "swoosh", -11, -0.5, 0.5)]))
     dm = P.Document("marker", "к среде почти ничего", 0.3)
-    S.append((2.0, lambda t: drift(dm.frame(t), t/2, z=0.02), "7. маркер по строке (звук маркера — твой, пока карандаш)",
-              [(0.35, os.path.join("..", "pencil_b.mp3"), -11, 0, 0)]))
+    S.append((2.0, lambda t: drift(dm.frame(t), t/2, z=0.02), "7. маркер по строке (без звука, пока нет звука маркера)", []))
     ph = P.Phone(0.35, tap=1.3)
     S.append((2.0, lambda t: drift(ph.frame(t), t/2, z=0.02), "8. телефон: уведомление выпрыгивает", [(0.42, "notify_2", -12, 0, 0)]))
     se = P.Search("как перестать откладывать", 0.2, per=0.055)
@@ -351,8 +349,8 @@ def pack3():
             f = cv2.filter2D(f, -1, np.ones((1, 41), np.float32)/41)
             return P.rewind_marks(f, t)
         return fwd(0.1 + (t - 1.8))
-    S.append((2.8, s_rew, "8. перемотка назад: «вернёмся» (звук — временно перевёрнутый свист)",
-              [(0.35, "swoosh_deep", -12, 1, 0), (1.25, "REV:swoosh_deep", -10, 0, 0)]))
+    S.append((2.8, s_rew, "8. перемотка назад: «вернёмся» (без звука, пока нет звука перемотки)",
+              [(0.35, "swoosh_deep", -12, 1, 0)]))
     return S
 
 
