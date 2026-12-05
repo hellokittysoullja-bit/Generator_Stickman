@@ -792,6 +792,34 @@ def dark_mask(img, thr=95, min_area=0.02):
     return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.5)
 
 
+_BIREF = {}
+
+
+def subject_mask(img):
+    """Маска главного предмета кадра нейросетью BiRefNet (как вырезки long_stage): работает и в тёмной сцене, где
+    порог по яркости ловит фон вместе с котом (L01 фраза 38, ночь: рваный край с дырами). Нет rembg — dark_mask."""
+    try:
+        from rembg import new_session, remove
+    except ImportError:
+        return dark_mask(img)
+    if "s" not in _BIREF:
+        _BIREF["s"] = new_session("birefnet-general-lite")
+    h, w = img.shape[:2]
+    small = cv2.resize(np.clip(img, 0, 255).astype(np.uint8), (1024, int(1024*h/w)), interpolation=cv2.INTER_AREA)
+    m = np.asarray(remove(Image.fromarray(small), session=_BIREF["s"], only_mask=True), np.float32)/255
+    n, lab, st, _ = cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8), connectivity=8)
+    if n <= 1:
+        return dark_mask(img)
+    keep = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    m = m*cv2.dilate((lab == keep).astype(np.uint8), np.ones((5, 5), np.uint8))
+    ff = (m > 0.5).astype(np.uint8)                              # дыры внутри (глаза, тёмные пятна) — залить
+    fl = ff.copy()
+    cv2.floodFill(fl, np.zeros((ff.shape[0] + 2, ff.shape[1] + 2), np.uint8), (0, 0), 1)
+    m = np.maximum(m, (1 - fl).astype(np.float32))
+    m = cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR)
+    return cv2.GaussianBlur(m, (0, 0), 1.2)
+
+
 def freeze_pop(frozen, mask, u, scale=1.07):
     """Стоп-кадр с вырезкой: фон серый и темнее, герой в цвете чуть крупнее, с белой обводкой и мягкой тенью."""
     v = ease_out(min(1.0, u/0.25), 3)
@@ -999,7 +1027,7 @@ class FrameFx:
                 if u < sec:
                     if i not in self.frozen:
                         fr = f.copy()
-                        self.frozen[i] = (fr, dark_mask(fr) if k == "freeze" else None)
+                        self.frozen[i] = (fr, subject_mask(fr) if k == "freeze" else None)
                     fr, mask = self.frozen[i]
                     if k == "freeze":
                         f = freeze_pop(fr, mask, u)

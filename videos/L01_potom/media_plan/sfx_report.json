@@ -10,373 +10,429 @@
   },
   {
    "name": "fast_whoosh",
-   "t": 3.208,
+   "t": 3.083,
    "vs_voice_db": -12.0,
    "why": "склейка: линия времени влетает",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 7.792,
+   "t": 7.25,
    "vs_voice_db": -12.0,
    "why": "склейка: шторка поворота «но»",
    "cut": true
   },
   {
    "name": "shock",
-   "t": 9.708,
+   "t": 9.042,
    "vs_voice_db": -12.0,
    "why": "склейка: удар на «никогда»",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 12.917,
-   "vs_voice_db": -12.0,
+   "t": 12.0,
+   "vs_voice_db": -10.3,
    "why": "склейка: толчок к истории",
    "cut": true
   },
   {
-   "name": "typing",
-   "t": 14.667,
+   "name": "typing_iphone",
+   "t": 13.667,
    "vs_voice_db": -12.0,
-   "why": "склейка: телефон: видео в закладках",
+   "why": "рисунок search",
    "cut": true
   },
   {
    "name": "oof",
-   "t": 18.147,
+   "t": 16.976,
    "vs_voice_db": -12.0,
    "why": "смешной провал: два года не открыл видео про откладывание"
   },
   {
    "name": "keyboard_soft",
-   "t": 19.333,
+   "t": 17.958,
    "vs_voice_db": -12.0,
    "why": "склейка: лист стирается",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 27.458,
+   "t": 25.542,
    "vs_voice_db": -12.0,
    "why": "склейка: линии расходятся",
    "cut": true
   },
   {
    "name": "fast_glitch",
-   "t": 35.708,
+   "t": 33.25,
    "vs_voice_db": -12.0,
    "why": "склейка: расфокус в прошлое",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 36.875,
+   "t": 34.375,
    "vs_voice_db": -12.0,
    "why": "склейка: хлёст «было → стало»",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 41.0,
+   "t": 38.167,
    "vs_voice_db": -12.0,
    "why": "склейка: толчок к проверке",
    "cut": true
   },
   {
    "name": "notify_2",
-   "t": 43.125,
+   "t": 40.167,
    "vs_voice_db": -12.0,
    "why": "«открой у себя посмотреть позже» — телефон: уведомление"
   },
   {
    "name": "fast_whoosh",
-   "t": 46.833,
+   "t": 43.708,
    "vs_voice_db": -12.0,
    "why": "склейка: хлёст в поток карточек",
    "cut": true
   },
   {
    "name": "level_up",
-   "t": 51.708,
+   "t": 48.208,
    "vs_voice_db": -12.0,
    "why": "рисунок bars: больше 100",
    "cut": true
   },
   {
+   "name": "swoosh_deep",
+   "t": 49.125,
+   "vs_voice_db": -12.0,
+   "why": "склейка: клякса растекается",
+   "cut": true
+  },
+  {
    "name": "swoosh",
-   "t": 55.792,
+   "t": 52.083,
    "vs_voice_db": -12.0,
    "why": "склейка: шторка нового блока",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 57.5,
+   "t": 53.708,
    "vs_voice_db": -12.0,
    "why": "склейка: лист срывается",
    "cut": true
   },
   {
+   "name": "swoosh_deep",
+   "t": 62.75,
+   "vs_voice_db": -12.0,
+   "why": "рисунок hop",
+   "cut": true
+  },
+  {
    "name": "level_up",
-   "t": 69.167,
+   "t": 64.542,
    "vs_voice_db": -12.0,
    "why": "рисунок bars: понедельник",
    "cut": true
   },
   {
    "name": "keyboard_soft",
-   "t": 70.833,
+   "t": 66.0,
    "vs_voice_db": -12.0,
    "why": "склейка: лист стирается",
    "cut": true
   },
   {
    "name": "level_up",
-   "t": 95.583,
+   "t": 89.083,
    "vs_voice_db": -12.0,
    "why": "склейка: гордость понедельника",
    "cut": true
   },
   {
    "name": "oof",
-   "t": 102.708,
+   "t": 95.708,
    "vs_voice_db": -12.0,
    "why": "склейка: от плана остался холодильник",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 107.417,
+   "t": 100.167,
    "vs_voice_db": -12.0,
    "why": "склейка: лист календаря снова срывается",
    "cut": true
   },
   {
+   "name": "swoosh",
+   "t": 131.208,
+   "vs_voice_db": -12.3,
+   "why": "склейка: лист пролетает перед камерой",
+   "cut": true
+  },
+  {
    "name": "ding",
-   "t": 142.333,
+   "t": 133.0,
    "vs_voice_db": -12.0,
    "why": "комментарий на телефоне ночью — пришло уведомление"
   },
   {
-   "name": "oof",
-   "t": 148.333,
+   "name": "fast_whoosh",
+   "t": 138.708,
    "vs_voice_db": -12.0,
-   "why": "склейка: одиннадцать лет — тяжело",
+   "why": "рисунок flicker",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 151.958,
+   "t": 142.042,
    "vs_voice_db": -12.0,
    "why": "склейка: рвётся бумага",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 158.75,
+   "t": 148.5,
    "vs_voice_db": -12.0,
    "why": "склейка: круг раскрывается из стула",
    "cut": true
   },
   {
    "name": "shock",
-   "t": 160.417,
+   "t": 150.083,
    "vs_voice_db": -12.0,
    "why": "склейка: испуг",
    "cut": true
   },
   {
    "name": "level_up",
-   "t": 176.458,
+   "t": 165.083,
    "vs_voice_db": -12.0,
    "why": "склейка: область зажглась",
    "cut": true
   },
   {
    "name": "pay_success",
-   "t": 186.76,
+   "t": 174.745,
    "vs_voice_db": -12.0,
    "why": "«брал маленькие деньги сейчас» — получил, сделка прошла"
   },
   {
    "name": "oof",
-   "t": 189.667,
+   "t": 177.542,
    "vs_voice_db": -12.0,
    "why": "рисунок scales: tip",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 190.875,
-   "vs_voice_db": -12.0,
+   "t": 178.542,
+   "vs_voice_db": -10.6,
    "why": "склейка: толчок к истории",
    "cut": true
   },
   {
    "name": "radar",
-   "t": 199.042,
+   "t": 186.167,
    "vs_voice_db": -12.0,
    "why": "«утром приходит тот же я, сонный» — будильник"
   },
   {
    "name": "oof",
-   "t": 204.25,
+   "t": 191.125,
    "vs_voice_db": -12.0,
    "why": "склейка: посуды стало больше",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 206.375,
+   "t": 193.042,
    "vs_voice_db": -12.0,
    "why": "склейка: лист стирается",
    "cut": true
   },
   {
    "name": "level_up",
-   "t": 225.958,
+   "t": 211.333,
    "vs_voice_db": -12.0,
    "why": "рисунок bars: увидев себя",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 227.042,
+   "t": 212.25,
    "vs_voice_db": -12.0,
    "why": "склейка: расфокус в ночь",
    "cut": true
   },
   {
    "name": "level_up",
-   "t": 234.958,
+   "t": 219.583,
    "vs_voice_db": -12.0,
    "why": "склейка: награда: три тарелки",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 242.0,
+   "t": 226.167,
    "vs_voice_db": -12.0,
    "why": "склейка: линии расходятся",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 246.375,
+   "t": 230.375,
    "vs_voice_db": -12.0,
    "why": "склейка: толчок нового блока",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 271.875,
+   "t": 254.75,
    "vs_voice_db": -12.0,
    "why": "склейка: лист со стикерами отговорок",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 275.375,
+   "t": 258.042,
    "vs_voice_db": -12.0,
    "why": "склейка: шторка поворота",
    "cut": true
   },
   {
    "name": "fast_glitch",
-   "t": 276.167,
+   "t": 258.792,
    "vs_voice_db": -12.0,
    "why": "склейка: стоп-момент: поймал себя",
    "cut": true
   },
   {
+   "name": "swoosh",
+   "t": 269.333,
+   "vs_voice_db": -12.0,
+   "why": "склейка: страница переворачивается",
+   "cut": true
+  },
+  {
    "name": "keyboard_soft",
-   "t": 287.333,
+   "t": 269.333,
    "vs_voice_db": -12.0,
    "why": "рисунок timer",
    "cut": true
   },
   {
    "name": "level_up",
-   "t": 293.458,
+   "t": 275.0,
    "vs_voice_db": -12.0,
    "why": "склейка: выплата истории",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 295.875,
+   "t": 277.083,
    "vs_voice_db": -12.0,
    "why": "склейка: лист стирается",
    "cut": true
   },
   {
+   "name": "swoosh_deep",
+   "t": 283.083,
+   "vs_voice_db": -12.0,
+   "why": "рисунок document",
+   "cut": true
+  },
+  {
    "name": "swoosh",
-   "t": 305.583,
+   "t": 286.333,
    "vs_voice_db": -12.0,
    "why": "склейка: лист со стикерами чувств",
    "cut": true
   },
   {
+   "name": "swoosh_deep",
+   "t": 293.042,
+   "vs_voice_db": -12.0,
+   "why": "склейка: бумажный комок пролетает в камеру",
+   "cut": true
+  },
+  {
+   "name": "swoosh",
+   "t": 307.875,
+   "vs_voice_db": -12.0,
+   "why": "рисунок push",
+   "cut": true
+  },
+  {
    "name": "level_up",
-   "t": 332.583,
+   "t": 311.583,
    "vs_voice_db": -12.0,
    "why": "склейка: огонь разгорелся после шага",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 341.5,
+   "t": 319.958,
    "vs_voice_db": -12.0,
    "why": "склейка: рвётся бумага",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 378.5,
-   "vs_voice_db": -12.0,
+   "t": 354.792,
+   "vs_voice_db": -12.3,
    "why": "склейка: толчок ко второму приёму",
    "cut": true
   },
   {
    "name": "keyboard_soft",
-   "t": 405.167,
+   "t": 379.875,
    "vs_voice_db": -12.0,
    "why": "рисунок timer",
    "cut": true
   },
   {
    "name": "fast_whoosh",
-   "t": 408.083,
+   "t": 382.417,
    "vs_voice_db": -12.0,
    "why": "склейка: шторка поворота",
    "cut": true
   },
   {
    "name": "swoosh",
-   "t": 419.917,
+   "t": 393.667,
    "vs_voice_db": -12.0,
    "why": "склейка: камера поднимается к выплате",
    "cut": true
   },
   {
    "name": "swoosh_deep",
-   "t": 427.042,
+   "t": 400.333,
    "vs_voice_db": -12.0,
    "why": "склейка: круг из огня",
    "cut": true
   },
   {
+   "name": "fast_glitch",
+   "t": 400.958,
+   "vs_voice_db": -12.0,
+   "why": "приём stop: «но есть одна ловушка» — всё замерло в сером, кот в цвете: стоп, подвох",
+   "cut": true
+  },
+  {
    "name": "fast_whoosh",
-   "t": 431.042,
+   "t": 404.125,
    "vs_voice_db": -12.0,
    "why": "склейка: хлёст к окну",
    "cut": true
   },
   {
    "name": "fast_glitch",
-   "t": 432.208,
+   "t": 405.25,
    "vs_voice_db": -12.0,
    "why": "склейка: стоп: та самая ловушка",
    "cut": true
