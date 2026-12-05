@@ -779,6 +779,14 @@ def draw_checks(video_dir, blocks):
                     err.append(f"OVERLAY: {where}: steps — по одному на удар и по убыванию (иначе шкала прыгает назад)")
                 if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|пропа|растёт|растет|сильнее|больше|кажд", text.lower()):
                     err.append(f"OVERLAY: {where}: шкала не по смыслу — в тексте не звучит, что что-то убывает или растёт")
+            for e in p.get("fx") or []:                    # 05.12: приёмы пачек владельца на кадре (long_polish)
+                import long_polish
+                err += [f"FX: {where}: {x}" for x in long_polish.fx_check(e)]
+                if e.get("at") is not None and isinstance(e.get("at"), str) and not _has_word(text, e["at"]):
+                    err.append(f"FX: {where}: слова «{e['at']}» нет в тексте картинки — приём встаёт на слове")
+                kd = e.get("kind")
+                if kd in long_polish.FX_MEANING and not re.search(long_polish.FX_MEANING[kd][0], text.lower()):
+                    err.append(f"FX: {where}: приём «{kd}» не по смыслу — в тексте не звучит {long_polish.FX_MEANING[kd][1]}")
             if new_kit and (p.get("whip") or (p.get("transition") or {}).get("kind") in ("move", "through")) \
                     and not p.get("sound"):
                 err.append(f"JOINT: {where}: переход без звука — на переходе звук есть всегда (владелец 04.12)")

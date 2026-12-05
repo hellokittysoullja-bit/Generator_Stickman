@@ -25,7 +25,7 @@ FONT_AXES = {"Weight": 900}
 STROKE = 6                 # владелец 04.11 по образцу канала Дани: «чуть сильнее обводку, на постоянке»: 3 → 6 px
 STROKE_ALPHA = 1.0         # и чёрная, не полупрозрачная (28.10: 0.55 → 0.72 → 0.84; 04.11: 1.0)
 SHADOW = (0, 7, 8, 0.65)   # dx, dy, blur, alpha: мягкая тень под буквами
-WORD_STYLES = ("focus", "pop", "drop")   # 04.12: жирная строка по словам (образцы владельца), цвет один — белый
+WORD_STYLES = ("focus", "pop", "drop", "fly")   # 05.12 fly: влёт со смазом; 04.12: жирная строка по словам (образцы владельца), цвет один — белый
 WORD_STEP = 0.2            # с, между словами строки, если своих времён слов нет
 GLOW = (14, 0.38)          # размытие и сила тёмного ореола: белое на кремовой бумаге без него не читается (пробник 28.10)
 
@@ -275,20 +275,64 @@ def free_spot(f, text, size, prefer=None, margin=0.05, bottom=0.12, sizes=(1.0, 
     return cx, cy, sz, share
 
 
+def _stem4(x):
+    return "".join(ch for ch in x.lower() if ch.isalnum())[:4]
+
+
 class BoldText:
     """Жирная строка, вылетающая под голос. style: letters — по буквам с отскоком (как в образце); slam — слово
     целиком влетает крупным и встаёт с тряской; rise — слова поднимаются снизу по очереди."""
 
-    def __init__(self, text, cx, cy, size=120, style="letters", t0=0.0, per=0.05, word_times=None):
+    def __init__(self, text, cx, cy, size=120, style="letters", t0=0.0, per=0.05, word_times=None, opts=None):
         self.f, self.xs, self.width, self.h = _glyphs(text, size)
         self.text, self.cx, self.cy, self.size, self.style, self.t0, self.per = text, cx, cy, size, style, t0, per
         self.cache = {}
         self.word_times = word_times
+        self.opts = opts or {}
+        self.brush = None
+        if style == "brush":                         # 05.12: строку закрашивают кистью слева направо (пачка 2, владелец)
+            import long_polish
+            self.brush = long_polish.FillWord(text, cx, cy, t0, size=size, colors=self.opts.get("colors"))
 
     def _g(self, ch):
         if ch not in self.cache:
-            self.cache[ch] = _glyph_rgba(ch, self.f, self.size)
+            g = _glyph_rgba(ch, self.f, self.size)
+            if self.opts.get("colors") == "milk":    # 05.12: ~каждая пятая строка — молочный с графитом (владелец)
+                import long_polish
+                g = (long_polish.recolor(g[0], long_polish.MILK, long_polish.GRAPHITE), g[1])
+            self.cache[ch] = g
         return self.cache[ch]
+
+    def _word_span(self, i):
+        w, x = self._wl[i]
+        lw = self.f.getlength(w)
+        return x - lw/2, x + lw/2
+
+    def _extras(self, f, u0, sk, fade):
+        """Подчёркивание карандашом под словом на его времени и иконка в конце строки (05.12, пачки 1–2)."""
+        import long_polish
+        if not hasattr(self, "_wl"):
+            return f
+        stems = [_stem4(w) for w, _ in self._wl]
+        if self.opts.get("underline"):
+            want = _stem4(self.opts["underline"])
+            if want in stems:
+                i = stems.index(want)
+                at = (self.word_times[i] - self.t0) if self.word_times and i < len(self.word_times) else i*WORD_STEP
+                a, b = self._word_span(i)
+                a, b = self.cx + (a - self.cx)*sk, self.cx + (b - self.cx)*sk
+                g = long_polish.pencil_underline(f, u0, a - 6, b + 10, self.cy + self.size*0.62, at + 0.12)
+                f = f*(1 - fade) + g*fade
+        if self.opts.get("icon") == "clock":
+            last = len(self._wl) - 1
+            at = (self.word_times[last] - self.t0) if self.word_times and last < len(self.word_times) else last*WORD_STEP
+            d = u0 - at - 0.15
+            if d > 0:
+                _, b = self._word_span(last)
+                sc = max(0.05, back_out(min(1.0, d/0.25), 2.2))*sk
+                f = _paste(f, long_polish.clock_icon(int(self.size*0.95), u0), self.cx + (b - self.cx)*sk + self.size*0.7,
+                           self.cy, scale=sc, alpha=fade)
+        return f
 
     def _words(self, f, u0, sk, fade):
         """Строка по словам: слово i встаёт через i*WORD_STEP с начала строки (или на своём времени word_times).
@@ -308,6 +352,20 @@ class BoldText:
                 continue
             g, _ = self._g(w)
             gx = self.cx + (x - self.cx)*sk
+            keys = self.opts.get("key")
+            if keys and _stem4(w) in {_stem4(k) for k in ([keys] if isinstance(keys, str) else keys)}:
+                kb = 0.2*math.exp(-d/0.2)                  # 05.12: слово-акцент крупнее и дрожит, потом садится
+                f = _paste(f, g, gx, self.cy, scale=(1.0 + kb)*sk*min(1.0, 0.55 + d/0.12),
+                           rot=3.5*math.exp(-d/0.25)*math.sin(d*40), alpha=min(1.0, d/0.06)*fade)
+                continue
+            if self.style == "fly":                        # 05.12: влетает с бока со смазом по скорости
+                v = min(1.0, d/0.2)
+                side = -1 if i % 2 == 0 else 1
+                dx = side*W*0.55*(1 - (1 - (1 - v)**5))
+                spd = W*0.55*5*(1 - v)**4/0.2/30 if v < 1 else 0.0
+                jit = 0.0 if d < 0.2 else 5*math.exp(-(d - 0.2)/0.08)*math.sin(2*math.pi*16*(d - 0.2))
+                f = _paste(f, g, gx + dx + jit, self.cy, scale=sk, alpha=min(1.0, v*2)*fade, blur_x=min(120.0, spd*0.9))
+                continue
             if self.style == "focus":
                 v = min(1.0, d/0.18)
                 v = 1 - (1 - v)**3
@@ -366,8 +424,11 @@ class BoldText:
                 f = _paste(f, g, self.cx + (left + x + w/2 - self.cx)*sk, self.cy + 70*(1 - ease_out(u)), scale=sk,
                            alpha=ease_out(u)*fade)
             return f
-        if self.style in WORD_STYLES:                # 04.12: по словам (образцы владельца): focus | pop | drop
-            return self._words(f, u0, sk, fade)
+        if self.brush is not None:                   # 05.12: кисть — вся строка разом, уход тем же затуханием
+            return self.brush.composite(f, t, alpha=fade, scale=sk)
+        if self.style in WORD_STYLES:                # 04.12: по словам (образцы владельца): focus | pop | drop | fly
+            f = self._words(f, u0, sk, fade)
+            return self._extras(f, u0, sk, fade) if self.opts else f
         # letters: каждая буква выпрыгивает из маленькой с отскоком и лёгким поворотом (как в образце)
         for i, (ch, x, w) in enumerate(self.xs):
             if ch == " ":
@@ -466,6 +527,9 @@ def events(spec, t0, t1, words, text, seed=0):
             w = next(iter(wordmatch.occurrences(b["word"], words)), None)
         at = w["start"] - 0.05 if w else t0 + 0.3          # немое превью без alignment: в начале фразы
         extra = {"center": True} if b.get("center") else {}   # 04.12: строка ровно по центру сверху
+        for key in ("underline", "key", "icon", "colors"):    # 05.12, пачки владельца: подчёркивание карандашом, слово-
+            if b.get(key):                                    # акцент, иконка в строке, молочный цвет (без полей — прежнее)
+                extra[key] = b[key]
         if b.get("style") in WORD_STYLES and w:            # 04.12: слова строки встают, когда их говорит голос
             extra["word_times"] = _spoken_times(b["text"], words, w, at)
         bold.append(dict(kind="bold", text=b["text"], t0=max(t0, at), style=b.get("style", "letters"), **_sound(b),
@@ -573,6 +637,7 @@ class Track:
                                               top_band=BOLD_TOP_BAND)
                     if e.get("center"):        # владелец 04.12: «жирная строка сверху посередине, по центру»
                         cx = W/2
-                e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"], word_times=e.get("word_times"))
+                e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"], word_times=e.get("word_times"),
+                                    opts={k: e[k] for k in ("underline", "key", "icon", "colors") if e.get(k)})
             f = e["obj"].composite(f, t, t_end=e["t1"])
         return f

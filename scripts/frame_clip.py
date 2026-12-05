@@ -599,6 +599,22 @@ def _overlay(f, seg, t):
     return hit[1].frame(t - seg["t0"], np.ascontiguousarray(f, np.float32))
 
 
+_FXS = {}
+
+
+def _fx(f, seg, t):
+    """Приёмы плана поверх кадра (edit.json "fx", long_polish.FrameFx, 05.12) — только где заданы."""
+    fx = seg.get("fx")
+    if not fx:
+        return f
+    key = id(seg)
+    hit = _FXS.get(key)
+    if hit is None or hit[0] is not seg:               # тот же страж, что у _overlay
+        import long_polish
+        hit = _FXS[key] = (seg, long_polish.FrameFx(fx))
+    return hit[1].apply(f, t - seg["t0"])
+
+
 def _screen_pad(world, win, scale):
     """Как _screen, но окно может выходить за холст: снаружи — кремовая бумага (переходы move/through)."""
     x0, y0, x1, y1 = win
@@ -685,6 +701,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
     fx — события long_fx (кот-ведущий с размытием сцены, жирные строки) поверх готового кадра (28.10)."""
     _STAGES.clear()                     # сцены и слои прошлого клипа этого процесса здесь не нужны (и не должны найтись)
     _OVERLAYS.clear()
+    _FXS.clear()
     SW, SH = fr["SW"], fr["SH"]
     track = None
 
@@ -807,7 +824,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
             if seg.get("pic"):                         # 04.12: план с другой картинкой — её мир и окно, без карандаша
                 f, pwin = pic_screen(seg, t, with_win=True)
                 f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, pwin, W, H), seg, t, W, H), seg, t)
-                f = _overlay(f, seg, t)
+                f = _fx(_overlay(f, seg, t), seg, t)
                 if track is not None:
                     f = track.apply(np.asarray(f, np.float32), t)
                 if look and look.get("grade"):
@@ -820,7 +837,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
             if seg.get("stage"):                       # сцена на бумаге (long_stage) вместо окна рисунка
                 f = _stage_frame(seg, t)
                 f = long_edit.whip(f, seg, t)
-                f = with_transition(f, seg, t, win)
+                f = _fx(with_transition(f, seg, t, win), seg, t)
                 if track is not None:
                     f = track.apply(np.asarray(f, np.float32), t)
                 if look and look.get("grade"):          # 04.12: тот же вид, что у рисунков (иначе сцена «другого тона»)
@@ -891,7 +908,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
             if manual:                                 # прожектор и хлёст — поверх картинки, под затемнением конца
                 f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, win, W, H), seg, t, W, H), seg, t)
                 f = with_transition(f, seg, t, win, moved=mwin is not None)
-            f = _overlay(f, seg, t)
+            f = _fx(_overlay(f, seg, t), seg, t)
             if track is not None:                      # кот-ведущий и жирный текст — поверх всего, под затемнением конца
                 f = track.apply(np.asarray(f, np.float32), t)
             if look and look.get("grade"):              # 04.12: цветокоррекция всего ролика (opt-in, edit.json look)

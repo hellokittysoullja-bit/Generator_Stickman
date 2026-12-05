@@ -542,6 +542,9 @@ def main(video_dir):
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]
+        if any(s_.get("fx") for s_ in p["segments"]):  # 05.12: приёмы на кадре — по коду long_polish (без них ключ прежний)
+            import long_polish
+            head += [["fx", hashlib.sha256(open(long_polish.__file__, "rb").read()).hexdigest()[:12]]]
         if any((s_.get("stage") or {}).get("type") == "draw" or s_.get("overlay") for s_ in p["segments"]):
             import long_draw                                  # 04.12: рисунки тушью — по коду рисования (без них ключ прежний)
             import long_motion
@@ -726,8 +729,25 @@ def main(video_dir):
     if music:
         gain, why = am.music_bed_gain_db(voice, music)
         premix = os.path.join(work, "premix.wav")
+        mus = f"[1:a]atrim=0:{total:.3f},{am.MUSIC_COMPRESS},volume={gain:.2f}dB[m];"
+        if (film_look or {}).get("narrator_lowpass"):
+            # 05.12, пачка 3 владельца: пока сцена размыта под котом-ведущим, музыка глуше («из-за стены»), потом звук
+            # открывается; переход 0,15 с — плавно, без щелчка. Без поля look — цепочка прежняя.
+            import long_fx
+            nar = []
+            for k, j in enumerate(jobs):
+                for e in (frame_clip.final_fx(j["plan"], j["fx"], FPS) if j.get("fx") else []):
+                    if e["kind"] == "narrator":
+                        a0 = sum(durs[:k]) + e["t0"] + long_fx.ENTER_SEC
+                        nar.append((a0, sum(durs[:k]) + e["t1"]))
+            if nar:
+                lp = "+".join(f"clip(min((t-{a:.3f})/0.15,({b:.3f}-t)/0.15),0,1)" for a, b in nar)
+                mus = (f"[1:a]atrim=0:{total:.3f},{am.MUSIC_COMPRESS},volume={gain:.2f}dB,asplit=2[dry][wet];"
+                       f"[wet]lowpass=f=650,lowpass=f=650,volume='min(1,{lp})':eval=frame[w];"
+                       f"[dry]volume='1-min(1,{lp})':eval=frame[d];[d][w]amix=inputs=2:normalize=0[m];")
+                print(f"  Музыка глуше под котом-ведущим: {len(nar)} раз")
         run(["ffmpeg", "-y", "-v", "error", "-i", voice, "-stream_loop", "-1", "-i", music, "-filter_complex",
-             f"[1:a]atrim=0:{total:.3f},{am.MUSIC_COMPRESS},volume={gain:.2f}dB[m];[0:a]asplit=2[v][sc];"
+             mus + "[0:a]asplit=2[v][sc];"
              f"[m][sc]sidechaincompress=threshold={am.MUSIC_DUCK_THRESHOLD}:ratio={am.MUSIC_DUCK_RATIO}:"
              f"attack={am.MUSIC_DUCK_ATTACK_MS}:release={am.MUSIC_DUCK_RELEASE_MS}[md];"
              f"[v][md]amix=inputs=2:duration=first:normalize=0[a]", "-map", "[a]", "-ar", "48000", premix])
@@ -744,7 +764,12 @@ def main(video_dir):
             screen_cuts.append(t)
             if sg.get("sound"):
                 cut_sounds.append(dict(name=sg["sound"], t=t, gain_db=sg.get("sound_gain", 0.0),
-                                       why=f"склейка: {sg.get('sound_why') or sg.get('why', '')}"))
+                                       why=f"склейка: {sg.get('sound_why') or sg.get('why', '')}",
+                                       **long_sfx.pan_for(sg.get("trans"))))
+            for e in sg.get("fx") or []:                   # 05.12: звук приёма на кадре (fx "sound") — на его слове
+                if e.get("sound"):
+                    tt = round(clip_at[k] + math.ceil((sg["t0"] + e["t"])*FPS - 1e-6)/FPS, 4)
+                    cut_sounds.append(dict(name=e["sound"], t=tt, why=f"приём {e['kind']}: {e.get('why', '')}"))
             if sg.get("stage"):                            # появления и сдвиги сцены на бумаге — на своём кадре
                 import long_stage
 

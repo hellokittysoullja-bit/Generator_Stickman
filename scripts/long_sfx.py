@@ -48,6 +48,28 @@ def resolve(events, starts, word_times):
     return out, errs
 
 
+def pan_for(trans):
+    """Свист перехода едет за движением (05.12, пачка 1 владельца): толчок влево — звук из правого уха в левое,
+    пролёт листа — туда же, куда летит лист. Только у переходов нового набора; у прочих — пусто (звук как был)."""
+    if not trans or not trans.get("joint"):
+        return {}
+    k, d = trans.get("kind"), trans.get("dir", "left")
+    if k == "push" and d in ("left", "right"):
+        return {"pan": (0.8, -0.8) if d == "left" else (-0.8, 0.8)}
+    if k == "sheet":
+        return {"pan": (-0.8, 0.8) if d == "right" else (0.8, -0.8)}
+    return {}
+
+
+def _pan(x, p0, p1):
+    """Панорама от p0 к p1 по длине звука (−1 лево … 1 право), равная мощность."""
+    import math
+    p = np.linspace(p0, p1, len(x), dtype=np.float32)
+    ang = (p + 1)*math.pi/4
+    mono = x.mean(1)
+    return np.stack([mono*np.cos(ang)*math.sqrt(2), mono*np.sin(ang)*math.sqrt(2)], 1).astype(np.float32)
+
+
 def track(events, total, voice_wav):
     """Стерео-дорожка звуков (float32, reel.SR) и замер уровней."""
     import subprocess
@@ -62,6 +84,8 @@ def track(events, total, voice_wav):
         lvl, peak = reel.SFX[name][2], reel.SFX[name][1]
         tgt = reel.ROLE_DB[e.get("role", "whoosh")] + e.get("gain_db", 0.0)
         x = reel.sfx(name) * (10 ** ((vp + tgt - lvl) / 20))
+        if e.get("pan"):                                # 05.12: свист едет за движением перехода
+            x = _pan(x, *e["pan"])
         t0 = e["t"] - peak if e.get("align", "peak") in ("peak", "end") else e["t"]
         i = int(t0 * reel.SR)
         real_t = e["t"]

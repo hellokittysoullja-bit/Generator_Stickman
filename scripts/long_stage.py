@@ -19,6 +19,8 @@ import hashlib
 import json
 import os
 
+import math
+
 import cv2
 import numpy as np
 from PIL import Image
@@ -323,7 +325,10 @@ def place(f, rgba, cx, cy, h_px, alpha=1.0, rot=0.0, shadow=True):
     M[1, 2] += cy - src.shape[0]/2
     out = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderValue=0)
     a = np.clip(out[..., 3:]/255.0*alpha, 0, 1)
-    if shadow:
+    if shadow == "soft":                     # 05.12, пачка 1 владельца: крупная мягкая тень (25 %, размытие 40) —
+        sh = cv2.GaussianBlur(np.roll(np.roll(a[..., 0], 30, 0), 18, 1), (0, 0), 40)   # стикер «отрывается» от бумаги
+        f = f*(1 - 0.25*sh[..., None])
+    elif shadow:
         sh = cv2.GaussianBlur(np.roll(np.roll(a[..., 0], int(0.025*h_px) + 6, 0), int(0.012*h_px) + 3, 1), (0, 0), 10)
         f = f*(1 - 0.32*sh[..., None])
     return f*(1 - a) + out[..., :3]*a
@@ -377,6 +382,20 @@ def label_lines(text, size, maxw):
     while sz > LABEL_MIN and max(width(t, sz) for t in lines) > maxw:
         sz -= 2
     return [(t, sz) for t in lines]
+
+
+def _crumbs(f, x, y, tt, h, k):
+    """Крошки туши разлетаются от удара стикера о бумагу и падают (вторичное движение, 05.12)."""
+    rng = np.random.default_rng(17 + k)
+    ink = (36.0, 34.0, 38.0)
+    for _ in range(8):
+        ang = rng.uniform(math.pi*0.9, math.pi*2.1)
+        sp = rng.uniform(140, 320)
+        px = x + math.cos(ang)*(h*0.2 + sp*tt)
+        py = y + math.sin(ang)*sp*tt*0.5 + 300*tt*tt
+        rr = max(1.0, rng.uniform(3, 7)*(1 - tt/0.5))
+        cv2.circle(f, (int(px*4), int(py*4)), int(rr*4), ink, -1, cv2.LINE_AA, shift=2)
+    return f
 
 
 class Stage:
@@ -440,9 +459,17 @@ class Stage:
                 sc = 1.25 - 0.25*back_out(land, 2.2)
                 bx, by, br = boil(t, k) if land >= 1 else (0.0, 0.0, 0.0)
                 h = H*it.get("h", ITEM_H if n > 2 else 0.58)
-                f = place(f, self.assets[k], self.xs[k] + dx + bx,
-                          H*(0.50 if n > 2 else 0.56) - 30*(1 - ease_out(land)) + by, h*sc,
-                          alpha=min(1.0, u/0.06), rot=STICKER_ROT[k % len(STICKER_ROT)] + br, shadow=land > 0.5)
+                soft = sp.get("soft")                             # 05.12: мягкая тень, парит, крошки туши от удара
+                if soft and land >= 1:
+                    fl = u - SLAP_SEC
+                    by += 6*math.sin(fl*2*math.pi/2.6 + k)
+                    br += 0.8*math.sin(fl*2*math.pi/3.4 + 0.7 + k)
+                cy = H*(0.50 if n > 2 else 0.56) - 30*(1 - ease_out(land)) + by
+                f = place(f, self.assets[k], self.xs[k] + dx + bx, cy, h*sc,
+                          alpha=min(1.0, u/0.06), rot=STICKER_ROT[k % len(STICKER_ROT)] + br,
+                          shadow=("soft" if soft else True) if land > 0.5 else False)
+                if soft and SLAP_SEC < u < SLAP_SEC + 0.5:
+                    f = _crumbs(f, self.xs[k] + dx, cy + h*0.42, u - SLAP_SEC, h, k)
         else:
             ft = sp.get("focus_t")
             fk = sp.get("focus", 1)

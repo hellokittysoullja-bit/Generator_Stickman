@@ -29,6 +29,22 @@ SPECS = {
     "steps": {"steps": [{"label": "открыть", "at": "a"}, {"label": "начать", "at": "b"}]},
     "timer": {"share": 0.25, "at": "a", "sec": 1.0, "label": "2 минуты"},
     "checklist": {"items": [{"label": "зарядка", "at": "a", "check_at": "b"}, {"label": "письмо", "at": "c"}]},
+    # 05.12: виды из пачек владельца (long_polish)
+    "search": {"text": "как перестать откладывать", "at": "a"},
+    "document": {"mode": "redact", "reveal": "неприятное чувство", "at": "a"},
+    "phone": {"text": "Почта", "at": "a"},
+    "thermometer": {"label": "настроение", "levels": [{"at": "a", "level": 0.2}, {"at": "c", "level": 0.9}]},
+    "cause": {"labels": ["сейчас", "через 10 лет"], "at": "a"},
+    "hop": {"word": "ВСЕ", "at": "a"},
+    "wave": {"quote": "с понедельника ждём выходных", "at": "a"},
+    "flicker": {"pics": ["lib:2026-10-28_gen_cx_gpt-image-2_26d7e576.png", "lib:2026-11-04_gen_cx_gpt-image-2_e152ec19.png"],
+                "at": "a"},
+    "rewind": {"pics": ["lib:2026-11-04_gen_cx_gpt-image-2_e152ec19.png", "lib:2026-10-28_gen_cx_gpt-image-2_26d7e576.png"],
+               "at": "a"},
+    "morph": {"from": [[0, 0.1], [1, 0.9]], "to": [[0, 0.1], [0.5, 0.1], [0.5, 0.9], [1, 0.9]], "at": "b",
+              "labels": ["всё", "шаг"]},
+    "push": {"text": "нужна сила воли", "cut": "videos/L01_potom/media_plan/stage_cache/cut_1b969abb4c694ac3.png",
+             "at": "a"},
 }
 
 
@@ -41,7 +57,8 @@ def test_every_kind_draws_on_paper_and_changes_on_its_words(kind):
     early, late = d.frame(0.0), d.frame(3.5)
     assert early.shape == (1080, 1920, 3)
     assert np.abs(late - early).mean() > 0.3                      # рисунок появляется по ходу, а не стоит готовым
-    assert np.median(late) > 230                                  # фон — кремовая бумага, а не цветная стена
+    if kind not in ("flicker", "rewind"):                         # эти два листают картинки, а не рисуют на бумаге
+        assert np.median(late) > 230                              # фон — кремовая бумага, а не цветная стена
     assert long_draw.beats(sp)                                    # события на экране — к ним прилипает звук слова
 
 
@@ -363,3 +380,43 @@ def test_voice_tempo_scales_audio_and_alignment_from_clean_take(tmp_path):
     assert abs(d - 4/1.05) < 0.08
     with pytest.raises(SystemExit):
         voice_tempo.apply(str(tmp_path), 1.6)
+
+
+# ---- 05.12: приёмы пачек на кадре (fx), строки, мягкие стикеры, панорама звука ----
+
+def test_frame_fx_every_kind_changes_frame_only_after_its_word():
+    import long_polish as P
+    cut = "videos/L01_potom/media_plan/stage_cache/cut_0949ebd5fa8dfbd7.png"
+    for k in P.FX_KINDS:
+        e = dict(kind=k, t=0.5, why="приём по смыслу фразы", screen=[900, 500], target=[900, 500], head=[900, 500, 200],
+                 value=650, cut=cut, cur=1)
+        assert P.fx_check(e) == [], k
+        F = P.FrameFx([e])
+        f = np.zeros((1080, 1920, 3), np.float32) + 200
+        assert np.abs(F.apply(f, 0.2) - f).max() == 0, k             # до слова кадр не тронут
+        assert np.abs(F.apply(f, 1.0) - f).mean() > 0.01, k           # после — приём виден
+    assert P.fx_check({"kind": "glow", "why": "a b c"})                # неизвестный вид — ошибка
+    assert P.fx_check({"kind": "ping", "why": "a"})                    # без why и без точки — ошибки
+
+
+def test_bold_options_draw_and_default_is_unchanged():
+    import long_fx
+    f0 = M.paper()
+    plain = long_fx.BoldText("две минуты", 960, 300, size=120, style="focus", t0=0.0)
+    same = long_fx.BoldText("две минуты", 960, 300, size=120, style="focus", t0=0.0, opts={})
+    assert np.array_equal(plain.composite(f0, 1.0), same.composite(f0, 1.0))   # без опций — прежний вид
+    for st, op in (("focus", {"underline": "минуты"}), ("brush", {}), ("fly", {}), ("focus", {"key": "две"}),
+                   ("drop", {"icon": "clock"}), ("pop", {"colors": "milk"})):
+        b = long_fx.BoldText("две минуты", 960, 300, size=120, style=st, t0=0.0, opts=op)
+        assert np.abs(b.composite(f0, 1.5) - f0).mean() > 0.05, (st, op)
+
+
+def test_transition_sound_pans_with_motion():
+    import long_sfx
+    assert long_sfx.pan_for({"kind": "push", "dir": "left", "joint": True})["pan"] == (0.8, -0.8)
+    assert long_sfx.pan_for({"kind": "sheet", "dir": "right", "joint": True})["pan"] == (-0.8, 0.8)
+    assert long_sfx.pan_for({"kind": "slash", "joint": True}) == {}
+    assert long_sfx.pan_for(None) == {}
+    x = np.ones((1000, 2), np.float32)
+    y = long_sfx._pan(x, 0.8, -0.8)
+    assert y[0, 1] > y[0, 0] and y[-1, 0] > y[-1, 1]                    # начало справа, конец слева

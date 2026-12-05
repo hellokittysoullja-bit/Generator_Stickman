@@ -268,6 +268,14 @@ class Sticker:
         return f
 
 
+def recolor(rgba, fill, stroke):
+    """Буквы long_fx (белое внутри, чёрная обводка, rgb домножен на альфу) — в другие два цвета."""
+    a = rgba[..., 3]
+    frac = np.where(a > 1e-4, rgba[..., 0]/255/np.maximum(a, 1e-4), 0)[..., None]
+    rgb = (frac*np.float32(fill) + (1 - frac)*np.float32(stroke))*a[..., None]
+    return np.dstack([rgb, a]).astype(np.float32)
+
+
 def glyph(text, size, fill=(255, 255, 255), stroke=(0, 0, 0)):
     """Слово как жирная строка long_fx, но с выбором цветов заливки и обводки (вариант «молочный + графит»)."""
     f = long_fx._font(size)
@@ -355,7 +363,8 @@ class FillWord:
     сверху вниз и обратно идут слева направо, край мазка рваный, как у сухой кисти (владелец 05.12: «как будто
     закрашивают… сбоку направо», а не ровный подъём снизу). Цвет тот же один — белый с чёрной обводкой."""
 
-    def __init__(self, text, cx, cy, t0, size=190, fill_sec=0.75, seed=12):
+    def __init__(self, text, cx, cy, t0, size=190, fill_sec=0.75, seed=12, colors=None):
+        self.colors = colors
         f = long_fx._font(size)
         rgba, _ = long_fx._glyph_rgba(text, f, size)
         a = rgba[..., 3]
@@ -390,7 +399,7 @@ class FillWord:
         soft = cv2.GaussianBlur(m, (0, 0), 3)
         return smoothstep(0.30, 0.62, soft + (self.bristle - 0.5)*0.55)
 
-    def composite(self, f, t):
+    def composite(self, f, t, alpha=1.0, scale=1.0):
         u = t - self.t0
         if u < 0:
             return f
@@ -401,7 +410,10 @@ class FillWord:
         a = np.clip(a_st + a_fill, 0, 1)
         rgb = np.repeat((a_fill/np.maximum(a, 1e-4))[..., None]*255, 3, axis=2)*a[..., None]
         rgba = np.dstack([rgb, a]).astype(np.float32)
-        return long_fx._paste(f, rgba, self.cx, self.cy, scale=1.0 + 0.04*(1 - min(1.0, u/0.2)))
+        if self.colors == "milk":
+            rgba = recolor(rgba, MILK, GRAPHITE)
+        return long_fx._paste(np.array(f, np.float32), rgba, self.cx, self.cy,
+                              scale=(1.0 + 0.04*(1 - min(1.0, u/0.2)))*scale, alpha=alpha)
 
 
 def text_colors(key, share_milk=0.2):
@@ -517,7 +529,7 @@ class Loupe:
         return f
 
 
-def _doc(f, box, seed, lines=7, title=True):
+def _doc(f, box, seed, lines=7, title=True, skip=()):
     x0, y0, x1, y1 = box
     M.ink_fill(f, M.rrect(x0, y0, x1, y1, 14), (253, 251, 246), seed)
     M.ink_line(f, M.rrect(x0, y0, x1, y1, 14), seed, thick=6, closed=True)
@@ -528,7 +540,8 @@ def _doc(f, box, seed, lines=7, title=True):
         if title and k == 0:
             M.ink_line(f, [(x0 + 60, y - 22), (x0 + 60 + (x1 - x0)*0.45, y - 22)], seed + 50, thick=9, amp=1.4)
             continue
-        M.ink_line(f, [(x0 + 60, y), (x0 + 60 + L, y)], seed + k, thick=4, color=(140, 138, 146), amp=2.0)
+        if k not in skip:                               # строка с открытым словом — без серого штриха под ним
+            M.ink_line(f, [(x0 + 60, y), (x0 + 60 + L, y)], seed + k, thick=4, color=(140, 138, 146), amp=2.0)
         ys.append(y)
     return ys
 
@@ -543,7 +556,7 @@ class Document:
     def frame(self, t, base=None):
         f = M.paper() if base is None else base.copy()
         x0, y0, x1, y1 = self.box
-        ys = _doc(f, self.box, 11)
+        ys = _doc(f, self.box, 11, skip=(3,))             # ys[2] — строка 3 (первая строка — заголовок)
         u = t - self.t0
         if self.mode == "redact":
             yr = ys[2]
@@ -900,3 +913,280 @@ def pil_rgba(path):
 
 
 __all__ = [n for n in dir() if not n.startswith("_")] + ["ImageDraw"]
+
+
+# =========================================================================== встройка в длинный ролик
+
+FX_KINDS = ("ping", "loupe", "doodle", "count", "letterbox", "dots", "glass", "freeze", "stop")
+# слова, без которых приём не по смыслу (как long_draw.MEANING): текст картинки, где стоит приём
+FX_MEANING = {
+    "ping": (r".", "любое: точка, куда смотреть"),
+    "loupe": (r"\bмозг|\bобласт|\bдетал|\bприсмотр|\bвнутри\b|\bмелк|\bвидно\b|ярко|\bзамет", "деталь, которую надо разглядеть"),
+    "doodle": (r"\bпоймал|\bвдруг\b|\bиспуг|\bнапуга|\bне верил|\bстранн|\bсмешн|\bудивл|\bвнезапн", "испуг, удивление, «поймал себя»"),
+    "count": (r"\d|\bтысяч|\bсот(ня|ни|ен)\b|\bдесят|\bпятьдесят|\bсорок|\bдвадцат", "число, которое звучит"),
+    "letterbox": (r"\bначало\b|\bжизн|\bвсё ещё\b|\bвот оно\b|\bглавное\b|\bкульминац", "кульминация, личный момент"),
+    "dots": (r"\bпервое\b|\bвторое\b|\bтретье\b|\bпонедельник|\bпотом\b|\bначать\b|\bпункт", "начало пункта из обещанных"),
+    "glass": (r"\bминут|\bпостепенно|\bнаполня|\bпока\b|\bдо конца\b", "процесс, который идёт фоном"),
+    "freeze": (r"\bпоймал|\bзамер|\bостановил|\bстоп\b|\bв этот момент|\bпризна", "«поймал себя», остановка момента"),
+    "stop": (r"\bловушк|\bподвох|\bстоп\b|\bно есть\b|\bвнимание\b", "«стоп, подвох» — слом четвёртой стены"),
+}
+
+
+def fx_check(e):
+    """Ошибки формы приёма fx плана (список строк)."""
+    k = e.get("kind")
+    if k not in FX_KINDS:
+        return [f"приём «{k}» — один из: {', '.join(FX_KINDS)}"]
+    err = []
+    if len((e.get("why") or "").split()) < 3:
+        err.append(f"у приёма {k} нет why по смыслу")
+    need = {"ping": ["screen"], "loupe": ["target"], "doodle": ["head"], "count": ["value", "screen"],
+            "stop": ["cut"]}
+    for key in need.get(k, []):
+        if e.get(key) is None:
+            err.append(f"у приёма {k} нет поля {key}")
+    if k in ("freeze", "stop", "glass") and float(e.get("sec", 1.0)) <= 0:
+        err.append(f"у приёма {k} sec больше нуля")
+    if k == "stop" and e.get("cut") and not os.path.exists(asset(e["cut"])):
+        err.append(f"у приёма stop нет файла вырезки {e['cut']}")
+    return err
+
+
+class FrameFx:
+    """Приёмы плана поверх готового кадра (edit.json "fx": [{kind, at, why, …}]); t — секунды от начала плана."""
+
+    def __init__(self, fx):
+        self.fx = fx
+        self.obj = {}
+        self.frozen = {}
+
+    def _o(self, i, make):
+        if i not in self.obj:
+            self.obj[i] = make()
+        return self.obj[i]
+
+    def apply(self, f, t):
+        if all(t < float(e["t"]) - 1e-6 for e in self.fx):
+            return f
+        f = np.array(f, np.float32)                     # копия: приёмы рисуют на месте, входной кадр не трогаем
+        for i, e in enumerate(self.fx):
+            k, t0 = e["kind"], float(e["t"])
+            if t < t0 - 1e-6:
+                continue
+            u = t - t0
+            if k == "ping":
+                f = radar_ping(f, t, tuple(e["screen"]), t0, rings=int(e.get("rings", 3)))
+            elif k == "loupe":
+                f = self._o(i, lambda e=e, t0=t0: Loupe(tuple(e["target"]), t0, r=int(e.get("r", 175)),
+                                             zoom=float(e.get("zoom", 2.1)))).composite(f, t)
+            elif k == "doodle":
+                f = doodles(f, t, tuple(e["head"]), t0)
+            elif k == "count":
+                f = self._o(i, lambda e=e, t0=t0: CountUp(int(e["value"]), e["screen"][0], e["screen"][1], t0,
+                                               size=int(e.get("size", 200)), suffix=e.get("suffix", ""))).composite(f, t)
+            elif k == "letterbox":
+                f = letterbox(f, u/float(e.get("sec", 0.6)))
+            elif k == "dots":
+                hold = float(e.get("hold", 3.2))
+                if u < hold:
+                    a = 1.0 if u < hold - 0.3 else (hold - u)/0.3
+                    g = chapter_dots(f, t, int(e.get("n", 3)), int(e["cur"]), t0 + 0.15)
+                    f = f*(1 - a) + g*a
+            elif k == "glass":
+                f = self._o(i, lambda e=e, t0=t0: Glass(t0, float(e.get("sec", 4.0)))).composite(f, t)
+            elif k in ("freeze", "stop"):
+                sec = float(e.get("sec", 1.2))
+                if u < sec:
+                    if i not in self.frozen:
+                        fr = f.copy()
+                        self.frozen[i] = (fr, dark_mask(fr) if k == "freeze" else None)
+                    fr, mask = self.frozen[i]
+                    if k == "freeze":
+                        f = freeze_pop(fr, mask, u)
+                    else:
+                        st = self._o(i, lambda e=e, t0=t0: Sticker(pil_rgba(asset(e["cut"])), W*float(e.get("x", 0.74)),
+                                                        H*0.6, float(e.get("height", 700)), t0 + 0.12, side=1))
+                        f = st.composite(grey_freeze(fr, min(1.0, u/0.2)), t)
+        return f
+
+
+# =========================================================================== рисунки-сцены пачки 2–3 (long_draw)
+
+DRAW_KINDS = ("search", "document", "phone", "thermometer", "cause", "hop", "wave", "flicker", "rewind", "morph", "push")
+DRAW_MEANING = {
+    "search": (r"\bвидео\b|\bпоиск|\bзапрос|\bнабра|\bискал|\bролик", "поиск, видео, запрос"),
+    "document": (r"\bисследова|\bучён|\bзапис|\bданны|\bответ\b|\bстать|\bкниг|\bпосчитал", "документ, данные, ответ"),
+    "phone": (r"\bтелефон|\bпочт|\bуведомл|\bсообщен|\bзакладк|\bпосмотреть позже", "телефон, почта, уведомление"),
+    "thermometer": (r"\bнастроени|\bмотивац|\bжелани|\bтемператур|\bчувств", "растущее состояние: настроение, мотивация"),
+    "cause": (r"\bсейчас\b|\bпотом\b|\bчерез\b|\bпоэтому\b|\bзначит\b", "причина → следствие"),
+    "hop": (r"\bвсе\b|\bкажд|\bлюд|\bстудент", "многие люди, «все»"),
+    "wave": (r"«|\bговор|\bсказал|\bповторя|\bкомментари", "чья-то фраза, цитата"),
+    "flicker": (r"\bкаждый раз|\bлет\b|\bгод|\bснова\b|\bповажнее|\bнаходил", "рутина, годы, «каждый раз»"),
+    "rewind": (r"\bпомнишь|\bвернём|\bв самом начале|\bнапомню", "возврат к прошлому"),
+    "morph": (r"\bшаг|\bвместо\b|\bпревраща|\bстанов", "одно превращается в другое"),
+    "push": (r"\bбез\b|\bне нужн|\bмиф|\bне про\b", "неверная мысль, которую отбрасываем"),
+}
+
+
+def draw_check(spec):
+    k = spec.get("kind")
+    need = {"search": ["text"], "document": ["mode", "reveal"], "phone": ["text"], "thermometer": ["levels"],
+            "cause": ["labels"], "hop": ["word"], "wave": ["quote"], "flicker": ["pics"], "rewind": ["pics"],
+            "morph": ["from", "to"], "push": ["text", "cut"]}
+    err = [f"у рисунка {k} нет поля {key}" for key in need.get(k, []) if not spec.get(key)]
+    if k == "document" and spec.get("mode") not in ("redact", "marker"):
+        err.append("document: mode — redact (цензура сползает) или marker (маркер по строке)")
+    if k in ("flicker", "rewind"):
+        for p in spec.get("pics") or []:
+            if not os.path.exists(lib_path(p)):
+                err.append(f"{k}: нет картинки {p}")
+    if k == "push" and spec.get("cut") and not os.path.exists(asset(spec["cut"])):
+        err.append(f"push: нет вырезки {spec['cut']}")
+    if k == "cause" and len(spec.get("labels") or []) != 2:
+        err.append("cause: две подписи — причина и следствие")
+    return err
+
+
+def lib_path(p):
+    return asset("library", "cat", "originals", p[4:]) if p.startswith("lib:") else asset(p)
+
+
+def _fit(path):
+    im = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB).astype(np.float32)
+    h, w = im.shape[:2]
+    k = max(W/w, H/h)
+    im = cv2.resize(im, (int(round(w*k)), int(round(h*k))), interpolation=cv2.INTER_AREA)
+    y, x = (im.shape[0] - H)//2, (im.shape[1] - W)//2
+    return im[y:y + H, x:x + W]
+
+
+def _syllable_env(text, t0, sec, fps=60):
+    """Огибающая «голоса» по слогам фразы: гласная — удар, между словами — провал (волна без аудио в сцене)."""
+    n = int(sec*fps) + 1
+    env = np.zeros(n, np.float32)
+    vow = [i for i, c in enumerate(text.lower()) if c in "аеёиоуыэюя"]
+    if not vow:
+        return env
+    for j in range(len(vow)):
+        c = j/max(1, len(vow) - 1)*sec*0.92
+        k = int(c*fps)
+        amp = 0.55 + 0.45*((j*7919) % 13)/12
+        for d in range(-6, 7):
+            if 0 <= k + d < n:
+                env[k + d] = max(env[k + d], amp*math.exp(-(d/3.5)**2))
+    return env
+
+
+class DrawScene:
+    """Рисунок-сцена тушью нового вида (long_draw KINDS): кадр в момент t плана. spec с полями времени от times()."""
+
+    def __init__(self, spec, dur):
+        self.s, self.dur = spec, dur
+        k, t_in = spec["kind"], spec.get("t_in", 0.0)
+        if k == "search":
+            self.o = Search(spec["text"], t_in, per=float(spec.get("per", 0.055)))
+        elif k == "document":
+            self.o = Document(spec["mode"], spec["reveal"], t_in)
+        elif k == "phone":
+            self.o = Phone(t_in, text=spec["text"], tap=spec.get("tap_t"))
+        elif k == "thermometer":
+            self.o = Thermometer([(lv["t"], float(lv["level"])) for lv in spec["levels"]])
+        elif k == "hop":
+            self.word = M.BoldWords(spec["word"], W/2, 260, [t_in], size=170, style="drop")
+        elif k == "wave":
+            self.env = _syllable_env(spec["quote"], t_in, max(0.5, dur - t_in))
+            self.cut = Sticker(pil_rgba(asset(spec["cut"])), 330, 640, 430, -1, side=1, float_amp=4) \
+                if spec.get("cut") else None
+        elif k in ("flicker", "rewind"):
+            self.pics = [_fit(lib_path(p)) for p in spec["pics"]]
+        elif k == "push":
+            import long_stage
+            self.th = glyph(spec["text"], 100)
+            cs = long_stage.sticker(pil_rgba(asset(spec["cut"])))
+            kk = 520/cs.shape[0]
+            self.cs = cv2.resize(cs, (int(cs.shape[1]*kk), 520), interpolation=cv2.INTER_AREA)
+            cols = np.where(self.cs[..., 3].max(0) > 8)[0]
+            paw = cols.max() - self.cs.shape[1]/2
+            tcols = np.where(self.th[..., 3].max(0) > 0.05)[0]
+            self.stop = W/2 - self.th.shape[1]/2 + tcols.min() - 6 - paw     # лапа в 6 px от буквы — не налезает
+            prow = np.where(self.cs[:, cols.max() - 40:, 3].max(1) > 8)[0]
+            self.y0 = int(H*0.42 - 150)
+            self.ty = self.y0 + prow.mean()
+
+    def frame(self, t):
+        s, k, t_in = self.s, self.s["kind"], self.s.get("t_in", 0.0)
+        if k in ("search", "document", "phone", "thermometer"):
+            f = self.o.frame(t)
+            if k == "thermometer" and s.get("label"):
+                f = hand(f, s["label"], W/2 + 140, 300, 80)
+            return f
+        if k == "cause":
+            return cause_line(M.paper(), t, (220, 400, 700, 640), (1220, 400, 1700, 640), t_in, labels=s["labels"])
+        if k == "hop":
+            xs = [W/2 + (i - 4)*170 for i in range(9)]
+            return self.word.composite(figures_hop(M.paper(), t, xs, 760, t_in + 0.16, W/2, s=120), t)
+        if k == "wave":
+            f = M.paper()
+            if self.cut is not None:
+                f = self.cut.composite(f, t + 1)
+            f = hand(f, f"«{s['quote']}»", 600 if self.cut is not None else 260, 560, 66, t=t, t0=t_in, per=0.02)
+            return waveform(f, t, self.env, 60, t_in)
+        if k == "flicker":
+            per = float(s.get("per", 0.085))
+            i = int(max(0.0, t - t_in)/per)
+            if t < t_in:
+                return self.pics[0]
+            if i < len(self.pics) - 1:
+                rng = np.random.default_rng(i)
+                Mt = cv2.getRotationMatrix2D((W/2, H/2), rng.uniform(-3, 3), 1.04 + rng.uniform(0, 0.06))
+                return cv2.warpAffine(self.pics[i], Mt, (W, H), borderMode=cv2.BORDER_REFLECT)
+            u = (t - t_in - (len(self.pics) - 1)*per)/max(0.5, self.dur)
+            Mt = cv2.getRotationMatrix2D((W/2, H/2), 0, 1 + 0.03*u)
+            return cv2.warpAffine(self.pics[-1], Mt, (W, H), borderMode=cv2.BORDER_REFLECT)
+        if k == "rewind":
+            per = float(s.get("per", 0.11))
+            i = int(max(0.0, t - t_in)/per)
+            f = self.pics[min(i, len(self.pics) - 1)]
+            if t >= t_in and i < len(self.pics) - 1:                   # назад: смаз по ходу перемотки и знак ⏪
+                f = cv2.filter2D(f, -1, np.ones((1, 41), np.float32)/41)
+                f = rewind_marks(f, t)
+            return f
+        if k == "morph":
+            def pts(key):
+                return [(260 + 1400*x, 860 - 640*y) for x, y in s[key]]
+            f = morph(M.paper(), t, pts("from"), pts("to"), t_in, sec=float(s.get("sec", 0.65)))
+            labs = s.get("labels") or []
+            if labs:
+                f = hand(f, labs[0] if t < t_in + 0.35 or len(labs) < 2 else labs[1], 300, 200, 90)
+            M.ink_line(f, [(230, 900), (1690, 900)], _boil(t, 2), thick=6)
+            return f
+        if k == "push":
+            f = M.paper()
+            cw = self.cs.shape[1]
+            a0 = t_in + 0.5
+            if t < t_in + 0.1:
+                cx = None
+            elif t < a0:
+                cx = -cw/2 + (self.stop + cw/2)*ease_out((t - t_in - 0.1)/0.4, 3)
+            elif t < a0 + 0.55:
+                cx = self.stop + 170*ease_out(min(1.0, (t - a0)/0.3), 3)
+            elif t < a0 + 1.15:
+                cx = self.stop + 170 - (self.stop + 170 + cw)*ease_io((t - a0 - 0.55)/0.6)
+            else:
+                cx = None
+            shift = 0.0
+            if t > a0:
+                v = min(1.0, (t - a0)/0.3)
+                shift = max(W*0.9*v**2, 170*ease_out(v, 3) if t < a0 + 0.55 else 0.0)
+            blur = 90 if a0 + 0.05 < t < a0 + 0.3 else 0
+            if shift < W:
+                f = long_fx._paste(f, self.th, W/2 + shift, self.ty, alpha=min(1.0, max(0.0, t + 0.2)/0.2), blur_x=blur)
+            if cx is not None:
+                x0 = int(round(cx - cw/2))
+                xa, xb = max(0, x0), min(W, x0 + cw)
+                if xb > xa:
+                    reg = self.cs[:min(self.cs.shape[0], H - self.y0), xa - x0:xb - x0]
+                    a = reg[..., 3:4]/255
+                    f[self.y0:self.y0 + reg.shape[0], xa:xb] = f[self.y0:self.y0 + reg.shape[0], xa:xb]*(1 - a) + reg[..., :3]*a
+            return f
+        raise ValueError(k)

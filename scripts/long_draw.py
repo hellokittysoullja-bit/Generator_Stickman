@@ -33,7 +33,10 @@ import re
 
 import long_motion as M
 
-KINDS = ("battery", "people", "graph", "bars", "pie", "scales", "timeline", "cycle", "steps", "timer", "checklist")
+import long_polish  # noqa: E402
+
+KINDS = ("battery", "people", "graph", "bars", "pie", "scales", "timeline", "cycle", "steps", "timer", "checklist") \
+    + long_polish.DRAW_KINDS          # 05.12: виды из пачек владельца (поиск, документ, телефон, термометр…)
 # слова, без которых приём не по смыслу (основа слова, регистр не важен); проверка — по тексту фраз картинки
 MEANING = {   # аудит 05.12: основы — с границей слова (\b), иначе «сил» находилось в «просил», «час» в «сейчас», «год» в
     # «сегодня», «или» в «решили», «три» в «внутри» — правило «только по смыслу» почти не держало
@@ -63,6 +66,9 @@ MEANING = {   # аудит 05.12: основы — с границей слов�
 }
 DRAW_MIN_SEC = 2.5        # меньше — зритель не успевает понять рисунок
 TONES = tuple(M.TONE)
+
+
+MEANING.update(long_polish.DRAW_MEANING)
 
 
 def meaning_ok(kind, text):
@@ -109,6 +115,8 @@ def check(spec):
         err.append("сетка людей: rows ≥ 2 и cols ≥ 3 (котик-«ты» стоит в последнем ряду)")
     if k in ("pie", "timer") and float(spec.get("sec", 1.0)) <= 0:
         err.append(f"у рисунка {k} sec больше нуля")
+    if k in long_polish.DRAW_KINDS:
+        err += long_polish.draw_check(spec)
     for e in _elements(spec):
         if e.get("sound") and not e.get("at"):
             err.append("звук у элемента без слова at: элемент стоит с начала плана — звук ставится на склейку плана")
@@ -117,7 +125,7 @@ def check(spec):
 
 def words_of(spec):
     """Все слова at рисунка (для проверки, что они звучат в клипе картинки)."""
-    out = [spec.get(k) for k in ("at", "fill_at", "tip_at", "loop_at")]
+    out = [spec.get(k) for k in ("at", "fill_at", "tip_at", "loop_at", "tap_at")]
     for e in _elements(spec):
         out += [e.get("at"), e.get("check_at")]
     return [w for w in out if w]
@@ -129,7 +137,7 @@ def times(spec, word_time, t0):
         return max(0.0, word_time(at) - t0) if at else default
     k = spec["kind"]
     spec["t_in"] = wt(spec.get("at"), 0.0)
-    for key in ("fills", "curves", "bars", "marks", "nodes", "steps", "items"):
+    for key in ("fills", "curves", "bars", "marks", "nodes", "steps", "items", "levels"):
         for i, e in enumerate(spec.get(key) or []):
             e["t"] = wt(e.get("at"), -0.3 if i == 0 else 0.4*i)   # первый без слова — уже стоит: сцена не пустая
             if e.get("check_at"):
@@ -137,7 +145,7 @@ def times(spec, word_time, t0):
     for side in ("left", "right"):
         if spec.get(side):
             spec[side]["t"] = wt(spec[side].get("at"), 0.2)
-    for key in ("fill_at", "tip_at", "loop_at"):
+    for key in ("fill_at", "tip_at", "loop_at", "tap_at"):
         if spec.get(key):
             spec[key.replace("_at", "_t")] = wt(spec[key])
     if k in ("pie", "timer"):
@@ -151,7 +159,7 @@ def _elements(spec):
         return spec.get("fills") or []
     if k == "scales":
         return [s for s in (spec.get("left"), spec.get("right")) if s]
-    for key in ("curves", "bars", "marks", "nodes", "steps", "items"):
+    for key in ("curves", "bars", "marks", "nodes", "steps", "items", "levels"):
         if spec.get(key):
             return spec[key]
     return []
@@ -160,7 +168,9 @@ def _elements(spec):
 def beats(spec):
     """Моменты на экране (секунды от начала плана): к ним прилипает звук слова (long_sfx.snap)."""
     out = [e["t"] for e in _elements(spec) if "t" in e]
-    out += [spec[k] for k in ("fill_t", "tip_t", "loop_t", "t_run") if spec.get(k) is not None]
+    out += [spec[k] for k in ("fill_t", "tip_t", "loop_t", "t_run", "tap_t") if spec.get(k) is not None]
+    if spec["kind"] in long_polish.DRAW_KINDS and spec.get("t_in") is not None:
+        out.append(spec["t_in"])
     # элемент без слова стоит с начала (t < 0 — только для рисования): событие на экране — начало плана, а не
     # 0,3 с внутри прошлого (аудит 05.12: фантомная склейка и звук раньше плана)
     return sorted({max(0.0, t) for t in out})
@@ -175,6 +185,8 @@ def sounds(spec):
             out.append((spec[f"{k}_t"], spec[f"{k}_sound"], f"рисунок {spec['kind']}: {k}"))
     if spec.get("sound") and spec.get("t_run") is not None and spec["kind"] in ("pie", "timer"):
         out.append((spec["t_run"], spec["sound"], f"рисунок {spec['kind']}"))
+    if spec.get("sound") and spec["kind"] in long_polish.DRAW_KINDS:     # звук нового вида — на его слове at
+        out.append((spec.get("t_in", 0.0), spec["sound"], f"рисунок {spec['kind']}"))
     return out
 
 
@@ -217,6 +229,8 @@ class Draw:
                                label=s.get("label"))
         elif k == "checklist":
             self.obj = M.Checklist(s["items"])
+        elif k in long_polish.DRAW_KINDS:
+            self.obj = long_polish.DrawScene(s, dur)
         else:
             raise ValueError(k)
 
