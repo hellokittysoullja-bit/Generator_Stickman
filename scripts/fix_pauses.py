@@ -354,6 +354,23 @@ TAG_PAUSE_TOLERANCE = 0.05     # ближе этого к цели — не тр
 _ALIGNMENT_TAG_RE = re.compile(r'\[(?:short\s+)?pause\]', re.I)
 
 
+def tag_pause_targets(video_dir):
+    """Цели тег-пауз ролика. По умолчанию TAG_PAUSE_TARGETS; ролик может задать свои в edit.json
+    `look.pause_targets` = {"pause": сек, "short": сек} (владелец 05.12 по пробе на L01: «паузы короче, но чуть
+    слабее, чем в пробе, где-то паузы нужны»). Без поля — прежние цели, сборка байт в байт прежняя."""
+    t = dict(TAG_PAUSE_TARGETS)
+    try:
+        with open(os.path.join(video_dir, "edit.json"), encoding="utf-8") as f:
+            pt = (json.load(f).get("look") or {}).get("pause_targets") or {}
+    except (OSError, ValueError):
+        pt = {}
+    if "pause" in pt:
+        t["[pause]"] = float(pt["pause"])
+    if "short" in pt:
+        t["[short pause]"] = float(pt["short"])
+    return t
+
+
 def planned_tag_pauses(video_dir):
     """[(сырой_старт, сырой_конец, цель_сек, тег), ...] по alignment секций.
 
@@ -372,6 +389,7 @@ def planned_tag_pauses(video_dir):
     except Exception:
         return []
     out = []
+    targets = tag_pause_targets(video_dir)
     for idx, off in enumerate(sorted(offsets)):
         path = os.path.join(align_dir, f"{idx:02d}.csv")
         if not os.path.exists(path):
@@ -388,7 +406,7 @@ def planned_tag_pauses(video_dir):
             if not seg:
                 continue
             tag = "[short pause]" if "short" in m.group(0).lower() else "[pause]"
-            out.append((seg[0][1] + off, seg[-1][2] + off, TAG_PAUSE_TARGETS[tag], tag))
+            out.append((seg[0][1] + off, seg[-1][2] + off, targets[tag], tag))
     return sorted(out)
 
 

@@ -16,13 +16,22 @@ import numpy as np
 
 import long_motion as M
 
-KINDS = ("push", "slash", "iris", "split", "defocus", "paper")
+POLISH_KINDS = ("ink", "page", "sheet", "ball")   # 05.12, пачка 1 владельца: клякса туши, лист переворачивается,
+#                                                   лист пролетает перед камерой, бумажный комок в камеру (long_polish)
+KINDS = ("push", "slash", "iris", "split", "defocus", "paper") + POLISH_KINDS
+
+
+def _sec(kind):
+    if kind in POLISH_KINDS:
+        import long_polish as LP
+        return {"ink": LP.INK_SEC, "page": LP.TURN_SEC, "sheet": LP.SHEET_SEC, "ball": LP.BALL_SEC}[kind]
+    return M.TRANSITION_SEC[kind]
 
 
 def window(kind, tc, fps):
     """(первый кадр, кадр склейки, последний кадр + 1) окна перехода."""
     ic = int(round(tc*fps))
-    h = max(2, int(round(M.TRANSITION_SEC[kind]*fps/2)))
+    h = max(2, int(round(_sec(kind)*fps/2)))
     return ic - h, ic, ic + h
 
 
@@ -39,10 +48,18 @@ def params(tr):
         kw["center"] = tuple(float(v) for v in (tr.get("screen") or (M.W/2, M.H/2)))
     elif k == "split":
         kw["x"] = float((tr.get("screen") or [M.W/2])[0])
+    elif k == "ink":
+        kw["center"] = tuple(float(v) for v in (tr.get("screen") or (M.W/2, M.H*0.45)))
+    elif k == "sheet":
+        kw["direction"] = 1 if tr.get("dir") == "right" else -1
     return kw
 
 
 def blend(kind, A, B, u, kw, seed=0, fps=24):
+    if kind in POLISH_KINDS:
+        import long_polish as LP
+        fn = {"ink": LP.ink_blot, "page": LP.page_turn, "sheet": LP.sheet_pass, "ball": LP.ball_throw}[kind]
+        return fn(A, B, u, **kw)
     if kind == "push":                                   # смаз толчка — по скорости за кадр ЭТОГО ролика (аудит 05.12:
         return M.transition(kind, A, B, u, seed=seed, fps=fps, **kw)   # по умолчанию 30 к/с, смаз на 20 % короче)
     if kind in ("slash", "iris", "split"):
@@ -126,5 +143,5 @@ def same_in_a_row(kinds):
 
 
 def seconds(kind):
-    return M.TRANSITION_SEC[kind]
+    return _sec(kind)
 

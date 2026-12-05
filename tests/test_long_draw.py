@@ -87,8 +87,12 @@ def test_transitions_start_at_A_and_end_at_B(kind):
     A = np.zeros((90, 160, 3), np.float32) + 40
     B = np.zeros((90, 160, 3), np.float32) + 220
     kw = {"center": (80, 45)} if kind == "iris" else {}
-    a = M.transition(kind, A, B, 0.0, **kw)
-    b = M.transition(kind, A, B, 1.0, **kw)
+    if kind in long_joints.POLISH_KINDS:              # 05.12: клякса, лист, комок — через проход склеек
+        a = long_joints.blend(kind, A, B, 0.0, kw)
+        b = long_joints.blend(kind, A, B, 1.0, kw)
+    else:
+        a = M.transition(kind, A, B, 0.0, **kw)
+        b = M.transition(kind, A, B, 1.0, **kw)
     assert abs(a.mean() - 40) < 25 and abs(b.mean() - 220) < 25
 
 
@@ -325,3 +329,37 @@ def test_paper_template_is_fresh_copy_and_exact():
     a[:] = 0                                                # правка копии не портит следующий лист
     assert M.paper().tobytes() == (np.zeros((M.H, M.W, 3), np.float32) + M.PAPER).tobytes()
     assert M.paper(10, 20).shape == (10, 20, 3)
+
+
+# ---- 05.12: паузы мягче и темп голоса — по полю ролика, без поля прежнее ----
+
+def test_tag_pause_targets_default_and_override(tmp_path):
+    import fix_pauses
+    assert fix_pauses.tag_pause_targets(str(tmp_path)) == fix_pauses.TAG_PAUSE_TARGETS
+    (tmp_path / "edit.json").write_text(json.dumps({"look": {"pause_targets": {"pause": 0.55, "short": 0.33}}}),
+                                        encoding="utf-8")
+    t = fix_pauses.tag_pause_targets(str(tmp_path))
+    assert t["[pause]"] == 0.55 and t["[short pause]"] == 0.33
+    assert fix_pauses.TAG_PAUSE_TARGETS["[pause]"] == 0.8          # общий словарь не испорчен
+
+
+def test_voice_tempo_scales_audio_and_alignment_from_clean_take(tmp_path):
+    import voice_tempo
+    vc = tmp_path / "voice_clean"
+    (vc / "one_take_alignment").mkdir(parents=True)
+    (tmp_path / "media_plan").mkdir()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=300:d=4", "-c:a", "libmp3lame",
+                    str(vc / "daniel_one_take_clean.mp3")], check=True)
+    voice_tempo.write_csv(str(vc / "one_take_alignment" / "00.csv"), [("а", 0.0, 1.05), ("б", 2.1, 3.15)])
+    (vc / "one_take_section_offsets.json").write_text(json.dumps({"HOOK": 0.0, "FINAL": 2.1}), encoding="utf-8")
+    for _ in range(2):                                              # повтор не копит темп: всегда от чистого тейка
+        voice_tempo.apply(str(tmp_path), 1.05)
+    rows = voice_tempo.read_csv(str(tmp_path / "media_plan" / "alignment" / "00.csv"))
+    assert rows == [("а", 0.0, 1.0), ("б", 2.0, 3.0)]
+    off = json.loads((tmp_path / "media_plan" / "section_offsets.json").read_text(encoding="utf-8"))
+    assert off == {"HOOK": 0.0, "FINAL": 2.0}
+    d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                              str(tmp_path / "audio.mp3")], capture_output=True, text=True).stdout)
+    assert abs(d - 4/1.05) < 0.08
+    with pytest.raises(SystemExit):
+        voice_tempo.apply(str(tmp_path), 1.6)

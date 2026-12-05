@@ -63,6 +63,22 @@ def over(f, rgb, a):
 INK_SEC, TURN_SEC, SHEET_SEC, BALL_SEC = 0.70, 0.55, 0.42, 0.62
 
 
+def _any_size(fn):
+    """Переход рисуется в кадре 1920×1080; кадр другого размера (пробник, тест) — туда и обратно."""
+    def wrap(A, B, u, **kw):
+        h, w = A.shape[:2]
+        if (h, w) == (H, W):
+            return fn(A, B, u, **kw)
+        k = W/w
+        if "center" in kw:
+            kw = dict(kw, center=(kw["center"][0]*k, kw["center"][1]*k))
+        big = fn(cv2.resize(np.float32(A), (W, H)), cv2.resize(np.float32(B), (W, H)), u, **kw)
+        return cv2.resize(big, (w, h), interpolation=cv2.INTER_AREA)
+    wrap.__name__, wrap.__doc__ = fn.__name__, fn.__doc__
+    return wrap
+
+
+@_any_size
 def ink_blot(A, B, u, center=(W/2, H/2), seed=3):
     """Новая сцена проступает через растекающиеся пятна туши: край пятна тёмный, как намокшая тушь, внутри — B."""
     s = 4                                                       # маска в 1/4 размера: 0,02 с на кадр
@@ -87,6 +103,7 @@ def ink_blot(A, B, u, center=(W/2, H/2), seed=3):
     return over(f, B, rev)
 
 
+@_any_size
 def page_turn(A, B, u):
     """Лист переворачивается от правого края к корешку слева: под ним уже следующая сцена, у края — тень."""
     th = ease_io(u)*math.pi/2
@@ -124,6 +141,7 @@ def _sheet_img(seed=5):
 _SHEET = {}
 
 
+@_any_size
 def sheet_pass(A, B, u, direction=-1, tilt=9.0):
     """Крупный размытый лист бумаги пролетает перед камерой и на 2–3 кадра закрывает экран; под ним склейка."""
     if "img" not in _SHEET:
@@ -168,6 +186,7 @@ def _ball_img(r=300, seed=9):
 _BALL = {}
 
 
+@_any_size
 def ball_throw(A, B, u):
     """Бумажный комок летит в камеру, закрывает объектив и улетает назад — уже на другой сцене."""
     if "b" not in _BALL:

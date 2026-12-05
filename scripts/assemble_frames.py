@@ -701,7 +701,11 @@ def main(video_dir):
                 for chunk in iter(lambda: fh.read(1 << 22), b""):
                     h.update(chunk)
             h.update(json.dumps([joints, FPS, W, H], sort_keys=True, default=str).encode())
-            for m in (long_joints, long_motion):
+            mods = [long_joints, long_motion]
+            if any(j[1]["kind"] in long_joints.POLISH_KINDS for j in joints):   # 05.12: клякса, лист, комок — свой код
+                import long_polish
+                mods.append(long_polish)
+            for m in mods:
                 h.update(open(m.__file__, "rb").read())
             jv = os.path.join(work, f"video_joints_{h.hexdigest()[:16]}.mp4")
             if os.path.exists(jv):

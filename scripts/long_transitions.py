@@ -25,7 +25,7 @@ VERSION = 1
 KINDS = ("move", "through", "light")
 # 04.12: переходы, которым нужны оба кадра (long_joints: push, slash, iris, split, defocus, paper) — кладутся вторым
 # проходом по склеенному видео; внутри клипа они ничего не делают
-JOINT_KINDS = ("push", "slash", "iris", "split", "defocus", "paper")
+JOINT_KINDS = ("push", "slash", "iris", "split", "defocus", "paper", "ink", "page", "sheet", "ball")
 DIRS = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
 MOVE_SEC = 0.2            # на каждую сторону стыка
 MOVE_SHIFT = 0.42         # на сколько ширины экрана уезжает картинка за полперехода
