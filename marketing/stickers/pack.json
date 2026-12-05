@@ -1,0 +1,84 @@
+[
+ {
+  "name": "privet",
+  "file": "2026-10-07_experiments_alive_cat_doll_assets_hero_wave_9da89b40",
+  "caption": "Привет!"
+ },
+ {
+  "name": "hm",
+  "file": "2026-10-07_experiments_alive_cat_doll_assets_hero_paw_up_4277766f",
+  "caption": "Хм…"
+ },
+ {
+  "name": "smotri",
+  "file": "2026-10-07_experiments_alive_cat_doll_assets_hero_reach_lef_963c87a0",
+  "caption": "Смотри"
+ },
+ {
+  "name": "ryadom",
+  "file": "2026-10-07_experiments_alive_cat_doll_assets_hero_noleg_lef_fc77f652",
+  "caption": "Я рядом"
+ },
+ {
+  "name": "splyu",
+  "file": "2026-10-21_experiments_alive_cat_doll_faces_sleep_src_87a03f53",
+  "caption": "Сплю"
+ },
+ {
+  "name": "potom",
+  "file": "2026-10-25_gen_cx_gpt-image-2_834f59a5",
+  "caption": "Потом"
+ },
+ {
+  "name": "ura",
+  "file": "2026-10-21_experiments_alive_cat_doll_faces_happy_src_3cc40e40",
+  "caption": "Ура!"
+ },
+ {
+  "name": "otvlyoksya",
+  "file": "2026-11-13_owner_IMG_4944_54122419",
+  "caption": "Отвлёкся",
+  "solid": true
+ },
+ {
+  "name": "oy",
+  "file": "2026-11-13_gen_anymedia_gpt-image-2_5_092f54e8",
+  "caption": "Ой"
+ },
+ {
+  "name": "nachali",
+  "file": "2026-11-04_gen_cx_gpt-image-2_5_d07e6012",
+  "caption": "Начали"
+ },
+ {
+  "name": "begu",
+  "file": "2026-11-03_gen_cx_gpt-image-2_5_c94d980c",
+  "caption": "Бегу!"
+ },
+ {
+  "name": "sdelano",
+  "file": "2026-11-13_gen_anymedia_gpt-image-2_5_00cacf43",
+  "caption": "Сделано!"
+ },
+ {
+  "name": "spasibo",
+  "file": "2026-11-03_gen_cx_gpt-image-2_5_4acbc328",
+  "caption": "Спасибо"
+ },
+ {
+  "name": "kayf",
+  "file": "2026-11-04_gen_cx_gpt-image-2_5_25763146",
+  "caption": "Кайф"
+ },
+ {
+  "name": "dve_minuty",
+  "file": "videos/L01_potom/frames/047.png",
+  "caption": "2 минуты",
+  "box": [
+   60,
+   165,
+   985,
+   850
+  ]
+ }
+]
