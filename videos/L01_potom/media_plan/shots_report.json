@@ -4,22 +4,22 @@
  "clips": [
   {
    "index": 0,
-   "duration": 7.792,
+   "duration": 7.25,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.56,
+     1.49,
      "manual"
     ],
     [
-     3.2,
+     3.05,
      "manual"
     ],
     [
-     5.72,
+     5.45,
      "manual"
     ]
    ],
@@ -33,8 +33,8 @@
    "narrator": [],
    "stage": [
     [
-     3.2,
-     5.72
+     3.05,
+     5.45
     ]
    ],
    "notes": [
@@ -46,18 +46,18 @@
   },
   {
    "index": 1,
-   "duration": 5.125,
+   "duration": 4.75,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.88,
+     1.79,
      "manual"
     ],
     [
-     2.88,
+     2.74,
      "manual"
     ]
    ],
@@ -78,22 +78,22 @@
   },
   {
    "index": 2,
-   "duration": 6.417,
+   "duration": 5.958,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.75,
+     1.66,
      "manual"
     ],
     [
-     4.11,
+     3.91,
      "manual"
     ],
     [
-     5.11,
+     4.86,
      "manual"
     ]
    ],
@@ -106,13 +106,18 @@
    "hand": [
     [
      "2 года",
-     0.82,
+     0.78,
      "стрелка",
-     2.39
+     2.35
     ]
    ],
    "narrator": [],
-   "stage": [],
+   "stage": [
+    [
+     1.66,
+     3.91
+    ]
+   ],
    "notes": [
     "крупный план «the guilty eyes» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: разрезал бы голову или тело героя",
@@ -121,53 +126,22 @@
   },
   {
    "index": 3,
-   "duration": 8.125,
+   "duration": 7.583,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.1,
+     2.0,
      "manual"
     ],
     [
-     3.62,
+     3.44,
      "manual"
     ],
     [
-     6.21,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [],
-   "narrator": [],
-   "stage": [],
-   "notes": [
-    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the tall first candle» не делается: почти совпадает с другим планом"
-   ]
-  },
-  {
-   "index": 4,
-   "duration": 8.25,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     1.95,
-     "manual"
-    ],
-    [
-     5.31,
+     5.92,
      "manual"
     ]
    ],
@@ -181,8 +155,44 @@
    "narrator": [],
    "stage": [
     [
-     1.95,
-     5.31
+     2.0,
+     3.44
+    ]
+   ],
+   "notes": [
+    "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
+    "крупный план «the tall first candle» не делается: почти совпадает с другим планом"
+   ]
+  },
+  {
+   "index": 4,
+   "duration": 7.708,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.86,
+     "manual"
+    ],
+    [
+     5.06,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     1.86,
+     5.06
     ]
    ],
    "notes": [
@@ -192,18 +202,18 @@
   },
   {
    "index": 5,
-   "duration": 5.292,
+   "duration": 4.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.16,
+     1.1,
      "manual"
     ],
     [
-     3.2,
+     3.05,
      "manual"
     ]
    ],
@@ -223,34 +233,34 @@
   },
   {
    "index": 6,
-   "duration": 14.792,
+   "duration": 13.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.09,
+     2.0,
      "manual"
     ],
     [
-     4.09,
+     3.9,
      "manual"
     ],
     [
-     5.81,
+     5.54,
      "manual"
     ],
     [
-     8.24,
+     7.69,
      "manual"
     ],
     [
-     11.64,
+     10.93,
      "manual"
     ],
     [
-     13.04,
+     12.26,
      "manual"
     ]
    ],
@@ -264,22 +274,22 @@
    "narrator": [],
    "stage": [
     [
-     8.24,
-     11.64
+     7.69,
+     10.93
     ]
    ],
    "notes": []
   },
   {
    "index": 8,
-   "duration": 3.375,
+   "duration": 3.083,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.68,
+     1.6,
      "manual"
     ]
    ],
@@ -300,22 +310,26 @@
   },
   {
    "index": 9,
-   "duration": 11.667,
+   "duration": 10.833,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.47,
+     3.3,
      "manual"
     ],
     [
-     6.26,
+     5.81,
      "manual"
     ],
     [
-     9.55,
+     7.58,
+     "manual"
+    ],
+    [
+     8.95,
      "manual"
     ]
    ],
@@ -329,8 +343,12 @@
    "narrator": [],
    "stage": [
     [
-     9.55,
-     11.67
+     7.58,
+     8.95
+    ],
+    [
+     8.95,
+     10.83
     ]
    ],
    "notes": [
@@ -339,22 +357,22 @@
   },
   {
    "index": 11,
-   "duration": 7.167,
+   "duration": 6.625,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.88,
+     0.84,
      "manual"
     ],
     [
-     3.52,
+     3.35,
      "manual"
     ],
     [
-     4.8,
+     4.57,
      "manual"
     ]
    ],
@@ -376,18 +394,18 @@
   },
   {
    "index": 12,
-   "duration": 8.458,
+   "duration": 7.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.64,
+     2.51,
      "manual"
     ],
     [
-     6.0,
+     5.71,
      "manual"
     ]
    ],
@@ -401,26 +419,26 @@
    "narrator": [],
    "stage": [
     [
-     2.64,
-     6.0
+     2.51,
+     5.71
     ]
    ],
    "notes": []
   },
   {
    "index": 13,
-   "duration": 6.375,
+   "duration": 5.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.62,
+     1.54,
      "manual"
     ],
     [
-     2.82,
+     2.68,
      "manual"
     ]
    ],
@@ -434,8 +452,8 @@
    "narrator": [],
    "stage": [
     [
-     2.82,
-     6.38
+     2.68,
+     5.92
     ]
    ],
    "notes": [
@@ -446,22 +464,22 @@
   },
   {
    "index": 14,
-   "duration": 8.25,
+   "duration": 7.708,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.73,
+     2.6,
      "manual"
     ],
     [
-     4.14,
+     3.94,
      "manual"
     ],
     [
-     6.25,
+     5.96,
      "manual"
     ]
    ],
@@ -483,22 +501,22 @@
   },
   {
    "index": 15,
-   "duration": 8.125,
+   "duration": 7.708,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.61,
+     1.54,
      "manual"
     ],
     [
-     2.81,
+     2.68,
      "manual"
     ],
     [
-     6.29,
+     5.99,
      "manual"
     ]
    ],
@@ -520,26 +538,26 @@
   },
   {
    "index": 16,
-   "duration": 11.875,
+   "duration": 11.167,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.84,
+     1.75,
      "manual"
     ],
     [
-     3.88,
+     3.69,
      "manual"
     ],
     [
-     6.96,
+     6.63,
      "manual"
     ],
     [
-     9.92,
+     9.45,
      "manual"
     ]
    ],
@@ -553,8 +571,8 @@
    "narrator": [],
    "stage": [
     [
-     6.96,
-     9.92
+     6.63,
+     9.45
     ]
    ],
    "notes": [
@@ -566,22 +584,22 @@
   },
   {
    "index": 17,
-   "duration": 10.917,
+   "duration": 10.25,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.45,
+     3.29,
      "manual"
     ],
     [
-     6.17,
+     5.88,
      "manual"
     ],
     [
-     8.61,
+     8.2,
      "manual"
     ]
    ],
@@ -596,7 +614,7 @@
    "stage": [
     [
      0.0,
-     3.45
+     3.29
     ]
    ],
    "notes": [
@@ -606,18 +624,18 @@
   },
   {
    "index": 18,
-   "duration": 8.458,
+   "duration": 7.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.44,
+     3.28,
      "manual"
     ],
     [
-     5.36,
+     5.1,
      "manual"
     ]
    ],
@@ -631,8 +649,8 @@
    "narrator": [],
    "stage": [
     [
-     5.36,
-     8.46
+     5.1,
+     7.92
     ]
    ],
    "notes": [
@@ -642,26 +660,26 @@
   },
   {
    "index": 19,
-   "duration": 9.292,
+   "duration": 8.75,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.86,
+     1.77,
      "manual"
     ],
     [
-     2.9,
+     2.76,
      "manual"
     ],
     [
-     5.62,
+     5.35,
      "manual"
     ],
     [
-     7.86,
+     7.48,
      "manual"
     ]
    ],
@@ -673,14 +691,23 @@
    "accent": null,
    "hand": [
     [
-     "6 500 лайков",
-     3.4,
+     "лайков",
+     3.24,
      "стрелка",
-     5.6
+     4.75
     ]
    ],
    "narrator": [],
-   "stage": [],
+   "stage": [
+    [
+     5.35,
+     7.48
+    ],
+    [
+     7.48,
+     8.75
+    ]
+   ],
    "notes": [
     "крупный план «the phone glowing in the paws» не делается: деталь мелкая даже на пределе зума",
     "крупный план «the night window with the moon» не делается: деталь не помещается в план",
@@ -689,22 +716,22 @@
   },
   {
    "index": 20,
-   "duration": 9.0,
+   "duration": 8.542,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.18,
+     2.07,
      "manual"
     ],
     [
-     5.38,
+     5.12,
      "manual"
     ],
     [
-     6.81,
+     6.49,
      "manual"
     ]
    ],
@@ -724,18 +751,18 @@
   },
   {
    "index": 21,
-   "duration": 5.292,
+   "duration": 4.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.65,
+     1.57,
      "manual"
     ],
     [
-     2.56,
+     2.44,
      "manual"
     ]
    ],
@@ -756,22 +783,22 @@
   },
   {
    "index": 22,
-   "duration": 8.708,
+   "duration": 8.125,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.74,
+     0.7,
      "manual"
     ],
     [
-     3.26,
+     3.1,
      "manual"
     ],
     [
-     5.58,
+     5.31,
      "manual"
     ]
    ],
@@ -784,43 +811,48 @@
    "hand": [
     [
      "Хэл Хершфилд",
-     0.69,
+     0.65,
      "стрелка",
-     3.06
+     3.02
     ]
    ],
    "narrator": [],
-   "stage": [],
+   "stage": [
+    [
+     5.31,
+     8.12
+    ]
+   ],
    "notes": [
     "крупный план «the student's head in the scanner opening» не делается: деталь мелкая даже на пределе зума"
    ]
   },
   {
    "index": 23,
-   "duration": 11.208,
+   "duration": 10.542,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.22,
+     2.11,
      "manual"
     ],
     [
-     3.7,
+     3.52,
      "manual"
     ],
     [
-     4.5,
+     4.28,
      "manual"
     ],
     [
-     6.5,
+     6.19,
      "manual"
     ],
     [
-     7.69,
+     7.33,
      "manual"
     ]
    ],
@@ -833,9 +865,9 @@
    "hand": [
     [
      "через 10 лет",
-     5.65,
+     5.38,
      "стрелка",
-     7.6
+     7.33
     ]
    ],
    "narrator": [],
@@ -847,14 +879,14 @@
   },
   {
    "index": 24,
-   "duration": 6.917,
+   "duration": 6.458,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.01,
+     2.87,
      "manual"
     ]
    ],
@@ -868,8 +900,8 @@
    "narrator": [],
    "stage": [
     [
-     3.01,
-     6.92
+     2.87,
+     6.46
     ]
    ],
    "notes": [
@@ -879,26 +911,26 @@
   },
   {
    "index": 25,
-   "duration": 8.167,
+   "duration": 7.625,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.12,
+     1.07,
      "manual"
     ],
     [
-     3.68,
+     3.5,
      "manual"
     ],
     [
-     5.44,
+     5.18,
      "manual"
     ],
     [
-     6.16,
+     5.87,
      "manual"
     ]
    ],
@@ -918,18 +950,18 @@
   },
   {
    "index": 26,
-   "duration": 7.333,
+   "duration": 6.875,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.92,
+     1.83,
      "manual"
     ],
     [
-     5.2,
+     4.95,
      "manual"
     ]
    ],
@@ -949,26 +981,26 @@
   },
   {
    "index": 27,
-   "duration": 13.458,
+   "duration": 12.458,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.14,
+     2.99,
      "manual"
     ],
     [
-     3.86,
+     3.67,
      "manual"
     ],
     [
-     7.33,
+     6.82,
      "manual"
     ],
     [
-     10.45,
+     9.79,
      "manual"
     ]
    ],
@@ -981,15 +1013,15 @@
    "hand": [
     [
      "чужой",
-     3.81,
+     3.62,
      "стрелка",
-     5.1
+     4.91
     ]
    ],
    "narrator": [
     [
-     7.33,
-     13.43
+     6.82,
+     12.46
     ]
    ],
    "stage": [],
@@ -1001,18 +1033,18 @@
   },
   {
    "index": 29,
-   "duration": 7.208,
+   "duration": 6.75,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.56,
+     2.44,
      "manual"
     ],
     [
-     4.8,
+     4.57,
      "manual"
     ]
    ],
@@ -1026,8 +1058,8 @@
    "narrator": [],
    "stage": [
     [
-     4.8,
-     7.21
+     4.57,
+     6.75
     ]
    ],
    "notes": [
@@ -1038,18 +1070,18 @@
   },
   {
    "index": 30,
-   "duration": 7.458,
+   "duration": 6.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.12,
+     2.97,
      "manual"
     ],
     [
-     6.24,
+     5.94,
      "manual"
     ]
    ],
@@ -1069,22 +1101,22 @@
   },
   {
    "index": 31,
-   "duration": 7.5,
+   "duration": 7.0,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.43,
+     0.41,
      "manual"
     ],
     [
-     2.75,
+     2.62,
      "manual"
     ],
     [
-     5.35,
+     5.1,
      "manual"
     ]
    ],
@@ -1105,14 +1137,14 @@
   },
   {
    "index": 32,
-   "duration": 4.375,
+   "duration": 4.208,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.6,
+     2.48,
      "manual"
     ]
    ],
@@ -1127,7 +1159,7 @@
    "stage": [
     [
      0.0,
-     2.6
+     2.48
     ]
    ],
    "notes": [
@@ -1139,14 +1171,14 @@
   },
   {
    "index": 33,
-   "duration": 3.208,
+   "duration": 3.167,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.24,
+     2.13,
      "manual"
     ]
    ],
@@ -1167,65 +1199,34 @@
   },
   {
    "index": 34,
-   "duration": 17.542,
+   "duration": 16.708,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.96,
+     2.83,
      "manual"
     ],
     [
-     6.32,
+     6.03,
      "manual"
     ],
     [
-     7.57,
+     7.22,
      "manual"
     ],
     [
-     9.96,
+     9.49,
      "manual"
     ],
     [
-     12.72,
+     12.12,
      "manual"
     ],
     [
-     14.2,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [],
-   "narrator": [],
-   "stage": [],
-   "notes": [
-    "крупный план «the bookmarks with tiny drawings» не делается: разрезал бы голову или тело героя",
-    "крупный план «the head of a black cartoon cat» не делается: деталь не помещается в план"
-   ]
-  },
-  {
-   "index": 36,
-   "duration": 8.25,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     2.4,
-     "manual"
-    ],
-    [
-     4.72,
+     13.53,
      "manual"
     ]
    ],
@@ -1239,8 +1240,44 @@
    "narrator": [],
    "stage": [
     [
-     4.72,
-     8.25
+     0.0,
+     2.83
+    ]
+   ],
+   "notes": [
+    "крупный план «the bookmarks with tiny drawings» не делается: разрезал бы голову или тело героя",
+    "крупный план «the head of a black cartoon cat» не делается: деталь не помещается в план"
+   ]
+  },
+  {
+   "index": 36,
+   "duration": 7.792,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.29,
+     "manual"
+    ],
+    [
+     4.5,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.5,
+     7.79
     ]
    ],
    "notes": [
@@ -1251,22 +1288,22 @@
   },
   {
    "index": 37,
-   "duration": 7.833,
+   "duration": 7.333,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.76,
+     0.72,
      "manual"
     ],
     [
-     2.52,
+     2.4,
      "manual"
     ],
     [
-     4.44,
+     4.23,
      "manual"
     ]
    ],
@@ -1287,18 +1324,18 @@
   },
   {
    "index": 38,
-   "duration": 6.792,
+   "duration": 6.333,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.2,
+     2.09,
      "manual"
     ],
     [
-     4.12,
+     3.92,
      "manual"
     ]
    ],
@@ -1312,8 +1349,8 @@
    "narrator": [],
    "stage": [
     [
-     4.12,
-     6.79
+     3.92,
+     6.33
     ]
    ],
    "notes": [
@@ -1323,14 +1360,14 @@
   },
   {
    "index": 39,
-   "duration": 5.875,
+   "duration": 5.375,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.44,
+     3.28,
      "manual"
     ]
    ],
@@ -1350,68 +1387,71 @@
   },
   {
    "index": 40,
-   "duration": 13.375,
+   "duration": 12.583,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.56,
+     1.49,
      "manual"
     ],
     [
-     4.28,
+     4.08,
      "manual"
     ],
     [
-     7.0,
+     5.98,
      "manual"
     ],
     [
-     9.68,
+     9.22,
      "manual"
     ]
    ],
    "labels_at": [],
    "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": 10.41,
+   "key": "неприятное чувство",
+   "key_at": 5.98,
+   "key_hold_until": 10.11,
    "accent": null,
    "hand": [],
    "narrator": [],
    "stage": [
     [
-     9.68,
-     13.38
+     5.98,
+     9.22
+    ],
+    [
+     9.22,
+     12.58
     ]
    ],
    "notes": [
     "крупный план «the stained envelope» не делается: разрезал бы голову или тело героя",
     "крупный план «the flame on the tip of the tail of a black cartoon cat» не делается: деталь мелкая даже на пределе зума",
-    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом",
-    "key «неприятное чувство» не пишется: в ручном плане нет места"
+    "крупный план «the head of a black cartoon cat» не делается: почти совпадает с другим планом"
    ]
   },
   {
    "index": 41,
-   "duration": 9.542,
+   "duration": 8.958,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.36,
+     1.3,
      "manual"
     ],
     [
-     3.52,
+     3.35,
      "manual"
     ],
     [
-     7.0,
+     6.67,
      "manual"
     ]
    ],
@@ -1425,8 +1465,8 @@
    "narrator": [],
    "stage": [
     [
-     3.52,
-     7.0
+     3.35,
+     6.67
     ]
    ],
    "notes": [
@@ -1436,22 +1476,22 @@
   },
   {
    "index": 42,
-   "duration": 7.5,
+   "duration": 7.0,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.27,
+     2.16,
      "manual"
     ],
     [
-     3.87,
+     3.69,
      "manual"
     ],
     [
-     6.08,
+     5.79,
      "manual"
     ]
    ],
@@ -1471,30 +1511,26 @@
   },
   {
    "index": 43,
-   "duration": 13.583,
+   "duration": 12.792,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.34,
+     2.22,
      "manual"
     ],
     [
-     5.14,
+     4.89,
      "manual"
     ],
     [
-     6.25,
+     5.96,
      "manual"
     ],
     [
-     8.42,
-     "manual"
-    ],
-    [
-     10.95,
+     8.01,
      "manual"
     ]
    ],
@@ -1502,41 +1538,50 @@
    "punch": null,
    "key": null,
    "key_at": null,
-   "key_hold_until": 9.86,
+   "key_hold_until": 9.56,
    "accent": null,
    "hand": [],
    "narrator": [],
-   "stage": [],
+   "stage": [
+    [
+     2.22,
+     4.89
+    ],
+    [
+     8.01,
+     12.79
+    ]
+   ],
    "notes": [
     "крупный план «the walking character with the bright flame» не делается: деталь не помещается в план",
     "крупный план «the character taking the first step» не делается: почти совпадает с другим планом",
-    "склейка 9.54 с отменена: скачок",
-    "план 5.1-11.9 с без смены: другого плана без разреза рисунка нет",
+    "склейка 9.08 с отменена: скачок",
+    "план 4.9-11.0 с без смены: другого плана без разреза рисунка нет",
     "key «после действия» не пишется: в ручном плане нет места"
    ]
   },
   {
    "index": 44,
-   "duration": 10.125,
+   "duration": 9.5,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.6,
+     1.52,
      "manual"
     ],
     [
-     2.8,
+     2.67,
      "manual"
     ],
     [
-     3.48,
+     3.31,
      "manual"
     ],
     [
-     6.72,
+     6.4,
      "manual"
     ]
    ],
@@ -1550,8 +1595,8 @@
    "narrator": [],
    "stage": [
     [
-     3.48,
-     6.72
+     3.31,
+     6.4
     ]
    ],
    "notes": [
@@ -1562,22 +1607,22 @@
   },
   {
    "index": 45,
-   "duration": 8.208,
+   "duration": 7.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.6,
+     1.52,
      "manual"
     ],
     [
-     3.88,
+     3.69,
      "manual"
     ],
     [
-     6.48,
+     6.17,
      "manual"
     ]
    ],
@@ -1591,8 +1636,8 @@
    "narrator": [],
    "stage": [
     [
-     3.88,
-     6.48
+     3.69,
+     6.17
     ]
    ],
    "notes": [
@@ -1603,26 +1648,26 @@
   },
   {
    "index": 46,
-   "duration": 9.5,
+   "duration": 8.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.0,
+     2.86,
      "manual"
     ],
     [
-     4.64,
+     4.42,
      "manual"
     ],
     [
-     6.28,
+     5.98,
      "manual"
     ],
     [
-     8.24,
+     7.85,
      "manual"
     ]
    ],
@@ -1637,27 +1682,27 @@
    "stage": [],
    "notes": [
     "крупный план «the head of the hero» не делается: разрезал бы голову или тело героя",
-    "план 0.0-9.5 с без смены: другого плана без разреза рисунка нет"
+    "план 0.0-8.9 с без смены: другого плана без разреза рисунка нет"
    ]
   },
   {
    "index": 47,
-   "duration": 10.792,
+   "duration": 10.292,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.53,
+     2.41,
      "manual"
     ],
     [
-     4.41,
+     4.2,
      "manual"
     ],
     [
-     7.44,
+     7.09,
      "manual"
     ]
    ],
@@ -1671,8 +1716,8 @@
    "narrator": [],
    "stage": [
     [
-     4.41,
-     7.44
+     4.2,
+     7.09
     ]
    ],
    "notes": [
@@ -1683,22 +1728,22 @@
   },
   {
    "index": 48,
-   "duration": 8.583,
+   "duration": 8.042,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.96,
+     2.82,
      "manual"
     ],
     [
-     4.88,
+     4.65,
      "manual"
     ],
     [
-     7.15,
+     6.81,
      "manual"
     ]
    ],
@@ -1719,22 +1764,22 @@
   },
   {
    "index": 49,
-   "duration": 8.375,
+   "duration": 7.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.47,
+     3.31,
      "manual"
     ],
     [
-     6.35,
+     6.05,
      "manual"
     ],
     [
-     7.23,
+     6.89,
      "manual"
     ]
    ],
@@ -1754,26 +1799,26 @@
   },
   {
    "index": 50,
-   "duration": 12.625,
+   "duration": 11.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.5,
+     2.38,
      "manual"
     ],
     [
-     5.69,
+     5.42,
      "manual"
     ],
     [
-     7.25,
+     6.91,
      "manual"
     ],
     [
-     9.69,
+     9.09,
      "manual"
     ]
    ],
@@ -1787,13 +1832,13 @@
    "narrator": [
     [
      0.0,
-     9.69
+     9.09
     ]
    ],
    "stage": [
     [
-     9.69,
-     12.62
+     9.09,
+     11.67
     ]
    ],
    "notes": [
@@ -1804,30 +1849,30 @@
   },
   {
    "index": 52,
-   "duration": 11.833,
+   "duration": 11.25,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.04,
+     2.9,
      "manual"
     ],
     [
-     4.36,
+     4.15,
      "manual"
     ],
     [
-     5.6,
+     5.33,
      "manual"
     ],
     [
-     8.64,
+     8.23,
      "manual"
     ],
     [
-     10.56,
+     10.06,
      "manual"
     ]
    ],
@@ -1848,18 +1893,18 @@
   },
   {
    "index": 53,
-   "duration": 7.125,
+   "duration": 6.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.88,
+     2.74,
      "manual"
     ],
     [
-     4.68,
+     4.46,
      "manual"
     ]
    ],
@@ -1878,26 +1923,26 @@
   },
   {
    "index": 54,
-   "duration": 8.875,
+   "duration": 8.458,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.36,
+     1.3,
      "manual"
     ],
     [
-     3.96,
+     3.77,
      "manual"
     ],
     [
-     5.16,
+     4.91,
      "manual"
     ],
     [
-     6.32,
+     6.02,
      "manual"
     ]
    ],
