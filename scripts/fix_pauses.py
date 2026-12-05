@@ -433,17 +433,39 @@ def quiet_point(ps, pe, silences):
     Живой баг L01 (04.12, голос одним тейком): разметка отдаёт тегу [pause] время, которое наезжает на начало
     следующего слова, и вставка в середину тега резала слово: «З» + 0,3 с тишины + «а восемь минут» — владелец
     услышал «обрывок перед фразой». Из 46 вставок 3 попали в речь (−24 дБ на месте вставки). Теперь — середина
-    самой длинной найденной тишины, что пересекает тег с запасом SNAP_REACH_SEC; тишины рядом нет — прежняя середина."""
-    mid = (ps + pe) / 2.0
+    самой длинной найденной тишины, что пересекает тег с запасом SNAP_REACH_SEC; тишины рядом нет — None: вставки не
+    будет (пауза короче цели лучше разрезанного слова)."""
     best = None
     for ss, se in silences or []:
         if se > ps - SNAP_REACH_SEC and ss < pe + SNAP_REACH_SEC:
             if best is None or (se - ss) > (best[1] - best[0]):
                 best = (ss, se)
-    return (best[0] + best[1]) / 2.0 if best else mid
+    return (best[0] + best[1]) / 2.0 if best else None
 
 
-def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None, fine=None):
+SPEECH_DB = -50.0       # громче этого на месте вставки — там голос, резать нельзя (тишина TTS ≈ −85 дБ)
+
+
+def loudness_probe(path, sr=16000):
+    """Функция t -> громкость исходника (дБ, окно ±20 мс) — сторож: вставка тишины никогда не встаёт в звучащий голос."""
+    import numpy as np
+    try:                                # сторож не имеет права уронить шаг: без замера — без сторожа (как ffprobe выше)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                             capture_output=True).stdout
+        x = np.frombuffer(raw, np.float32) if isinstance(raw, (bytes, bytearray)) and raw else None
+    except Exception:
+        x = None
+    if x is None or not len(x):
+        print("  Громкость исходника не измерена — сторож вставок выключен (остаётся поиск настоящей тишины)")
+        return None
+
+    def db(t):
+        seg = x[max(0, int((t - 0.02) * sr)):int((t + 0.02) * sr)]
+        return float(20 * np.log10(np.sqrt((seg.astype(np.float64) ** 2).mean()) + 1e-9)) if len(seg) else -120.0
+    return db
+
+
+def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None, fine=None, loud=None):
     """Довести короткие тег-паузы до цели, вставив тишину в разрез сегмента.
 
     Возвращает (новые_сегменты, вставки), где сегмент — это либо
@@ -457,6 +479,9 @@ def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None,
         if need <= TAG_PAUSE_TOLERANCE:
             continue
         mid = quiet_point(ps, pe, fine if fine is not None else sil)
+        if mid is None or (loud is not None and loud(mid) > SPEECH_DB):
+            print(f"  Тег-пауза на {ps:.2f} с не доведена: рядом нет настоящей тишины — слово не режем")
+            continue
         for i, item in enumerate(segs):
             if item[0] != "copy":
                 continue
@@ -613,7 +638,8 @@ def main():
         SILENCE_LAYOUT = "stereo" if bits[1].strip() == "2" else "mono"
     planned_pauses = planned_tag_pauses(video_dir)
     segments, pause_inserts = apply_tag_pause_targets(
-        segments, planned_pauses, sil, protected_windows, detect_fine_silences(src))
+        segments, planned_pauses, sil, protected_windows, detect_fine_silences(src),
+        loudness_probe(src) if planned_pauses else None)
     if pause_inserts:
         print(f"  Тег-паузы доведены до документированной длины: {len(pause_inserts)} "
               f"(+{sum(sec for _p, sec in pause_inserts):.2f}с) — движок отдал их короче")

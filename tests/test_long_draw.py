@@ -173,4 +173,32 @@ def test_pause_insert_lands_in_real_silence_not_in_the_next_word():
     """L01 04.12: тег [pause] в разметке наезжал на начало слова — вставка тишины в середину тега резала «За»."""
     import fix_pauses
     assert abs(fix_pauses.quiet_point(25.90, 26.03, [(25.55, 25.92)]) - 25.735) < 1e-6   # в тишину, не в слово
-    assert abs(fix_pauses.quiet_point(10.0, 10.2, []) - 10.1) < 1e-6                      # тишины нет — прежняя середина
+    assert fix_pauses.quiet_point(10.0, 10.2, []) is None                                 # тишины нет — не вставлять
+
+
+def test_pause_insert_never_cuts_speech_all_cases():
+    import fix_pauses as F
+    sil = [(1.0, 1.4), (1.5, 2.1), (5.0, 5.2)]
+    assert abs(F.quiet_point(1.3, 1.6, sil) - 1.8) < 1e-9          # из нескольких рядом — самая длинная тишина
+    assert F.quiet_point(3.0, 3.1, sil) is None                     # тишины рядом нет — не вставлять
+    assert F.quiet_point(5.6, 5.7, sil) is None                     # тишина дальше SNAP_REACH_SEC — не своя
+    segs = [(0.0, 10.0)]
+    planned = [(1.9, 2.05, 0.8, "[pause]"), (3.0, 3.1, 0.8, "[pause]")]
+    loud = lambda t: -85.0 if any(a <= t <= b for a, b in sil) else -20.0  # noqa: E731
+    out, ins = F.apply_tag_pause_targets(segs, planned, sil=[], fine=sil, loud=loud)
+    assert [round(p, 3) for p, _ in ins] == [1.8]                   # вторую паузу не тронули: там голос
+    assert all(loud(p) < F.SPEECH_DB for p, _ in ins)
+
+
+def test_pause_insert_guard_on_real_audio(tmp_path):
+    """Живой звук: тон — тишина — тон; тег по разметке наезжает на второй тон. Вставка — в тишину, сторож по громкости
+    это подтверждает."""
+    import fix_pauses as F
+    wav = str(tmp_path / "a.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=300:d=1", "-f", "lavfi", "-i",
+                    "anullsrc=r=16000:cl=mono:d=0.5", "-f", "lavfi", "-i", "sine=f=300:d=1", "-filter_complex",
+                    "[0][1][2]concat=n=3:v=0:a=1", "-ar", "16000", "-ac", "1", wav], check=True)
+    loud = F.loudness_probe(wav)
+    assert loud(1.25) < F.SPEECH_DB < loud(1.7)
+    _, ins = F.apply_tag_pause_targets([(0.0, 2.5)], [(1.45, 1.6, 0.9, "[pause]")], fine=[(1.0, 1.5)], loud=loud)
+    assert ins and loud(ins[0][0]) < F.SPEECH_DB
