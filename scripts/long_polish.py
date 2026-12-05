@@ -12,7 +12,7 @@ pencil_underline / pencil_circle (карандаш под словом на уд
 и чёрного). Звук: pan_ramp (свист едет за движением), fade_edges (микрозатухание краёв звука).
 Пачка 2 — рисунки и текст: FillWord (буквы наливаются белым изнутри), CountUp (перебор цифр и счёт), clock_icon
 (иконка в строке), Loupe (лупа), Document (цензура, маркер), Phone (уведомление), Search (строка поиска печатается),
-Thermometer, morph (линия перетекает в другую), doodles (линии движения, капля, «?!»), cause_line (связка с бегущей
+Thermometer, morph (линия перетекает в другую), doodles (линии движения, «?!»), cause_line (связка с бегущей
 точкой), hop (соседи подпрыгивают от удара), waveform (голос волной), flicker (быстрая прокрутка рутины).
 Пачка 3 — режиссура: freeze_pop (стоп-кадр с вырезкой), grey_freeze (сцена в серый — слом четвёртой стены),
 chapter_dots (точки прогресса пунктов), Glass (стакан наполняется фоном), rewind (перемотка назад), lowpass
@@ -305,7 +305,7 @@ def radar_ping(f, t, center, t0, rings=3, gap=0.24, r_max=240, seed=4):
     return f
 
 
-def pencil_underline(f, t, x0, x1, y, t0, sec=0.30, seed=7, thick=8):
+def pencil_underline(f, t, x0, x1, y, t0, sec=0.30, seed=7, thick=12):
     """Карандаш подчёркивает слово на голосовом ударении: линия ведётся слева направо, чуть вверх к концу."""
     u = (t - t0)/sec
     if u <= 0:
@@ -332,36 +332,65 @@ def pencil_circle(f, t, cx, cy, rx, ry, t0, sec=0.45, seed=8, thick=7):
 # =========================================================================== ПАЧКА 2: текст
 
 class FillWord:
-    """Слово сначала появляется контуром (одна чёрная обводка), потом белое наливается внутрь снизу с волной по
-    краю — движение внутри буквы, цвет тот же один (белый с чёрной обводкой)."""
+    """Слово сначала появляется контуром (одна чёрная обводка), потом его закрашивают белым кистью: мазки
+    сверху вниз и обратно идут слева направо, край мазка рваный, как у сухой кисти (владелец 05.12: «как будто
+    закрашивают… сбоку направо», а не ровный подъём снизу). Цвет тот же один — белый с чёрной обводкой."""
 
-    def __init__(self, text, cx, cy, t0, size=190, fill_sec=0.7):
+    def __init__(self, text, cx, cy, t0, size=190, fill_sec=0.75, seed=12):
         f = long_fx._font(size)
         rgba, _ = long_fx._glyph_rgba(text, f, size)
         a = rgba[..., 3]
         self.fill = np.where(a > 1e-4, rgba[..., 0]/255/np.maximum(a, 1e-4), 0)*a   # доля заливки
         self.stroke = a - self.fill
         self.cx, self.cy, self.t0, self.sec = cx, cy, t0, fill_sec
+        h, w = a.shape
         ys = np.where(self.fill.max(1) > 0.5)[0]
-        self.y0, self.y1 = (ys.min(), ys.max()) if len(ys) else (0, a.shape[0])
+        xs = np.where(self.fill.max(0) > 0.5)[0]
+        y0, y1 = (ys.min(), ys.max()) if len(ys) else (0, h)
+        x0, x1 = (xs.min(), xs.max()) if len(xs) else (0, w)
+        self.bw = max(8, int((y1 - y0)*0.42))                   # ширина кисти
+        step = self.bw*0.62
+        pts, x, down = [], x0 - self.bw*0.3, True
+        rng = np.random.default_rng(seed)
+        while x < x1 + self.bw*0.5:                             # зигзаг мазков: вниз, вверх, вниз… вправо
+            ya, yb = (y0 - 14, y1 + 14) if down else (y1 + 14, y0 - 14)
+            pts += [(x, ya), (x + step*0.55 + rng.uniform(-6, 6), yb)]
+            x += step
+            down = not down
+        self.path = _resample(pts, 400)
+        self.bristle = _noise(h, w, seed + 1, 3)                # сухая кисть: волокна по краю мазка
+        self.h, self.w = h, w
+
+    def _mask(self, v):
+        m = np.zeros((self.h, self.w), np.float32)
+        n = int(len(self.path)*v)
+        if n >= 2:
+            cv2.polylines(m, [np.int32(self.path[:n]*4)], False, 1.0, self.bw, cv2.LINE_AA, shift=2)
+            tip = self.path[n - 1]
+            cv2.circle(m, (int(tip[0]*4), int(tip[1]*4)), int(self.bw*2), 1.0, -1, cv2.LINE_AA, shift=2)
+        soft = cv2.GaussianBlur(m, (0, 0), 3)
+        return smoothstep(0.30, 0.62, soft + (self.bristle - 0.5)*0.55)
 
     def composite(self, f, t):
         u = t - self.t0
         if u < 0:
             return f
-        h, w = self.fill.shape
-        v = min(1.0, max(0.0, (u - 0.18)/self.sec))
-        lvl = self.y1 - (self.y1 - self.y0 + 12)*ease_io(v)
-        xs = np.arange(w, dtype=np.float32)
-        wave = 7*math.sin(u*9)*np.sin(xs/23 + u*11) * (1 - v)
-        yy = np.arange(h, dtype=np.float32)[:, None]
-        m = smoothstep(-2, 2, yy - (lvl + wave[None, :]))
+        v = min(1.0, max(0.0, (u - 0.15)/self.sec))
+        m = self._mask(ease_io(v)) if v < 1 else 1.0
         a_st = self.stroke*min(1.0, u/0.15)
         a_fill = self.fill*m
         a = np.clip(a_st + a_fill, 0, 1)
         rgb = np.repeat((a_fill/np.maximum(a, 1e-4))[..., None]*255, 3, axis=2)*a[..., None]
         rgba = np.dstack([rgb, a]).astype(np.float32)
         return long_fx._paste(f, rgba, self.cx, self.cy, scale=1.0 + 0.04*(1 - min(1.0, u/0.2)))
+
+
+def text_colors(key, share_milk=0.2):
+    """Цвет жирной строки (владелец 05.12): обычно белый с чёрной обводкой, примерно каждая пятая строка —
+    молочный с графитом, «чтобы не везде одно и то же». Выбор устойчивый — от текста строки, не от случая."""
+    import hashlib
+    h = int(hashlib.sha256(str(key).encode()).hexdigest()[:8], 16)/0xFFFFFFFF
+    return (tuple(MILK), tuple(GRAPHITE)) if h < share_milk else ((255, 255, 255), (0, 0, 0))
 
 
 class CountUp:
@@ -632,7 +661,8 @@ def morph(f, t, a_pts, b_pts, t0, sec=0.65, color=INK, thick=9, seed=21):
 
 
 def doodles(f, t, head, t0, seed=31):
-    """Тушевые акценты у героя на ударном слове: линии движения, капля пота, «?!» — рисуются на ходу, дрожат."""
+    """Тушевые акценты у героя на ударном слове: линии движения и «?!» — рисуются на ходу, дрожат. Каплю пота
+    владелец 05.12 снял: «слишком как смайлик… смайлики — дешёвый монтаж»."""
     u = t - t0
     if u <= 0:
         return f
@@ -646,12 +676,6 @@ def doodles(f, t, head, t0, seed=31):
         p0 = (hx + (r + 45)*math.cos(ang), hy + (r + 45)*math.sin(ang))
         p1 = (hx + (r + 150)*math.cos(ang), hy + (r + 150)*math.sin(ang))
         M.ink_line(f, [p0, p1], sd + k, thick=12, upto=ease_out(v), amp=1.5)
-    if u > 0.22:                                               # капля пота у виска
-        v = min(1.0, (u - 0.22)/0.2)
-        dx, dy = hx - r*1.08, hy - r*0.35 + 18*ease_out(v)
-        drop = [(dx, dy - 50)] + [(dx + 30*math.cos(a), dy + 30*math.sin(a)) for a in np.linspace(-0.6, math.pi + 0.6, 14)]
-        M.ink_fill(f, drop, TONE["blue"], 7)
-        M.ink_line(f, drop, sd + 5, thick=6, closed=True)
     if u > 0.35:
         sc = back_out(min(1.0, (u - 0.35)/0.2), 2.4)
         M.hand_text(f, "?!", hx + r*1.75, hy - r*1.1, int(170*max(0.1, sc)), t=99, anchor="mm")

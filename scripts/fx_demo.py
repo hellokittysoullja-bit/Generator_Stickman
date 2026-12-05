@@ -109,15 +109,14 @@ def pack1():
               "9. кольца тушью тянут взгляд в точку", [(0.35, "swoosh", -14, 0, 0), (1.35, "fast_whoosh", -15, 0, 0)]))
     bw = M.BoldWords("и дело не в лени", W/2, 118, [0.1, 0.25, 0.4, 0.55, 0.7], size=120, style="focus")
     fnt = long_fx._font(120)
-    lw, nw = fnt.getlength("лени"), fnt.getlength("не")
-    xl, xn = bw.pos[4], bw.pos[3]
+    lw = fnt.getlength("лени")
+    xl = bw.pos[4]
 
     def s_under(t):
         f = bw.composite(drift(pic(1), t/2.6), t)
-        f = P.pencil_underline(f, t, xl - lw/2 - 6, xl + lw/2 + 10, 196, 1.0)
-        return P.pencil_circle(f, t, xn, 120, nw/2 + 34, 72, 1.6)
-    S.append((2.6, s_under, "10. карандаш подчёркивает и обводит слово на ударении голоса",
-              [(1.05, os.path.join("..", "pencil_a.mp3"), -10, 0, 0), (1.7, os.path.join("..", "pencil_b.mp3"), -10, 0, 0)]))
+        return P.pencil_underline(f, t, xl - lw/2 - 6, xl + lw/2 + 10, 198, 1.0)
+    S.append((2.6, s_under, "10. карандаш подчёркивает главное слово на ударении голоса",
+              [(1.05, os.path.join("..", "pencil_a.mp3"), -10, 0, 0)]))
     g1 = P.glyph("Сколько лет ты ждёшь?", 120)
     g2 = P.glyph("Сколько лет ты ждёшь?", 120, fill=P.MILK, stroke=P.GRAPHITE)
 
@@ -147,7 +146,7 @@ def voice_env():
 def pack2():
     S = []
     fw = P.FillWord("НИКОГДА", W/2, 170, 0.1, size=200)
-    S.append((1.9, lambda t: fw.composite(drift(pic(17), t/1.9), t), "1. буквы наливаются белым изнутри (цвет тот же один)",
+    S.append((1.9, lambda t: fw.composite(drift(pic(17), t/1.9), t), "1. буквы закрашивают белым кистью слева направо",
               [(0.2, "swoosh_deep", -11, 0, 0)]))
     bw = M.BoldWords("ты ждёшь уже", W/2 - 170, 150, [0.1, 0.25, 0.4], size=120, style="focus")
     key = P.glyph("два года", 140)
@@ -207,7 +206,7 @@ def pack2():
         return f
     S.append((2.1, s_morph, "11. график перетекает в лестницу без склейки", [(0.75, "swoosh", -11, -0.5, 0.5)]))
     S.append((2.0, lambda t: P.doodles(drift(pic(39), t/2, z=0.02), t, (960, 450, 230), 0.35),
-              "12. тушевые акценты у кота на ударном слове", [(0.38, "shock", -12, 0, 0)]))
+              "12. тушевые акценты у кота на ударном слове (без капли)", [(0.38, "shock", -12, 0, 0)]))
     S.append((2.2, lambda t: P.cause_line(M.paper(), t, (220, 400, 700, 640), (1220, 400, 1700, 640), 0.3),
               "13. связка «причина → следствие», по стрелке бежит огонёк", [(0.32, "fast_whoosh", -12, -1, 1)]))
     dw = M.BoldWords("КАЖДЫЙ", W/2, 260, [0.45], size=170, style="drop")
@@ -283,40 +282,45 @@ def pack3():
     S.append((2.5, s_4w, "4. слом четвёртой стены: всё замерло в сером, кот в цвете", [(0.5, "fast_glitch", -11, 0, 0),
                                                                                    (0.95, "swoosh_deep", -12, 1, 0)]))
     th = P.glyph("нужно больше силы воли", 100)
-    tl = W/2 - long_fx._font(100).getlength("нужно больше силы воли")/2
     cat = P.pil_rgba(os.path.join(CUTS, "cut_1b969abb4c694ac3.png"))
     import long_stage
     cs = long_stage.sticker(cat)
     kk = 520/cs.shape[0]
     cs = cv2.resize(cs, (int(cs.shape[1]*kk), 520), interpolation=cv2.INTER_AREA)
 
+    cols = np.where(cs[..., 3].max(0) > 8)[0]
+    paw = cols.max() - cs.shape[1]/2                      # правый край лапы с белой обводкой от центра стикера
+    tcols = np.where(th[..., 3].max(0) > 0.05)[0]
+    tleft = W/2 - th.shape[1]/2 + tcols.min()            # настоящий левый край первой буквы с обводкой
+    prow = np.where(cs[:, cols.max() - 40:, 3].max(1) > 8)[0]
+    ty = H*0.42 - 150 + prow.mean()                       # фраза на высоте лапы — толкает буквы, а не воздух
+    stop = tleft - 6 - paw                               # лапа в 6 px от буквы: касание видно, наложения нет (05.12)
+
     def s_push(t):
         f = M.paper()
-        tx = W/2
-        if t > 1.25:
+        if t < 0.6 or t >= 2.4:
+            cx = None
+        elif t < 1.25:
+            cx = -cs.shape[1]/2 + (stop + cs.shape[1]/2)*P.ease_out((t - 0.6)/0.65, 3)
+        elif t < 1.8:
+            cx = stop + 170*P.ease_out(min(1.0, (t - 1.25)/0.3), 3)
+        else:
+            cx = stop + 170 - (stop + 170 + cs.shape[1])*P.ease_io((t - 1.8)/0.6)
+        shift = 0.0
+        if t > 1.25:                                      # фраза едет не медленнее лапы — зазор держится
             v = min(1.0, (t - 1.25)/0.3)
-            tx = W/2 + W*0.9*v**2
-        blur = 0 if t < 1.25 or t > 1.55 else 90
+            shift = max(W*0.9*v**2, 170*P.ease_out(min(1.0, (t - 1.25)/0.3), 3) if t < 1.8 else 0.0)
+        blur = 90 if 1.3 < t < 1.55 else 0
         if t > 0.1:
-            f = long_fx._paste(f, th, tx, H*0.42, alpha=min(1.0, (t - 0.1)/0.2), blur_x=blur)
-        if 0.6 < t < 2.4:
-            stop = tl - cs.shape[1]/2 + 60                    # лапа упирается в начало фразы
-            if t < 1.25:
-                cx = -cs.shape[1]/2 + (stop + cs.shape[1]/2)*P.ease_out((t - 0.6)/0.65, 3)
-            elif t < 1.8:
-                cx = stop + 170*P.ease_out(min(1.0, (t - 1.25)/0.3), 3)
-            else:
-                cx = stop + 170 - (stop + 170 + cs.shape[1])*P.ease_io((t - 1.8)/0.6)
-            cx2 = cx - cs.shape[1]/2
+            f = long_fx._paste(f, th, W/2 + shift, ty, alpha=min(1.0, (t - 0.1)/0.2), blur_x=blur)
+        if cx is not None:
+            x0 = int(round(cx - cs.shape[1]/2))
             y0 = int(H*0.42 - 150)
-            P_ = f
-            x0 = int(cx2)
             xa, xb = max(0, x0), min(W, x0 + cs.shape[1])
             if xb > xa:
                 reg = cs[:min(cs.shape[0], H - y0), xa - x0:xb - x0]
                 a = reg[..., 3:4]/255
-                P_[y0:y0 + reg.shape[0], xa:xb] = P_[y0:y0 + reg.shape[0], xa:xb]*(1 - a) + reg[..., :3]*a
-            f = P_
+                f[y0:y0 + reg.shape[0], xa:xb] = f[y0:y0 + reg.shape[0], xa:xb]*(1 - a) + reg[..., :3]*a
         return f
     S.append((2.5, s_push, "5. кот выталкивает неверную мысль за край", [(0.65, "swoosh", -12, -1, 0),
                                                                      (1.3, "fast_whoosh", -10, 0, 1)]))
@@ -435,10 +439,20 @@ def mix(scenes, starts, dur, path, music):
         w.writeframes((out*32767).astype(np.int16).tobytes())
 
 
+def pack_fix():
+    """Только сцены, которые владелец 05.12 попросил переделать."""
+    keep = ("1. буквы", "10. карандаш", "12. тушевые", "5. кот выталкивает")
+    out = []
+    for sc in pack1() + pack2() + pack3():
+        if sc[2].startswith(keep):
+            out.append(sc)
+    return out
+
+
 def main():
     k = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else f"fx_demo_{k}.mp4"
-    scenes = {"1": pack1, "2": pack2, "3": pack3}[k]()
+    scenes = {"1": pack1, "2": pack2, "3": pack3, "fix": pack_fix}[k]()
     render(scenes, out, music=(k == "3"))
 
 
