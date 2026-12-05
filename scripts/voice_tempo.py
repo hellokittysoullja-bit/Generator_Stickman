@@ -65,6 +65,11 @@ def apply(video_dir, tempo=DEFAULT_TEMPO, src=None, align_src=None, offsets_src=
     offs = json.load(open(offsets_src, encoding="utf-8"))
     with open(os.path.join(video_dir, "media_plan", "section_offsets.json"), "w", encoding="utf-8") as f:
         json.dump({k: round(v/tempo, 5) for k, v in offs.items()}, f, ensure_ascii=False, indent=2)
+    if os.path.exists(os.path.join(video_dir, "audio_fixed.flac")):
+        # сборка берёт audio_fixed.flac раньше audio.mp3: старый файл с прежним темпом разошёлся бы с новой разметкой
+        # (живой промах 05.12: пересборка L01 пошла на старых паузах) — паузы считаются заново от нового голоса
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fix_pauses.py"),
+                        video_dir], check=True, cwd=video_dir)
     rec = {"tempo": tempo, "source": os.path.relpath(src, video_dir), "why": "владелец 05.12: голос на 5 % быстрее"}
     with open(os.path.join(video_dir, "media_plan", "voice_tempo.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=1)
