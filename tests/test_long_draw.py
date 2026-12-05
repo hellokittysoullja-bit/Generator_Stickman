@@ -167,3 +167,10 @@ def test_transition_sounds_do_not_count_against_the_cap():
     peaks = [(t, n) for t, n in zip([1, 2, 3, 4, 5, 6], ["swoosh", "oof", "fast_whoosh", "level_up", "swoosh_deep", "shock"])]
     assert long_rules.sfx_0412(peaks, 0.0, 10.0)                       # 6 на 10 с — много
     assert not long_rules.sfx_0412(peaks, 0.0, 10.0, exempt=[1, 3, 5, 6])   # переходы не в счёт: 2 на 10 с
+
+
+def test_pause_insert_lands_in_real_silence_not_in_the_next_word():
+    """L01 04.12: тег [pause] в разметке наезжал на начало слова — вставка тишины в середину тега резала «За»."""
+    import fix_pauses
+    assert abs(fix_pauses.quiet_point(25.90, 26.03, [(25.55, 25.92)]) - 25.735) < 1e-6   # в тишину, не в слово
+    assert abs(fix_pauses.quiet_point(10.0, 10.2, []) - 10.1) < 1e-6                      # тишины нет — прежняя середина

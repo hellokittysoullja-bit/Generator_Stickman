@@ -424,6 +424,25 @@ def real_silence_at(ps, pe, sil, protected_windows=None, fine=None):
     return max(0.0, kept)
 
 
+SNAP_REACH_SEC = 0.35   # насколько далеко от тега искать настоящую тишину для вставки
+
+
+def quiet_point(ps, pe, silences):
+    """Где вставлять тишину тег-паузы: в середину НАСТОЯЩЕЙ тишины рядом с тегом, а не в середину тега.
+
+    Живой баг L01 (04.12, голос одним тейком): разметка отдаёт тегу [pause] время, которое наезжает на начало
+    следующего слова, и вставка в середину тега резала слово: «З» + 0,3 с тишины + «а восемь минут» — владелец
+    услышал «обрывок перед фразой». Из 46 вставок 3 попали в речь (−24 дБ на месте вставки). Теперь — середина
+    самой длинной найденной тишины, что пересекает тег с запасом SNAP_REACH_SEC; тишины рядом нет — прежняя середина."""
+    mid = (ps + pe) / 2.0
+    best = None
+    for ss, se in silences or []:
+        if se > ps - SNAP_REACH_SEC and ss < pe + SNAP_REACH_SEC:
+            if best is None or (se - ss) > (best[1] - best[0]):
+                best = (ss, se)
+    return (best[0] + best[1]) / 2.0 if best else mid
+
+
 def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None, fine=None):
     """Довести короткие тег-паузы до цели, вставив тишину в разрез сегмента.
 
@@ -437,7 +456,7 @@ def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None,
         need = target - have
         if need <= TAG_PAUSE_TOLERANCE:
             continue
-        mid = (ps + pe) / 2.0
+        mid = quiet_point(ps, pe, fine if fine is not None else sil)
         for i, item in enumerate(segs):
             if item[0] != "copy":
                 continue
