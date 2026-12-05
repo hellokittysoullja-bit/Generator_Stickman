@@ -46,3 +46,6 @@ videos/*/reel/explain_preview.mp4
 videos/*/reel/voice/*.wav
 videos/*/media_plan/lumean_one_take/*.mp3
 videos/*/media_plan/lumean_one_take/section_*
+
+# локальные превью для телефона (полное видео — в LFS)
+previews/
