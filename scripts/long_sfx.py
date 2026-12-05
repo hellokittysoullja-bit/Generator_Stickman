@@ -64,8 +64,12 @@ def track(events, total, voice_wav):
         x = reel.sfx(name) * (10 ** ((vp + tgt - lvl) / 20))
         t0 = e["t"] - peak if e.get("align", "peak") in ("peak", "end") else e["t"]
         i = int(t0 * reel.SR)
-        if i < 0:               # владелец 04.12 (L01): «райзер на 0 с обрезанный… должен быть полный, с 0 с весь звук»:
-            i = 0               # звук, не помещающийся до начала ролика, не режется, а встаёт целиком с 0 с
+        real_t = e["t"]
+        if i < 0 and (name in WHOLE_FROM_ZERO or e.get("whole")):
+            i = 0               # владелец 04.12 (L01): «райзер на 0 с обрезанный… должен быть полный, с 0 с весь звук»
+            real_t = peak       # пик на самом деле там — отчёт пишет правду (аудит 05.12)
+        elif i < 0:             # прочие звуки (свист на склейке 0,3 с) — пик на своём месте важнее начала: синхрон
+            x, i = x[-i:], 0
         m = min(len(x), n - i)
         if m > 0:
             st[i:i + m] += x[:m]
@@ -74,11 +78,13 @@ def track(events, total, voice_wav):
             errs.append(f"«{name}» на {e['t']:.2f} с громче голоса: {own:+.1f} дБ")
         elif own < reel.SFX_INAUDIBLE:
             errs.append(f"«{name}» на {e['t']:.2f} с не слышно: {own:+.1f} дБ")
-        levels.append(dict(name=name, t=round(e["t"], 3), vs_voice_db=round(own, 1), why=e["why"],
+        levels.append(dict(name=name, t=round(real_t, 3), vs_voice_db=round(own, 1), why=e["why"],
                            **({"cut": True} if e.get("cut") else {})))
     return st, dict(voice_p95=round(vp, 1), sounds=levels, errors=errs)
 
 
+# звуки, которые с начала ролика звучат целиком (пик позже, чем задан, лучше обрезанного начала): нарастание
+WHOLE_FROM_ZERO = ("riser",)
 SNAP_SEC = 0.06    # звук на слове ближе этого к склейке встаёт ровно на кадр склейки: глаз и ухо видят одно событие
 # Свист — звук движения: он звучит только там, где на экране что-то движется (склейка, хлёст, элемент сцены влетает).
 # Живой промах L03 (04.11): после замены планов сценой свист «третий приём» остался на слове «прыжков», где ничего не

@@ -546,21 +546,26 @@ def text_sounds(p, fx, fps):
 def _stage_frame(seg, t):
     """Кадр сцены на бумаге плана seg в момент клипа t. Элементы — PNG, приготовленные сборщиком (поле _png)."""
     import long_stage
+    # Ключ — id(seg), но объект хранит и сам seg: процесс пула рисует клип за клипом, и адрес освобождённого плана
+    # прошлого клипа достаётся плану следующего — без проверки «тот ли это seg» клип рисовал чужую сцену (аудит 05.12:
+    # повтор «bars» → отрисован «pie»). Кэш чистится в начале каждого клипа (render).
     key = id(seg)
-    if key not in _STAGES:
+    hit = _STAGES.get(key)
+    if hit is None or hit[0] is not seg:
         sp = seg["stage"]
         if sp["type"] == "draw":                       # 04.12: рисунок-объяснялка тушью (long_draw)
             import long_draw
-            _STAGES[key] = long_draw.Draw(sp, seg["t1"] - seg["t0"])
-            return _STAGES[key].frame(t - seg["t0"])
-        items = sp["items"] if sp["type"] == "items" else sp["cards"]
-        assets = [np.asarray(Image.open(it["_png"]).convert("RGBA")) for it in items]
-        if sp["type"] == "board":                      # доска расследования (long_board, владелец 04.11)
-            import long_board
-            _STAGES[key] = long_board.Board(sp, [a[..., :3] for a in assets], seg["t1"] - seg["t0"])
+            obj = long_draw.Draw(sp, seg["t1"] - seg["t0"])
         else:
-            _STAGES[key] = long_stage.Stage(sp, assets, seg["t1"] - seg["t0"])
-    return _STAGES[key].frame(t - seg["t0"])
+            items = sp["items"] if sp["type"] == "items" else sp["cards"]
+            assets = [np.asarray(Image.open(it["_png"]).convert("RGBA")) for it in items]
+            if sp["type"] == "board":                  # доска расследования (long_board, владелец 04.11)
+                import long_board
+                obj = long_board.Board(sp, [a[..., :3] for a in assets], seg["t1"] - seg["t0"])
+            else:
+                obj = long_stage.Stage(sp, assets, seg["t1"] - seg["t0"])
+        hit = _STAGES[key] = (seg, obj)
+    return hit[1].frame(t - seg["t0"])
 
 
 _OVERLAYS = {}
@@ -572,11 +577,12 @@ def _overlay(f, seg, t):
     if not ov:
         return f
     key = id(seg)
-    if key not in _OVERLAYS:
+    hit = _OVERLAYS.get(key)
+    if hit is None or hit[0] is not seg:               # тот же страж, что у _stage_frame: адрес плана мог достаться другому
         import long_motion
-        _OVERLAYS[key] = long_motion.Meter(box=tuple(ov["box"]), hits=ov["hits_t"], steps=ov.get("steps"),
-                                           tone=ov.get("tone", "red"), t_in=ov["in_t"], label=ov.get("label"))
-    return _OVERLAYS[key].frame(t - seg["t0"], np.ascontiguousarray(f, np.float32))
+        hit = _OVERLAYS[key] = (seg, long_motion.Meter(box=tuple(ov["box"]), hits=ov["hits_t"], steps=ov.get("steps"),
+                                                       tone=ov.get("tone", "red"), t_in=ov["in_t"], label=ov.get("label")))
+    return hit[1].frame(t - seg["t0"], np.ascontiguousarray(f, np.float32))
 
 
 def _screen_pad(world, win, scale):
@@ -663,6 +669,8 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
     anim — сцена движения внутри рисунка (videos/NN/anim/<имя>.py, класс Scene): frame(t, world) -> world с
     движущимися слоями, cam(t) -> {zoom, dx, dy, rot} поверх камеры плана (хук длинного ролика, 27.10).
     fx — события long_fx (кот-ведущий с размытием сцены, жирные строки) поверх готового кадра (28.10)."""
+    _STAGES.clear()                     # сцены и слои прошлого клипа этого процесса здесь не нужны (и не должны найтись)
+    _OVERLAYS.clear()
     SW, SH = fr["SW"], fr["SH"]
     track = None
 

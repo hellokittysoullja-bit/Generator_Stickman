@@ -435,11 +435,31 @@ def quiet_point(ps, pe, silences):
     услышал «обрывок перед фразой». Из 46 вставок 3 попали в речь (−24 дБ на месте вставки). Теперь — середина
     самой длинной найденной тишины, что пересекает тег с запасом SNAP_REACH_SEC; тишины рядом нет — None: вставки не
     будет (пауза короче цели лучше разрезанного слова)."""
+    best = quiet_interval(ps, pe, silences)
+    return (best[0] + best[1]) / 2.0 if best else None
+
+
+def quiet_interval(ps, pe, silences):
+    """Самая длинная тишина, что пересекает тег с запасом SNAP_REACH_SEC (или None)."""
     best = None
     for ss, se in silences or []:
         if se > ps - SNAP_REACH_SEC and ss < pe + SNAP_REACH_SEC:
             if best is None or (se - ss) > (best[1] - best[0]):
                 best = (ss, se)
+    return best
+
+
+def _point_in_kept(segs, interval):
+    """Середина самой длинной части тишины interval, что ОСТАЛАСЬ в файле (лежит в куске "copy"): подрезка пауз
+    уносит середину длинной тишины, и вставка в середину сырой тишины не находила куска и тихо пропадала (аудит 05.12)."""
+    ss, se = interval
+    best = None
+    for item in segs:
+        if item[0] != "copy":
+            continue
+        o0, o1 = max(item[1], ss), min(item[2], se)
+        if o1 - o0 > 0.02 and (best is None or o1 - o0 > best[1] - best[0]):
+            best = (o0, o1)
     return (best[0] + best[1]) / 2.0 if best else None
 
 
@@ -478,7 +498,8 @@ def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None,
         need = target - have
         if need <= TAG_PAUSE_TOLERANCE:
             continue
-        mid = quiet_point(ps, pe, fine if fine is not None else sil)
+        iv = quiet_interval(ps, pe, fine if fine is not None else sil)
+        mid = _point_in_kept(segs, iv) if iv else None
         if mid is None or (loud is not None and loud(mid) > SPEECH_DB):
             print(f"  Тег-пауза на {ps:.2f} с не доведена: рядом нет настоящей тишины — слово не режем")
             continue
@@ -491,6 +512,8 @@ def apply_tag_pause_targets(segments, planned, sil=None, protected_windows=None,
             segs[i:i + 1] = [("copy", a, mid), ("silence", need, mid), ("copy", mid, b)]
             inserts.append((round(mid, 6), round(need, 6)))
             break
+        else:
+            print(f"  Тег-пауза на {ps:.2f} с не доведена: точка вставки вне оставшихся кусков")
     return segs, sorted(inserts)
 
 

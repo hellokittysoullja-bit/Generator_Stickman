@@ -481,6 +481,11 @@ GENERIC_WHY_RE = re.compile(r"\W*(общий|средний|крупный|ещ�
 
 
 def edit_sounds(video_dir, blocks, frames, starts, ends):
+    _TRANSITION_SOUND_T[os.path.abspath(video_dir)] = []     # заново на каждый проход (аудит 05.12: копилось в процессе)
+    return _edit_sounds(video_dir, blocks, frames, starts, ends)
+
+
+def _edit_sounds(video_dir, blocks, frames, starts, ends):
     """[(время, фраза, звук)] звуков склеек: план монтажа с "sound" — на начале своего плана (первый — на начале
     картинки), тем же поиском слова, что у сборщика."""
     ep = os.path.join(video_dir, "edit.json")
@@ -527,7 +532,7 @@ def edit_sounds(video_dir, blocks, frames, starts, ends):
             if t is not None:
                 out.append((t, i, p["sound"]))
                 if p.get("transition") or p.get("whip") or p.get("tear"):   # звук перехода — всегда (владелец 04.12)
-                    _TRANSITION_SOUND_T.setdefault(os.path.abspath(video_dir), set()).add(round(t, 3))
+                    _TRANSITION_SOUND_T.setdefault(os.path.abspath(video_dir), []).append(round(t, 3))
     return out
 
 
@@ -713,6 +718,14 @@ def stage_checks(video_dir):
     return err
 
 
+def _has_word(text, at):
+    """Слово at (или ["слово", k] — k-е вхождение) есть в тексте — тем же сравнением слов, что у сборщика."""
+    import words as wordmatch
+    w, k = (at[0], int(at[1])) if isinstance(at, list) else (at, 1)
+    toks = [{"word": t} for t in text.split()]
+    return len(list(wordmatch.occurrences(w, toks))) >= k
+
+
 def draw_checks(video_dir, blocks):
     """04.12, владелец: рисованные приёмы (long_draw, long_joints) — только по смыслу, «не использовать просто так где
     угодно батарейку, если ничего не сказано о том, что именно этим надо показать». Кодом:
@@ -740,6 +753,9 @@ def draw_checks(video_dir, blocks):
             if sp.get("type") == "draw":
                 for e in long_draw.check(sp):
                     err.append(f"DRAW: {where}: {e}")
+                for w in long_draw.words_of(sp):           # слово не нашлось — сборка упала бы трейсбэком (аудит 05.12)
+                    if not _has_word(text, w):
+                        err.append(f"DRAW: {where}: слова «{w}» нет в тексте картинки — элемент встаёт на слове")
                 kd = sp.get("kind")
                 if kd in long_draw.MEANING and not long_draw.meaning_ok(kd, text):
                     err.append(f"DRAW: {where}: рисунок «{kd}» не по смыслу — в тексте картинки не звучит "
@@ -755,6 +771,12 @@ def draw_checks(video_dir, blocks):
                     err.append(f"OVERLAY: {where}: нужна рамка box [x0, y0, x1, y1] на экране 1920×1080")
                 if not ov.get("hits"):
                     err.append(f"OVERLAY: {where}: у шкалы нет ударов hits — слов, на которых она меняется")
+                for w in list(ov.get("hits") or []) + ([ov["at"]] if ov.get("at") else []):
+                    if not _has_word(text, w):
+                        err.append(f"OVERLAY: {where}: слова «{w}» нет в тексте картинки")
+                st = ov.get("steps")
+                if st is not None and (len(st) != len(ov.get("hits") or []) or any(b > a for a, b in zip(st, st[1:]))):
+                    err.append(f"OVERLAY: {where}: steps — по одному на удар и по убыванию (иначе шкала прыгает назад)")
                 if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|пропа|растёт|растет|сильнее|больше|кажд", text.lower()):
                     err.append(f"OVERLAY: {where}: шкала не по смыслу — в тексте не звучит, что что-то убывает или растёт")
             if new_kit and (p.get("whip") or (p.get("transition") or {}).get("kind") in ("move", "through")) \
@@ -1015,9 +1037,17 @@ def sfx_0412(peaks_named, hook_end, total, exempt=()):
     всегда делай звук»)."""
     err = []
     pts = sorted(peaks_named)
-    ex = {round(t, 3) for t in exempt}
+    from collections import Counter
     for name, lo, hi in (("в хуке", 0.0, hook_end), ("после хука", hook_end, total)):
-        n = sum(lo <= t < hi and round(t, 3) not in ex for t, _ in pts)
+        ex = Counter(round(t, 3) for t in exempt)          # одно освобождение на один звук перехода, не на всех в ту же
+        n = 0                                              # секунду (аудит 05.12)
+        for t, _ in pts:
+            if not lo <= t < hi:
+                continue
+            if ex[round(t, 3)] > 0:
+                ex[round(t, 3)] -= 1
+            else:
+                n += 1
         if hi - lo >= LONG_SFX_WINDOW and n / (hi - lo) * LONG_SFX_WINDOW > SFX_0412_MEAN_MAX + 1e-9:
             err.append(f"SFX: {name} в среднем {n / (hi - lo) * LONG_SFX_WINDOW:.1f} звука на 10 с > "
                        f"{SFX_0412_MEAN_MAX:.0f} (владелец 04.12: 1–2 на 10 с, лишний звук не ставить)")

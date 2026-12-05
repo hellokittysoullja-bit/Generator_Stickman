@@ -202,3 +202,76 @@ def test_pause_insert_guard_on_real_audio(tmp_path):
     assert loud(1.25) < F.SPEECH_DB < loud(1.7)
     _, ins = F.apply_tag_pause_targets([(0.0, 2.5)], [(1.45, 1.6, 0.9, "[pause]")], fine=[(1.0, 1.5)], loud=loud)
     assert ins and loud(ins[0][0]) < F.SPEECH_DB
+
+
+# ── аудит 05.12: каждая найденная дыра — тестом ──────────────────────────────────────────────────────────────────
+def test_stage_cache_never_serves_another_clips_drawing():
+    import pickle
+    import frame_clip as F
+
+    def seg(kind):
+        sp = ({"type": "draw", "kind": "pie", "why": "x x x", "share": 0.3} if kind == "pie" else
+              {"type": "draw", "kind": "bars", "why": "x x x", "bars": [{"value": .3}, {"value": .6}]})
+        long_draw.times(sp, lambda a: 0.0, 0.0)
+        return {"t0": 0.0, "t1": 2.0, "stage": sp}
+    for i in range(30):                                   # как в процессе пула: план за планом, адреса переиспользуются
+        s = pickle.loads(pickle.dumps(seg("pie" if i % 2 else "bars")))
+        F._stage_frame(s, 1.0)
+        assert type(F._STAGES[id(s)][1].obj).__name__ == ("Pie" if i % 2 else "Bars")
+
+
+def test_pause_insert_moves_into_the_kept_part_of_a_trimmed_silence():
+    import fix_pauses as F
+    _, ins = F.apply_tag_pause_targets([(0, 1), (1, 1.4265), (2, 3)], [(1.0, 1.3, 1.2, "[pause]")],
+                                       sil=[(1, 2)], fine=[(1, 2)], loud=lambda t: -90.0)
+    assert ins and 1.0 < ins[0][0] < 1.4265               # в оставшейся части тишины, а не в вырезанной
+
+
+def test_element_without_word_gives_no_phantom_cut_or_sound_before_the_plan():
+    sp = {"type": "draw", "kind": "bars", "why": "сравнение двух величин", "bars": [{"value": .3}, {"value": .9, "at": "b"}]}
+    long_draw.times(sp, WT, 0.0)
+    assert min(long_draw.beats(sp)) >= 0.0
+    bad = dict(sp, bars=[{"value": .3, "sound": "oof"}, {"value": .9, "at": "b"}])
+    assert any("звук у элемента без слова" in e for e in long_draw.check(bad))
+
+
+def test_meaning_words_need_word_boundaries():
+    false_hits = {"scales": "Мы решили пойти", "bars": "Зачем это", "checklist": "внутри смотри", "timer": "Сейчас пойду",
+                  "graph": "Сегодня я", "timeline": "Сегодня я", "battery": "он просил", "pie": "часто так"}
+    assert [k for k, t in false_hits.items() if long_draw.meaning_ok(k, t)] == []
+
+
+def test_draw_checks_catch_a_word_that_is_not_in_the_text(tmp_path):
+    import long_rules
+    ed = {"frames": {"1": {"shots": [{"why": "т т т", "stage": {"type": "draw", "kind": "bars", "why": "сравнение больше меньше",
+                                                               "bars": [{"value": .2}, {"value": .8, "at": "сотни"}]}}]}}}
+    (tmp_path / "edit.json").write_text(json.dumps(ed, ensure_ascii=False), encoding="utf-8")
+    err = long_rules.draw_checks(str(tmp_path), [{"text": "больше десяти и больше ста"}])
+    assert any("слова «сотни» нет" in e for e in err)
+
+
+def test_only_riser_plays_whole_from_zero_other_sounds_keep_their_peak(tmp_path):
+    import long_sfx
+    voice = str(tmp_path / "v.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=200:duration=4", voice], check=True)
+    _, rep = long_sfx.track([{"name": "swoosh_deep", "t": 0.3, "why": "т", "role": "whoosh"},
+                             {"name": "riser", "t": 0.0, "why": "т", "role": "whoosh"}], 4.0, voice)
+    t = {s["name"]: s["t"] for s in rep["sounds"]}
+    assert t["swoosh_deep"] == 0.3 and t["riser"] > 1.0     # отчёт пишет, где пик на самом деле
+
+
+def test_transition_exemption_counts_once_per_sound():
+    import long_rules
+    pts = [(1.0, "swoosh"), (1.0, "oof"), (2.0, "level_up"), (3.0, "shock")]
+    assert long_rules.sfx_0412(pts, 0.0, 10.0, exempt=[1.0])     # свист освобождён, «oof» в ту же секунду — нет: 3 > 2
+
+
+def test_close_joints_share_the_frames_between_them():
+    w = long_joints.fit_windows([(100, 111, 122, "a", {}), (112, 119, 126, "b", {})])
+    assert w[0][2] <= w[1][0] and w[0][1] < w[0][2] and w[1][0] < w[1][1]
+    assert long_joints.fit_windows([(-5, 3, 10, "a", {})])[0][0] == 1
+
+
+def test_draw_input_validation():
+    assert long_draw.check({"kind": "graph", "why": "меняется со временем", "curves": [{"pts": [[0, 0], [1, 1]], "sec": 0}]})
+    assert long_draw.check({"kind": "people", "why": "доля людей в зале", "cols": 0})

@@ -42,10 +42,28 @@ def params(tr):
     return kw
 
 
-def blend(kind, A, B, u, kw, seed=0):
-    if kind in ("push", "slash", "iris", "split"):
+def blend(kind, A, B, u, kw, seed=0, fps=24):
+    if kind == "push":                                   # смаз толчка — по скорости за кадр ЭТОГО ролика (аудит 05.12:
+        return M.transition(kind, A, B, u, seed=seed, fps=fps, **kw)   # по умолчанию 30 к/с, смаз на 20 % короче)
+    if kind in ("slash", "iris", "split"):
         return M.transition(kind, A, B, u, seed=seed, **kw)
     return M.transition(kind, A, B, u, **kw)
+
+
+def fit_windows(wins, n_frames=None):
+    """Окна соседних переходов не налезают друг на друга: граница — посередине между склейками (аудит 05.12: второй
+    переход терял первую половину и начинался с u > 0,5 — скачок). Окно у начала и конца видео обрезается краем."""
+    out = [list(w) for w in wins]
+    for p, q in zip(out, out[1:]):
+        if p[2] > q[0]:
+            mid = (p[1] + q[1]) // 2
+            p[2] = max(p[1] + 1, mid)
+            q[0] = min(q[1] - 1, mid)
+    for w in out:
+        w[0] = max(w[0], 1)                              # кадру до склейки нужен кадр ic−1 — у кадра 0 его нет
+        if n_frames is not None:
+            w[2] = min(w[2], n_frames)
+    return [tuple(w) for w in out]
 
 
 def apply(src, dst, joints, fps, w=1920, h=1080, crf="16"):
@@ -54,6 +72,7 @@ def apply(src, dst, joints, fps, w=1920, h=1080, crf="16"):
     for tc, tr in sorted(joints, key=lambda j: j[0]):
         a, ic, b = window(tr["kind"], tc, fps)
         wins.append((a, ic, b, tr, params(tr)))
+    wins = fit_windows(wins)
     reach = max((b - a for a, _, b, _, _ in wins), default=0) + 2
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                            stdout=subprocess.PIPE)
@@ -84,7 +103,7 @@ def apply(src, dst, joints, fps, w=1920, h=1080, crf="16"):
                 if ia in buf and ib in buf:
                     u = (i - a + 0.5)/(b - a)
                     f = blend(tr["kind"], buf[ia].astype(np.float32), buf[ib].astype(np.float32), u, kw,
-                              seed=int(i/max(1, fps/M.BOIL_FPS)))
+                              seed=int(i/max(1, fps/M.BOIL_FPS)), fps=fps)
                     f = np.clip(f, 0, 255).round().astype(np.uint8)
                 break
         enc.stdin.write(np.ascontiguousarray(f).tobytes())
@@ -96,6 +115,8 @@ def apply(src, dst, joints, fps, w=1920, h=1080, crf="16"):
     dec.wait()
     if enc.returncode:
         raise RuntimeError("long_joints: кодирование не удалось")
+    if dec.returncode:                                   # чтение оборвалось — видео вышло бы короче без ошибки (аудит 05.12)
+        raise RuntimeError("long_joints: исходное видео не прочиталось до конца")
     return i
 
 
