@@ -3,7 +3,7 @@
  "sounds": [
   {
    "name": "riser",
-   "t": 0.0,
+   "t": 1.65,
    "vs_voice_db": -12.0,
    "why": "склейка: riser с 0 с, пик к первому удару",
    "cut": true
