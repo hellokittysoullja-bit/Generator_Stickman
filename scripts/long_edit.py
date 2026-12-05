@@ -210,11 +210,16 @@ def grade(f, g):
     (доля: красный чуть вверх, синий чуть вниз). Бумага (белое) остаётся бумагой: подъём идёт только снизу."""
     lift, warm = float(g.get("lift", 0.0)), float(g.get("warm", 0.0))
     f = np.asarray(f, np.float32)
+    # 05.12: те же операции в том же порядке и типе, но в одном новом буфере (входной кадр не трогаем) — без
+    # трёх промежуточных копий кадра; байты те же
+    out = None
     if lift:
-        f = lift + f*(1 - lift/255.0)
+        out = np.multiply(f, np.float32(1 - lift/255.0))
+        np.add(out, np.float32(lift), out=out)
     if warm:
-        f = f*np.array([1 + warm, 1.0, 1 - warm], np.float32)
-    return np.clip(f, 0, 255)
+        out = np.multiply(f if out is None else out, np.array([1 + warm, 1.0, 1 - warm], np.float32),
+                          out=None if out is None else out)
+    return np.clip(f, 0, 255) if out is None else np.clip(out, 0, 255, out=out)
 
 
 def look(video_dir):

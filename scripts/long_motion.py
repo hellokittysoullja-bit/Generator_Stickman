@@ -58,8 +58,17 @@ def back_out(u, s=1.7):
     return 1 + u*u*((s + 1)*u + s)
 
 
+_PAPER_TPL = {}
+
+
 def paper(h=H, w=W):
-    return np.zeros((h, w, 3), np.float32) + PAPER
+    """Чистый лист кадра. Заготовка на размер — одна на процесс, наружу всегда копия (05.12: раньше zeros + PAPER на
+    каждом кадре, 24 мс против 4; значения те же байт в байт — каждый пиксель ровно PAPER float32)."""
+    tpl = _PAPER_TPL.get((h, w))
+    if tpl is None:
+        tpl = _PAPER_TPL[(h, w)] = np.zeros((h, w, 3), np.float32) + PAPER
+        tpl.flags.writeable = False                    # заготовку не испортить: правят только копию
+    return tpl.copy()
 
 
 # --------------------------------------------------------------------------- линия от руки

@@ -275,3 +275,53 @@ def test_close_joints_share_the_frames_between_them():
 def test_draw_input_validation():
     assert long_draw.check({"kind": "graph", "why": "меняется со временем", "curves": [{"pts": [[0, 0], [1, 1]], "sec": 0}]})
     assert long_draw.check({"kind": "people", "why": "доля людей в зале", "cols": 0})
+
+
+# ---- ускорение кадра (05.12): те же байты, что прежний код ----
+
+def _old_grade(f, g):
+    lift, warm = float(g.get("lift", 0.0)), float(g.get("warm", 0.0))
+    f = np.asarray(f, np.float32)
+    if lift:
+        f = lift + f*(1 - lift/255.0)
+    if warm:
+        f = f*np.array([1 + warm, 1.0, 1 - warm], np.float32)
+    return np.clip(f, 0, 255)
+
+
+def test_fast_grade_same_bytes_and_keeps_input():
+    import long_edit
+    rng = np.random.default_rng(5)
+    for dt in (np.float32, np.float64, np.uint8):
+        for g in ({}, {"lift": 10}, {"warm": 0.012}, {"lift": 10, "warm": 0.012}, {"lift": 7.5, "warm": -0.02}):
+            f = (rng.random((54, 96, 3))*300 - 20).astype(dt) if dt is not np.uint8 else \
+                rng.integers(0, 256, (54, 96, 3), dtype=np.uint8)
+            keep = f.copy()
+            a, b = _old_grade(f, g), long_edit.grade(f, g)
+            assert a.dtype == b.dtype and a.tobytes() == b.tobytes(), (dt, g)
+            assert np.array_equal(f, keep)
+
+
+def test_fast_frame_bytes_same_as_clip_round():
+    import frame_clip
+    rng = np.random.default_rng(6)
+    scratch = {}
+    for dt in (np.float32, np.float64, np.uint8):
+        f = (rng.random((40, 50, 3))*300 - 20).astype(dt) if dt is not np.uint8 else \
+            rng.integers(0, 256, (40, 50, 3), dtype=np.uint8)
+        if dt is not np.uint8:
+            f.flat[:9] = [0.5, 1.5, 2.5, 254.5, 255.5, -0.5, 100.49999, 127.5, np.nan]
+        keep = f.copy()
+        for _ in range(2):                                  # второй раз — тот же буфер
+            assert frame_clip._to_u8(f, scratch) == np.clip(f, 0, 255).round().astype(np.uint8).tobytes()
+        assert np.array_equal(f, keep, equal_nan=True)
+
+
+def test_paper_template_is_fresh_copy_and_exact():
+    import long_motion as M
+    a = M.paper()
+    assert a.dtype == np.float32 and a.flags.writeable
+    assert a.tobytes() == (np.zeros((M.H, M.W, 3), np.float32) + M.PAPER).tobytes()
+    a[:] = 0                                                # правка копии не портит следующий лист
+    assert M.paper().tobytes() == (np.zeros((M.H, M.W, 3), np.float32) + M.PAPER).tobytes()
+    assert M.paper(10, 20).shape == (10, 20, 3)
