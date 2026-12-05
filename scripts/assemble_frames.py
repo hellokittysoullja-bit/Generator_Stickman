@@ -693,8 +693,25 @@ def main(video_dir):
             at += durs[k]
         if joints:
             import long_joints
-            jv = os.path.join(work, "video_joints.mp4")
-            long_joints.apply(video, jv, joints, FPS, W, H)
+            import long_motion
+            # кэш прохода (оптимизация 05.12): тот же склеенный видеоряд, те же переходы и тот же код — тот же файл
+            # байт в байт; правка только звука или надписей вне клипов больше не стоит 8 минут перекодирования
+            h = hashlib.sha256()
+            with open(video, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 22), b""):
+                    h.update(chunk)
+            h.update(json.dumps([joints, FPS, W, H], sort_keys=True, default=str).encode())
+            for m in (long_joints, long_motion):
+                h.update(open(m.__file__, "rb").read())
+            jv = os.path.join(work, f"video_joints_{h.hexdigest()[:16]}.mp4")
+            if os.path.exists(jv):
+                print("  Переходы на оба кадра: из кэша (видеоряд и переходы не менялись)")
+            else:
+                long_joints.apply(video, jv + ".tmp.mp4", joints, FPS, W, H)
+                os.replace(jv + ".tmp.mp4", jv)
+                old_j = sorted(glob.glob(os.path.join(work, "video_joints_*.mp4")), key=os.path.getmtime)[:-2]
+                for f in old_j:                            # кэш держит два последних прохода (~0,3 ГБ каждый): место на
+                    os.remove(f)                           # диске сессии ограничено, а старые варианты не нужны
             video = jv
             print(f"  Переходы на оба кадра: {len(joints)} ({', '.join(sorted({j[1]['kind'] for j in joints}))})")
 
