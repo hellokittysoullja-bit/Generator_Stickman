@@ -1,0 +1,859 @@
+#!/usr/bin/env python3
+"""Приёмы монтажа и удержания из списка владельца 05.12 — пачки 1–3 (пробник `scripts/fx_demo.py`).
+
+Всё рисуется тем же способом, что long_motion: тушь, дрожь на двойках, мягкие тона палитры, бумага. Кадр — float32
+H×W×3 (0–255). Ни один приём не включается сам: в сборку — только полем по смыслу после «да» владельца (CLAUDE.md,
+«ПРАВКИ — ТОЛЬКО С СОГЛАСИЯ»).
+
+Пачка 1 — переходы и полировка: ink_blot (клякса), page_turn (лист переворачивается), sheet_pass (лист пролетает
+перед камерой), ball_throw (бумажный комок в камеру), Sticker (большая мягкая тень, смаз на влёте, парит, крошки туши
+после удара), FlyWord (слово влетает со смазом), letterbox (киношные полосы), radar_ping (кольца тушью из точки),
+pencil_underline / pencil_circle (карандаш под словом на ударении), glyph_colors (молочный + графит вместо белого
+и чёрного). Звук: pan_ramp (свист едет за движением), fade_edges (микрозатухание краёв звука).
+Пачка 2 — рисунки и текст: FillWord (буквы наливаются белым изнутри), CountUp (перебор цифр и счёт), clock_icon
+(иконка в строке), Loupe (лупа), Document (цензура, маркер), Phone (уведомление), Search (строка поиска печатается),
+Thermometer, morph (линия перетекает в другую), doodles (линии движения, капля, «?!»), cause_line (связка с бегущей
+точкой), hop (соседи подпрыгивают от удара), waveform (голос волной), flicker (быстрая прокрутка рутины).
+Пачка 3 — режиссура: freeze_pop (стоп-кадр с вырезкой), grey_freeze (сцена в серый — слом четвёртой стены),
+chapter_dots (точки прогресса пунктов), Glass (стакан наполняется фоном), rewind (перемотка назад), lowpass
+(звук «из-за стены»)."""
+import math
+import os
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+import long_fx
+import long_motion as M
+from long_motion import INK, PAPER, TONE, H, W, back_out, ease_io, ease_out
+
+BOIL_FPS = M.BOIL_FPS
+GRAPHITE = np.float32((18, 18, 20))         # #121214 — вариант обводки вместо чёрного (список 05.12)
+MILK = np.float32((244, 244, 240))          # #F4F4F0 — вариант белого
+
+
+def _boil(t, salt=0):
+    return int(t*BOIL_FPS)*7919 + salt
+
+
+def smoothstep(e0, e1, x):
+    u = np.clip((x - e0)/(e1 - e0), 0, 1)
+    return u*u*(3 - 2*u)
+
+
+def _noise(h, w, seed, scale=6):
+    """Плавный шум 0..1 малого разрешения, растянутый на h×w."""
+    rng = np.random.default_rng(seed)
+    g = rng.random((max(2, h//scale), max(2, w//scale))).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 1.2)
+    g = (g - g.min())/max(1e-6, g.max() - g.min())
+    return cv2.resize(g, (w, h), interpolation=cv2.INTER_CUBIC)
+
+
+def over(f, rgb, a):
+    """f ← rgb поверх с альфой a (H×W или H×W×1)."""
+    if a.ndim == 2:
+        a = a[..., None]
+    return f*(1 - a) + rgb*a
+
+
+# =========================================================================== ПАЧКА 1: переходы
+
+INK_SEC, TURN_SEC, SHEET_SEC, BALL_SEC = 0.70, 0.55, 0.42, 0.62
+
+
+def ink_blot(A, B, u, center=(W/2, H/2), seed=3):
+    """Новая сцена проступает через растекающиеся пятна туши: край пятна тёмный, как намокшая тушь, внутри — B."""
+    s = 4                                                       # маска в 1/4 размера: 0,02 с на кадр
+    h, w = H//s, W//s
+    rng = np.random.default_rng(seed)
+    cx, cy = center[0]/s, center[1]/s
+    blobs = [(cx, cy, 1.0, 0.0)] + [(cx + rng.uniform(-0.38, 0.38)*w, cy + rng.uniform(-0.38, 0.38)*h,
+                                     rng.uniform(0.45, 0.8), rng.uniform(0.05, 0.3)) for _ in range(6)]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    R = math.hypot(w, h)*0.8
+    val = np.full((h, w), 9.0, np.float32)
+    for bx, by, k, lag in blobs:
+        v = max(0.0, (u - lag)/(1 - lag))
+        r = max(1e-3, R*k*(0.04 + 0.96*ease_io(v)**1.6))      # растекается видно: медленно, быстрее, дотекает
+        val = np.minimum(val, np.hypot(xx - bx, yy - by)/r)
+    val = val + (_noise(h, w, seed + 7, 9) - 0.5)*0.26 + (_noise(h, w, seed + 8, 2) - 0.5)*0.12   # рваный край туши
+    val = cv2.resize(val, (W, H), interpolation=cv2.INTER_CUBIC)
+    ink = 1 - smoothstep(0.95, 1.0, val)                        # фронт туши впереди
+    th = 0.86 + 0.14*ease_io(u)                                 # следом проступает новая сцена; полоса туши тает к концу
+    rev = 1 - smoothstep(th - 0.05, th, val)
+    f = over(A, INK, ink*0.96)
+    return over(f, B, rev)
+
+
+def page_turn(A, B, u):
+    """Лист переворачивается от правого края к корешку слева: под ним уже следующая сцена, у края — тень."""
+    th = ease_io(u)*math.pi/2
+    c = math.cos(th)
+    out = B.copy()
+    xr = W*c
+    if xr > 2:
+        lift = 1 + 0.10*math.sin(th)                           # ближний край листа выше — перспектива
+        src = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
+        dst = np.float32([[0, 0], [xr, -H*(lift - 1)/2], [xr, H*(lift + 1)/2], [0, H]])
+        Mp = cv2.getPerspectiveTransform(src, dst)
+        pg = cv2.warpPerspective(A, Mp, (W, H), borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+        m = cv2.warpPerspective(np.ones((H, W), np.float32), Mp, (W, H))
+        gx = np.linspace(0, 1, W, dtype=np.float32)[None, :]
+        shade = 1 - 0.32*math.sin(th)*np.clip(gx*W/max(xr, 1), 0, 1)   # лист темнеет к поднятому краю
+        pg = pg*shade[..., None]
+        sh = np.clip(1 - (np.arange(W, dtype=np.float32) - xr)/(60 + 160*math.sin(th)), 0, 1)
+        sh = (sh*(np.arange(W) > xr))[None, :, None]*0.35*math.sin(th)
+        out = out*(1 - sh)                                      # тень листа на следующей сцене
+        out = over(out, pg, m)
+        M.ink_line(out, [(xr, -H*(lift - 1)/2), (xr, H*(lift + 1)/2)], 7, thick=6, amp=1.2)   # край листа
+    return out
+
+
+def _sheet_img(seed=5):
+    w, h = int(W*1.15), int(H*1.5)
+    img = np.zeros((h, w, 3), np.float32) + np.float32((253, 251, 246))
+    for k in range(9):                                          # бледные строки — читается как лист бумаги
+        y = 140 + k*118
+        M.ink_line(img, [(90, y), (w - 90, y)], seed + k, thick=3, color=(214, 214, 220), amp=1.2)
+    M.ink_line(img, M.rrect(14, 14, w - 14, h - 14, 26), seed, thick=7, closed=True)
+    return img
+
+
+_SHEET = {}
+
+
+def sheet_pass(A, B, u, direction=-1, tilt=9.0):
+    """Крупный размытый лист бумаги пролетает перед камерой и на 2–3 кадра закрывает экран; под ним склейка."""
+    if "img" not in _SHEET:
+        _SHEET["img"] = _sheet_img()
+    sh = _SHEET["img"]
+    base = A if u < 0.5 else B
+    x = W*(0.5 - direction*1.25) + direction*W*2.5*u           # центр листа: от края до края
+    vx = direction*W*2.5/(SHEET_SEC*30)
+    Mt = cv2.getRotationMatrix2D((sh.shape[1]/2, sh.shape[0]/2), tilt*(1 - 2*u), 1.0)
+    Mt[0, 2] += x - sh.shape[1]/2
+    Mt[1, 2] += H/2 - sh.shape[0]/2
+    img = cv2.warpAffine(sh, Mt, (W, H), borderValue=(0, 0, 0))
+    m = cv2.warpAffine(np.ones(sh.shape[:2], np.float32), Mt, (W, H))
+    n = int(min(161, abs(vx)*0.9)) | 1
+    if n > 1:                                                   # смаз по скорости — пролёт, а не слайд
+        k = np.ones((1, n), np.float32)/n
+        img, m = cv2.filter2D(img, -1, k), cv2.filter2D(m, -1, k)
+    shadow = cv2.GaussianBlur(np.roll(m, 40, 0), (0, 0), 40)*0.30
+    base = base*(1 - shadow[..., None])
+    return over(base, img, m)
+
+
+def _ball_img(r=300, seed=9):
+    s = 2*r + 40
+    img = np.zeros((s, s, 3), np.float32) + np.float32((248, 246, 240))
+    a = np.zeros((s, s), np.float32)
+    pts = M.wobble(M.circle_pts(s/2, s/2, r, 40), seed, amp=r*0.06, closed=True)
+    cv2.fillPoly(a, [np.int32(pts)], 1.0)
+    rng = np.random.default_rng(seed)
+    for k in range(14):                                         # складки смятой бумаги
+        ang = rng.uniform(0, math.tau)
+        L = rng.uniform(0.3, 0.9)*r
+        p0 = (s/2 + rng.uniform(-0.5, 0.5)*r, s/2 + rng.uniform(-0.5, 0.5)*r)
+        p1 = (p0[0] + L*math.cos(ang), p0[1] + L*math.sin(ang))
+        M.ink_line(img, [p0, p1], seed + k, thick=4, color=(120, 118, 124), amp=3)
+    M.ink_line(img, pts, seed, thick=8, closed=True, amp=1.2)
+    shade = cv2.GaussianBlur(a, (0, 0), r*0.25)
+    img = img*(0.82 + 0.18*shade[..., None])
+    return img, a
+
+
+_BALL = {}
+
+
+def ball_throw(A, B, u):
+    """Бумажный комок летит в камеру, закрывает объектив и улетает назад — уже на другой сцене."""
+    if "b" not in _BALL:
+        _BALL["b"] = _ball_img()
+    img, a = _BALL["b"]
+    k = 1 - abs(2*u - 1)                                        # 0 → 1 (во весь экран) → 0
+    scale = 0.25 + 7.5*k**2.2
+    base = A if u < 0.5 else B
+    cx, cy = W*(0.52 + 0.06*(1 - k)), H*(0.55 - 0.08*(1 - k))
+    Mt = cv2.getRotationMatrix2D((img.shape[1]/2, img.shape[0]/2), 260*u, scale)
+    Mt[0, 2] += cx - img.shape[1]/2
+    Mt[1, 2] += cy - img.shape[0]/2
+    bi = cv2.warpAffine(img, Mt, (W, H), borderValue=(0, 0, 0))
+    ba = cv2.warpAffine(a, Mt, (W, H))
+    blur = 1 + int(24*k)                                        # близко к объективу — не в фокусе
+    if blur > 2:
+        bi, ba = cv2.GaussianBlur(bi, (0, 0), blur), cv2.GaussianBlur(ba, (0, 0), blur)
+    shadow = cv2.GaussianBlur(np.roll(ba, 30, 0), (0, 0), 30)*0.3
+    return over(base*(1 - shadow[..., None]), bi, np.clip(ba, 0, 1))
+
+
+# =========================================================================== ПАЧКА 1: стикер, слово, полосы, кольца
+
+class Sticker:
+    """Вырезка-стикер: влетает со смазом и перелётом, после удара разлетаются крошки туши (вторичное движение),
+    потом парит — еле заметное покачивание; под ним крупная мягкая тень (25 %, размытие 40), которая чуть
+    отстаёт от стикера."""
+
+    def __init__(self, rgba, cx, cy, height, t_in, side=1, float_amp=7.0):
+        import long_stage
+        st = long_stage.sticker(rgba)
+        k = height/st.shape[0]
+        self.img = cv2.resize(st, (int(st.shape[1]*k), int(height)), interpolation=cv2.INTER_AREA)
+        self.cx, self.cy, self.t_in, self.side, self.amp = cx, cy, t_in, side, float_amp
+
+    def pose(self, t):
+        u = t - self.t_in
+        if u < 0:
+            return None
+        v = min(1.0, u/0.24)
+        x = self.cx + self.side*W*0.75*(1 - ease_out(v, 4))
+        s = back_out(min(1.0, u/0.30), 2.2) if u < 0.30 else 1.0
+        fl = max(0.0, u - 0.3)
+        y = self.cy + self.amp*math.sin(fl*2*math.pi/2.6)
+        rot = 0.9*math.sin(fl*2*math.pi/3.4 + 0.7) + self.side*6*(1 - ease_out(v, 3))
+        vx = self.side*W*0.75*4*(1 - v)**3/0.24/30 if v < 1 else 0.0
+        return x, y, max(0.05, s), rot, vx, u
+
+    def composite(self, f, t):
+        p = self.pose(t)
+        if p is None:
+            return f
+        x, y, s, rot, vx, u = p
+        h, w = self.img.shape[:2]
+        Mt = cv2.getRotationMatrix2D((w/2, h/2), rot, s)
+        Mt[0, 2] += x - w/2
+        Mt[1, 2] += y - h/2
+        rgb = cv2.warpAffine(self.img[..., :3], Mt, (W, H), borderValue=(0, 0, 0))
+        a = cv2.warpAffine(self.img[..., 3]/255.0, Mt, (W, H))
+        n = int(min(121, abs(vx)*0.8)) | 1
+        if n > 1:
+            kk = np.ones((1, n), np.float32)/n
+            rgb, a = cv2.filter2D(rgb, -1, kk), cv2.filter2D(a, -1, kk)
+        lag = 6*math.sin(max(0.0, u - 0.3)*2*math.pi/2.6 - 0.6)      # тень отстаёт — объём, а не наклейка
+        sh = cv2.GaussianBlur(np.roll(np.roll(a, 26 + int(lag), 0), 18, 1), (0, 0), 40)*0.25
+        f = f*(1 - sh[..., None])
+        f = over(f, rgb, a)
+        if 0.22 < u < 0.75:                                    # крошки туши от удара
+            rng = np.random.default_rng(17)
+            for _k in range(9):
+                ang = rng.uniform(math.pi*0.9, math.pi*2.1)
+                sp = rng.uniform(140, 320)
+                tt = u - 0.22
+                px = x + math.cos(ang)*(w*s*0.42 + sp*tt)
+                py = y + h*s*0.38 + math.sin(ang)*sp*tt*0.5 + 300*tt*tt
+                rr = max(1.0, rng.uniform(3, 7)*(1 - tt/0.53))
+                cv2.circle(f, (int(px*4), int(py*4)), int(rr*4), tuple(float(c) for c in INK), -1, cv2.LINE_AA,
+                           shift=2)
+        return f
+
+
+def glyph(text, size, fill=(255, 255, 255), stroke=(0, 0, 0)):
+    """Слово как жирная строка long_fx, но с выбором цветов заливки и обводки (вариант «молочный + графит»)."""
+    f = long_fx._font(size)
+    rgba, _ = long_fx._glyph_rgba(text, f, size)
+    a = rgba[..., 3]
+    frac = np.where(a > 1e-4, rgba[..., 0]/255/np.maximum(a, 1e-4), 0)[..., None]   # 1 — заливка, 0 — обводка
+    rgb = (frac*np.float32(fill) + (1 - frac)*np.float32(stroke))*a[..., None]
+    return np.dstack([rgb, a]).astype(np.float32)
+
+
+class FlyWord:
+    """Жирное слово влетает сбоку со смазом по скорости, тормозит с перелётом и встаёт с короткой тряской."""
+
+    def __init__(self, text, cx, cy, t_in, size=150, side=-1):
+        self.g = glyph(text, size)
+        self.cx, self.cy, self.t_in, self.side = cx, cy, t_in, side
+
+    def composite(self, f, t):
+        u = t - self.t_in
+        if u < 0:
+            return f
+        v = min(1.0, u/0.20)
+        x = self.cx + self.side*W*0.7*(1 - ease_out(v, 5))
+        speed = W*0.7*5*(1 - v)**4/0.20/30 if v < 1 else 0
+        jit = 0 if u < 0.2 else 5*math.exp(-(u - 0.2)/0.08)*math.sin(2*math.pi*16*(u - 0.2))
+        return long_fx._paste(f, self.g, x + jit, self.cy, scale=1 + 0.06*(1 - v), blur_x=min(120, speed*0.9))
+
+
+def letterbox(f, u, ratio=2.39, color=GRAPHITE):
+    """Киношные полосы сверху и снизу (u 0..1 — выезд): кульминация, личный момент."""
+    bh = (H - W/ratio)/2*ease_out(u, 3)
+    if bh < 0.5:
+        return f
+    f = f.copy()
+    b = int(round(bh))
+    f[:b] = color
+    f[H - b:] = color
+    return f
+
+
+def radar_ping(f, t, center, t0, rings=3, gap=0.24, r_max=240, seed=4):
+    """Кольца тушью расходятся из точки и гаснут: мягко тянут взгляд в эту точку (замена прожектора)."""
+    f = f.copy()
+    for k in range(rings):
+        u = (t - t0 - k*gap)/0.75
+        if not 0 < u < 1:
+            continue
+        r = 18 + (r_max - 18)*ease_out(u, 2)
+        a = (1 - u)**1.4
+        lay = f.copy()
+        M.ink_line(lay, M.circle_pts(center[0], center[1], r, 56), _boil(t, seed + k), thick=max(3, int(11*(1 - u))),
+                   closed=True, amp=1.4)
+        f = f*(1 - a) + lay*a
+    return f
+
+
+def pencil_underline(f, t, x0, x1, y, t0, sec=0.30, seed=7, thick=8):
+    """Карандаш подчёркивает слово на голосовом ударении: линия ведётся слева направо, чуть вверх к концу."""
+    u = (t - t0)/sec
+    if u <= 0:
+        return f
+    f = f.copy()
+    M.ink_line(f, [(x0, y + 4), ((x0 + x1)/2, y), (x1, y - 7)], _boil(t, seed), thick=thick, amp=2.2,
+               upto=min(1.0, ease_out(u, 2)))
+    return f
+
+
+def pencil_circle(f, t, cx, cy, rx, ry, t0, sec=0.45, seed=8, thick=7):
+    """Кружок от руки вокруг слова: не замкнут ровно, конец заходит за начало."""
+    u = (t - t0)/sec
+    if u <= 0:
+        return f
+    f = f.copy()
+    n = 60
+    ang = np.linspace(-0.4, math.tau + 0.35, n)
+    pts = np.stack([cx + rx*np.cos(ang)*(1 + 0.04*np.sin(3*ang)), cy + ry*np.sin(ang)], 1)
+    M.ink_line(f, pts, _boil(t, seed), thick=thick, amp=2.5, upto=min(1.0, ease_out(u, 2)))
+    return f
+
+
+# =========================================================================== ПАЧКА 2: текст
+
+class FillWord:
+    """Слово сначала появляется контуром (одна чёрная обводка), потом белое наливается внутрь снизу с волной по
+    краю — движение внутри буквы, цвет тот же один (белый с чёрной обводкой)."""
+
+    def __init__(self, text, cx, cy, t0, size=190, fill_sec=0.7):
+        f = long_fx._font(size)
+        rgba, _ = long_fx._glyph_rgba(text, f, size)
+        a = rgba[..., 3]
+        self.fill = np.where(a > 1e-4, rgba[..., 0]/255/np.maximum(a, 1e-4), 0)*a   # доля заливки
+        self.stroke = a - self.fill
+        self.cx, self.cy, self.t0, self.sec = cx, cy, t0, fill_sec
+        ys = np.where(self.fill.max(1) > 0.5)[0]
+        self.y0, self.y1 = (ys.min(), ys.max()) if len(ys) else (0, a.shape[0])
+
+    def composite(self, f, t):
+        u = t - self.t0
+        if u < 0:
+            return f
+        h, w = self.fill.shape
+        v = min(1.0, max(0.0, (u - 0.18)/self.sec))
+        lvl = self.y1 - (self.y1 - self.y0 + 12)*ease_io(v)
+        xs = np.arange(w, dtype=np.float32)
+        wave = 7*math.sin(u*9)*np.sin(xs/23 + u*11) * (1 - v)
+        yy = np.arange(h, dtype=np.float32)[:, None]
+        m = smoothstep(-2, 2, yy - (lvl + wave[None, :]))
+        a_st = self.stroke*min(1.0, u/0.15)
+        a_fill = self.fill*m
+        a = np.clip(a_st + a_fill, 0, 1)
+        rgb = np.repeat((a_fill/np.maximum(a, 1e-4))[..., None]*255, 3, axis=2)*a[..., None]
+        rgba = np.dstack([rgb, a]).astype(np.float32)
+        return long_fx._paste(f, rgba, self.cx, self.cy, scale=1.0 + 0.04*(1 - min(1.0, u/0.2)))
+
+
+class CountUp:
+    """Число: 0,3 с перебирает случайные цифры (дешифратор), потом докручивается до значения и встаёт с толчком."""
+
+    def __init__(self, value, cx, cy, t0, size=230, suffix="%", sec=0.85):
+        self.v, self.cx, self.cy, self.t0, self.size, self.suf, self.sec = value, cx, cy, t0, size, suffix, sec
+        self.cache = {}
+
+    def _g(self, s):
+        if s not in self.cache:
+            self.cache[s] = glyph(s, self.size)
+        return self.cache[s]
+
+    def text_at(self, t):
+        u = t - self.t0
+        if u < 0.3:
+            rng = np.random.default_rng(int(u*24))
+            return f"{rng.integers(10, 99)}{self.suf}"
+        v = min(1.0, (u - 0.3)/self.sec)
+        return f"{int(round(self.v*ease_out(v, 3)))}{self.suf}"
+
+    def composite(self, f, t):
+        u = t - self.t0
+        if u < 0:
+            return f
+        land = u - 0.3 - self.sec
+        sc = 1.0 + (0.12*math.exp(-land/0.09) if land > 0 else 0.0)
+        return long_fx._paste(f, self._g(self.text_at(t)), self.cx, self.cy, scale=sc)
+
+
+def clock_icon(size, t):
+    """Иконка «часы» в строке тем же цветом: белый круг с чёрной обводкой, стрелки живые."""
+    s = int(size*1.1)
+    pad = long_fx.STROKE + 10
+    n = s + 2*pad
+    fill = np.zeros((n, n), np.float32)
+    st = np.zeros((n, n), np.float32)
+    c = n/2
+    r = s*0.42
+    cv2.circle(fill, (int(c*4), int(c*4)), int(r*4), 1.0, -1, cv2.LINE_AA, shift=2)
+    cv2.circle(st, (int(c*4), int(c*4)), int((r + long_fx.STROKE)*4), 1.0, -1, cv2.LINE_AA, shift=2)
+    ink = np.zeros((n, n), np.float32)
+    cv2.circle(ink, (int(c*4), int(c*4)), int(r*4), 1.0, max(4, int(s*0.07)), cv2.LINE_AA, shift=2)
+    for ang, L, th in ((t*2*math.pi*0.9, r*0.72, 0.07), (t*2*math.pi*0.08 + 1.1, r*0.5, 0.09)):
+        p = (c + L*math.sin(ang), c - L*math.cos(ang))
+        cv2.line(ink, (int(c*4), int(c*4)), (int(p[0]*4), int(p[1]*4)), 1.0, max(4, int(s*th)), cv2.LINE_AA, shift=2)
+    a = np.maximum(fill, st)
+    white = np.clip(fill - ink, 0, 1)
+    rgb = np.repeat(white[..., None]*255, 3, axis=2)
+    return np.dstack([rgb, a]).astype(np.float32)
+
+
+def hand(f, text, x, y, size, t=99.0, t0=0.0, per=0.04, anchor="lm", color=INK):
+    out = f.copy()
+    M.hand_text(out, text, x, y, size, t=t, t0=t0, per=per, anchor=anchor, color=color)
+    return out
+
+
+# =========================================================================== ПАЧКА 2: рисунки
+
+class Loupe:
+    """Нарисованная лупа подлетает к детали картинки: внутри увеличение ×2 со стеклянным выгибом, обод тушью, ручка,
+    тень на картинке."""
+
+    def __init__(self, target, t0, r=175, zoom=2.1, start=(W*1.15, H*0.85)):
+        self.target, self.t0, self.r, self.zoom, self.start = target, t0, r, zoom, start
+        n = 2*r
+        yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+        dx, dy = (xx - r)/r, (yy - r)/r
+        rr = np.sqrt(dx*dx + dy*dy)
+        k = (1/zoom)*(1 - 0.18*(1 - rr**2).clip(0, 1))        # выгиб стекла: центр крупнее
+        self.mx, self.my, self.inside = dx*k*r, dy*k*r, (rr <= 1).astype(np.float32)
+        self.rim = smoothstep(0.93, 1.0, rr)*(1 - smoothstep(1.0, 1.04, rr))
+
+    def composite(self, f, t):
+        u = t - self.t0
+        if u < 0:
+            return f
+        v = ease_out(min(1.0, u/0.45), 3)
+        cx = self.start[0] + (self.target[0] - self.start[0])*v + 4*math.sin(u*2.1)*(v >= 1)
+        cy = self.start[1] + (self.target[1] - self.start[1])*v + 3*math.sin(u*1.7)*(v >= 1)
+        r = self.r
+        f = f.copy()
+        hx, hy = cx + r*0.72, cy + r*0.72                       # ручка и тень
+        sh = np.zeros((H, W), np.float32)
+        cv2.circle(sh, (int(cx + 24), int(cy + 34)), int(r), 1.0, -1)
+        cv2.line(sh, (int(hx + 24), int(hy + 34)), (int(hx + r*0.8 + 24), int(hy + r*0.8 + 34)), 1.0, 46)
+        sh = cv2.GaussianBlur(sh, (0, 0), 26)*0.28
+        f = f*(1 - sh[..., None])
+        src = f.copy()
+        mapx = (cx + self.mx).astype(np.float32)
+        mapy = (cy + self.my).astype(np.float32)
+        lens = cv2.remap(src, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        x0, y0 = int(cx - r), int(cy - r)
+        xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + 2*r), min(H, y0 + 2*r)
+        if xb > xa and yb > ya:
+            ins = self.inside[ya - y0:yb - y0, xa - x0:xb - x0, None]
+            glass = lens[ya - y0:yb - y0, xa - x0:xb - x0]*0.97 + 6
+            f[ya:yb, xa:xb] = f[ya:yb, xa:xb]*(1 - ins) + glass*ins
+        M.ink_line(f, [(hx, hy), (hx + r*0.8, hy + r*0.8)], _boil(t, 3), thick=30, amp=1.0)
+        M.ink_line(f, M.circle_pts(cx, cy, r, 64), _boil(t, 4), thick=12, closed=True, amp=1.1)
+        arc = [(cx + (r - 22)*math.cos(a), cy + (r - 22)*math.sin(a)) for a in np.linspace(3.5, 4.4, 10)]
+        M.ink_line(f, arc, 5, thick=6, color=(255, 255, 255), amp=0.5)
+        return f
+
+
+def _doc(f, box, seed, lines=7, title=True):
+    x0, y0, x1, y1 = box
+    M.ink_fill(f, M.rrect(x0, y0, x1, y1, 14), (253, 251, 246), seed)
+    M.ink_line(f, M.rrect(x0, y0, x1, y1, 14), seed, thick=6, closed=True)
+    ys = []
+    for k in range(lines):
+        y = y0 + 90 + k*((y1 - y0 - 130)/max(1, lines - 1))
+        L = (x1 - x0 - 120)*(0.6 if k == lines - 1 else 0.9 + 0.08*math.sin(k*1.7))
+        if title and k == 0:
+            M.ink_line(f, [(x0 + 60, y - 22), (x0 + 60 + (x1 - x0)*0.45, y - 22)], seed + 50, thick=9, amp=1.4)
+            continue
+        M.ink_line(f, [(x0 + 60, y), (x0 + 60 + L, y)], seed + k, thick=4, color=(140, 138, 146), amp=2.0)
+        ys.append(y)
+    return ys
+
+
+class Document:
+    """Документ тушью. mode="redact": чёрная полоса цензуры сползает и открывает слово; mode="marker": маркер
+    проезжает по строке с настоящим текстом."""
+
+    def __init__(self, mode, reveal, t0, box=(560, 150, 1360, 950)):
+        self.mode, self.reveal, self.t0, self.box = mode, reveal, t0, box
+
+    def frame(self, t, base=None):
+        f = M.paper() if base is None else base.copy()
+        x0, y0, x1, y1 = self.box
+        ys = _doc(f, self.box, 11)
+        u = t - self.t0
+        if self.mode == "redact":
+            yr = ys[2]
+            f = hand(f, self.reveal, x0 + 70, yr - 6, 92, t=99, anchor="lm", color=(200, 70, 60))
+            for k, y in enumerate((ys[0], ys[4])):
+                M.ink_fill(f, M.rrect(x0 + 50, y - 24, x0 + 50 + (x1 - x0)*0.7, y + 22, 6), INK, 30 + k)
+            v = ease_io(min(1.0, max(0.0, u/0.5)))
+            bx0 = x0 + 50 + v*(x1 - x0)*0.55
+            bx1 = min(x1 - 30, bx0 + (x1 - x0)*0.75)               # полоса не выходит за лист
+            if v < 0.98 and bx1 > bx0 + 10:
+                a = 1 - v**2
+                lay = f.copy()
+                M.ink_fill(lay, M.rrect(bx0, yr - 48, bx1, yr + 40, 6), INK, 40)
+                f = f*(1 - a) + lay*a
+        else:
+            yr = ys[2]
+            text = self.reveal
+            mk = f.copy()
+            v = ease_out(min(1.0, max(0.0, u/0.6)), 2)
+            xe = x0 + 55 + v*(x1 - x0 - 110)
+            if v > 0:
+                pts = M.wobble([(x0 + 55, yr - 4), (xe, yr - 6)], 13, amp=2.0)
+                cv2.polylines(mk, [np.int32(pts*4)], False, tuple(float(c) for c in TONE["yellow"]), 58,
+                              cv2.LINE_AA, shift=2)
+                f = f*(1 - 0.55) + np.minimum(f, mk)*0.55        # маркер — умножением, буквы сквозь него видны
+            f = hand(f, text, x0 + 64, yr - 6, 66, t=99, anchor="lm")
+        return f
+
+
+class Phone:
+    """Телефон тушью: уведомление выпрыгивает сверху экрана с перелётом, палец касается — круг расходится."""
+
+    def __init__(self, t0, text="Смотреть позже: 214", tap=None):
+        self.t0, self.text, self.tap = t0, text, tap
+
+    def frame(self, t, base=None):
+        f = M.paper() if base is None else base.copy()
+        x0, y0, x1, y1 = 680, 90, 1240, 1000
+        sd = _boil(t, 2)
+        M.ink_fill(f, M.rrect(x0, y0, x1, y1, 54), (236, 236, 240), sd)
+        M.ink_line(f, M.rrect(x0, y0, x1, y1, 54), sd, thick=8, closed=True)
+        M.ink_line(f, [(x0 + 150, y0 + 34), (x1 - 150, y0 + 34)], sd + 1, thick=10)
+        u = t - self.t0
+        if u > 0:
+            v = back_out(min(1.0, u/0.32), 1.9)
+            cy = y0 + 80 + (150 - 80)*v
+            cx0, cx1 = x0 + 24, x1 - 24
+            off = (1 - min(1.0, u/0.32))*-120
+            M.ink_fill(f, M.rrect(cx0, cy - 60 + off, cx1, cy + 60 + off, 22), (253, 251, 246), sd + 3)
+            M.ink_line(f, M.rrect(cx0, cy - 60 + off, cx1, cy + 60 + off, 22), sd + 3, thick=5, closed=True)
+            M.ink_fill(f, M.circle_pts(cx0 + 52, cy + off, 26), TONE["orange"], 5)
+            f = hand(f, self.text, cx0 + 96, cy + off, 44, t=99)
+            if self.tap is not None and t > self.tap:
+                w2 = (t - self.tap)/0.5
+                if w2 < 1:
+                    lay = f.copy()
+                    M.ink_line(lay, M.circle_pts(cx0 + 180, cy + 10, 20 + 90*ease_out(w2)), sd + 9, thick=5,
+                               closed=True)
+                    f = f*w2 + lay*(1 - w2)
+        return f
+
+
+class Search:
+    """Окно браузера тушью: строка поиска печатается по буквам (звук печати), курсор мигает."""
+
+    def __init__(self, text, t0, per=0.07):
+        self.text, self.t0, self.per = text, t0, per
+
+    def frame(self, t, base=None):
+        f = M.paper() if base is None else base.copy()
+        x0, y0, x1, y1 = 300, 220, 1620, 860
+        sd = _boil(t, 6)
+        M.ink_fill(f, M.rrect(x0, y0, x1, y1, 26), (253, 251, 246), sd)
+        M.ink_line(f, M.rrect(x0, y0, x1, y1, 26), sd, thick=7, closed=True)
+        M.ink_line(f, [(x0, y0 + 80), (x1, y0 + 80)], sd + 1, thick=5)
+        for k, c in enumerate(("red", "yellow", "green")):
+            M.ink_fill(f, M.circle_pts(x0 + 50 + 44*k, y0 + 40, 14), TONE[c], 3 + k)
+        M.ink_line(f, M.rrect(x0 + 120, y0 + 200, x1 - 120, y0 + 320, 60), sd + 2, thick=6, closed=True)
+        n = int(max(0.0, t - self.t0)/self.per)
+        s = self.text[:n]
+        f = hand(f, s, x0 + 190, y0 + 262, 78, t=99)
+        if int(t*2.4) % 2 == 0 or n < len(self.text):
+            fn = ImageFont.truetype(M.HAND_FONT, 78)
+            xw = fn.getlength(s)
+            M.ink_line(f, [(x0 + 196 + xw, y0 + 225), (x0 + 196 + xw, y0 + 300)], 3, thick=5, amp=0.3)
+        return f
+
+
+class Thermometer:
+    """Термометр тушью: столбик поднимается ступенями на словах (steps — [(время, доля)])."""
+
+    def __init__(self, steps, cx=W/2):
+        self.steps, self.cx = steps, cx
+
+    def level(self, t):
+        lv = 0.08
+        for ti, v in self.steps:
+            if t >= ti:
+                lv = lv + (v - lv)*ease_out(min(1.0, (t - ti)/0.35), 3)
+        return lv
+
+    def frame(self, t, base=None):
+        f = M.paper() if base is None else base.copy()
+        cx, top, bot = self.cx, 140, 840
+        sd = _boil(t, 9)
+        lv = self.level(t)
+        yl = bot - (bot - top)*lv
+        M.ink_fill(f, M.rrect(cx - 26, yl, cx + 26, bot + 10, 10), TONE["red"], 2)
+        M.ink_fill(f, M.circle_pts(cx, bot + 70, 70), TONE["red"], 3)
+        M.ink_line(f, M.rrect(cx - 40, top - 40, cx + 40, bot + 20, 40), sd, thick=7, closed=True)
+        M.ink_line(f, M.circle_pts(cx, bot + 70, 86), sd + 1, thick=7, closed=True)
+        for k in range(6):
+            y = top + k*(bot - top)/6
+            M.ink_line(f, [(cx + 52, y), (cx + 86, y)], sd + 2 + k, thick=4)
+        return f
+
+
+def _resample(pts, n=120):
+    pts = np.asarray(pts, np.float32)
+    seg = np.hypot(*np.diff(pts, axis=0).T)
+    s = np.concatenate([[0], np.cumsum(seg)])
+    q = np.linspace(0, s[-1], n)
+    return np.stack([np.interp(q, s, pts[:, 0]), np.interp(q, s, pts[:, 1])], 1)
+
+
+def morph(f, t, a_pts, b_pts, t0, sec=0.65, color=INK, thick=9, seed=21):
+    """Линия одного рисунка перетекает в линию другого (график → лестница) без склейки."""
+    u = ease_io(min(1.0, max(0.0, (t - t0)/sec)))
+    A, B = _resample(a_pts), _resample(b_pts)
+    P = A + (B - A)*u
+    f = f.copy()
+    M.ink_line(f, P, _boil(t, seed), thick=thick, color=color, amp=1.6)
+    return f
+
+
+def doodles(f, t, head, t0, seed=31):
+    """Тушевые акценты у героя на ударном слове: линии движения, капля пота, «?!» — рисуются на ходу, дрожат."""
+    u = t - t0
+    if u <= 0:
+        return f
+    f = f.copy()
+    hx, hy, r = head
+    sd = _boil(t, seed)
+    for k, ang in enumerate((-1.25, -0.85, -0.45)):             # три штриха над головой — на светлом фоне
+        v = min(1.0, max(0.0, (u - 0.05*k)/0.18))
+        if v <= 0:
+            continue
+        p0 = (hx + (r + 45)*math.cos(ang), hy + (r + 45)*math.sin(ang))
+        p1 = (hx + (r + 150)*math.cos(ang), hy + (r + 150)*math.sin(ang))
+        M.ink_line(f, [p0, p1], sd + k, thick=12, upto=ease_out(v), amp=1.5)
+    if u > 0.22:                                               # капля пота у виска
+        v = min(1.0, (u - 0.22)/0.2)
+        dx, dy = hx - r*1.08, hy - r*0.35 + 18*ease_out(v)
+        drop = [(dx, dy - 50)] + [(dx + 30*math.cos(a), dy + 30*math.sin(a)) for a in np.linspace(-0.6, math.pi + 0.6, 14)]
+        M.ink_fill(f, drop, TONE["blue"], 7)
+        M.ink_line(f, drop, sd + 5, thick=6, closed=True)
+    if u > 0.35:
+        sc = back_out(min(1.0, (u - 0.35)/0.2), 2.4)
+        M.hand_text(f, "?!", hx + r*1.75, hy - r*1.1, int(170*max(0.1, sc)), t=99, anchor="mm")
+    return f
+
+
+def cause_line(f, t, a_box, b_box, t0, labels=("потом", "никогда"), seed=41):
+    """Причина → следствие: рамки с подписями, пунктирная стрелка рисуется (trim path), по ней бежит огонёк."""
+    f = f.copy()
+    sd = _boil(t, seed)
+    for k, (bx, lab) in enumerate(((a_box, labels[0]), (b_box, labels[1]))):
+        M.ink_line(f, M.rrect(*bx, 22), sd + k, thick=7, closed=True)
+        M.hand_text(f, lab, (bx[0] + bx[2])/2, (bx[1] + bx[3])/2, 86, t=99, anchor="mm")
+    p0 = (a_box[2] + 20, (a_box[1] + a_box[3])/2)
+    p1 = (b_box[0] - 30, (b_box[1] + b_box[3])/2)
+    path = [p0, ((p0[0] + p1[0])/2, p0[1] - 120), p1]
+    P = M._smooth(path, 60) if hasattr(M, "_smooth") else _resample(path, 60)
+    u = min(1.0, max(0.0, (t - t0)/0.5))
+    n = int(len(P)*ease_out(u))
+    for i in range(0, n - 2, 6):                                # пунктир
+        M.ink_line(f, P[i:i + 4], sd + i, thick=7, amp=0.8)
+    if u >= 1:
+        ang = math.atan2(P[-1][1] - P[-4][1], P[-1][0] - P[-4][0])
+        M._arrow_head(f, P[-1], ang, sd)
+        k = ((t - t0 - 0.5)*0.9) % 1.0                         # огонёк по стрелке, снова и снова
+        q = P[int(k*(len(P) - 1))]
+        M.ink_fill(f, M.circle_pts(q[0], q[1], 16), TONE["orange"], 3)
+    return f
+
+
+def figures_hop(f, t, xs, y, t_hit, origin_x, s=1.0, seed=51):
+    """Ряд человечков; на ударе (t_hit) подпрыгивают волной от места удара и пружинят — реакция окружения."""
+    f = f.copy()
+    for k, x in enumerate(xs):
+        d = abs(x - origin_x)/W
+        u = t - t_hit - d*0.35
+        dy = 0.0
+        if u > 0:
+            dy = -46*math.exp(-u/0.22)*abs(math.sin(u*math.pi/0.24))
+        M._figure(f, x, y + dy, s, TONE["grey"], _boil(t, seed + k))
+    return f
+
+
+def waveform(f, t, env, env_fps, t0, box=(560, 760, 1560, 980), bars=40, seed=61):
+    """Голос волной тушью: столбики по громкости настоящего голоса (env — огибающая 0..1 с частотой env_fps)."""
+    f = f.copy()
+    x0, y0, x1, y1 = box
+    cy = (y0 + y1)/2
+    for k in range(bars):
+        tt = t - t0 - (bars - 1 - k)*0.025
+        i = int(tt*env_fps)
+        v = float(env[i]) if 0 <= i < len(env) else 0.0
+        hh = 8 + (y1 - y0)*0.48*v
+        x = x0 + (x1 - x0)*k/(bars - 1)
+        M.ink_line(f, [(x, cy - hh), (x, cy + hh)], _boil(t, seed + k), thick=9, amp=0.6)
+    return f
+
+
+# =========================================================================== ПАЧКА 3: режиссура
+
+def grey_freeze(f, u, dark=0.18):
+    """Сцена замирает и уходит в серый (u 0..1): «стоп» — слом четвёртой стены или стоп-кадр."""
+    g = f.mean(2, keepdims=True)
+    g = g*(1 - dark) + PAPER.mean()*0.0
+    return f*(1 - u) + np.repeat(g, 3, 2)*u
+
+
+def dark_mask(img, thr=95, min_area=0.02):
+    """Маска чёрного кота на светлом рисунке: тёмное, без тонких линий, дыры (глаза) залиты; крупнейшая часть."""
+    g = img.mean(2).astype(np.float32)
+    m = (g < thr).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    if n <= 1:
+        return np.zeros(m.shape, np.float32)
+    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    m = (lab == k).astype(np.uint8)
+    ff = m.copy()
+    cv2.floodFill(ff, np.zeros((m.shape[0] + 2, m.shape[1] + 2), np.uint8), (0, 0), 1)
+    m = m | (1 - ff)
+    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.5)
+
+
+def freeze_pop(frozen, mask, u, scale=1.07):
+    """Стоп-кадр с вырезкой: фон серый и темнее, герой в цвете чуть крупнее, с белой обводкой и мягкой тенью."""
+    v = ease_out(min(1.0, u/0.25), 3)
+    bg = grey_freeze(frozen, v, dark=0.25)
+    bg = bg*(1 - 0.12*v)
+    ys, xs = np.where(mask > 0.5)
+    if not len(xs):
+        return bg
+    cx, cy = xs.mean(), ys.mean()
+    s = 1 + (scale - 1)*back_out(min(1.0, u/0.3), 2.0)
+    Mt = cv2.getRotationMatrix2D((float(cx), float(cy)), 0, s)
+    hero = cv2.warpAffine(frozen, Mt, (W, H), borderMode=cv2.BORDER_REFLECT)
+    m = cv2.warpAffine(mask, Mt, (W, H))
+    border = cv2.GaussianBlur(cv2.dilate((m > 0.5).astype(np.uint8), np.ones((19, 19), np.uint8)).astype(np.float32),
+                              (0, 0), 1.5)*v
+    sh = cv2.GaussianBlur(np.roll(border, 24, 0), (0, 0), 30)*0.35*v
+    out = bg*(1 - sh[..., None])
+    out = over(out, np.float32((255, 254, 250)), border)
+    return over(out, hero, m*v + (1 - v)*mask)
+
+
+def chapter_dots(f, t, n, cur, t_change, x=W - 90, y=78, gap=58, seed=71):
+    """Точки прогресса пунктов от руки в углу: пройденные залиты, текущая встаёт с толчком на t_change."""
+    f = f.copy()
+    sd = _boil(t, seed)
+    for k in range(n):
+        cx = x - (n - 1 - k)*gap
+        r = 17
+        if k < cur or (k == cur and t >= t_change):
+            sc = back_out(min(1.0, max(0.0, (t - t_change)/0.25)), 2.6) if k == cur else 1.0
+            M.ink_fill(f, M.circle_pts(cx, y, r*max(0.1, sc)), TONE["orange"], 3 + k)
+        M.ink_line(f, M.circle_pts(cx, y, r + 3), sd + k, thick=5, closed=True)
+    return f
+
+
+class Glass:
+    """Незакрытый процесс фоном: маленький стакан в углу наполняется за sec секунд; полный — искра."""
+
+    def __init__(self, t0, sec, cx=W - 150, cy=H - 170, s=1.0):
+        self.t0, self.sec, self.cx, self.cy, self.s = t0, sec, cx, cy, s
+
+    def composite(self, f, t):
+        f = f.copy()
+        cx, cy, s = self.cx, self.cy, self.s
+        u = min(1.0, max(0.0, (t - self.t0)/self.sec))
+        top, bot, wt, wb = cy - 90*s, cy + 90*s, 64*s, 48*s
+        lv = bot - (bot - top - 14)*u
+        wl = wb + (wt - wb)*(bot - lv)/(bot - top)
+        if u > 0:
+            M.ink_fill(f, [(cx - wb, bot), (cx + wb, bot), (cx + wl, lv), (cx - wl, lv)], TONE["blue"], 5)
+        M.ink_line(f, [(cx - wt, top), (cx - wb, bot), (cx + wb, bot), (cx + wt, top)], _boil(t, 81), thick=6)
+        if u >= 1 and t - self.t0 - self.sec < 0.4:
+            k = (t - self.t0 - self.sec)/0.4
+            for a in np.linspace(0, math.tau, 6, endpoint=False):
+                p0 = (cx + (wt + 14)*math.cos(a), top + 10 + (wt + 14)*math.sin(a))
+                p1 = (cx + (wt + 14 + 40*k)*math.cos(a), top + 10 + (wt + 14 + 40*k)*math.sin(a))
+                M.ink_line(f, [p0, p1], 82, thick=5, color=TONE["orange"])
+        return f
+
+
+def rewind_marks(f, t, cx=W/2, cy=H/2, seed=91):
+    """Знак перемотки ⏪ от руки поверх кадра и горизонтальные штрихи — «вернёмся назад»."""
+    f = f.copy()
+    sd = _boil(t, seed)
+    for k in range(2):
+        x = cx - 40 + k*90
+        tri = [(x + 40, cy - 60), (x - 40, cy), (x + 40, cy + 60)]
+        M.ink_fill(f, tri, (253, 251, 246), sd + k)
+        M.ink_line(f, tri, sd + k, thick=9, closed=True)
+    return f
+
+
+# =========================================================================== звук
+
+SR = 48000
+
+
+def load_sound(path):
+    """Файл → стерео float32 48 кГц."""
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+
+
+def fade_edges(x, ms=4.0):
+    """Микрозатухание краёв звука (3–5 мс): без цифрового щелчка на склейке."""
+    n = min(len(x)//2, int(SR*ms/1000))
+    if n > 1:
+        r = np.linspace(0, 1, n, dtype=np.float32)[:, None]
+        x = x.copy()
+        x[:n] *= r
+        x[-n:] *= r[::-1]
+    return x
+
+
+def pan_ramp(x, p0, p1):
+    """Свист едет за предметом: панорама от p0 к p1 (−1 лево … 1 право), равная мощность."""
+    n = len(x)
+    p = np.linspace(p0, p1, n, dtype=np.float32)
+    ang = (p + 1)*math.pi/4
+    mono = x.mean(1)
+    return np.stack([mono*np.cos(ang)*math.sqrt(2), mono*np.sin(ang)*math.sqrt(2)], 1).astype(np.float32)
+
+
+def lowpass(x, hz=700):
+    """Звук «из-за стены»: срез верхов (Баттерворт 4-го порядка)."""
+    from scipy.signal import butter, sosfilt
+    sos = butter(4, hz, btype="low", fs=SR, output="sos")
+    return sosfilt(sos, x, axis=0).astype(np.float32)
+
+
+def asset(*p):
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), *p)
+
+
+def pil_rgba(path):
+    return np.asarray(Image.open(path).convert("RGBA"), np.float32)
+
+
+__all__ = [n for n in dir() if not n.startswith("_")] + ["ImageDraw"]
