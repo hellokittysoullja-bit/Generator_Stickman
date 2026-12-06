@@ -223,15 +223,26 @@ def frames(src, t0, t1):
     p.kill()
 
 
+def snap(cs, t):
+    """Склейка, что приходится на само слово (от LEAD до него и до 0,25 с после начала): склейки длинного ставятся на
+    смысловое слово, и якорь с упреждением LEAD встал бы в прошлом плане и снялся бы склейкой через 0,1 с (L03 06.12:
+    15 групп «видно 0,12 с»). Такой якорь встаёт ровно на склейке."""
+    return next((c for c in cs if t - LEAD - 0.02 < c <= t + 0.25), None)
+
+
 def plan(video_dir, src):
     spec = json.load(open(os.path.join(video_dir, "anchors.json"), encoding="utf-8"))
     groups = resolve(spec, word_times(video_dir))
     cs = cuts(video_dir)
     built, report = [], []
+    for g in groups:                     # 06.12 (L03): склейка на самом слове — якорь встаёт с неё, в новом плане
+        for w in g["words"]:
+            c = snap(cs, w["t"])
+            w["t"] = c + LEAD + 0.01 if c is not None else w["t"]
     for i, g in enumerate(groups):
         t0 = g["words"][0]["t"] - LEAD
         last = g["words"][-1]["t"] - LEAD
-        end = next((c for c in cs if c > g["words"][-1]["t"]), cs[-1])
+        end = next((c for c in cs if c > last + 0.05), cs[-1])
         if i + 1 < len(groups):
             end = min(end, groups[i + 1]["words"][0]["t"] - LEAD - 0.05)
         busy = busy_map(src, t0 - 0.02, end)
@@ -282,7 +293,7 @@ def main():
                             tmp], stdin=subprocess.PIPE)
     for i, fr in enumerate(frames(src, 0.0, total)):
         t = i/FPS
-        live = [ws for t0, end, ws in built if t0 - 0.05 <= t < end - 0.06]      # уходит до склейки
+        live = [ws for t0, end, ws in built if t0 - 0.001 <= t < end - 0.06]      # уходит до склейки
         if not live:
             enc.stdin.write(fr.tobytes())
             continue
