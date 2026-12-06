@@ -203,13 +203,13 @@ def hook_body(t, mark=True):
 def frame_s01(t):
     """ХУК: Дима держится за щёку, зуб ноет, в руке телефон; кот на кровати смотрит."""
     dx, dy = shake(t, HIT, 10)
-    return hook_view(hook_body(t), t, HIT, 640, 740, .9, 0, dx=dx, dy=dy)
+    return hook_view(hook_body(t), t, HIT, 640, 610, .95, 0, dx=dx, dy=dy)
 
 
 def frame_s19(t):
     """ПЕТЛЯ: кадр хука."""
     tt = t - T1("s19")
-    return loop_view(hook_body(tt), t, T0("s19"), T1("s19"), HIT, 640, 740, .9)
+    return loop_view(hook_body(tt), t, T0("s19"), T1("s19"), HIT, 640, 610, .95)
 
 
 # ───────────── боли ─────────────

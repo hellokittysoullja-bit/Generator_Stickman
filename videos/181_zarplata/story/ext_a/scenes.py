@@ -257,7 +257,8 @@ def frame_s06(t):
     P = PL.hall(t, "evening", v=1)
     o = [P["svg"], dusk(.6)]
     sh = ease_out(ramp(t, W(17), .3))
-    f = dstand(520, t, "puzzled82" if sh > .5 else "upset", "d82_shrug" if sh > .5 else "d82_rest", k=1.0)
+    stp = ease_io(ramp(t, a, 1.3))                            # шаг вперёд к зрителю перед «куда»
+    f = dstand(450 + 90 * stp, t, "puzzled82" if sh > .5 else "upset", "d82_shrug" if sh > .5 else "d82_rest", k=1.0)
     o.append(f["svg"])
     hx, hy = f["head"]
     o.append(fx.question(hx - 150, hy - 200, t, W(17), dur=2.0, k=1.1))
@@ -512,7 +513,8 @@ def frame_s17(t):
     tx, ty = A["table"][0], A["table_top"]
     o.append(piggy(tx + 120, ty, .5, seed=171))
     cash = ease_out(ramp(t, W(80) - .3, .4))
-    f, w = wallet_dima(tx - 320, t, "laugh82" if cash > .5 else "calm82", .88, cash=cash)
+    stp = ease_io(ramp(t, a, 1.3))                            # подходит к столу
+    f, w = wallet_dima(tx - 390 + 70 * stp, t, "laugh82" if cash > .5 else "calm82", .88, cash=cash)
     o += [f["svg"], w]
     wx, wy = f["hold"]
     o.append(fx.sparks(wx + 30, wy - 120, t, W(80), dur=1.0, k=1.0, seed=17))
