@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-12-06T01:59:19",
+  "measured_at": "2026-12-06T02:19:45",
   "video": "final.mp4",
   "peak_ratio": 4.0,
   "match_window_sec": 0.6,
@@ -15,13 +15,12 @@
   "silence_spans": 110,
   "silence_source": "voice_stem",
   "cuts_in_silence_share": 0.8333,
-  "cuts_inside_words_share": 0.0318,
+  "cuts_inside_words_share": 0.0255,
   "cuts_inside_words_sec": [
     6.38,
     177.75,
     179.0,
-    181.29,
-    279.42
+    181.29
   ],
   "expected_cuts": 45,
   "matched": 30,
