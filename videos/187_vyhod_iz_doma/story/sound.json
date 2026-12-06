@@ -1,0 +1,267 @@
+{
+ "_": "Звуки рилса 187 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  84
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "Дима мечется к двери",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 5,
+   "word_text": "восемь"
+  },
+  {
+   "name": "shock",
+   "why": "«тридцать»: палец в часы",
+   "word": 6,
+   "word_text": "тридцать,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.24
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "дверь распахивается",
+   "word": 8,
+   "word_text": "вышел"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 10,
+   "word_text": "девять"
+  },
+  {
+   "name": "oof",
+   "why": "«десять»: часы 9:10",
+   "word": 11,
+   "word_text": "десять!"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 4.04
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "роется в куртке",
+   "word": 14,
+   "word_text": "минут"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "летит шарф",
+   "word": 15,
+   "word_text": "искал"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s05",
+   "t": 5.895
+  },
+  {
+   "name": "typing",
+   "why": "ключи звякают в замке",
+   "word": 19,
+   "gain_db": -4,
+   "word_text": "торчали"
+  },
+  {
+   "name": "shock",
+   "why": "«двери»: ключи всё время тут",
+   "word": 21,
+   "word_text": "двери."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s06",
+   "t": 7.83
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "разворот назад",
+   "word": 23,
+   "word_text": "вернулся"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "хватает наушники",
+   "word": 25,
+   "word_text": "наушниками."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s07",
+   "t": 9.985
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 30,
+   "word_text": "забыл"
+  },
+  {
+   "name": "oof",
+   "why": "«телефон»: хлопает по карманам",
+   "word": 31,
+   "word_text": "телефон,"
+  },
+  {
+   "name": "level_up",
+   "why": "телефон в руке светится",
+   "word": 38,
+   "word_text": "руке."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s09",
+   "t": 14.45
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "пропуск с крючка",
+   "word": 41,
+   "word_text": "пропуском"
+  },
+  {
+   "name": "typing",
+   "why": "вода из лейки",
+   "word": 44,
+   "gain_db": -6,
+   "word_text": "полил"
+  },
+  {
+   "name": "level_up",
+   "why": "цветок расправился",
+   "word": 45,
+   "gain_db": -4,
+   "word_text": "цветок."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s11",
+   "t": 17.295
+  },
+  {
+   "name": "fast_glitch",
+   "why": "Дима носится туда-сюда",
+   "word": 47,
+   "word_text": "кот"
+  },
+  {
+   "name": "level_up",
+   "why": "«сумке»: кот жмурится",
+   "word": 55,
+   "gain_db": -4,
+   "word_text": "сумке."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s13",
+   "t": 20.56
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 59,
+   "word_text": "Дима"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«ключи» в корзинку",
+   "word": 61,
+   "word_text": "ключи,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«наушники» в корзинку",
+   "word": 62,
+   "word_text": "наушники"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«пропуск» в корзинку",
+   "word": 64,
+   "word_text": "пропуск"
+  },
+  {
+   "name": "level_up",
+   "why": "«корзинку»: всё на месте",
+   "word": 67,
+   "word_text": "корзинку"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 25.63
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "берёт корзинку",
+   "word": 71,
+   "word_text": "берёт"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ВЫХОДИТ В 8:30»",
+   "t": 26.94
+  },
+  {
+   "name": "level_up",
+   "why": "«восемь тридцать»: вовремя",
+   "word": 76,
+   "word_text": "восемь"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот машет лапой",
+   "word": 80,
+   "word_text": "машет"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 30.11
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 30.21,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 84,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 31.695
+  },
+  {
+   "name": "oof",
+   "why": "«три раза»: влетает обратно",
+   "word": 93,
+   "word_text": "три"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 34.335
+  }
+ ]
+}
