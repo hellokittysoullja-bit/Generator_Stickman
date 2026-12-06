@@ -1,0 +1,228 @@
+{
+ "_": "Звуки рилса 179 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  95
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "oof",
+   "why": "шлёп телефоном о стол",
+   "word": 1,
+   "word_text": "положил"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«вниз»: ладонь прижала",
+   "word": 4,
+   "word_text": "вниз,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.325
+  },
+  {
+   "name": "shock",
+   "why": "«не начал»",
+   "word": 10,
+   "word_text": "не"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 12,
+   "word_text": "отчёт!"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«молчал»",
+   "word": 14,
+   "word_text": "молчал,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "рука ползёт",
+   "word": 17,
+   "word_text": "всё"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 19,
+   "word_text": "тянулась"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«проверить»",
+   "word": 20,
+   "word_text": "проверить."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s06",
+   "t": 7.645
+  },
+  {
+   "name": "shock",
+   "why": "«почему»: кот поднял лапу",
+   "word": 22,
+   "word_text": "почему"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "лапа на телефон",
+   "word": 28,
+   "word_text": "молчит?"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s08",
+   "t": 11.185
+  },
+  {
+   "name": "fast_glitch",
+   "why": "внимание утекает",
+   "word": 33,
+   "word_text": "уходит"
+  },
+  {
+   "name": "oof",
+   "why": "отдёрнул руку",
+   "word": 38,
+   "word_text": "взять"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s10",
+   "t": 15.395
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«Техасе»",
+   "word": 43,
+   "word_text": "Техасе"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«столе»",
+   "word": 51,
+   "word_text": "столе,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 19.105
+  },
+  {
+   "name": "level_up",
+   "why": "«другой комнате»",
+   "word": 56,
+   "word_text": "другой"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s13",
+   "t": 21.36
+  },
+  {
+   "name": "level_up",
+   "why": "«справились»: галочки",
+   "word": 60,
+   "word_text": "справились"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 23.13
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«комнате»",
+   "word": 68,
+   "word_text": "комнате,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s15",
+   "t": 24.85
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«разницы»: пожал плечами",
+   "word": 72,
+   "word_text": "разницы"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s16",
+   "t": 27.51
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея",
+   "word": 79,
+   "word_text": "садится"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s17",
+   "t": 30.26
+  },
+  {
+   "name": "level_up",
+   "why": "«заряжается»",
+   "word": 83,
+   "word_text": "заряжается"
+  },
+  {
+   "name": "level_up",
+   "why": "«сдан»",
+   "word": 87,
+   "word_text": "сдан"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот сторожит",
+   "word": 92,
+   "word_text": "сторожит"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s20",
+   "t": 35.7
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 35.800000000000004,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 95,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«рабочий день»",
+   "word": 102,
+   "word_text": "рабочий"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s22",
+   "t": 39.285
+  }
+ ]
+}
