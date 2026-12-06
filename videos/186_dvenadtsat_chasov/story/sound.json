@@ -1,0 +1,215 @@
+{
+ "_": "Звуки рилса 186 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  93
+ ],
+ "sfx": [
+  {
+   "name": "keyboard_soft",
+   "why": "бешеная печать в хуке",
+   "t": 0.15,
+   "gain_db": -3
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "oof",
+   "why": "«двенадцать»: тянется и зевает",
+   "word": 4,
+   "word_text": "двенадцать"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.595
+  },
+  {
+   "name": "shock",
+   "why": "«два»: две галочки из двенадцати",
+   "word": 11,
+   "word_text": "два!"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 4.715
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец снова в начало строки",
+   "word": 17,
+   "word_text": "строчку"
+  },
+  {
+   "name": "shock",
+   "why": "«пять»: ×5",
+   "word": 19,
+   "word_text": "пять"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот прыгает на стол",
+   "word": 21,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 22,
+   "word_text": "почему"
+  },
+  {
+   "name": "oof",
+   "why": "«выключается»: голова на руки, лампочка гаснет",
+   "word": 28,
+   "word_text": "выключается?"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 11.485
+  },
+  {
+   "name": "typing",
+   "why": "печатает одно и то же",
+   "word": 31,
+   "gain_db": -5,
+   "word_text": "делаешь"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "«гаснет»: лампа тускнеет",
+   "word": 38,
+   "word_text": "гаснет,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 16.995
+  },
+  {
+   "name": "level_up",
+   "why": "«час»: часы в лаборатории",
+   "word": 47,
+   "gain_db": -4,
+   "word_text": "час"
+  },
+  {
+   "name": "oof",
+   "why": "«падало»: линия вниз",
+   "word": 53,
+   "word_text": "падало."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s11",
+   "t": 22.05
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "жмёт кнопку второго задания",
+   "word": 59,
+   "word_text": "раз"
+  },
+  {
+   "name": "level_up",
+   "why": "«до конца»: линия ровная",
+   "word": 66,
+   "word_text": "держалось"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s13",
+   "t": 26.97
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«сорок»: 40 МИНУТ",
+   "word": 73,
+   "word_text": "сорок"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«встаёт»",
+   "word": 75,
+   "word_text": "встаёт,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 29.735
+  },
+  {
+   "name": "typing",
+   "why": "вода льётся в стакан",
+   "word": 77,
+   "gain_db": -6,
+   "word_text": "воду"
+  },
+  {
+   "name": "level_up",
+   "why": "«окно»",
+   "word": 81,
+   "gain_db": -3,
+   "word_text": "окно."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 32.125
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "ноутбук закрывается",
+   "word": 83,
+   "word_text": "сделана"
+  },
+  {
+   "name": "level_up",
+   "why": "«шести»: часы 6:00",
+   "word": 85,
+   "word_text": "шести,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 33.66
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот бежит на кухню",
+   "word": 88,
+   "word_text": "провожает"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 35.915
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 36.015,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 93,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s19",
+   "t": 37.5
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s20",
+   "t": 39.535
+  }
+ ]
+}
