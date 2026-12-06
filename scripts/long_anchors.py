@@ -18,7 +18,8 @@
 Вход — videos/NN/anchors.json:
     {"groups": [{"phrase": 13, "why": "веха истории: план на неделю",
                  "words": [{"text": "ПЛАН НА НЕДЕЛЮ", "word": "план", "tone": ""}]}]}
-phrase — номер фразы (0 — первая фраза хука, как в phrase_timeline.json); word — слово голоса, на котором встаёт
+"cover_max" у группы — допуск доли рисунка под словом, если глазами проверено, что задета только линия фона
+(стена, край листа), а не предмет; причина — в "why". phrase — номер фразы (0 — первая фраза хука, как в phrase_timeline.json); word — слово голоса, на котором встаёт
 якорь («слово» или ["слово", k] — k-е вхождение во фразе); tone — "" (белый), "bad" (красный), "good" (зелёный).
 Без anchors.json ничего не меняется.
 
@@ -245,7 +246,7 @@ def plan(video_dir, src):
         row = {"phrase": g["phrase"], "text": " / ".join(w["text"] for w in g["words"]), "start": round(t0, 2),
                "end": round(end, 2), "band": band, "kind": kind, "size": size, "cover": round(float(share), 3),
                "last_visible": round(end - last, 2), "why": g.get("why", "")}
-        if share > COVER_MAX:
+        if share > float(g.get("cover_max", COVER_MAX)):   # поле группы — допуск, проверенный глазами (с причиной)
             row["skipped"] = "нет места без рисунка ни сверху, ни снизу (крупный план) — якорь не ставится"
             report.append(row)
             continue
