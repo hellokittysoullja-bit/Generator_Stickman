@@ -1,0 +1,191 @@
+{
+ "_": "Звуки рилса 184 «ШКАФ ЖДЁТ, СЕРИАЛ ИДЁТ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  82
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "oof",
+   "why": "дверца прижата спиной",
+   "word": 4,
+   "offset": 0.1,
+   "word_text": "разбирает"
+  },
+  {
+   "name": "shock",
+   "why": "вещи лавиной падают на Диму",
+   "word": 5,
+   "word_text": "шкаф,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.325
+  },
+  {
+   "name": "typing",
+   "why": "ноутбук: следующая серия",
+   "word": 9,
+   "gain_db": -6,
+   "word_text": "каждый"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 4.53
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "ждёт",
+   "word": 13,
+   "word_text": "ждёт,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "часы крутятся: вечер съеден",
+   "word": 16,
+   "word_text": "съедает"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s06",
+   "t": 7.815
+  },
+  {
+   "name": "oof",
+   "why": "дверца не поддаётся",
+   "word": 25,
+   "word_text": "силы"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 10.695
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "скотч обматывает",
+   "word": 28,
+   "word_text": "склеить"
+  },
+  {
+   "name": "level_up",
+   "why": "«нравится»",
+   "word": 36,
+   "gain_db": -3,
+   "word_text": "нравится."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 13.945
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "Филадельфия",
+   "word": 38,
+   "word_text": "Филадельфии"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "телефон с аудиокнигой",
+   "word": 42,
+   "word_text": "аудиокниги,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s11",
+   "t": 18.43
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "спортзале",
+   "word": 49,
+   "word_text": "спортзале."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s12",
+   "t": 20.18
+  },
+  {
+   "name": "level_up",
+   "why": "галочки на календаре: «чаще»",
+   "word": 56,
+   "gain_db": -3,
+   "word_text": "заметно"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s13",
+   "t": 22.94
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«включает»: плей",
+   "word": 65,
+   "word_text": "включает,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "разбирает",
+   "word": 68,
+   "word_text": "разбирает"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 28.585
+  },
+  {
+   "name": "level_up",
+   "why": "«разобран»",
+   "word": 71,
+   "gain_db": -3,
+   "word_text": "разобран"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ЗА ТРИ ВЫПУСКА»",
+   "t": 29.255
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "спит",
+   "word": 77,
+   "word_text": "спит"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 32.155
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "тишина 3.6 с: слово ««СТАРТ»,»",
+   "word": 82,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "ждёт",
+   "word": 91,
+   "word_text": "ждёт"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s20",
+   "t": 36.635
+  }
+ ]
+}
