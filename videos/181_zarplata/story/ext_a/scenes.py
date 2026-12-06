@@ -542,7 +542,7 @@ def frame_s18(t):
     layout.prop("кот на копилке", (px_ - 110, top - 220, px_ + 130, ty))
     uu = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, land, 7)
-    return view("".join(o), tx - 60 + 20 * uu + dx, ty - 180 + dy, 1.15 + .015 * uu, 0, t=t)
+    return view("".join(o), tx - 60 + 20 * uu + dx, ty - 260 + dy, 1.15 + .015 * uu, 0, t=t)
 
 
 def frame_s19(t):
