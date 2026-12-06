@@ -1,0 +1,220 @@
+{
+ "_": "Звуки рилса 180 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  15,
+  23,
+  61,
+  82
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s02",
+   "t": 0.925
+  },
+  {
+   "name": "fast_glitch",
+   "why": "листы календаря срываются",
+   "word": 3,
+   "word_text": "записаться"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 5,
+   "word_text": "зубному,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 3.0
+  },
+  {
+   "name": "oof",
+   "why": "зуб дёрнуло болью",
+   "word": 7,
+   "word_text": "зуб"
+  },
+  {
+   "name": "shock",
+   "why": "«ноет»: молния боли",
+   "word": 8,
+   "word_text": "ноет"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s04",
+   "t": 4.8
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«точно позвоню»: пузырь",
+   "word": 16,
+   "word_text": "точно"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s05",
+   "t": 7.565
+  },
+  {
+   "name": "oof",
+   "why": "«не звонит»: телефон экраном вниз",
+   "word": 19,
+   "word_text": "не"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s06",
+   "t": 8.725
+  },
+  {
+   "name": "level_up",
+   "why": "кот поднимает лапу",
+   "word": 22,
+   "word_text": "почему"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "пузырь лопается",
+   "word": 28,
+   "word_text": "случается?"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s08",
+   "t": 12.415
+  },
+  {
+   "name": "shock",
+   "why": "«когда именно»: «?»",
+   "word": 34,
+   "word_text": "когда"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s09",
+   "t": 15.125
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«прививку»: шприц",
+   "word": 41,
+   "word_text": "прививку"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s11",
+   "t": 18.965
+  },
+  {
+   "name": "typing",
+   "why": "пишет день и час",
+   "word": 47,
+   "gain_db": -4,
+   "word_text": "записать"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 48,
+   "word_text": "день"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 21.31
+  },
+  {
+   "name": "level_up",
+   "why": "«чаще»: дверь открыта",
+   "word": 53,
+   "word_text": "чаще"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s13",
+   "t": 23.6
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея",
+   "word": 56,
+   "word_text": "теперь"
+  },
+  {
+   "name": "typing",
+   "why": "слова на стикере",
+   "word": 61,
+   "gain_db": -4,
+   "word_text": "«Вторник,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "text",
+   "word": 62,
+   "word_text": "девять"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "text",
+   "word": 64,
+   "word_text": "звоню"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s15",
+   "t": 28.42
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«набрал»: палец жмёт",
+   "word": 72,
+   "word_text": "набрал"
+  },
+  {
+   "name": "typing",
+   "why": "гудки",
+   "word": 80,
+   "gain_db": -5,
+   "word_text": "гудки."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s17",
+   "t": 32.68
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 32.78,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 82,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 34.77
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 37.295
+  }
+ ]
+}
