@@ -411,7 +411,7 @@ def frame_s12(t):
     P, A, o = base(t, "evening")
     dx_, ty = A["desk"]
     o.append(folder(dx_ - 40, ty - 40, .4, rot=-4))
-    say = W(66)
+    say = W(64)                # пузырь на «говорит»: «Бывает» читается до конца плана
     f = dstand(470, t, "calm_smile" if t > say else "calm82", "d82_shrug" if t > say - .1 else "d82_rest", k=.86, head_add=.05 * math.sin(t * 3))
     nod = bump(t, say + .2, .08, .25)
     o.append(desk_cat(t, dict(look=(-.9, -.2 + .5 * nod), perk=1.0, smile=.9)))

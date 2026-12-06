@@ -107,7 +107,8 @@ def sound_track(spec_dir, words, total):
     n = int(total * SR)
     track = np.zeros((n, 2), np.float32)
     track[:min(n, len(v))] += v[:n]
-    vp = float(np.percentile(np.abs(v[np.abs(v).max(1) > 0.02]), 95)) if len(v) else 0.3
+    loud = np.abs(v[np.abs(v).max(1) > 0.02])
+    vp = float(np.percentile(loud, 95)) if loud.size else 0.3       # тихий черновой голос (заглушка) — уровень по умолчанию
     for e in snd["sfx"]:
         name = e["name"]
         t = e["t"] if "t" in e else words[e["word"]]["start"] + e.get("offset", 0.0)
