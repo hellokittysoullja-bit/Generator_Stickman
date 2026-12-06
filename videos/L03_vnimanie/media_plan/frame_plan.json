@@ -36,9 +36,7 @@
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
    },
-   "key_thought": null,
-   "anim": "scroll_hf",
-   "accent": null
+   "anim": "scroll_hf"
   },
   {
    "index": 1,
@@ -72,9 +70,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 2,
@@ -108,9 +104,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 3,
@@ -144,9 +138,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 4,
@@ -180,9 +172,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 5,
@@ -216,9 +206,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 6,
@@ -241,9 +229,7 @@
    "picture": "a simple drawn scene illustrating: Сейчас я досматриваю ролики на двадцать минут и читаю главу книги за вечер.",
    "fallback": false,
    "absorb": false,
-   "board": "lib",
-   "key_thought": null,
-   "accent": null
+   "board": "lib"
   },
   {
    "index": 7,
@@ -278,9 +264,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 8,
@@ -314,9 +298,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 9,
@@ -350,9 +332,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 10,
@@ -386,9 +366,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 11,
@@ -422,9 +400,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 12,
@@ -447,9 +423,7 @@
    "picture": "a simple drawn scene illustrating: Но не спеши радоваться, потому что есть цифра, которая правда настоящая.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 13,
@@ -483,9 +457,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 14,
@@ -519,9 +491,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 15,
@@ -555,9 +525,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 16,
@@ -580,9 +548,7 @@
    "picture": "a simple drawn scene illustrating: Даже фильм, давно отложенный на потом, через пять минут смотришь поверх телефона.",
    "fallback": false,
    "absorb": false,
-   "board": "lib",
-   "key_thought": null,
-   "accent": null
+   "board": "lib"
   },
   {
    "index": 17,
@@ -616,9 +582,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 18,
@@ -652,9 +616,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 19,
@@ -688,9 +650,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 20,
@@ -724,9 +684,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 21,
@@ -749,9 +707,7 @@
    "picture": "a simple drawn scene illustrating: Смотрю ролик, всё интересно, и вдруг на экране уже другой, а я не помню, как туда попал.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 22,
@@ -785,9 +741,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 23,
@@ -810,9 +764,7 @@
    "picture": "a simple drawn scene illustrating: Каждое пролистывание обещает маленькое «а вдруг там лучше». Иногда там правда лучше, и мозг запоминает, что листать выгодно.",
    "fallback": false,
    "absorb": false,
-   "board": "lib",
-   "key_thought": null,
-   "accent": null
+   "board": "lib"
   },
   {
    "index": 24,
@@ -846,9 +798,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 25,
@@ -882,9 +832,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 26,
@@ -918,9 +866,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 27,
@@ -954,9 +900,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 28,
@@ -979,9 +923,7 @@
    "picture": "a simple drawn scene illustrating: Но есть причина ещё глубже, и она объясняет, почему бросаешь именно на десятой секунде.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 29,
@@ -1015,9 +957,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 30,
@@ -1040,9 +980,7 @@
    "picture": "a simple drawn scene illustrating: В комнате была кнопка, которая била током, и люди заранее знали, что это больно.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 31,
@@ -1076,9 +1014,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 32,
@@ -1112,9 +1048,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 33,
@@ -1137,9 +1071,7 @@
    "picture": "a simple drawn scene illustrating: Палец бежит не от видео. Он бежит от скуки, как те люди к кнопке.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 34,
@@ -1173,9 +1105,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 35,
@@ -1209,9 +1139,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 36,
@@ -1234,9 +1162,7 @@
    "picture": "a simple drawn scene illustrating: Так можно ли это вернуть?",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 37,
@@ -1270,9 +1196,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 38,
@@ -1306,9 +1230,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 39,
@@ -1331,9 +1253,7 @@
    "picture": "a simple drawn scene illustrating: Продержался до вечера, а вечером посмотрел подряд, наверное, сто штук, как будто отыгрывался.",
    "fallback": false,
    "absorb": false,
-   "board": "lib",
-   "key_thought": null,
-   "accent": null
+   "board": "lib"
   },
   {
    "index": 40,
@@ -1356,9 +1276,7 @@
    "picture": "a simple drawn scene illustrating: Запрет не сработал, потому что я боролся с пальцем, а не со скукой.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 41,
@@ -1392,9 +1310,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 42,
@@ -1428,9 +1344,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 43,
@@ -1453,9 +1367,7 @@
    "picture": "a simple drawn scene illustrating: Обычно десяти секунд хватает, чтобы скука прошла, а видео разогналось.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 44,
@@ -1489,9 +1401,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 45,
@@ -1514,9 +1424,7 @@
    "picture": "a simple drawn scene illustrating: Хочешь попробовать прямо сейчас? Досмотри следующую минуту этого ролика без перемотки, а когда палец дёрнется, просто досчитай до десяти.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 46,
@@ -1550,9 +1458,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 47,
@@ -1586,9 +1492,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 48,
@@ -1611,9 +1515,7 @@
    "picture": "a simple drawn scene illustrating: Половину того, что было на листке, мне так и не захотелось открыть.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 49,
@@ -1647,9 +1549,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 50,
@@ -1672,9 +1572,7 @@
    "picture": "a simple drawn scene illustrating: Это проще, когда рядом кто-то есть, и для этого есть «Напарник». Ставишь таймер на десять минут, я сижу рядом, пока ты смотришь урок, читаешь или делаешь дело. Я ничего не проверяю и ни за что не ругаю, я просто рядом.",
    "fallback": false,
    "absorb": false,
-   "board": "lib",
-   "key_thought": null,
-   "accent": null
+   "board": "lib"
   },
   {
    "index": 51,
@@ -1697,9 +1595,7 @@
    "picture": "a simple drawn scene illustrating: Это бесплатно, ссылка в описании. «Напарник» не лечит СДВГ, он просто помогает пережить первую скуку.",
    "fallback": false,
    "absorb": true,
-   "board": "absorb",
-   "key_thought": null,
-   "accent": null
+   "board": "absorb"
   },
   {
    "index": 52,
@@ -1722,9 +1618,7 @@
    "picture": "a simple drawn scene illustrating: А теперь про тот двухминутный мультик.",
    "fallback": false,
    "absorb": false,
-   "board": "same",
-   "key_thought": null,
-   "accent": null
+   "board": "same"
   },
   {
    "index": 53,
@@ -1758,9 +1652,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 54,
@@ -1794,9 +1686,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 55,
@@ -1830,9 +1720,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 56,
@@ -1867,9 +1755,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 57,
@@ -1903,9 +1789,7 @@
     "issues": [],
     "rewritten": false,
     "note": "описание написано оркестратором 27.10"
-   },
-   "key_thought": null,
-   "accent": null
+   }
   },
   {
    "index": 58,
@@ -1928,9 +1812,7 @@
    "picture": "a simple drawn scene illustrating: Но бывает, что убегает не палец, а сами мысли, даже когда телефона рядом нет. Про это мой ролик «Почему ты отвлекаешься, даже без телефона», он уже здесь.",
    "fallback": false,
    "absorb": false,
-   "board": "lib",
-   "key_thought": null,
-   "accent": null
+   "board": "lib"
   }
  ],
  "stats": {
