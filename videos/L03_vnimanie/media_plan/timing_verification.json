@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-12-06T18:17:25",
+  "measured_at": "2026-12-06T19:01:09",
   "video": "final.mp4",
   "peak_ratio": 4.0,
   "match_window_sec": 0.6,
@@ -14,13 +14,13 @@
   "detected_cuts": 229,
   "silence_spans": 111,
   "silence_source": "voice_stem",
-  "cuts_in_silence_share": 0.9259,
+  "cuts_in_silence_share": 0.8889,
   "cuts_inside_words_share": 0.0248,
   "cuts_inside_words_sec": [
     107.42,
     133.29,
     299.83,
-    309.83,
+    309.88,
     360.17
   ],
   "expected_cuts": 40,
@@ -43,7 +43,6 @@
     0.042,
     1.167,
     2.167,
-    3.0,
     4.917,
     6.125,
     9.375,
@@ -71,11 +70,12 @@
     60.667,
     63.292,
     64.875,
-    67.875,
+    67.833,
+    71.375,
     72.375,
     74.417,
     76.5,
-    77.833,
+    77.792,
     80.625,
     85.542,
     100.0,
@@ -83,10 +83,10 @@
   ],
   "drift": {
     "median_ms": 14.1,
-    "p90_ms": 76.5,
+    "p90_ms": 105.1,
     "max_ms": 258.1,
-    "signed_mean_ms": -4.3,
-    "trend_ms_per_min": -0.5
+    "signed_mean_ms": -1.4,
+    "trend_ms_per_min": -1.7
   },
   "verdict": "ok"
 }
