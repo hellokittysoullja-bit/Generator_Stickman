@@ -225,3 +225,7 @@ trig_01YYY2DmaUy4A5vAcFuP24pr (:03) и запасная trig_012jwscUZi3X1QtVeZ9
 - Lumean 06.12: 401 «API Key invalid» на ключ `.env`. Исполнители делают сцены по черновому голосу
   (`scripts/story_voice_placeholder.py`), диспетчер озвучивает и собирает чистовые, когда ключ заработает.
 - Исполнители — 5 облачных сессий по 2 рилса (id — в ответе владельцу и здесь ниже, когда созданы).
+- Созданы 06.12 00:27 UTC (родитель — session_01WL83YHdupNJiw52fjyDVVG): 178+179 `session_01XV6HF8RxjqLEb4pQJkCWcP`,
+  180+181 `session_01XV6HF6LmPE8AJCyfoa4w5B`, 182+183 `session_01XV6HF9GksBASET2r1nUSpb`,
+  184+185 `session_01XV6HF8QB5Hft5dunXdsQgK`, 186+187 `session_01XV6HF7HSVA6V9Z7Tg7Rm2Q`. Задание: черновой голос →
+  plan.py, сцены, лист, немой черновик; шаг voice, чистовой и --ship не делают. Проверить: `get_session`, `git log`.
