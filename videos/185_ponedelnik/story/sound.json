@@ -1,0 +1,211 @@
+{
+ "_": "Звуки рилса 185 «НОВАЯ ЖИЗНЬ УЖЕ СЕДЬМАЯ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  44,
+  70,
+  89
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "swoosh",
+   "why": "лист календаря сорван",
+   "word": 2,
+   "word_text": "седьмой"
+  },
+  {
+   "name": "level_up",
+   "why": "«новую жизнь»",
+   "word": 6,
+   "gain_db": -3,
+   "word_text": "жизнь"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 3.42
+  },
+  {
+   "name": "oof",
+   "why": "«снова старая»",
+   "word": 13,
+   "word_text": "снова"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 5.675
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 16,
+   "word_text": "английский,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 17,
+   "word_text": "подъём"
+  },
+  {
+   "name": "shock",
+   "why": "«всё сразу»: всё падает на Диму",
+   "word": 22,
+   "word_text": "сразу."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s05",
+   "t": 8.525
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "маркер обводит понедельник",
+   "word": 31,
+   "word_text": "понедельника?"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 12.4
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "лист",
+   "word": 33,
+   "word_text": "дата"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "стирает",
+   "word": 35,
+   "word_text": "стирает"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 15.33
+  },
+  {
+   "name": "typing",
+   "why": "строка поиска",
+   "word": 40,
+   "gain_db": -6,
+   "word_text": "заметили,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "линия графика подскакивает",
+   "word": 45,
+   "word_text": "подскакивает"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 47,
+   "word_text": "понедельник"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 50,
+   "word_text": "начале"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 21.345
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "свиток",
+   "word": 53,
+   "word_text": "огромный"
+  },
+  {
+   "name": "oof",
+   "why": "свиток рвётся",
+   "word": 58,
+   "word_text": "ломается"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s14",
+   "t": 25.015
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "любой отметки",
+   "word": 67,
+   "word_text": "любой"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s15",
+   "t": 27.915
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "после обеда",
+   "word": 71,
+   "word_text": "обеда»,"
+  },
+  {
+   "name": "level_up",
+   "why": "«одного дела»",
+   "word": 74,
+   "gain_db": -3,
+   "word_text": "одного"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 30.745
+  },
+  {
+   "name": "level_up",
+   "why": "«месяц»",
+   "word": 82,
+   "gain_db": -3,
+   "word_text": "месяц,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "лапа ставит отметку",
+   "word": 85,
+   "word_text": "ставит"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "лапой",
+   "word": 87,
+   "word_text": "лапой."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 35.295
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "понедельника",
+   "word": 94,
+   "word_text": "понедельника,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s20",
+   "t": 38.68
+  }
+ ]
+}
