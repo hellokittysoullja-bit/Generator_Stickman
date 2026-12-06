@@ -172,13 +172,13 @@ def hook_body(t, mark=True):
 def frame_s01(t):
     """ХУК: Дима трясёт пустой кошелёк, кот смотрит."""
     dx, dy = shake(t, HIT, 10)
-    return hook_view(hook_body(t), t, HIT, 620, 720, .88, 0, dx=dx, dy=dy)
+    return hook_view(hook_body(t), t, HIT, 620, 600, .93, 0, dx=dx, dy=dy)
 
 
 def frame_s21(t):
     """ПЕТЛЯ: кадр хука."""
     tt = t - T1("s21")
-    return loop_view(hook_body(tt), t, T0("s21"), T1("s21"), HIT, 620, 720, .88)
+    return loop_view(hook_body(tt), t, T0("s21"), T1("s21"), HIT, 620, 600, .93)
 
 
 # ───────────── боли ─────────────
@@ -542,7 +542,7 @@ def frame_s18(t):
     layout.prop("кот на копилке", (px_ - 110, top - 220, px_ + 130, ty))
     uu = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, land, 7)
-    return view("".join(o), tx - 60 + 20 * uu + dx, ty - 180 + dy, 1.15 + .06 * uu, 0, t=t)
+    return view("".join(o), tx - 60 + 20 * uu + dx, ty - 180 + dy, 1.15 + .015 * uu, 0, t=t)
 
 
 def frame_s19(t):

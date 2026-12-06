@@ -32,7 +32,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s03",
-   "t": 3.42
+   "t": 3.36
   },
   {
    "name": "oof",
@@ -43,7 +43,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s04",
-   "t": 5.675
+   "t": 5.36
   },
   {
    "name": "swoosh_deep",
@@ -66,7 +66,7 @@
   {
    "name": "fast_whoosh",
    "why": "хлёст к плану s05",
-   "t": 8.525
+   "t": 8.72
   },
   {
    "name": "keyboard_soft",
@@ -77,7 +77,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s07",
-   "t": 12.4
+   "t": 11.92
   },
   {
    "name": "fast_whoosh",
@@ -94,7 +94,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s09",
-   "t": 15.33
+   "t": 14.773
   },
   {
    "name": "typing",
@@ -124,7 +124,7 @@
   {
    "name": "fast_whoosh",
    "why": "хлёст к плану s12",
-   "t": 21.345
+   "t": 19.893
   },
   {
    "name": "fast_whoosh",
@@ -141,7 +141,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s14",
-   "t": 25.015
+   "t": 23.413
   },
   {
    "name": "swoosh_deep",
@@ -152,7 +152,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s15",
-   "t": 27.915
+   "t": 26.0
   },
   {
    "name": "swoosh_deep",
@@ -170,7 +170,7 @@
   {
    "name": "fast_whoosh",
    "why": "хлёст к плану s16",
-   "t": 30.745
+   "t": 28.48
   },
   {
    "name": "level_up",
@@ -194,7 +194,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s18",
-   "t": 35.295
+   "t": 33.2
   },
   {
    "name": "swoosh_deep",
@@ -205,7 +205,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s20",
-   "t": 38.68
+   "t": 36.54
   }
  ]
 }

@@ -30,7 +30,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s03",
-   "t": 2.325
+   "t": 2.48
   },
   {
    "name": "typing",
@@ -42,7 +42,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s04",
-   "t": 4.53
+   "t": 4.96
   },
   {
    "name": "swoosh_deep",
@@ -59,7 +59,7 @@
   {
    "name": "fast_whoosh",
    "why": "хлёст к плану s06",
-   "t": 7.815
+   "t": 8.72
   },
   {
    "name": "oof",
@@ -70,7 +70,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s07",
-   "t": 10.695
+   "t": 11.253
   },
   {
    "name": "keyboard_soft",
@@ -88,13 +88,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s09",
-   "t": 13.945
-  },
-  {
-   "name": "fast_whoosh",
-   "why": "Филадельфия",
-   "word": 38,
-   "word_text": "Филадельфии"
+   "t": 14.12
   },
   {
    "name": "keyboard_soft",
@@ -105,7 +99,7 @@
   {
    "name": "fast_whoosh",
    "why": "хлёст к плану s11",
-   "t": 18.43
+   "t": 17.8
   },
   {
    "name": "swoosh_deep",
@@ -116,7 +110,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s12",
-   "t": 20.18
+   "t": 19.333
   },
   {
    "name": "level_up",
@@ -128,7 +122,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s13",
-   "t": 22.94
+   "t": 21.813
   },
   {
    "name": "keyboard_soft",
@@ -145,7 +139,7 @@
   {
    "name": "fast_whoosh",
    "why": "хлёст к плану s16",
-   "t": 28.585
+   "t": 26.88
   },
   {
    "name": "level_up",
@@ -157,7 +151,7 @@
   {
    "name": "keyboard_soft",
    "why": "появилась надпись «ЗА ТРИ ВЫПУСКА»",
-   "t": 29.255
+   "t": 27.71
   },
   {
    "name": "swoosh_deep",
@@ -168,13 +162,7 @@
   {
    "name": "swoosh",
    "why": "хлёст к плану s18",
-   "t": 32.155
-  },
-  {
-   "name": "fast_whoosh",
-   "why": "тишина 3.6 с: слово ««СТАРТ»,»",
-   "word": 82,
-   "word_text": "«СТАРТ»,"
+   "t": 30.613
   },
   {
    "name": "swoosh_deep",
@@ -185,7 +173,7 @@
   {
    "name": "swoosh_deep",
    "why": "хлёст к плану s20",
-   "t": 36.635
+   "t": 34.78
   }
  ]
 }
