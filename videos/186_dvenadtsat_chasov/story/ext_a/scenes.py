@@ -203,14 +203,13 @@ def frame_s04(t):
             ph = clamp((t - q) / max(.2, (W(19) - a - .2) / 4))
     kx, ky = keys_pt(P)
     sx, sy = P["a"]["desk"][0] + 30, P["a"]["desk_top"] - 150
-    finger = (sx - 70 + 110 * ph, sy + 10)
     body, P, f = desk_body(t, "evening", expr="squint82", head_add=.05 * math.sin(math.pi * ph), lean=.18 + .04 * ph,
-                           hands=(finger, (kx - 40, ky - 6)), dim=.12, lap={"glow": .8, "screen": "lines"})
+                           hands=((kx + 30, ky - 4 * ph), (kx - 40, ky - 6)), dim=.12, lap={"glow": .8, "screen": "lines"})
     body += PR.glow(sx, sy, 160, .25 + .25 * bump(t, reads[-1], .05, .3), "#fff3a0")
     if t >= W(19):
-        body += fx.spring_in(text("×5", 0, 0, 190 * (1 + .25 * bump(t, W(19), .04, .2)), fill="#e2453a", stroke="#111", sw=14),
-                             P["a"]["desk"][0] + 300, 700, t, W(19))
-        layout.add("text", (P["a"]["desk"][0] + 200, 600, P["a"]["desk"][0] + 400, 780), "×5")
+        body += fx.spring_in(text("×5", 0, 0, 120 * (1 + .25 * bump(t, W(19), .04, .2)), fill="#e2453a", stroke="#111", sw=14),
+                             P["a"]["desk"][0] + 60, 660, t, W(19))
+        layout.add("text", (P["a"]["desk"][0] - 20, 600, P["a"]["desk"][0] + 140, 720), "×5")
     hx, hy = f["head"]
     body += fx.sweat(hx - 80, hy - 20, t, W(19), dur=1.0, k=1.0)
     layout.prop("Дима и ноутбук", camera.union([hero_box(), (sx - 140, sy - 130, sx + 140, sy + 150)]))

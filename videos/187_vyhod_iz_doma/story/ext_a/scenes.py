@@ -573,7 +573,7 @@ def frame_s17(t):
     o = [P["svg"], P["fg"], wall_clock(t, 8, 30, 1.1)]
     wave = .5 + .5 * math.sin(t * 12)
     f = pose.reach(lambda arms: dstand(DOOR_X + 40, t, "laugh82", "d82_rest", flip=True, arms=arms),
-                   n=(DOOR_X - 140 + 40 * wave, HIPY(DK) - 620), flip=True)
+                   n=(DOOR_X - 300 + 30 * wave, HIPY(DK) - 760 - 30 * wave), flip=True)
     o.append(f["svg"])
     hx, hy = f["head"]
     o.append(badge(hx - 10, hy + 330, 1.0))
