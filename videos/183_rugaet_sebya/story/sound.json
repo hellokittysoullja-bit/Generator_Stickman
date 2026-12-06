@@ -1,0 +1,214 @@
+{
+ "_": "Звуки рилса 183 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  66,
+  83
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "папка отлетает по столу",
+   "t": 0.05
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "oof",
+   "why": "ладонь по лбу",
+   "word": 1,
+   "gain_db": -2,
+   "word_text": "отложил"
+  },
+  {
+   "name": "shock",
+   "why": "«ругал»: молния из тучи",
+   "word": 10,
+   "gain_db": -3,
+   "word_text": "ругал"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "туча гремит",
+   "word": 11,
+   "gain_db": -7,
+   "word_text": "себя!"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 4.175
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "рука тянется к папке",
+   "word": 17,
+   "word_text": "отчёт"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 19,
+   "word_text": "ещё"
+  },
+  {
+   "name": "shock",
+   "why": "«страшнее»: папка нависла",
+   "word": 20,
+   "gain_db": -4,
+   "word_text": "страшнее."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот поворачивается",
+   "word": 21,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 22,
+   "word_text": "почему"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "папка отъезжает к краю",
+   "word": 28,
+   "word_text": "дольше"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s07",
+   "t": 11.655
+  },
+  {
+   "name": "oof",
+   "why": "«неприятным»: Дима морщится",
+   "word": 36,
+   "word_text": "неприятным,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«убегает»: Дима убегает",
+   "word": 41,
+   "word_text": "убегает."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s09",
+   "t": 17.135
+  },
+  {
+   "name": "typing",
+   "why": "телефон студента",
+   "word": 48,
+   "gain_db": -6,
+   "word_text": "откладывали"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 49,
+   "word_text": "подготовку."
+  },
+  {
+   "name": "level_up",
+   "why": "«простил»: туча тает",
+   "word": 53,
+   "gain_db": -3,
+   "word_text": "простил"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "галочка",
+   "word": 58,
+   "word_text": "экзаменом"
+  },
+  {
+   "name": "level_up",
+   "why": "«меньше»",
+   "word": 60,
+   "gain_db": -3,
+   "word_text": "меньше."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s12",
+   "t": 26.0
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«говорит»: пузырь «Бывает»",
+   "word": 64,
+   "word_text": "говорит"
+  },
+  {
+   "name": "typing",
+   "why": "одна строчка печатается",
+   "word": 68,
+   "gain_db": -4,
+   "word_text": "делает"
+  },
+  {
+   "name": "level_up",
+   "why": "«вещь»",
+   "word": 73,
+   "gain_db": -4,
+   "word_text": "вещь."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s14",
+   "t": 31.455
+  },
+  {
+   "name": "typing",
+   "why": "строчки отчёта",
+   "word": 75,
+   "gain_db": -5,
+   "word_text": "двигается,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот кивает",
+   "word": 78,
+   "word_text": "кивает"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот кивает снова",
+   "word": 80,
+   "word_text": "новой"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 81,
+   "word_text": "строчке."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s15",
+   "t": 34.74
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 34.84,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 83,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s16",
+   "t": 38.325
+  }
+ ]
+}

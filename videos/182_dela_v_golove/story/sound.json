@@ -1,0 +1,239 @@
+{
+ "_": "Звуки рилса 182 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  87
+ ],
+ "sfx": [
+  {
+   "name": "shock",
+   "why": "Дима рывком сел в кровати",
+   "t": 0.05,
+   "gain_db": -3
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«крутятся»: облачка завертелись",
+   "word": 7,
+   "gain_db": -6,
+   "word_text": "крутятся"
+  },
+  {
+   "name": "level_up",
+   "why": "«двадцать»: 20 выскакивает",
+   "word": 8,
+   "gain_db": -4,
+   "word_text": "двадцать"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "облако с письмом выскочило",
+   "word": 12,
+   "word_text": "Письмо"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "облако с лампочкой",
+   "word": 14,
+   "word_text": "оплатить"
+  },
+  {
+   "name": "typing",
+   "why": "облако с телефоном звенит",
+   "word": 16,
+   "gain_db": -6,
+   "word_text": "позвонить"
+  },
+  {
+   "name": "oof",
+   "why": "«снова письмо»: подушка на голову",
+   "word": 19,
+   "word_text": "снова"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 20,
+   "word_text": "письмо."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот поворачивается к Диме",
+   "word": 21,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 22,
+   "word_text": "почему"
+  },
+  {
+   "name": "shock",
+   "why": "«не дают уснуть»",
+   "word": 27,
+   "gain_db": -5,
+   "word_text": "уснуть?"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s07",
+   "t": 11.39
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«держит»: охапка облаков",
+   "word": 29,
+   "word_text": "держит"
+  },
+  {
+   "name": "oof",
+   "why": "«снова»: облако стукнуло",
+   "word": 36,
+   "word_text": "снова"
+  },
+  {
+   "name": "oof",
+   "why": "«снова»: ещё раз",
+   "word": 38,
+   "gain_db": -2,
+   "word_text": "снова."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s09",
+   "t": 15.62
+  },
+  {
+   "name": "typing",
+   "why": "ноутбук студента",
+   "word": 40,
+   "gain_db": -6,
+   "word_text": "Флориде"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 41,
+   "word_text": "мысли"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«мешали»: облако отвлекло",
+   "word": 45,
+   "gain_db": -6,
+   "word_text": "мешали"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s11",
+   "t": 19.645
+  },
+  {
+   "name": "typing",
+   "why": "ручка пишет",
+   "word": 51,
+   "gain_db": -5,
+   "word_text": "записывали,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "облако лопнуло",
+   "word": 57,
+   "word_text": "мысли"
+  },
+  {
+   "name": "level_up",
+   "why": "«пропадали»: облегчение",
+   "word": 59,
+   "word_text": "пропадали."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s13",
+   "t": 25.005
+  },
+  {
+   "name": "typing",
+   "why": "Дима пишет на листке перед сном",
+   "word": 65,
+   "gain_db": -5,
+   "word_text": "пишет"
+  },
+  {
+   "name": "typing",
+   "why": "type",
+   "word": 68,
+   "gain_db": -4,
+   "word_text": "все"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "циферблат у дела",
+   "word": 72,
+   "word_text": "каждого"
+  },
+  {
+   "name": "level_up",
+   "why": "«время»",
+   "word": 73,
+   "gain_db": -3,
+   "word_text": "время."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s15",
+   "t": 29.685
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 79,
+   "word_text": "спит,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "кот прыгает на тумбу",
+   "word": 81,
+   "word_text": "кот"
+  },
+  {
+   "name": "level_up",
+   "why": "«на листке»: кот уснул",
+   "word": 85,
+   "gain_db": -3,
+   "word_text": "листке."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s17",
+   "t": 33.56
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 33.660000000000004,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 87,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s18",
+   "t": 37.01
+  }
+ ]
+}
