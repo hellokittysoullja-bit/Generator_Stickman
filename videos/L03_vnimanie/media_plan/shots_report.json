@@ -4,22 +4,22 @@
  "clips": [
   {
    "index": 0,
-   "duration": 4.167,
+   "duration": 3.833,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.12,
+     1.1,
      "manual"
     ],
     [
-     2.08,
+     2.13,
      "manual"
     ],
     [
-     2.96,
+     2.93,
      "manual"
     ]
    ],
@@ -31,24 +31,23 @@
    "accent": null,
    "hand": [],
    "narrator": [],
-   "notes": [
-    "план 0.0-4.2 с без смены: другого плана без разреза рисунка нет"
-   ]
+   "stage": [],
+   "notes": []
   },
   {
    "index": 1,
-   "duration": 4.042,
+   "duration": 3.833,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.97,
+     1.02,
      "manual"
     ],
     [
-     2.21,
+     2.28,
      "manual"
     ]
    ],
@@ -60,30 +59,31 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 2,
-   "duration": 6.917,
+   "duration": 6.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.63,
+     1.65,
      "manual"
     ],
     [
-     3.07,
+     2.97,
      "manual"
     ],
     [
-     4.47,
+     4.34,
      "manual"
     ],
     [
-     5.71,
+     5.48,
      "manual"
     ]
    ],
@@ -96,75 +96,31 @@
    "hand": [
     [
      "×4 и 8 перерывов",
-     2.15,
+     2.1,
      "стрелка",
-     5.42
+     5.17
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": [
-    "подпись «×4 и 8 перерывов»: слово в конце кадра — пишется с 2.15 с, раньше слова"
+    "подпись «×4 и 8 перерывов»: слово в конце кадра — пишется с 2.10 с, раньше слова"
    ]
   },
   {
    "index": 3,
-   "duration": 5.125,
+   "duration": 5.375,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.76,
+     1.9,
      "manual"
     ],
     [
-     3.6,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [
-    [
-     "8 секунд?",
-     1.7,
-     "стрелка",
-     3.62
-    ]
-   ],
-   "narrator": [],
-   "notes": [
-    "план 0.0-5.1 с без смены: другого плана без разреза рисунка нет",
-    "подпись «8 секунд?»: слово в конце кадра — пишется с 1.70 с, раньше слова"
-   ]
-  },
-  {
-   "index": 4,
-   "duration": 7.0,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     2.16,
-     "manual"
-    ],
-    [
-     3.52,
-     "manual"
-    ],
-    [
-     4.48,
-     "manual"
-    ],
-    [
-     5.84,
+     3.73,
      "manual"
     ]
    ],
@@ -176,22 +132,66 @@
    "accent": null,
    "hand": [],
    "narrator": [],
-   "notes": []
+   "stage": [
+    [
+     1.9,
+     3.73
+    ]
+   ],
+   "notes": [
+    "план 0.0-5.4 с без смены: другого плана без разреза рисунка нет"
+   ]
   },
   {
-   "index": 5,
-   "duration": 4.875,
+   "index": 4,
+   "duration": 6.75,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.42,
+     2.13,
      "manual"
     ],
     [
-     3.3,
+     3.47,
+     "manual"
+    ],
+    [
+     4.42,
+     "manual"
+    ],
+    [
+     5.83,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 5,
+   "duration": 4.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.6,
+     "manual"
+    ],
+    [
+     3.39,
      "manual"
     ]
    ],
@@ -204,50 +204,47 @@
    "hand": [
     [
      "2 минуты",
-     1.0,
+     1.18,
      "стрелка",
-     3.38
+     3.42
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": [
-    "подпись «2 минуты»: слово в конце кадра — пишется с 1.00 с, раньше слова"
+    "подпись «2 минуты»: слово в конце кадра — пишется с 1.18 с, раньше слова"
    ]
   },
   {
    "index": 6,
-   "duration": 15.167,
+   "duration": 14.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.76,
+     3.16,
      "manual"
     ],
     [
-     3.2,
+     5.03,
      "manual"
     ],
     [
-     5.12,
+     6.83,
      "manual"
     ],
     [
-     6.92,
+     9.06,
      "manual"
     ],
     [
-     9.28,
+     11.66,
      "manual"
     ],
     [
-     11.97,
-     "manual"
-    ],
-    [
-     14.0,
+     13.64,
      "manual"
     ]
    ],
@@ -257,40 +254,39 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
-   "hand": [
-    [
-     "20 минут и глава",
-     1.71,
-     "стрелка",
-     4.71
-    ]
-   ],
+   "hand": [],
    "narrator": [
     [
-     5.12,
-     15.17
+     5.03,
+     14.66
+    ]
+   ],
+   "stage": [
+    [
+     0.0,
+     3.16
     ]
    ],
    "notes": []
   },
   {
    "index": 8,
-   "duration": 6.875,
+   "duration": 6.833,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.96,
+     1.98,
      "manual"
     ],
     [
-     3.44,
+     3.5,
      "manual"
     ],
     [
-     4.32,
+     4.38,
      "manual"
     ]
    ],
@@ -302,18 +298,21 @@
    "accent": null,
    "hand": [],
    "narrator": [],
-   "notes": []
+   "stage": [],
+   "notes": [
+    "план 0.0-6.8 с без смены: другого плана без разреза рисунка нет"
+   ]
   },
   {
    "index": 9,
-   "duration": 3.125,
+   "duration": 3.542,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.45,
+     1.79,
      "manual"
     ]
    ],
@@ -328,41 +327,82 @@
      "10-я секунда",
      0.0,
      "стрелка",
-     2.36
+     2.22
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": [
     "подпись «10-я секунда»: слово в конце кадра — пишется с 0.00 с, раньше слова"
    ]
   },
   {
    "index": 10,
-   "duration": 13.125,
+   "duration": 12.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.88,
+     1.9,
      "manual"
     ],
     [
-     4.16,
+     4.22,
      "manual"
     ],
     [
-     6.96,
+     6.81,
+     "manual"
+    ],
+    [
+     8.45,
+     "manual"
+    ],
+    [
+     11.38,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 11,
+   "duration": 10.125,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.21,
+     "manual"
+    ],
+    [
+     3.28,
+     "manual"
+    ],
+    [
+     5.33,
+     "manual"
+    ],
+    [
+     7.39,
      "manual"
     ],
     [
      8.68,
      "manual"
-    ],
-    [
-     11.67,
-     "manual"
     ]
    ],
    "labels_at": [],
@@ -373,69 +413,31 @@
    "accent": null,
    "hand": [],
    "narrator": [],
-   "notes": []
-  },
-  {
-   "index": 11,
-   "duration": 10.833,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     2.4,
-     "manual"
-    ],
-    [
-     3.6,
-     "manual"
-    ],
-    [
-     5.8,
-     "manual"
-    ],
-    [
-     7.92,
-     "manual"
-    ],
-    [
-     9.27,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [],
-   "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 13,
-   "duration": 8.167,
+   "duration": 7.667,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.4,
+     1.37,
      "manual"
     ],
     [
-     2.88,
+     2.78,
      "manual"
     ],
     [
-     4.32,
+     4.15,
      "manual"
     ],
     [
-     6.64,
+     6.32,
      "manual"
     ]
    ],
@@ -448,32 +450,25 @@
    "hand": [
     [
      "Глория Марк",
-     1.35,
+     1.32,
      "стрелка",
-     4.06
+     3.71
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 14,
-   "duration": 9.792,
+   "duration": 9.167,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.8,
-     "manual"
-    ],
-    [
-     5.0,
-     "manual"
-    ],
-    [
-     7.88,
+     2.61,
      "manual"
     ]
    ],
@@ -485,22 +480,24 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [
+    [
+     2.61,
+     9.17
+    ]
+   ],
    "notes": []
   },
   {
    "index": 15,
-   "duration": 5.458,
+   "duration": 5.042,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.6,
-     "manual"
-    ],
-    [
-     4.16,
+     3.92,
      "manual"
     ]
    ],
@@ -512,24 +509,30 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [
+    [
+     0.0,
+     3.92
+    ]
+   ],
    "notes": [
-    "план 0.0-5.5 с без смены: другого плана без разреза рисунка нет"
+    "план 0.0-5.0 с без смены: другого плана без разреза рисунка нет"
    ]
   },
   {
    "index": 16,
-   "duration": 5.25,
+   "duration": 4.833,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.12,
+     2.07,
      "manual"
     ],
     [
-     3.64,
+     3.44,
      "manual"
     ]
    ],
@@ -541,34 +544,40 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [
+    [
+     2.07,
+     3.44
+    ]
+   ],
    "notes": []
   },
   {
    "index": 17,
-   "duration": 11.708,
+   "duration": 10.833,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.76,
+     1.39,
      "manual"
     ],
     [
-     3.75,
+     3.27,
      "manual"
     ],
     [
-     5.59,
+     5.13,
      "manual"
     ],
     [
-     8.72,
+     8.12,
      "manual"
     ],
     [
-     10.42,
+     9.74,
      "manual"
     ]
    ],
@@ -578,50 +587,59 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
-   "hand": [],
+   "hand": [
+    [
+     "≈ 25 минут",
+     7.4,
+     "стрелка",
+     9.33
+    ]
+   ],
    "narrator": [],
+   "stage": [],
    "notes": [
-    "план 0.0-11.7 с без смены: другого плана без разреза рисунка нет"
+    "план 0.0-10.8 с без смены: другого плана без разреза рисунка нет",
+    "подпись «≈ 25 минут»: слово в конце кадра — пишется с 7.40 с, раньше слова"
    ]
   },
   {
    "index": 18,
-   "duration": 17.042,
+   "duration": 16.292,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.27,
+     1.28,
      "manual"
     ],
     [
-     2.95,
+     2.92,
      "manual"
     ],
     [
-     5.03,
+     4.94,
      "manual"
     ],
     [
-     6.74,
+     6.61,
      "manual"
     ],
     [
-     8.5,
+     8.25,
      "manual"
     ],
     [
-     9.98,
+     9.77,
      "manual"
     ],
     [
-     11.75,
+     11.49,
      "manual"
     ],
     [
-     14.55,
+     14.08,
      "manual"
     ]
    ],
@@ -633,34 +651,37 @@
    "accent": null,
    "hand": [],
    "narrator": [],
-   "notes": []
+   "stage": [],
+   "notes": [
+    "план 0.0-16.3 с без смены: другого плана без разреза рисунка нет"
+   ]
   },
   {
    "index": 20,
-   "duration": 10.375,
+   "duration": 9.583,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.45,
+     1.22,
      "manual"
     ],
     [
-     2.81,
+     2.48,
      "manual"
     ],
     [
-     4.04,
+     3.81,
      "manual"
     ],
     [
-     6.33,
+     5.94,
      "manual"
     ],
     [
-     9.21,
+     8.61,
      "manual"
     ]
    ],
@@ -674,33 +695,34 @@
    "narrator": [
     [
      0.0,
-     4.04
+     3.81
     ]
    ],
+   "stage": [],
    "notes": []
   },
   {
    "index": 22,
-   "duration": 8.958,
+   "duration": 8.208,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.32,
+     2.13,
      "manual"
     ],
     [
-     3.52,
+     3.28,
      "manual"
     ],
     [
-     5.28,
+     4.95,
      "manual"
     ],
     [
-     7.65,
+     7.05,
      "manual"
     ]
    ],
@@ -713,38 +735,37 @@
    "hand": [
     [
      "40 минут спустя",
-     3.47,
+     3.23,
      "стрелка",
-     6.4
+     6.0
     ]
    ],
    "narrator": [],
-   "notes": [
-    "план 0.0-9.0 с без смены: другого плана без разреза рисунка нет"
-   ]
+   "stage": [],
+   "notes": []
   },
   {
    "index": 23,
-   "duration": 9.0,
+   "duration": 8.375,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.72,
+     2.59,
      "manual"
     ],
     [
-     4.08,
+     3.96,
      "manual"
     ],
     [
-     6.0,
+     5.71,
      "manual"
     ],
     [
-     7.76,
+     7.31,
      "manual"
     ]
    ],
@@ -756,30 +777,31 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 24,
-   "duration": 6.0,
+   "duration": 5.458,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.08,
+     1.01,
      "manual"
     ],
     [
-     1.96,
+     1.84,
      "manual"
     ],
     [
-     3.72,
+     3.44,
      "manual"
     ],
     [
-     4.68,
+     4.36,
      "manual"
     ]
    ],
@@ -792,42 +814,43 @@
    "hand": [
     [
      "игровой автомат",
-     0.15,
+     0.12,
      "без стрелки",
-     2.41
+     2.22
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": [
-    "подпись «игровой автомат»: без стрелки — древко пошло бы по рисунку (0.58)"
+    "подпись «игровой автомат»: без стрелки — древко пошло бы по рисунку (0.59)"
    ]
   },
   {
    "index": 25,
-   "duration": 10.958,
+   "duration": 10.375,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.36,
+     1.37,
      "manual"
     ],
     [
-     2.48,
+     2.29,
      "manual"
     ],
     [
-     4.4,
+     4.15,
      "manual"
     ],
     [
-     6.08,
+     5.83,
      "manual"
     ],
     [
-     8.36,
+     8.11,
      "manual"
     ]
    ],
@@ -839,58 +862,59 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 26,
-   "duration": 22.75,
+   "duration": 22.042,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.68,
+     2.55,
      "manual"
     ],
     [
-     5.6,
+     5.41,
      "manual"
     ],
     [
-     7.04,
+     6.55,
      "manual"
     ],
     [
-     8.68,
+     8.15,
      "manual"
     ],
     [
-     10.76,
+     10.13,
      "manual"
     ],
     [
-     12.54,
+     12.0,
      "manual"
     ],
     [
-     14.19,
+     13.68,
      "manual"
     ],
     [
-     16.32,
+     15.85,
      "manual"
     ],
     [
-     17.67,
+     17.06,
      "manual"
     ],
     [
-     19.87,
+     19.12,
      "manual"
     ],
     [
-     21.07,
+     20.19,
      "manual"
     ]
    ],
@@ -902,62 +926,63 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 29,
-   "duration": 20.708,
+   "duration": 20.292,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.87,
+     2.74,
      "manual"
     ],
     [
-     3.7,
+     3.58,
      "manual"
     ],
     [
-     4.99,
+     4.76,
      "manual"
     ],
     [
-     6.98,
+     6.78,
      "manual"
     ],
     [
-     8.65,
+     8.46,
      "manual"
     ],
     [
-     9.85,
+     9.75,
      "manual"
     ],
     [
-     12.29,
+     12.15,
      "manual"
     ],
     [
-     14.27,
+     13.94,
      "manual"
     ],
     [
-     15.47,
+     15.24,
      "manual"
     ],
     [
-     16.43,
+     16.19,
      "manual"
     ],
     [
-     17.55,
+     17.29,
      "manual"
     ],
     [
-     19.39,
+     19.12,
      "manual"
     ]
    ],
@@ -969,11 +994,17 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [
+    [
+     13.94,
+     15.24
+    ]
+   ],
    "notes": []
   },
   {
    "index": 32,
-   "duration": 19.458,
+   "duration": 18.917,
    "views": [
     [
      0.0,
@@ -984,51 +1015,51 @@
      "manual"
     ],
     [
-     2.56,
+     2.63,
      "manual"
     ],
     [
-     3.44,
+     3.47,
      "manual"
     ],
     [
-     5.04,
+     5.14,
      "manual"
     ],
     [
-     6.4,
+     6.51,
      "manual"
     ],
     [
-     7.44,
+     7.58,
      "manual"
     ],
     [
-     8.8,
+     8.48,
      "manual"
     ],
     [
-     10.42,
+     10.16,
      "manual"
     ],
     [
-     12.1,
+     11.76,
      "manual"
     ],
     [
-     13.56,
+     13.29,
      "manual"
     ],
     [
-     14.93,
+     14.73,
      "manual"
     ],
     [
-     15.88,
+     15.5,
      "manual"
     ],
     [
-     18.2,
+     17.78,
      "manual"
     ]
    ],
@@ -1041,48 +1072,49 @@
    "hand": [
     [
      "скука",
-     3.39,
+     3.42,
      "стрелка",
-     4.91
+     4.84
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 35,
-   "duration": 10.042,
+   "duration": 8.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.42,
+     1.27,
      "manual"
     ],
     [
-     3.19,
+     2.96,
      "manual"
     ],
     [
-     4.91,
+     4.6,
      "manual"
     ],
     [
-     5.71,
+     5.36,
      "manual"
     ],
     [
-     6.71,
+     6.2,
      "manual"
     ],
     [
-     7.41,
+     6.96,
      "manual"
     ],
     [
-     8.56,
+     7.95,
      "manual"
     ]
    ],
@@ -1094,22 +1126,23 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 37,
-   "duration": 5.5,
+   "duration": 4.917,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.84,
+     1.75,
      "manual"
     ],
     [
-     3.64,
+     3.35,
      "manual"
     ]
    ],
@@ -1121,32 +1154,33 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": [
-    "план 0.0-5.5 с без смены: другого плана без разреза рисунка нет"
+    "план 0.0-4.9 с без смены: другого плана без разреза рисунка нет"
    ]
   },
   {
    "index": 38,
-   "duration": 6.583,
+   "duration": 5.792,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.88,
+     0.85,
      "manual"
     ],
     [
-     1.72,
+     1.69,
      "manual"
     ],
     [
-     3.4,
+     3.14,
      "manual"
     ],
     [
-     4.52,
+     4.2,
      "manual"
     ]
    ],
@@ -1158,61 +1192,19 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 39,
-   "duration": 10.667,
+   "duration": 9.875,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.01,
-     "manual"
-    ],
-    [
-     3.44,
-     "manual"
-    ],
-    [
-     4.76,
-     "manual"
-    ],
-    [
-     6.26,
-     "manual"
-    ],
-    [
-     7.98,
-     "manual"
-    ],
-    [
-     9.46,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [],
-   "narrator": [],
-   "notes": []
-  },
-  {
-   "index": 41,
-   "duration": 6.875,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     1.88,
+     1.96,
      "manual"
     ],
     [
@@ -1220,7 +1212,19 @@
      "manual"
     ],
     [
-     4.56,
+     4.49,
+     "manual"
+    ],
+    [
+     5.77,
+     "manual"
+    ],
+    [
+     7.44,
+     "manual"
+    ],
+    [
+     8.78,
      "manual"
     ]
    ],
@@ -1232,137 +1236,44 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 41,
+   "duration": 6.333,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.74,
+     "manual"
+    ],
+    [
+     3.05,
+     "manual"
+    ],
+    [
+     4.26,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 42,
-   "duration": 27.917,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     1.95,
-     "manual"
-    ],
-    [
-     3.95,
-     "manual"
-    ],
-    [
-     5.07,
-     "manual"
-    ],
-    [
-     6.99,
-     "manual"
-    ],
-    [
-     8.43,
-     "manual"
-    ],
-    [
-     10.02,
-     "manual"
-    ],
-    [
-     11.62,
-     "manual"
-    ],
-    [
-     13.14,
-     "manual"
-    ],
-    [
-     15.45,
-     "manual"
-    ],
-    [
-     17.05,
-     "manual"
-    ],
-    [
-     19.33,
-     "manual"
-    ],
-    [
-     22.14,
-     "manual"
-    ],
-    [
-     24.62,
-     "manual"
-    ],
-    [
-     26.1,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [
-    [
-     "волна желания",
-     2.62,
-     "стрелка",
-     5.2
-    ]
-   ],
-   "narrator": [
-    [
-     19.33,
-     27.92
-    ]
-   ],
-   "notes": []
-  },
-  {
-   "index": 46,
-   "duration": 9.292,
-   "views": [
-    [
-     0.0,
-     "manual"
-    ],
-    [
-     1.28,
-     "manual"
-    ],
-    [
-     3.55,
-     "manual"
-    ],
-    [
-     4.51,
-     "manual"
-    ],
-    [
-     5.95,
-     "manual"
-    ],
-    [
-     8.03,
-     "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [],
-   "narrator": [],
-   "notes": []
-  },
-  {
-   "index": 47,
-   "duration": 15.083,
+   "duration": 26.5,
    "views": [
     [
      0.0,
@@ -1373,31 +1284,105 @@
      "manual"
     ],
     [
-     2.88,
+     3.75,
      "manual"
     ],
     [
-     5.04,
+     4.81,
      "manual"
     ],
     [
-     6.48,
+     6.72,
      "manual"
     ],
     [
-     8.32,
+     8.01,
      "manual"
     ],
     [
-     10.72,
+     9.52,
      "manual"
     ],
     [
-     12.04,
+     11.04,
      "manual"
     ],
     [
-     13.92,
+     12.56,
+     "manual"
+    ],
+    [
+     14.79,
+     "manual"
+    ],
+    [
+     16.47,
+     "manual"
+    ],
+    [
+     18.52,
+     "manual"
+    ],
+    [
+     21.19,
+     "manual"
+    ],
+    [
+     23.55,
+     "manual"
+    ],
+    [
+     24.92,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [
+    [
+     18.52,
+     26.5
+    ]
+   ],
+   "stage": [
+    [
+     9.52,
+     11.04
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 46,
+   "duration": 8.542,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.12,
+     "manual"
+    ],
+    [
+     3.33,
+     "manual"
+    ],
+    [
+     4.13,
+     "manual"
+    ],
+    [
+     5.39,
+     "manual"
+    ],
+    [
+     7.25,
      "manual"
     ]
    ],
@@ -1409,34 +1394,87 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 47,
+   "duration": 13.542,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.75,
+     "manual"
+    ],
+    [
+     2.59,
+     "manual"
+    ],
+    [
+     4.57,
+     "manual"
+    ],
+    [
+     6.02,
+     "manual"
+    ],
+    [
+     7.69,
+     "manual"
+    ],
+    [
+     9.74,
+     "manual"
+    ],
+    [
+     10.93,
+     "manual"
+    ],
+    [
+     12.72,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 49,
-   "duration": 9.042,
+   "duration": 8.375,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.56,
+     1.46,
      "manual"
     ],
     [
-     3.24,
+     3.06,
      "manual"
     ],
     [
-     4.68,
+     4.51,
      "manual"
     ],
     [
-     6.25,
+     5.96,
      "manual"
     ],
     [
-     7.08,
+     6.8,
      "manual"
     ]
    ],
@@ -1448,62 +1486,63 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 50,
-   "duration": 21.958,
+   "duration": 21.375,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     3.28,
+     2.84,
      "manual"
     ],
     [
-     4.64,
+     4.11,
      "manual"
     ],
     [
-     6.24,
+     5.56,
      "manual"
     ],
     [
-     7.68,
+     7.01,
      "manual"
     ],
     [
-     10.0,
+     9.2,
      "manual"
     ],
     [
-     12.28,
+     11.33,
      "manual"
     ],
     [
-     13.56,
+     12.67,
      "manual"
     ],
     [
-     14.62,
+     13.77,
      "manual"
     ],
     [
-     15.62,
+     14.84,
      "manual"
     ],
     [
-     17.62,
+     17.05,
      "manual"
     ],
     [
-     19.44,
+     18.84,
      "manual"
     ],
     [
-     20.82,
+     20.09,
      "manual"
     ]
    ],
@@ -1515,18 +1554,24 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [
+    [
+     4.11,
+     5.56
+    ]
+   ],
    "notes": []
   },
   {
    "index": 52,
-   "duration": 2.792,
+   "duration": 2.708,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.61,
+     1.6,
      "manual"
     ]
    ],
@@ -1538,30 +1583,31 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 53,
-   "duration": 8.833,
+   "duration": 8.5,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.36,
+     2.17,
      "manual"
     ],
     [
-     4.84,
+     4.46,
      "manual"
     ],
     [
-     6.04,
+     5.68,
      "manual"
     ],
     [
-     7.16,
+     6.89,
      "manual"
     ]
    ],
@@ -1573,18 +1619,19 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   },
   {
    "index": 54,
-   "duration": 4.375,
+   "duration": 4.125,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     1.52,
+     1.45,
      "manual"
     ],
     [
@@ -1601,54 +1648,47 @@
    "hand": [
     [
      "до титров!",
-     0.65,
+     0.54,
      "стрелка",
-     2.88
+     2.62
     ]
    ],
    "narrator": [],
+   "stage": [],
    "notes": [
-    "подпись «до титров!»: слово в конце кадра — пишется с 0.65 с, раньше слова"
+    "подпись «до титров!»: слово в конце кадра — пишется с 0.54 с, раньше слова"
    ]
   },
   {
    "index": 55,
-   "duration": 17.333,
+   "duration": 16.792,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     2.72,
+     2.59,
      "manual"
     ],
     [
-     5.44,
+     5.18,
      "manual"
     ],
     [
-     6.71,
+     6.32,
      "manual"
     ],
     [
-     8.47,
+     11.43,
      "manual"
     ],
     [
-     10.15,
+     13.33,
      "manual"
     ],
     [
-     12.03,
-     "manual"
-    ],
-    [
-     14.15,
-     "manual"
-    ],
-    [
-     16.26,
+     15.59,
      "manual"
     ]
    ],
@@ -1661,85 +1701,92 @@
    "hand": [
     [
      "убегает и возвращается",
-     2.67,
+     2.54,
      "стрелка",
-     6.41
+     6.02
     ]
    ],
    "narrator": [],
+   "stage": [
+    [
+     6.32,
+     11.43
+    ]
+   ],
    "notes": []
   },
   {
    "index": 57,
-   "duration": 6.167,
+   "duration": 6.083,
    "views": [
     [
      0.0,
      "manual"
     ],
     [
-     0.92,
+     0.88,
      "manual"
     ],
     [
-     2.6,
+     2.48,
+     "manual"
+    ],
+    [
+     4.15,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "план 0.0-6.1 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 58,
+   "duration": 9.417,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.5,
+     "manual"
+    ],
+    [
+     2.38,
+     "manual"
+    ],
+    [
+     3.56,
      "manual"
     ],
     [
      4.36,
      "manual"
-    ]
-   ],
-   "labels_at": [],
-   "punch": null,
-   "key": null,
-   "key_at": null,
-   "key_hold_until": null,
-   "accent": null,
-   "hand": [],
-   "narrator": [],
-   "notes": [
-    "план 0.0-6.2 с без смены: другого плана без разреза рисунка нет"
-   ]
-  },
-  {
-   "index": 58,
-   "duration": 9.708,
-   "views": [
+    ],
     [
-     0.0,
+     5.61,
      "manual"
     ],
     [
-     1.48,
+     6.41,
      "manual"
     ],
     [
-     2.52,
+     7.44,
      "manual"
     ],
     [
-     3.72,
-     "manual"
-    ],
-    [
-     4.68,
-     "manual"
-    ],
-    [
-     5.76,
-     "manual"
-    ],
-    [
-     6.72,
-     "manual"
-    ],
-    [
-     7.8,
-     "manual"
-    ],
-    [
-     9.16,
+     8.78,
      "manual"
     ]
    ],
@@ -1751,6 +1798,7 @@
    "accent": null,
    "hand": [],
    "narrator": [],
+   "stage": [],
    "notes": []
   }
  ]

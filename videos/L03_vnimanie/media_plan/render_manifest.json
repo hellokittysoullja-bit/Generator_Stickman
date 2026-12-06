@@ -5,62 +5,62 @@
   {
    "index": 0,
    "status": "ok",
-   "dur": 4.1667
+   "dur": 3.8333
   },
   {
    "index": 1,
    "status": "ok",
-   "dur": 4.0417
+   "dur": 3.8333
   },
   {
    "index": 2,
    "status": "ok",
-   "dur": 6.9167
+   "dur": 6.6667
   },
   {
    "index": 3,
    "status": "ok",
-   "dur": 5.125
+   "dur": 5.375
   },
   {
    "index": 4,
    "status": "ok",
-   "dur": 7.0
+   "dur": 6.75
   },
   {
    "index": 5,
    "status": "ok",
-   "dur": 4.875
+   "dur": 4.9167
   },
   {
    "index": 6,
    "status": "ok",
-   "dur": 15.1667
+   "dur": 14.6667
   },
   {
    "index": 7,
    "status": "absorbed",
-   "reason": "failed"
+   "reason": "no_frame"
   },
   {
    "index": 8,
    "status": "ok",
-   "dur": 6.875
+   "dur": 6.8333
   },
   {
    "index": 9,
    "status": "ok",
-   "dur": 3.125
+   "dur": 3.5417
   },
   {
    "index": 10,
    "status": "ok",
-   "dur": 13.125
+   "dur": 12.6667
   },
   {
    "index": 11,
    "status": "ok",
-   "dur": 10.8333
+   "dur": 10.125
   },
   {
    "index": 12,
@@ -70,32 +70,32 @@
   {
    "index": 13,
    "status": "ok",
-   "dur": 8.1667
+   "dur": 7.6667
   },
   {
    "index": 14,
    "status": "ok",
-   "dur": 9.7917
+   "dur": 9.1667
   },
   {
    "index": 15,
    "status": "ok",
-   "dur": 5.4583
+   "dur": 5.0417
   },
   {
    "index": 16,
    "status": "ok",
-   "dur": 5.25
+   "dur": 4.8333
   },
   {
    "index": 17,
    "status": "ok",
-   "dur": 11.7083
+   "dur": 10.8333
   },
   {
    "index": 18,
    "status": "ok",
-   "dur": 17.0417
+   "dur": 16.2917
   },
   {
    "index": 19,
@@ -105,7 +105,7 @@
   {
    "index": 20,
    "status": "ok",
-   "dur": 10.375
+   "dur": 9.5833
   },
   {
    "index": 21,
@@ -115,27 +115,27 @@
   {
    "index": 22,
    "status": "ok",
-   "dur": 8.9583
+   "dur": 8.2083
   },
   {
    "index": 23,
    "status": "ok",
-   "dur": 9.0
+   "dur": 8.375
   },
   {
    "index": 24,
    "status": "ok",
-   "dur": 6.0
+   "dur": 5.4583
   },
   {
    "index": 25,
    "status": "ok",
-   "dur": 10.9583
+   "dur": 10.375
   },
   {
    "index": 26,
    "status": "ok",
-   "dur": 22.75
+   "dur": 22.0417
   },
   {
    "index": 27,
@@ -150,7 +150,7 @@
   {
    "index": 29,
    "status": "ok",
-   "dur": 20.7083
+   "dur": 20.2917
   },
   {
    "index": 30,
@@ -165,7 +165,7 @@
   {
    "index": 32,
    "status": "ok",
-   "dur": 19.4583
+   "dur": 18.9167
   },
   {
    "index": 33,
@@ -180,7 +180,7 @@
   {
    "index": 35,
    "status": "ok",
-   "dur": 10.0417
+   "dur": 8.9167
   },
   {
    "index": 36,
@@ -190,17 +190,17 @@
   {
    "index": 37,
    "status": "ok",
-   "dur": 5.5
+   "dur": 4.9167
   },
   {
    "index": 38,
    "status": "ok",
-   "dur": 6.5833
+   "dur": 5.7917
   },
   {
    "index": 39,
    "status": "ok",
-   "dur": 10.6667
+   "dur": 9.875
   },
   {
    "index": 40,
@@ -210,12 +210,12 @@
   {
    "index": 41,
    "status": "ok",
-   "dur": 6.875
+   "dur": 6.3333
   },
   {
    "index": 42,
    "status": "ok",
-   "dur": 27.9167
+   "dur": 26.5
   },
   {
    "index": 43,
@@ -235,12 +235,12 @@
   {
    "index": 46,
    "status": "ok",
-   "dur": 9.2917
+   "dur": 8.5417
   },
   {
    "index": 47,
    "status": "ok",
-   "dur": 15.0833
+   "dur": 13.5417
   },
   {
    "index": 48,
@@ -250,12 +250,12 @@
   {
    "index": 49,
    "status": "ok",
-   "dur": 9.0417
+   "dur": 8.375
   },
   {
    "index": 50,
    "status": "ok",
-   "dur": 21.9583
+   "dur": 21.375
   },
   {
    "index": 51,
@@ -265,22 +265,22 @@
   {
    "index": 52,
    "status": "ok",
-   "dur": 2.7917
+   "dur": 2.7083
   },
   {
    "index": 53,
    "status": "ok",
-   "dur": 8.8333
+   "dur": 8.5
   },
   {
    "index": 54,
    "status": "ok",
-   "dur": 4.375
+   "dur": 4.125
   },
   {
    "index": 55,
    "status": "ok",
-   "dur": 17.3333
+   "dur": 16.7917
   },
   {
    "index": 56,
@@ -290,12 +290,12 @@
   {
    "index": 57,
    "status": "ok",
-   "dur": 6.1667
+   "dur": 6.0833
   },
   {
    "index": 58,
    "status": "ok",
-   "dur": 9.7083
+   "dur": 9.4167
   }
  ]
 }
