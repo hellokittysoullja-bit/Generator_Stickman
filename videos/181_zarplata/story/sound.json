@@ -1,0 +1,221 @@
+{
+ "_": "Звуки рилса 181 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  72,
+  87
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "oof",
+   "why": "пустой кошелёк",
+   "word": 0,
+   "offset": 0.1,
+   "word_text": "Дима"
+  },
+  {
+   "name": "level_up",
+   "why": "«зарплату»: веер купюр",
+   "word": 2,
+   "word_text": "зарплату"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.275
+  },
+  {
+   "name": "shock",
+   "why": "«ноль»: крест на карте",
+   "word": 10,
+   "word_text": "ноль!"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«кофе»: монета",
+   "word": 11,
+   "word_text": "Кофе,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«доставка»: монета",
+   "word": 12,
+   "word_text": "доставка,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«подписка»: монета",
+   "word": 13,
+   "word_text": "подписка,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«ещё доставка»: вторая коробка",
+   "word": 15,
+   "word_text": "доставка,"
+  },
+  {
+   "name": "oof",
+   "why": "«делось»",
+   "word": 20,
+   "word_text": "делось."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 8.935
+  },
+  {
+   "name": "level_up",
+   "why": "кот поднимает лапу",
+   "word": 22,
+   "word_text": "почему"
+  },
+  {
+   "name": "typing",
+   "why": "монеты капают",
+   "word": 27,
+   "gain_db": -4,
+   "word_text": "утекают"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 12.625
+  },
+  {
+   "name": "shock",
+   "why": "«куче»",
+   "word": 34,
+   "word_text": "куче,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«маленькой»: монетка",
+   "word": 38,
+   "word_text": "маленькой."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s11",
+   "t": 16.55
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "конверт влетает",
+   "word": 43,
+   "word_text": "зарплаты"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 44,
+   "word_text": "выдавали"
+  },
+  {
+   "name": "shock",
+   "why": "«запечатанном»: печать",
+   "word": 47,
+   "word_text": "запечатанном"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s13",
+   "t": 21.165
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 54,
+   "word_text": "реже"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 23.22
+  },
+  {
+   "name": "level_up",
+   "why": "«больше»",
+   "word": 59,
+   "word_text": "больше."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s15",
+   "t": 25.56
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея",
+   "word": 61,
+   "word_text": "теперь"
+  },
+  {
+   "name": "typing",
+   "why": "перевод: монеты летят",
+   "word": 67,
+   "gain_db": -4,
+   "word_text": "переводит"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "text",
+   "word": 72,
+   "word_text": "«Не"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 30.51
+  },
+  {
+   "name": "level_up",
+   "why": "«есть деньги»",
+   "word": 80,
+   "word_text": "деньги,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот на копилке",
+   "word": 85,
+   "word_text": "копилке."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 34.4
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 34.5,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 87,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 36.305
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s21",
+   "t": 38.12
+  }
+ ]
+}
