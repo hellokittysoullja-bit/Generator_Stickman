@@ -220,6 +220,30 @@ _p51.pop("transition", None)                         # лист пролетал
 _p51.pop("sound", None)
 _p51.pop("sound_why", None)
 
+# 06.12, место под якоря (стандарт «ЯКОРЯ»: «в планах с якорем окно оставляет свободную полосу сверху»): на этих
+# планах первая проверка якорей не нашла полосы без рисунка — камера чуть отъезжает и поднимается, герой опускается
+ROOM = [("1", "почему-то"), ("4", "садился"), ("13", None), ("15", None), ("15", "занята"),
+        ("17", "даже"), ("22", None), ("23", "норма"), ("27", "сбегаю"), ("29", "вдруг"), ("31", "трудном"), ("33", "одно"),
+        ("34", None), ("38", "просто"), ("46", None), ("50", "меньше"), ("53", "через"), ("53", "Знаешь"), ("58", "листок")]
+
+
+def make_room(ph, at):
+    p = _plan(ph, at)
+    n = int(p["pic"].split(":")[1]) if p.get("pic") else int(ph)
+    pw, phh = Image.open(os.path.join(VD, "frames", f"{n:03d}.png")).size
+    cx, cy, w = p["win"]
+    nw = min(pw, phh*16/9, max(w*1.35, w + 300))
+    nh = nw*9/16
+    ncy = max(nh/2, min(phh - nh/2, cy - 0.12*nh))
+    ncx = max(nw/2, min(pw - nw/2, cx))
+    p["win"] = [round(ncx), round(ncy), round(nw)]
+    p["to"] = [round(ncx), round(ncy), round(nw*0.96)]
+    p["why"] += " (камера чуть шире: полоса сверху под слово-якорь)"
+
+
+for _ph, _at in ROOM:
+    make_room(_ph, _at)
+
 for shots in E.values():
     for p in shots:
         if (p.get("stage") or {}).get("type") == "items":
