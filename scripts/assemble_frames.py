@@ -725,6 +725,11 @@ def main(video_dir):
     # --- звук: цепочка старого генератора
     voice = am.process_voice(audio, os.path.join(work, "voice_processed.wav"))
     music = music_file(video_dir)
+    if (film_look or {}).get("music") is False:
+        # 06.12, владелец по L02: «пока что без музыки… потом отдельно вшить» — edit.json look "music": false
+        # выключает и свою, и общую дорожку assets/music; без поля — как раньше
+        music = None
+        print("  Музыка: выключена (edit.json look.music = false)")
     premix = voice
     if music:
         gain, why = am.music_bed_gain_db(voice, music)
