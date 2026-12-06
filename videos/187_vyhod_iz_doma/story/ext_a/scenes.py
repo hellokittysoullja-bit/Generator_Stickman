@@ -225,7 +225,7 @@ def frame_s05(t):
     sw = 26 * math.sin(t * 9) * (1 - .6 * ramp(t, a, b - a)) + 10 * bump(t, W(19), .03, .3)
     o.append(keys(550, 800, 2.2, sw))
     o.append(PR.sparkles(560, 960, 1.6, bump(t, W(19), .05, .6), t, seed=7, n=5, r=220))
-    hu = ease_out(ramp(t, a, .35))
+    hu = .9 + .1 * ease_out(ramp(t, a, .35))                   # рука уже в кадре на старте плана
     hx, hy = -300 + 560 * hu, 1260
     o.append(shape(lib.band([(hx - 700, hy + 120), (hx - 120, hy + 40)], 170, 130), "#d9a441", "", w=5, seed=1720))
     o.append(shape(lib.band([(hx - 140, hy + 50), (hx + 10, hy + 10)], 120, 84), "#ecc4a2", "", w=5, seed=1721))
@@ -379,7 +379,7 @@ def frame_s09(t):
     bx = hook[0] + (hx + 10 - hook[0]) * q
     by = hook[1] + 170 * (1 - q) + (hy + 330 - hook[1]) * q
     o.append(badge(bx, by - 170 * (1 - q), .9 + .2 * q, rot=-8 * (1 - q), cord=True))
-    layout.item("пропуск", (bx - 60, by - 340, bx + 60, by + 130))
+    layout.item("пропуск", (bx - 60, by - 200, bx + 60, by + 130))   # карточка без шнурка
     layout.prop("вешалка с пропуском", (rx - 210, ry - 50, rx + 210, ry + 420))
     u = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, put, 6)
