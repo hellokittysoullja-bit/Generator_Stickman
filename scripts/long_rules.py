@@ -579,6 +579,60 @@ def technique_gaps(video_dir, blocks, frames, starts, ends, hook_end):
     return err
 
 
+# 07.12, владелец: «картинка должна меняться… сама картинка… не позже чем 4 секунды», потом: «после хука максимум 6 с
+# на новую картинку… если эта новая картинка — таблица или что-то нарисованное кодом, то считается за новую картинку».
+# Новая картинка — другая картинка фразы, план "pic", сцена на бумаге (stage: рисунок тушью, стикеры, карточки, доска)
+# и возврат с неё. Ракурс той же картинки — не новая. L01 и L02 сданы до правила и не меняются.
+PICTURE_HOOK_0712 = 4.0
+PICTURE_BODY_0712 = 6.0
+PICTURE_0712_SKIP = {"L01_potom", "L02_otvlechenie"}
+
+
+def picture_gap_errors(changes, hook_end, total):
+    """Ошибки PICTURE-GAP по моментам смены картинки (секунды): в хуке дольше PICTURE_HOOK_0712, после —
+    PICTURE_BODY_0712. Отдельно от разметки, чтобы проверять тестом."""
+    pts = sorted(set([0.0] + [t for t in changes if 0.0 < t < total] + [total]))
+    err = []
+    for a, b in zip(pts, pts[1:]):
+        lim = PICTURE_HOOK_0712 if a < hook_end else PICTURE_BODY_0712
+        if b - a > lim + 0.05:
+            err.append(f"PICTURE-GAP: с {int(a // 60)}:{a % 60:04.1f} одна картинка {b - a:.1f} с > {lim:.0f} с — владелец "
+                       f"07.12: в хуке новая картинка не позже {PICTURE_HOOK_0712:.0f} с, после — не позже "
+                       f"{PICTURE_BODY_0712:.0f} с (другая картинка, план \"pic\", рисунок тушью или сцена)")
+    return err
+
+
+def picture_gaps(video_dir, blocks, frames, starts, ends, hook_end):
+    """PICTURE-GAP по ручному монтажу (edit.json): где одна и та же картинка стоит дольше предела."""
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    import long_edit
+    edit = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    wt = _WORD_TIMES.get(os.path.abspath(video_dir))
+    pic = [i for i in range(len(blocks)) if {"new", "lib", "same", "plan", "anim"} & set(frames.get(str(i + 1)) or {})]
+    seq = []
+    for n, i in enumerate(pic):
+        nxt = pic[n + 1] if n + 1 < len(pic) else len(blocks)
+        ws = [dict(word=w["word"], start=w["start"] - starts[i]) for k in range(i, nxt) for w in wt[k]] if wt else None
+        shots = (edit.get(str(i + 1)) or {}).get("shots") or [{}]
+        for k, p in enumerate(shots):
+            if k == 0:
+                t = starts[i]
+            elif ws is None:
+                continue
+            else:
+                try:
+                    t = starts[i] + long_edit.word_time(p.get("at", 0.0), ws)
+                except ValueError:
+                    continue
+            src = p.get("pic") or (("stage", i, k) if p.get("stage") else ("phrase", i))
+            seq.append((t, src))
+    seq.sort(key=lambda x: x[0])
+    changes = [t for k, (t, src) in enumerate(seq) if k == 0 or src != seq[k - 1][1]]
+    return picture_gap_errors(changes, hook_end, ends[-1] if ends else 0.0)
+
+
 def motion_events(video_dir, blocks, frames, starts, ends):
     """Моменты движения на экране по ручному монтажу (edit.json): начало картинки, склейки планов, появления и сдвиги
     сцены на бумаге — тем же поиском слова, что у сборщика. Картинки без ручного монтажа — None (их склейки выбирает
@@ -981,6 +1035,8 @@ def hook_build(video_dir):
     if std0412:
         err += sfx_0412(peaks_named, hook_end, total, _TRANSITION_SOUND_T.get(os.path.abspath(video_dir), ()))
         err += technique_gaps(video_dir, blocks, frames, starts, ends, hook_end)
+        if os.path.basename(os.path.normpath(video_dir)) not in PICTURE_0712_SKIP:
+            err += picture_gaps(video_dir, blocks, frames, starts, ends, hook_end)
     thin = []
     chunks = 0 if std0412 else int(math.ceil(total / LONG_SFX_WINDOW))   # 04.12: нижней планки на кусок нет
     for a in range(chunks):

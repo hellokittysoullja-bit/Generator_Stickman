@@ -222,7 +222,7 @@ def test_long_hook_needs_scene_with_hit_fly_in(tmp_path, scene, part):
 
 def test_long_hook_with_few_sounds_like_l02_is_caught(tmp_path):
     sparse = [{"name": "fast_whoosh", "phrase": 1, "at": 0.0, "why": "т"}, {"name": "riser", "phrase": 2, "at": 0, "why": "т"}]
-    errs = long_rules.hook_build(hooked(tmp_path, sfx=sparse, name="L03_vnimanie"))   # прежние пороги (до 04.12)
+    errs = long_rules.hook_build(hooked(tmp_path, sfx=sparse, name="L04_ambicii"))   # прежние пороги (до 04.12)
     assert any("на 10 с" in e for e in errs) and any("разных звуков" in e for e in errs) and any("тишина" in e for e in errs)
 
 
@@ -630,3 +630,15 @@ def test_narrator_0412_only_by_meaning_no_max_gap():
     fx = {"2": {"narrator": {"why": "т"}, "bold": [{"text": "т", "word": "т", "why": "т"}]}}
     assert any("реже раза" in e for e in long_rules.narrator_rhythm(fx, starts, ends))
     assert not any("реже раза" in e for e in long_rules.narrator_rhythm(fx, starts, ends, max_gap=False))
+
+
+def test_picture_gap_0712_hook_4s_body_6s():
+    """Владелец 07.12: новая картинка в хуке не позже 4 с, после хука — не позже 6 с; рисунок тушью — тоже новая."""
+    import long_rules as R
+    assert R.PICTURE_HOOK_0712 == 4.0 and R.PICTURE_BODY_0712 == 6.0
+    assert R.picture_gap_errors([3.9, 7.8, 10.0, 15.9, 21.8], hook_end=10.0, total=24.0) == []
+    err = R.picture_gap_errors([4.6], hook_end=10.0, total=8.0)          # в хуке 4,6 с
+    assert len(err) == 1 and "PICTURE-GAP" in err[0]
+    err = R.picture_gap_errors([4.0, 8.0, 15.0], hook_end=8.0, total=20.0)   # после хука 7 с
+    assert len(err) == 1 and "7.0 с > 6 с" in err[0]
+    assert {"L01_potom", "L02_otvlechenie"} <= R.PICTURE_0712_SKIP
