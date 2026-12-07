@@ -1,6 +1,10 @@
 """Пробник 07.12: столбики «было» (на пустой бумаге) и «стало» (лист в клетку на скотче + кот показывает лапой)."""
-import os, sys, math, subprocess
-import numpy as np, cv2
+import os
+import sys
+import math
+import subprocess
+import numpy as np
+import cv2
 ROOT = "/home/user/generator_stickman"
 sys.path.insert(0, ROOT + "/scripts")
 import long_motion as M

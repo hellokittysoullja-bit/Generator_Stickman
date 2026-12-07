@@ -1040,7 +1040,8 @@ class FrameFx:
 
 # =========================================================================== рисунки-сцены пачки 2–3 (long_draw)
 
-DRAW_KINDS = ("search", "document", "phone", "thermometer", "cause", "hop", "wave", "flicker", "rewind", "morph", "push")
+DRAW_KINDS = ("search", "document", "phone", "thermometer", "cause", "hop", "wave", "flicker", "rewind", "morph", "push",
+              "study")
 DRAW_MEANING = {
     "search": (r"\bвидео\b|\bпоиск|\bзапрос|\bнабра|\bискал|\bролик", "поиск, видео, запрос"),
     "document": (r"\bисследова|\bучён|\bзапис|\bданны|\bответ\b|\bстать|\bкниг|\bпосчитал", "документ, данные, ответ"),
@@ -1053,6 +1054,7 @@ DRAW_MEANING = {
     "rewind": (r"\bпомнишь|\bвернём|\bв самом начале|\bнапомню", "возврат к прошлому"),
     "morph": (r"\bшаг|\bвместо\b|\bпревраща|\bстанов", "одно превращается в другое"),
     "push": (r"\bбез\b|\bне нужн|\bмиф|\bне про\b", "неверная мысль, которую отбрасываем"),
+    "study": (r"\bисследова|\bучён|\bпсихолог|\bпосчитал|\bзасекал|\bпровери|\bопыт|\bработ", "исследование: кто и что нашёл"),
 }
 
 
@@ -1060,7 +1062,7 @@ def draw_check(spec):
     k = spec.get("kind")
     need = {"search": ["text"], "document": ["mode", "reveal"], "phone": ["text"], "thermometer": ["levels"],
             "cause": ["labels"], "hop": ["word"], "wave": ["quote"], "flicker": ["pics"], "rewind": ["pics"],
-            "morph": ["from", "to"], "push": ["text", "cut"]}
+            "morph": ["from", "to"], "push": ["text", "cut"], "study": ["title", "author", "lines"]}
     err = [f"у рисунка {k} нет поля {key}" for key in need.get(k, []) if not spec.get(key)]
     if k == "document" and spec.get("mode") not in ("redact", "marker"):
         err.append("document: mode — redact (цензура сползает) или marker (маркер по строке)")
@@ -1070,6 +1072,8 @@ def draw_check(spec):
                 err.append(f"{k}: нет картинки {p}")
     if k == "push" and spec.get("cut") and not os.path.exists(asset(spec["cut"])):
         err.append(f"push: нет вырезки {spec['cut']}")
+    if k == "study" and not any(ln.get("mark") for ln in spec.get("lines") or []):
+        err.append("study: хотя бы одна строка с mark — её маркер выделяет на слове at, камера наезжает")
     if k == "cause" and len(spec.get("labels") or []) != 2:
         err.append("cause: две подписи — причина и следствие")
     return err
@@ -1105,6 +1109,102 @@ def _syllable_env(text, t0, sec, fps=60):
     return env
 
 
+# 07.12, владелец: «из исследований только 20 % инфографики… динамичнее… больше деталей исследования и красивее…
+# слишком тухло медленно». Карточка исследования печатным шрифтом: метка, заголовок, автор и годы, строки настоящего
+# текста (пересказ находки, без выдуманных цитат); лист влетает снизу с поворотом, на слове строки маркер пробегает
+# по ней за 0,3 с, камера наезжает на эту строку.
+STUDY_FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "fonts", "reels",
+                          "Onest[wght].ttf")
+STUDY_CARD = (1240, 690)
+STUDY_IN = 0.24
+STUDY_ZOOM = 1.34
+MARKER = (250, 222, 120)
+
+
+def _onest(size, weight):
+    from PIL import ImageFont
+    f = ImageFont.truetype(STUDY_FONT, size)
+    try:
+        f.set_variation_by_axes([weight])
+    except Exception:
+        pass
+    return f
+
+
+class Study:
+    def __init__(self, spec, t_in):
+        from PIL import Image, ImageDraw
+        self.t_in = t_in
+        cw, ch = STUDY_CARD
+        txt = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        d = ImageDraw.Draw(txt)
+        tag = _onest(30, 700)
+        tw = d.textlength("ИССЛЕДОВАНИЕ", font=tag)
+        d.rounded_rectangle((60, 52, 60 + tw + 40, 100), 14, fill=(226, 234, 246, 255))
+        d.text((80, 58), "ИССЛЕДОВАНИЕ", font=tag, fill=(70, 96, 140, 255))
+        if spec.get("years"):
+            yf = _onest(32, 600)
+            d.text((cw - 60 - d.textlength(spec["years"], font=yf), 60), spec["years"], font=yf, fill=(120, 120, 130, 255))
+        d.text((60, 130), spec["title"], font=_onest(46, 800), fill=(30, 30, 36, 255))
+        d.text((60, 210), spec["author"], font=_onest(34, 500), fill=(110, 110, 122, 255))
+        d.line((60, 272, cw - 60, 272), fill=(214, 214, 222, 255), width=3)
+        body = _onest(42, 500)
+        self.rows = []
+        y = 310
+        for ln in spec["lines"]:
+            w = d.textlength(ln["text"], font=body)
+            d.text((60, y), ln["text"], font=body, fill=(40, 40, 48, 255) if ln.get("mark") else (96, 96, 108, 255))
+            self.rows.append(dict(y=y, w=w, mark=ln.get("mark"), t=ln.get("t", 0.0)))
+            y += 74
+        a = np.asarray(txt, np.float32)
+        self.text = a[..., :3]*(a[..., 3:4]/255)
+        self.alpha = a[..., 3:4]/255
+        self.marks = [r for r in self.rows if r["mark"]]
+
+    def _card(self, t):
+        cw, ch = STUDY_CARD
+        c = np.zeros((ch, cw, 3), np.float32) + (253, 252, 249)
+        for r in self.marks:
+            u = (t - r["t"])/0.3
+            if u > 0:
+                x1 = 50 + (r["w"] + 20)*ease_out(min(1.0, u), 2)
+                cv2.rectangle(c, (50, int(r["y"] + 4)), (int(x1), int(r["y"] + 58)), MARKER, -1)
+        c = c*(1 - self.alpha) + self.text
+        cv2.rectangle(c, (0, 0), (cw - 1, ch - 1), (60, 60, 66), 3)
+        return c
+
+    def frame(self, t):
+        f = M.paper()
+        cw, ch = STUDY_CARD
+        u = min(1.0, max(0.0, (t - self.t_in)/STUDY_IN))
+        e = ease_out(u, 3)
+        ang = -4.0 + 2.6*e
+        cx, cy = W/2, H/2 + (1 - e)*H*0.9
+        R = cv2.getRotationMatrix2D((cw/2, ch/2), ang, 1.0)
+        R[0, 2] += cx - cw/2
+        R[1, 2] += cy - ch/2
+        card = cv2.warpAffine(self._card(t), R, (W, H), borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+        m = cv2.warpAffine(np.ones((ch, cw), np.float32), R, (W, H))[..., None]
+        sh = cv2.GaussianBlur(np.roll(np.roll(m[..., 0], 18, 0), 14, 1), (0, 0), 18)[..., None]*0.22
+        f = f*(1 - sh)
+        f = f*(1 - m) + card*m
+        if u < 1:
+            f = M._motion_blur(f, 0, H*0.9*3*(1 - u)**2/STUDY_IN/30)
+        z, fy = 1.0 + 0.03*e, cy                          # камера: лёгкий наезд, на слове строки — к ней
+        for r in self.marks:
+            v = (t - r["t"])/0.32
+            if v > 0:
+                ez = ease_out(min(1.0, v), 3)
+                ry = (R @ np.float32([cw*0.45, r["y"] + 30, 1]))[1]
+                z = z + (STUDY_ZOOM - z)*ez
+                fy = fy + (ry - fy)*ez
+        if z > 1.001:
+            Rz = cv2.getRotationMatrix2D((W*0.47, fy), 0, z)
+            Rz[1, 2] += (H/2 - fy)*(z - 1)/z
+            f = cv2.warpAffine(f, Rz, (W, H), borderMode=cv2.BORDER_REPLICATE)
+        return f
+
+
 class DrawScene:
     """Рисунок-сцена тушью нового вида (long_draw KINDS): кадр в момент t плана. spec с полями времени от times()."""
 
@@ -1115,6 +1215,8 @@ class DrawScene:
             self.o = Search(spec["text"], t_in, per=float(spec.get("per", 0.055)))
         elif k == "document":
             self.o = Document(spec["mode"], spec["reveal"], t_in)
+        elif k == "study":
+            self.o = Study(spec, t_in)
         elif k == "phone":
             self.o = Phone(t_in, text=spec["text"], tap=spec.get("tap_t"))
         elif k == "thermometer":
@@ -1143,7 +1245,7 @@ class DrawScene:
 
     def frame(self, t):
         s, k, t_in = self.s, self.s["kind"], self.s.get("t_in", 0.0)
-        if k in ("search", "document", "phone", "thermometer"):
+        if k in ("search", "document", "phone", "thermometer", "study"):
             f = self.o.frame(t)
             if k == "thermometer" and s.get("label"):
                 f = hand(f, s["label"], W/2 + 140, 300, 80)

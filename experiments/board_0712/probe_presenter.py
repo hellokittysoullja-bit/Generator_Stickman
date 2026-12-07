@@ -1,6 +1,8 @@
-import sys, subprocess, numpy as np
+import sys
+import subprocess
+import numpy as np
 sys.path.insert(0, "/home/user/generator_stickman/scripts")
-import long_draw as D, long_motion as M
+import long_draw as D
 T0, T1 = 111.6, 117.0
 sp = dict(kind="bars", why="т т т", bars=[dict(value=0.12, tone="grey", label="отвлёкся", t=112.21 - T0),
                                            dict(value=0.92, tone="red", label="вернулся", value_label="25 мин", t=115.64 - T0)])

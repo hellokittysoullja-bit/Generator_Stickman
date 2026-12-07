@@ -45,6 +45,9 @@ SPECS = {
               "labels": ["всё", "шаг"]},
     "push": {"text": "нужна сила воли", "cut": "videos/L01_potom/media_plan/stage_cache/cut_1b969abb4c694ac3.png",
              "at": "a"},
+    # 07.12: карточка исследования (long_polish.Study)
+    "study": {"title": "Сколько длится внимание", "author": "Глория Марк", "years": "2004–2021", "at": "a",
+              "lines": [{"text": "Засекали секунды в одном окне", "mark": True, "at": "b"}, {"text": "до переключения"}]},
 }
 
 

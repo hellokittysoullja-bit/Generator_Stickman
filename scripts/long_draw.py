@@ -137,7 +137,7 @@ def times(spec, word_time, t0):
         return max(0.0, word_time(at) - t0) if at else default
     k = spec["kind"]
     spec["t_in"] = wt(spec.get("at"), 0.0)
-    for key in ("fills", "curves", "bars", "marks", "nodes", "steps", "items", "levels"):
+    for key in ("fills", "curves", "bars", "marks", "nodes", "steps", "items", "levels", "lines"):
         for i, e in enumerate(spec.get(key) or []):
             e["t"] = wt(e.get("at"), -0.3 if i == 0 else 0.4*i)   # первый без слова — уже стоит: сцена не пустая
             if e.get("check_at"):
@@ -145,8 +145,6 @@ def times(spec, word_time, t0):
     for c in spec.get("curves") or []:                    # 07.12: точки кривой — каждая на своём слове
         for i, p in enumerate(c.get("points") or []):
             p["t"] = wt(p.get("at"), 0.0 if i == 0 else c.get("t", 0.0) + 0.6*i)
-    if spec.get("verdict"):                               # 07.12: вывод на графике — на своём слове
-        spec["verdict"]["t"] = wt(spec["verdict"].get("at"), 0.0)
     for side in ("left", "right"):
         if spec.get(side):
             spec[side]["t"] = wt(spec[side].get("at"), 0.2)
@@ -164,7 +162,7 @@ def _elements(spec):
         return spec.get("fills") or []
     if k == "scales":
         return [s for s in (spec.get("left"), spec.get("right")) if s]
-    for key in ("curves", "bars", "marks", "nodes", "steps", "items", "levels"):
+    for key in ("curves", "bars", "marks", "nodes", "steps", "items", "levels", "lines"):
         if spec.get(key):
             return spec[key]
     return []
@@ -245,68 +243,10 @@ class Draw:
         if s.get("presenter"):                     # 07.12: рисунок на листе в клетку справа, кот-ведущий слева
             self.presenter = Presenter(s, dur)
 
-        self.verdict = s.get("verdict")
 
     def frame(self, t):
         f = self.obj.frame(t)
-        f = self.presenter.frame(f, t) if self.presenter else f
-        return verdict(f, self.verdict, t, bool(self.presenter)) if self.verdict else f
-
-
-_VERDICT = {}
-
-
-def _verdict_glyph(text, tone, side):
-    """Глиф вывода; на листе с котом — в колонку над котом (≤ 640 px шириной): слова переносятся строками."""
-    import long_anchors
-    key = (text, tone, side)
-    if key in _VERDICT:
-        return _VERDICT[key]
-    size = 96 if side else 116
-    lines, cur = [], []
-    for w in text.split():
-        g = long_anchors.glyph(" ".join(cur + [w]), size, tone)
-        if cur and side and g.shape[1] > 640:
-            lines.append(" ".join(cur))
-            cur = [w]
-        else:
-            cur.append(w)
-    lines.append(" ".join(cur))
-    gs = [long_anchors.glyph(ln, size, tone) for ln in lines]
-    w = max(g.shape[1] for g in gs)
-    step = int(size*1.02)
-    h = step*(len(gs) - 1) + gs[-1].shape[0]
-    pad = int(0.25*max(w, h))                          # запас под отскок и наклон: глиф не режется рамкой
-    out = M.np.zeros((h + 2*pad, w + 2*pad, 4), M.np.float32)
-    for k, g in enumerate(gs):
-        y, x = pad + k*step, pad + (w - g.shape[1])//2
-        a = g[..., 3:4]
-        out[y:y + g.shape[0], x:x + g.shape[1]] = out[y:y + g.shape[0], x:x + g.shape[1]]*(1 - a) + g
-    _VERDICT[key] = out
-    return out
-
-
-def verdict(f, v, t, side):
-    """Вывод на графике (07.12, по образцу конкурента: «почти в 4 раза», «сдаются слишком рано»): шрифт якорей,
-    красный ("tone": "bad") или зелёный ("good"), выскакивает с отскоком на своём слове, чуть наклонён; на листе с
-    котом — над котом слева (там пусто), без кота — сверху по центру. v — {"text", "at"/"t", "tone"}."""
-    if t < v.get("t", 0.0):
-        return f
-    g = _verdict_glyph(v["text"], v.get("tone", "bad"), side)
-    k = M.back_out(min(1.0, (t - v["t"])/0.22), 2.4)
-    if k <= 0.02:
-        return f
-    h, w = g.shape[:2]
-    R = M.cv2.getRotationMatrix2D((w/2, h/2), 5, max(0.05, k))
-    g2 = M.cv2.warpAffine(g, R, (w, h))
-    cx, cy = (PRESENTER_CX*M.W + 60, 300) if side else (M.W/2, 140)
-    x, y = int(cx - w/2), int(cy - h/2)
-    xa, ya, xb, yb = max(0, x), max(0, y), min(M.W, x + w), min(M.H, y + h)
-    p = g2[ya - y:yb - y, xa - x:xb - x]
-    a = p[..., 3:4]
-    out = f.copy()
-    out[ya:yb, xa:xb] = out[ya:yb, xa:xb]*(1 - a) + p[..., :3]
-    return out
+        return self.presenter.frame(f, t) if self.presenter else f
 
 
 # 07.12, владелец по пробнику и образцу конкурента: «кот как был, когда обращался к зрителю, только теперь слева…
@@ -318,7 +258,7 @@ PRESENTER_SHEET = (720, 110, 1830, 1010)
 PRESENTER_CROP = (220, 140, 1700, 1010)    # где рисунки long_motion живут на кадре: середина без пустых полей
 PRESENTER_CX = 0.17
 PRESENTER_SHEET_IN = 0.26     # лист влетает за столько секунд
-PRESENTER_PUSH = 0.035        # наезд камеры за план
+PRESENTER_PUSH = 0.07         # наезд камеры за план (07.12: «тухло, медленно» — вдвое сильнее)
 
 
 def presenter_scale(t):
