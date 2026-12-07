@@ -234,8 +234,48 @@ class Draw:
         else:
             raise ValueError(k)
 
+        self.presenter = None
+        if s.get("presenter"):                     # 07.12: рисунок на листе в клетку справа, кот-ведущий слева
+            self.presenter = Presenter(s, dur)
+
     def frame(self, t):
-        return self.obj.frame(t)
+        f = self.obj.frame(t)
+        return self.presenter.frame(f, t) if self.presenter else f
+
+
+# 07.12, владелец по пробнику и образцу конкурента: «кот как был, когда обращался к зрителю, только теперь слева…
+# на инфографиках… 50 % именно этих инфографиков… переход такой же». Поле "presenter": true у сцены draw: рисунок
+# уменьшается на лист в клетку справа (заголовок "title" — от руки), слева вырастает снизу тот же кот-ведущий
+# (long_fx.Narrator, тот же рост), смотрит на рисунок. Скотч листа — "tape": "blue" | "pink" (владелец 07.12: «чтоб не
+# один в один, как у конкурента… голубой, а иногда темно-розовый… чередоваться»). Сцена не размыта: кот не перед ней, а рядом.
+PRESENTER_SHEET = (720, 110, 1830, 1010)
+PRESENTER_CROP = (220, 140, 1700, 1010)    # где рисунки long_motion живут на кадре: середина без пустых полей
+PRESENTER_CX = 0.17
+
+
+class Presenter:
+    def __init__(self, spec, dur):
+        import long_fx
+        self.title = spec.get("title")
+        self.tape = spec.get("tape", "blue")           # "blue" | "pink" — чередовать от листа к листу в edit.json
+        n = long_fx.Narrator(dur, cx=PRESENTER_CX, height=0.66, seed=11)
+        acts = [dict(t=long_fx.GROW_SEC + 0.1, do="look", x=0.9, y=0.1, dur=max(0.5, dur - 0.6))]
+        n.state0 = n.M._mod().plan(dur, acts, seed=11)
+        self.cat, self.dur = n, dur
+
+    def frame(self, f, t):
+        x0, y0, x1, y1 = PRESENTER_SHEET
+        top = y0 + (150 if self.title else 40)
+        g = M.grid_sheet(M.paper(), PRESENTER_SHEET, t, self.title, tape=self.tape)
+        cx0, cy0, cx1, cy1 = PRESENTER_CROP
+        k = min((x1 - x0 - 70)/(cx1 - cx0), (y1 - top - 30)/(cy1 - cy0))
+        w, h = int((cx1 - cx0)*k), int((cy1 - cy0)*k)
+        small = M.cv2.resize(f[cy0:cy1, cx0:cx1], (w, h), interpolation=M.cv2.INTER_AREA)
+        ink = M.np.clip(M.np.abs(small - M.PAPER).max(axis=2, keepdims=True)/18.0, 0, 1)   # тушь и заливки, бумага — нет
+        ox, oy = int((x0 + x1 - w)/2), int(top + (y1 - top - h)/2)
+        reg = g[oy:oy + h, ox:ox + w]
+        g[oy:oy + h, ox:ox + w] = reg*(1 - ink) + small*ink
+        return self.cat.composite(g, t)
 
 
 class Overlay:

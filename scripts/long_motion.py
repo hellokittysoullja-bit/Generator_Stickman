@@ -71,6 +71,47 @@ def paper(h=H, w=W):
     return tpl.copy()
 
 
+# --------------------------------------------------------------------------- лист в клетку (07.12)
+# Владелец 07.12 по образцу конкурента: «столбики оформлялись как на бумажном листике», на нашей кремовой бумаге.
+GRID = np.float32((214, 224, 236))
+SHEET = np.float32((253, 252, 248))
+# скотч — не жёлтый, как у конкурента: голубой и тёмно-розовый, чередуются от листа к листу (владелец 07.12)
+TAPE = {"blue": np.float32((150, 190, 226)), "pink": np.float32((206, 112, 140))}
+
+
+def grid_sheet(f, box, t, title=None, tilt=-1.2, seed=7, tape="blue"):
+    """Лист в клетку на бумаге кадра f: мягкая тень, клетка, край тушью, полоска скотча сверху, заголовок от руки.
+    f меняется на месте и возвращается."""
+    x0, y0, x1, y1 = (int(v) for v in box)
+    sh = np.zeros(f.shape[:2], np.float32)
+    cv2.rectangle(sh, (x0 + 14, y0 + 18), (x1 + 14, y1 + 18), 1.0, -1)
+    sh = cv2.GaussianBlur(sh, (0, 0), 16)*0.22
+    f *= (1 - sh[..., None])
+    m = np.zeros(f.shape[:2], np.uint8)
+    cv2.rectangle(m, (x0, y0), (x1, y1), 255, -1)
+    lay = np.zeros_like(f) + SHEET
+    for gx in range(x0, x1, 46):
+        cv2.line(lay, (gx, y0), (gx, y1), GRID.tolist(), 2)
+    for gy in range(y0, y1, 46):
+        cv2.line(lay, (x0, gy), (x1, gy), GRID.tolist(), 2)
+    R = cv2.getRotationMatrix2D(((x0 + x1)/2, (y0 + y1)/2), tilt, 1.0)
+    m = cv2.warpAffine(m, R, (f.shape[1], f.shape[0]))
+    lay = cv2.warpAffine(lay, R, (f.shape[1], f.shape[0]))
+    a = (m.astype(np.float32)/255)[..., None]
+    f[:] = f*(1 - a) + lay*a
+    c = np.c_[np.float32([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]), np.ones(4)] @ R.T
+    ink_line(f, [tuple(p) for p in c], boil_seed(t, seed), thick=5, closed=True, amp=1.0)
+    cx = (x0 + x1)/2
+    tp = np.zeros(f.shape[:2], np.uint8)
+    cv2.rectangle(tp, (int(cx - 80), y0 - 26), (int(cx + 80), y0 + 22), 255, -1)
+    tp = cv2.warpAffine(tp, cv2.getRotationMatrix2D((cx, y0), tilt + 3, 1.0), (f.shape[1], f.shape[0]))
+    ta = (tp.astype(np.float32)/255*0.78)[..., None]
+    f[:] = f*(1 - ta) + TAPE[tape]*ta
+    if title:
+        hand_text(f, title, cx, y0 + 92, 96, t, 0.0, anchor="mm")
+    return f
+
+
 # --------------------------------------------------------------------------- линия от руки
 
 def boil_seed(t, salt=0):
