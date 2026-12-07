@@ -107,7 +107,7 @@ class Narrator:
     """Кукла кота перед сценой: вырастает от ног снизу, живёт (хвост, уши, голова, взгляд, моргание), смотрит на
     зрителя; уходит склейкой. words — слова от момента выхода кота (t=0 — начало роста)."""
 
-    def __init__(self, dur, cx=0.66, height=0.70, seed=3, words=None, text="", glance=None):
+    def __init__(self, dur, cx=0.66, height=0.70, seed=3, words=None, text="", glance=None, scale_fn=None):
         import mascot_live as M
         self.M, self.R = M, M.rig()
         words = words or []
@@ -121,6 +121,7 @@ class Narrator:
         self.state0 = M._mod().plan(dur, acts, seed=seed)
         self.nods = [(w["start"], 1 if k % 2 else -1) for k, w in enumerate(words) if len(w["word"]) > 3]
         self.dur, self.cx, self.height = dur, cx, height
+        self.scale_fn = scale_fn or narrator_scale      # 07.12: у кота на инфографике свой, быстрый выход
 
     def screen_box(self):
         """Где кот на экране с перелётом роста (до OVER): [x0, y0, x1, y1] — чтобы текст его не накрыл даже на росте
@@ -151,7 +152,7 @@ class Narrator:
         rgba = self.R.frame_rgba(st, t)
         x0, y0, x1, y1 = self.R.bb_for(st)
         sub = np.ascontiguousarray(rgba[y0:y1, x0:x1])
-        sc = narrator_scale(t)
+        sc = self.scale_fn(t)
         fade = 1.0
         if exit_at is not None and t > exit_at - EXIT_SEC:
             # уход без склейки — растворением в свой размер: обратный рост оставлял крошечного второго кота поверх

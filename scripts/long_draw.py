@@ -212,7 +212,8 @@ class Draw:
                  "label": c.get("label"), "at": c.get("label_xy", [0.5, 0.5])} for c in s["curves"]])
         elif k == "bars":
             self.obj = M.Bars([{"value": float(b["value"]), "tone": b.get("tone", "grey"), "label": b.get("label"),
-                                "t": b["t"]} for b in s["bars"]])
+                                "value_label": b.get("value_label"), "t": b["t"]} for b in s["bars"]],
+                              pop=bool(s.get("pop", s.get("presenter"))))
         elif k == "pie":
             self.obj = M.Pie(float(s["share"]), s["t_run"], tone=s.get("tone", "orange"), label=s.get("label"),
                              t_draw=s["t_in"] - 0.3)
@@ -251,6 +252,16 @@ class Draw:
 PRESENTER_SHEET = (720, 110, 1830, 1010)
 PRESENTER_CROP = (220, 140, 1700, 1010)    # где рисунки long_motion живут на кадре: середина без пустых полей
 PRESENTER_CX = 0.17
+PRESENTER_SHEET_IN = 0.26     # лист влетает за столько секунд
+PRESENTER_PUSH = 0.035        # наезд камеры за план
+
+
+def presenter_scale(t):
+    """Выход кота у инфографики (владелец 07.12: «быстрее… не так сильно, чтобы не закрывал»): 0,16 с до 106 %, к
+    0,3 с — 100 %. У кота-ведущего при обращении к зрителю — прежний long_fx.narrator_scale."""
+    if t < 0.16:
+        return 0.15 + (1.06 - 0.15)*M.ease_out(t/0.16, 3)
+    return 1.06 - 0.06*min(1.0, (t - 0.16)/0.14)
 
 
 class Presenter:
@@ -258,12 +269,24 @@ class Presenter:
         import long_fx
         self.title = spec.get("title")
         self.tape = spec.get("tape", "blue")           # "blue" | "pink" — чередовать от листа к листу в edit.json
-        n = long_fx.Narrator(dur, cx=PRESENTER_CX, height=0.66, seed=11)
+        n = long_fx.Narrator(dur, cx=PRESENTER_CX, height=0.62, seed=11, scale_fn=presenter_scale)
         acts = [dict(t=long_fx.GROW_SEC + 0.1, do="look", x=0.9, y=0.1, dur=max(0.5, dur - 0.6))]
         n.state0 = n.M._mod().plan(dur, acts, seed=11)
         self.cat, self.dur = n, dur
 
     def frame(self, f, t):
+        g = self.sheet(f, t)
+        u = t/PRESENTER_SHEET_IN
+        if u < 1:                                       # лист влетает справа со смазом
+            dx = (1 - M.ease_out(u, 3))*M.W*0.55
+            g = M._motion_blur(M._shift(g, dx, 0), -M.W*0.55*3*(1 - u)**2/PRESENTER_SHEET_IN/30, 0)
+        z = 1 + PRESENTER_PUSH*min(1.0, t/max(1.0, self.dur))    # камера медленно наезжает: кадр не стоит
+        if z > 1.0005:
+            R = M.cv2.getRotationMatrix2D((M.W*0.62, M.H*0.52), 0, z)
+            g = M.cv2.warpAffine(g, R, (M.W, M.H), borderMode=M.cv2.BORDER_REPLICATE)
+        return self.cat.composite(g, t)
+
+    def sheet(self, f, t):
         x0, y0, x1, y1 = PRESENTER_SHEET
         top = y0 + (150 if self.title else 40)
         g = M.grid_sheet(M.paper(), PRESENTER_SHEET, t, self.title, tape=self.tape)
@@ -275,7 +298,7 @@ class Presenter:
         ox, oy = int((x0 + x1 - w)/2), int(top + (y1 - top - h)/2)
         reg = g[oy:oy + h, ox:ox + w]
         g[oy:oy + h, ox:ox + w] = reg*(1 - ink) + small*ink
-        return self.cat.composite(g, t)
+        return g
 
 
 class Overlay:

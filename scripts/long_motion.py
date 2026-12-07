@@ -630,8 +630,9 @@ class Bars:
     """Столбики сравнения: растут со дна до своей доли на своём слове; подпись под столбиком от руки.
     bars — [{"value": 0..1, "tone", "label", "t"}]."""
 
-    def __init__(self, bars, box=(360, 230, 1560, 880), seed=51):
+    def __init__(self, bars, box=(360, 230, 1560, 880), seed=51, pop=False):
         self.bars, self.box, self.seed = list(bars), box, seed
+        self.pop = pop          # 07.12: столбик выстреливает за 0,3 с с отскоком, над ним цифра (владелец: «динамичнее»)
 
     def frame(self, t, base=None):
         f = paper() if base is None else base.copy()
@@ -642,17 +643,25 @@ class Bars:
         bw = min(260, slot*0.55)
         ink_line(f, [(x0 - 30, y1), (x1 + 30, y1)], s, thick=7, amp=1.4)
         for i, b in enumerate(self.bars):
-            u = ease_out((t - b["t"])/0.55, 3)
             if t < b["t"]:
                 continue
             cx = x0 + slot*(i + 0.5)
-            top = y1 - (y1 - y0)*b["value"]*min(1.0, u*1.04 if u < 0.96 else 1.0)
+            if self.pop:
+                u = (t - b["t"])/0.30
+                top = y1 - (y1 - y0)*b["value"]*back_out(u, 1.9)
+            else:
+                u = ease_out((t - b["t"])/0.55, 3)
+                top = y1 - (y1 - y0)*b["value"]*min(1.0, u*1.04 if u < 0.96 else 1.0)
             if y1 - top > 6:
                 pts = rrect(cx - bw/2, top, cx + bw/2, y1, 12)
                 ink_fill(f, wobble(pts, s + i, amp=1.0, closed=True), TONE[b.get("tone", "grey")])
                 ink_line(f, pts, s + 10 + i, thick=6, closed=True, amp=1.2)
             if b.get("label"):
                 hand_text(f, b["label"], cx, y1 + 66, 80, t, b["t"] + 0.15, anchor="mm")
+            if b.get("value_label") and t >= b["t"] + 0.22:              # цифра над столбиком — только звучащая
+                k = back_out(min(1.0, (t - b["t"] - 0.22)/0.18), 2.4)
+                hand_text(f, b["value_label"], cx, top - 78*k, int(132*max(0.3, k)), t, b["t"] + 0.22, per=0.0,
+                          anchor="mm")
         return f
 
 
