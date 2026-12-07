@@ -526,6 +526,9 @@ class Graph:
             ink_line(f, [(x0 - 16, y0 - 4), (x0, y0 - 32), (x0 + 16, y0 - 4)], s + 3, thick=6, amp=0.8)
             hand_text(f, self.xlabel, x1 - 10, y1 + 56, 68, t, self.t_axes + 0.45, anchor="rm")
         for j, c in enumerate(self.curves):
+            if c.get("points"):
+                self._points_curve(f, t, c, s + 10 + j)
+                continue
             u = (t - c["t0"])/(c["t1"] - c["t0"])
             if u <= 0:
                 continue
@@ -539,6 +542,58 @@ class Graph:
                 lx, ly = self._px(c["at"])
                 hand_text(f, c["label"], lx, ly, 74, t, c["t0"] + 0.6*(c["t1"] - c["t0"]), anchor="lm")
         return f
+
+
+    SEG_SEC = 0.38          # линия добегает до следующей точки за столько (07.12: «динамичнее, как у конкурента»)
+
+    def _points_curve(self, f, t, c, seed):
+        """Кривая по точкам, каждая на своём слове: линия рывком бежит к точке, точка на кончике, заливка под линией,
+        цифра над точкой выскакивает, в конце стрелка. c["points"] — [{"x", "y" 0..1, "label", "t"}]."""
+        P = c["points"]
+        tone = TONE[c.get("tone", "red")]
+        pts, done = [], True
+        for i, p in enumerate(P):
+            if t < p["t"]:
+                done = False
+                break
+            xy = self._px((p["x"], p["y"]))
+            if i == 0:
+                pts.append(xy)
+                continue
+            u = ease_out(min(1.0, (t - p["t"])/self.SEG_SEC), 2)
+            a = pts[-1]
+            pts.append((a[0] + (xy[0] - a[0])*u, a[1] + (xy[1] - a[1])*u))
+            if u < 1:
+                done = False
+                break
+        if not pts:
+            return
+        x0, y0, x1, y1 = self.box
+        if len(pts) > 1:
+            poly = np.int32([(pts[0][0], y1)] + [(int(x), int(y)) for x, y in pts] + [(pts[-1][0], y1)])
+            lay = f.copy()
+            cv2.fillPoly(lay, [poly], tuple(float(v) for v in tone), cv2.LINE_AA)
+            f[:] = f*0.82 + lay*0.18
+            ink_line(f, pts, seed, thick=11, color=tone, amp=1.0)
+        for i, p in enumerate(P):
+            if t < p["t"] or i >= len(pts):
+                continue
+            xy = self._px((p["x"], p["y"]))
+            reached = i == 0 or (i < len(pts) and abs(pts[i][0] - xy[0]) < 2)
+            if not reached:
+                continue
+            k = back_out(min(1.0, (t - p["t"] - (0 if i == 0 else self.SEG_SEC*0.8))/0.18), 2.2)
+            if k > 0:
+                cv2.circle(f, (int(xy[0]), int(xy[1])), int(15*k), tuple(float(v) for v in INK), -1, cv2.LINE_AA)
+                if p.get("label"):
+                    hand_text(f, p["label"], xy[0], xy[1] - 62*k, int(110*max(0.3, k)), t, p["t"], per=0.0, anchor="mm")
+        tip = pts[-1]
+        if not done:
+            cv2.circle(f, (int(tip[0]), int(tip[1])), 13, tuple(float(v) for v in tone), -1, cv2.LINE_AA)
+        elif len(pts) > 1:
+            a, b = pts[-2], pts[-1]
+            ang = math.atan2(b[1] - a[1], b[0] - a[0])
+            _arrow_head(f, b, ang, seed + 5, size=34, thick=9, color=tone)
 
 
 def _smooth(pts, n=80):

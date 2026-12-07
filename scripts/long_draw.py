@@ -142,6 +142,11 @@ def times(spec, word_time, t0):
             e["t"] = wt(e.get("at"), -0.3 if i == 0 else 0.4*i)   # первый без слова — уже стоит: сцена не пустая
             if e.get("check_at"):
                 e["check_t"] = wt(e["check_at"])
+    for c in spec.get("curves") or []:                    # 07.12: точки кривой — каждая на своём слове
+        for i, p in enumerate(c.get("points") or []):
+            p["t"] = wt(p.get("at"), 0.0 if i == 0 else c.get("t", 0.0) + 0.6*i)
+    if spec.get("verdict"):                               # 07.12: вывод на графике — на своём слове
+        spec["verdict"]["t"] = wt(spec["verdict"].get("at"), 0.0)
     for side in ("left", "right"):
         if spec.get(side):
             spec[side]["t"] = wt(spec[side].get("at"), 0.2)
@@ -208,7 +213,8 @@ class Draw:
                                 fill_sec=float(s.get("fill_sec", 1.8)), special=special)
         elif k == "graph":
             self.obj = M.Graph(t_axes=s["t_in"] - 0.6, xlabel=s.get("xlabel", "время"), curves=[
-                {"pts": c["pts"], "tone": c.get("tone", "red"), "t0": c["t"], "t1": c["t"] + float(c.get("sec", 1.3)),
+                {"pts": c.get("pts") or [(p["x"], p["y"]) for p in c["points"]], "tone": c.get("tone", "red"),
+                 "t0": c["t"], "t1": c["t"] + float(c.get("sec", 1.3)), "points": c.get("points"),
                  "label": c.get("label"), "at": c.get("label_xy", [0.5, 0.5])} for c in s["curves"]])
         elif k == "bars":
             self.obj = M.Bars([{"value": float(b["value"]), "tone": b.get("tone", "grey"), "label": b.get("label"),
@@ -239,9 +245,68 @@ class Draw:
         if s.get("presenter"):                     # 07.12: рисунок на листе в клетку справа, кот-ведущий слева
             self.presenter = Presenter(s, dur)
 
+        self.verdict = s.get("verdict")
+
     def frame(self, t):
         f = self.obj.frame(t)
-        return self.presenter.frame(f, t) if self.presenter else f
+        f = self.presenter.frame(f, t) if self.presenter else f
+        return verdict(f, self.verdict, t, bool(self.presenter)) if self.verdict else f
+
+
+_VERDICT = {}
+
+
+def _verdict_glyph(text, tone, side):
+    """Глиф вывода; на листе с котом — в колонку над котом (≤ 640 px шириной): слова переносятся строками."""
+    import long_anchors
+    key = (text, tone, side)
+    if key in _VERDICT:
+        return _VERDICT[key]
+    size = 96 if side else 116
+    lines, cur = [], []
+    for w in text.split():
+        g = long_anchors.glyph(" ".join(cur + [w]), size, tone)
+        if cur and side and g.shape[1] > 640:
+            lines.append(" ".join(cur))
+            cur = [w]
+        else:
+            cur.append(w)
+    lines.append(" ".join(cur))
+    gs = [long_anchors.glyph(ln, size, tone) for ln in lines]
+    w = max(g.shape[1] for g in gs)
+    step = int(size*1.02)
+    h = step*(len(gs) - 1) + gs[-1].shape[0]
+    pad = int(0.25*max(w, h))                          # запас под отскок и наклон: глиф не режется рамкой
+    out = M.np.zeros((h + 2*pad, w + 2*pad, 4), M.np.float32)
+    for k, g in enumerate(gs):
+        y, x = pad + k*step, pad + (w - g.shape[1])//2
+        a = g[..., 3:4]
+        out[y:y + g.shape[0], x:x + g.shape[1]] = out[y:y + g.shape[0], x:x + g.shape[1]]*(1 - a) + g
+    _VERDICT[key] = out
+    return out
+
+
+def verdict(f, v, t, side):
+    """Вывод на графике (07.12, по образцу конкурента: «почти в 4 раза», «сдаются слишком рано»): шрифт якорей,
+    красный ("tone": "bad") или зелёный ("good"), выскакивает с отскоком на своём слове, чуть наклонён; на листе с
+    котом — над котом слева (там пусто), без кота — сверху по центру. v — {"text", "at"/"t", "tone"}."""
+    if t < v.get("t", 0.0):
+        return f
+    g = _verdict_glyph(v["text"], v.get("tone", "bad"), side)
+    k = M.back_out(min(1.0, (t - v["t"])/0.22), 2.4)
+    if k <= 0.02:
+        return f
+    h, w = g.shape[:2]
+    R = M.cv2.getRotationMatrix2D((w/2, h/2), 5, max(0.05, k))
+    g2 = M.cv2.warpAffine(g, R, (w, h))
+    cx, cy = (PRESENTER_CX*M.W + 60, 300) if side else (M.W/2, 140)
+    x, y = int(cx - w/2), int(cy - h/2)
+    xa, ya, xb, yb = max(0, x), max(0, y), min(M.W, x + w), min(M.H, y + h)
+    p = g2[ya - y:yb - y, xa - x:xb - x]
+    a = p[..., 3:4]
+    out = f.copy()
+    out[ya:yb, xa:xb] = out[ya:yb, xa:xb]*(1 - a) + p[..., :3]
+    return out
 
 
 # 07.12, владелец по пробнику и образцу конкурента: «кот как был, когда обращался к зрителю, только теперь слева…
@@ -257,11 +322,16 @@ PRESENTER_PUSH = 0.035        # наезд камеры за план
 
 
 def presenter_scale(t):
-    """Выход кота у инфографики (владелец 07.12: «быстрее… не так сильно, чтобы не закрывал»): 0,16 с до 106 %, к
-    0,3 с — 100 %. У кота-ведущего при обращении к зрителю — прежний long_fx.narrator_scale."""
-    if t < 0.16:
-        return 0.15 + (1.06 - 0.15)*M.ease_out(t/0.16, 3)
-    return 1.06 - 0.06*min(1.0, (t - 0.16)/0.14)
+    """Выход кота у инфографики (владелец 07.12: «быстрее… не так сильно, чтобы не закрывал»; потом: «не должен
+    появляться в таком маленьком виде»): с 82 % до 105 % за 0,12 с, к 0,26 с — 100 %. У кота-ведущего при обращении к
+    зрителю — прежний long_fx.narrator_scale."""
+    if t < 0.12:
+        return 0.82 + (1.05 - 0.82)*M.ease_out(t/0.12, 3)
+    return 1.05 - 0.05*min(1.0, (t - 0.12)/0.14)
+
+
+def presenter_alpha(t):
+    return min(1.0, t/0.08)                  # проявляется за 0,08 с вместе с ростом, без «крошки» в первом кадре
 
 
 class Presenter:
@@ -269,7 +339,7 @@ class Presenter:
         import long_fx
         self.title = spec.get("title")
         self.tape = spec.get("tape", "blue")           # "blue" | "pink" — чередовать от листа к листу в edit.json
-        n = long_fx.Narrator(dur, cx=PRESENTER_CX, height=0.62, seed=11, scale_fn=presenter_scale)
+        n = long_fx.Narrator(dur, cx=PRESENTER_CX, height=0.62, seed=11)
         acts = [dict(t=long_fx.GROW_SEC + 0.1, do="look", x=0.9, y=0.1, dur=max(0.5, dur - 0.6))]
         n.state0 = n.M._mod().plan(dur, acts, seed=11)
         self.cat, self.dur = n, dur
@@ -284,7 +354,31 @@ class Presenter:
         if z > 1.0005:
             R = M.cv2.getRotationMatrix2D((M.W*0.62, M.H*0.52), 0, z)
             g = M.cv2.warpAffine(g, R, (M.W, M.H), borderMode=M.cv2.BORDER_REPLICATE)
-        return self.cat.composite(g, t)
+        return self.put_cat(g, t)
+
+    def put_cat(self, f, t):
+        """Кот на кадре: тень размыта по всему кадру, а не в рамке кота (в рамке её край давал серый прямоугольник,
+        владелец 07.12: «будто со своим фоном серым»)."""
+        n = self.cat
+        st = n.state(t)
+        rgba = n.R.frame_rgba(st, t)
+        x0, y0, x1, y1 = n.R.bb_for(st)
+        sub = M.np.ascontiguousarray(rgba[y0:y1, x0:x1])
+        k = n.height*M.H/sub.shape[0]*presenter_scale(t)
+        nw, nh = max(1, int(sub.shape[1]*k)), max(1, int(sub.shape[0]*k))
+        small = M.cv2.resize(sub, (nw, nh), interpolation=M.cv2.INTER_AREA if k < 1 else M.cv2.INTER_CUBIC)
+        x, y = int(n.cx*M.W - nw/2), int(M.H + 4 - nh)
+        xa, ya, xb, yb = max(0, x), max(0, y), min(M.W, x + nw), min(M.H, y + nh)
+        if xb <= xa or yb <= ya:
+            return f
+        piece = small[ya - y:yb - y, xa - x:xb - x]
+        a = M.np.clip(piece[..., 3:4], 0, 1)*presenter_alpha(t)
+        full = M.np.zeros((M.H, M.W), M.np.float32)
+        full[ya:yb, xa:xb] = a[..., 0]
+        sh = M.cv2.GaussianBlur(full, (0, 0), 18)[..., None]*0.20
+        out = f*(1 - sh)
+        out[ya:yb, xa:xb] = out[ya:yb, xa:xb]*(1 - a) + M.np.clip(piece[..., :3], 0, 255)*a
+        return out
 
     def sheet(self, f, t):
         x0, y0, x1, y1 = PRESENTER_SHEET
