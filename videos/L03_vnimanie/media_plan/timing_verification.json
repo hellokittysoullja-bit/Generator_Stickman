@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-12-06T19:01:09",
+  "measured_at": "2026-12-07T21:14:55",
   "video": "final.mp4",
   "peak_ratio": 4.0,
   "match_window_sec": 0.6,
@@ -11,11 +11,11 @@
     "ложный пик на контрастном Ken Burns попадает в unmatched_detected"
   ],
   "phrase_lock": true,
-  "detected_cuts": 229,
+  "detected_cuts": 223,
   "silence_spans": 111,
   "silence_source": "voice_stem",
-  "cuts_in_silence_share": 0.8889,
-  "cuts_inside_words_share": 0.0248,
+  "cuts_in_silence_share": 0.8929,
+  "cuts_inside_words_share": 0.0256,
   "cuts_inside_words_sec": [
     107.42,
     133.29,
@@ -24,15 +24,14 @@
     360.17
   ],
   "expected_cuts": 40,
-  "matched": 29,
-  "coverage": 0.725,
+  "matched": 30,
+  "coverage": 0.75,
   "unmatched_expected_sec": [
     7.686,
     31.379,
     69.097,
     96.045,
     159.196,
-    197.073,
     217.376,
     255.936,
     298.615,
@@ -45,8 +44,8 @@
     2.167,
     4.917,
     6.125,
-    9.375,
-    10.708,
+    9.333,
+    10.667,
     12.042,
     13.167,
     16.25,
@@ -56,6 +55,7 @@
     24.167,
     25.542,
     28.083,
+    29.875,
     34.542,
     36.417,
     38.208,
@@ -63,12 +63,13 @@
     43.042,
     45.042,
     48.083,
+    48.75,
     49.583,
     50.458,
     54.708,
     58.333,
     60.667,
-    63.292,
+    63.25,
     64.875,
     67.833,
     71.375,
@@ -76,17 +77,15 @@
     74.417,
     76.5,
     77.792,
-    80.625,
-    85.542,
-    100.0,
-    103.167
+    80.583,
+    100.0
   ],
   "drift": {
-    "median_ms": 14.1,
+    "median_ms": 13.8,
     "p90_ms": 105.1,
     "max_ms": 258.1,
-    "signed_mean_ms": -1.4,
-    "trend_ms_per_min": -1.7
+    "signed_mean_ms": 0.4,
+    "trend_ms_per_min": -0.4
   },
   "verdict": "ok"
 }
