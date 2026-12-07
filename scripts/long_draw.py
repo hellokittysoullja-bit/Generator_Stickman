@@ -133,8 +133,13 @@ def words_of(spec):
 
 def times(spec, word_time, t0):
     """Слова -> секунды от начала плана (на месте, поля t*)."""
+    cont = spec.get("enter") is False                    # продолжение: сказанное до плана уже нарисовано (t < 0)
+
     def wt(at, default=0.0):
-        return max(0.0, word_time(at) - t0) if at else default
+        if not at:
+            return default
+        v = word_time(at) - t0
+        return v if cont else max(0.0, v)
     k = spec["kind"]
     spec["t_in"] = wt(spec.get("at"), 0.0)
     for key in ("fills", "curves", "bars", "marks", "nodes", "steps", "items", "levels", "lines"):
@@ -258,6 +263,7 @@ PRESENTER_SHEET = (720, 110, 1830, 1010)
 PRESENTER_CROP = (220, 140, 1700, 1010)    # где рисунки long_motion живут на кадре: середина без пустых полей
 PRESENTER_CX = 0.17
 PRESENTER_SHEET_IN = 0.26     # лист влетает за столько секунд
+PRESENTER_CONT = 1.0          # продолжение листа: время сдвинуто, лист и кот уже на месте, заголовок дописан
 PRESENTER_PUSH = 0.07         # наезд камеры за план (07.12: «тухло, медленно» — вдвое сильнее)
 
 
@@ -283,8 +289,13 @@ class Presenter:
         acts = [dict(t=long_fx.GROW_SEC + 0.1, do="look", x=0.9, y=0.1, dur=max(0.5, dur - 0.6))]
         n.state0 = n.M._mod().plan(dur, acts, seed=11)
         self.cat, self.dur = n, dur
+        self.enter = spec.get("enter", True)            # "enter": false — продолжение того же листа (план ≤ 3,5 с)
+        if not self.enter:
+            self.dur = dur + PRESENTER_CONT
 
     def frame(self, f, t):
+        if not self.enter:                              # продолжение листа в следующем плане: всё уже на месте
+            t = t + PRESENTER_CONT
         g = self.sheet(f, t)
         u = t/PRESENTER_SHEET_IN
         if u < 1:                                       # лист влетает справа со смазом

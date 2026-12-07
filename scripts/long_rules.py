@@ -814,7 +814,8 @@ def draw_checks(video_dir, blocks):
                 if kd in long_draw.MEANING and not long_draw.meaning_ok(kd, text):
                     err.append(f"DRAW: {where}: рисунок «{kd}» не по смыслу — в тексте картинки не звучит "
                                f"{long_draw.MEANING[kd][1]}; без этого рисунок ставить нельзя (владелец 04.12)")
-                draws.append((n, k, kd))
+                if sp.get("enter") is not False:           # 07.12: продолжение того же листа в следующем плане — не повтор
+                    draws.append((n, k, kd))
             ov = p.get("overlay")
             if ov:
                 if ov.get("kind") != "meter":

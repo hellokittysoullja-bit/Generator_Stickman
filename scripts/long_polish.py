@@ -1135,6 +1135,7 @@ class Study:
     def __init__(self, spec, t_in):
         from PIL import Image, ImageDraw
         self.t_in = t_in
+        self.enter = spec.get("enter", True)            # "enter": false — та же карточка в следующем плане, без влёта
         cw, ch = STUDY_CARD
         txt = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
         d = ImageDraw.Draw(txt)
@@ -1176,7 +1177,7 @@ class Study:
     def frame(self, t):
         f = M.paper()
         cw, ch = STUDY_CARD
-        u = min(1.0, max(0.0, (t - self.t_in)/STUDY_IN))
+        u = min(1.0, max(0.0, (t - self.t_in)/STUDY_IN)) if self.enter else 1.0
         e = ease_out(u, 3)
         ang = -4.0 + 2.6*e
         cx, cy = W/2, H/2 + (1 - e)*H*0.9
