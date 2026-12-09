@@ -1,0 +1,221 @@
+{
+ "_": "Звуки рилса 188 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  12,
+  79
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "level_up",
+   "why": "крестики календаря вспыхивают",
+   "word": 3,
+   "word_text": "двенадцать"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.32
+  },
+  {
+   "name": "shock",
+   "why": "«проспал»: будильник звенит",
+   "word": 8,
+   "word_text": "проспал"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s04",
+   "t": 3.68
+  },
+  {
+   "name": "oof",
+   "why": "«бросил»: коврик шлёпается в угол",
+   "word": 10,
+   "word_text": "бросил"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s05",
+   "t": 4.987
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«порвалась»: цепочка рвётся",
+   "word": 15,
+   "word_text": "порвалась,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s06",
+   "t": 6.72
+  },
+  {
+   "name": "oof",
+   "why": "«нет смысла»: плюхается на кровать",
+   "word": 18,
+   "word_text": "нет"
+  },
+  {
+   "name": "level_up",
+   "why": "кот поднимает лапу",
+   "word": 21,
+   "word_text": "почему"
+  },
+  {
+   "name": "shock",
+   "why": "«концом?»: «?»",
+   "word": 25,
+   "word_text": "концом?"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s08",
+   "t": 11.76
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "цепочка в облаке",
+   "word": 29,
+   "word_text": "цепочкой:"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«звено» лопается",
+   "word": 32,
+   "word_text": "звено,"
+  },
+  {
+   "name": "oof",
+   "why": "«пропало»: кольца падают",
+   "word": 35,
+   "word_text": "пропало."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s10",
+   "t": 16.24
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«Лондоне»: башня",
+   "word": 37,
+   "word_text": "Лондоне"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s11",
+   "t": 18.24
+  },
+  {
+   "name": "level_up",
+   "why": "«привычке»: стакан выпит",
+   "word": 46,
+   "word_text": "привычке."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 20.48
+  },
+  {
+   "name": "typing",
+   "why": "крестик после пустой клетки",
+   "word": 50,
+   "gain_db": -4,
+   "word_text": "день"
+  },
+  {
+   "name": "level_up",
+   "why": "«закрепиться»: линия вверх",
+   "word": 55,
+   "word_text": "закрепиться."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s14",
+   "t": 24.027
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея",
+   "word": 57,
+   "word_text": "теперь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s15",
+   "t": 26.4
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ОДНО ПРИСЕДАНИЕ»",
+   "t": 27.43
+  },
+  {
+   "name": "level_up",
+   "why": "«одно приседание»",
+   "word": 68,
+   "word_text": "приседание."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 29.253
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 73,
+   "word_text": "коврике,"
+  },
+  {
+   "name": "shock",
+   "why": "«кот» приседает",
+   "word": 76,
+   "word_text": "приседает"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 32.72
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 32.82,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 79,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 34.48
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 86,
+   "word_text": "одного"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 36.62
+  }
+ ]
+}
