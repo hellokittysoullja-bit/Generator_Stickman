@@ -330,7 +330,7 @@ def show_text(win, box, SW, SH):
 def hold_text(segs, t0, t1, box, SW, SH):
     """Планы, идущие в [t0, t1), показывают надпись box целиком (и начало, и конец проводки)."""
     for s in segs:
-        if s["t1"] <= t0 or s["t0"] >= t1:
+        if s["t1"] <= t0 or s["t0"] >= t1 or s.get("pic"):   # 09.12: на другой картинке этой надписи нет
             continue
         s["win"] = show_text(s["win"], box, SW, SH)
         s["win_to"] = show_text(s["win_to"], box, SW, SH)
@@ -343,6 +343,9 @@ def keep_text(segs, t, box, SW, SH):
     for s in segs:
         if s["t1"] <= t:
             prev_to = s["win_to"]
+            continue
+        if s.get("pic"):          # 09.12: окно другой картинки — в её пикселях, надписи основной там нет (окно уезжало в пустоту)
+            prev_to = None
             continue
         if s["t0"] > t or not camera.inside(box, s["win"]):
             s["win"] = fit_text(s["win"], box, SW, SH)

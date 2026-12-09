@@ -238,11 +238,34 @@ for _ph, _at in ROOM:
 LIB = os.path.join(os.path.dirname(os.path.dirname(VD)), "library", "cat", "originals")
 
 
+def _focus_y(name, w, h, ww):
+    """09.12: у вертикальной картинки окно 16:9 — полоса; по середине она резала коту уши или ловила пустоту.
+    Голова — по глазам (alive_find), окно ставит глаза на 58 % своей высоты (уши в кадре); глаз нет — по центру тяжести рисунка."""
+    import sys
+    import numpy as np
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
+    a = np.asarray(Image.open(os.path.join(LIB, name)).convert("RGB"))
+    hh = ww*9/16
+    try:
+        import alive_find
+        eyes = alive_find.find(a).get("eyes") or []
+    except Exception:
+        eyes = []
+    if eyes:
+        ys = [(e["box"][1] + e["box"][3])/2 if isinstance(e, dict) else (e[1] + e[3])/2 for e in eyes]
+        cy = sum(ys)/len(ys) - hh*0.08          # глаза на 58 % высоты окна: уши в кадре
+    else:
+        ink = a.min(axis=2) < 140
+        cy = float(np.nonzero(ink)[0].mean()) if ink.any() else h/2
+    return round(min(max(cy, hh/2), h - hh/2))
+
+
 def lib(at, name, why, k=0.94):
     w, h = Image.open(os.path.join(LIB, name)).size
     ww = min(w, h*16/9)*k
-    return {"at": at, "pic": f"lib:{name}", "win": [round(w/2), round(h/2), round(ww)],
-            "to": [round(w/2), round(h/2), round(ww*0.95)], "why": why}
+    cy = _focus_y(name, w, h, ww) if h > w*9/16*1.15 else round(h/2)
+    return {"at": at, "pic": f"lib:{name}", "win": [round(w/2), cy, round(ww)],
+            "to": [round(w/2), cy, round(ww*0.95)], "why": why}
 
 
 def put(ph, at, plan):
@@ -257,6 +280,7 @@ def put(ph, at, plan):
 def cont(plan, at):
     """Тот же рисунок в следующем плане (план ≤ 3,5 с): без влёта, сказанное до плана уже нарисовано, без звуков."""
     p = copy.deepcopy(plan)
+    p["stage"].setdefault("from_at", p["stage"].get("at") or "^")   # слово, на котором лист появился; "^" — с начала клипа
     p["at"] = at
     p["stage"]["at"] = at
     p["stage"]["enter"] = False
