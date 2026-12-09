@@ -597,6 +597,27 @@ def after_writing(evs, write_ends, hold):
     return bold_after_narrator(out)
 
 
+BOLD_COVER_MAX = 0.06       # доля чернил под строкой на следующем плане, выше — строка уходит до этого плана
+BOLD_COVER_STEP = 0.2
+
+
+def bold_clear_until(peek, e, cx, cy, sz, D):
+    """До какого момента строка e может стоять: первый кадр после BOLD_MIN_SEC, где под её местом рисунок (камера
+    сменила план на крупный — строка легла бы на морду), — там она и уходит (выход анимацией к t1)."""
+    _, _, tw, th = _glyphs(e["text"], sz)
+    bw, bh = int(tw + 0.12*sz), int(th*0.9 + 0.12*sz)
+    x0, y0 = max(0, int(cx - bw/2)), max(0, int(cy - bh/2))
+    x1, y1 = min(W, x0 + bw), min(H, y0 + bh)
+    tt = e["t0"] + BOLD_MIN_SEC
+    while tt < e["t1"] - 0.05:
+        g = np.asarray(peek(min(tt, D - 1e-3)), np.float32).mean(2)
+        paper = np.percentile(g, 90)
+        if (g[y0:y1, x0:x1] < paper - 28).mean() > BOLD_COVER_MAX:
+            return max(e["t0"] + BOLD_MIN_SEC, tt - 0.05)
+        tt += BOLD_COVER_STEP
+    return e["t1"]
+
+
 class Track:
     """Все события клипа: размытие и кот-ведущий, жирные строки — поверх готового кадра экрана."""
 
@@ -638,6 +659,8 @@ class Track:
                                               top_band=BOLD_TOP_BAND)
                     if e.get("center"):        # владелец 04.12: «жирная строка сверху посередине, по центру»
                         cx = W/2
+                    if self.peek is not None:  # 09.12 (L03 5:26 «3. 10 минут» на морде): план, где место строки
+                        e["t1"] = bold_clear_until(self.peek, e, cx, cy, sz, self.D)   # занято рисунком, — строка уходит до него
                 e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"], word_times=e.get("word_times"),
                                     opts={k: e[k] for k in ("underline", "key", "icon", "colors") if e.get(k)})
             f = e["obj"].composite(f, t, t_end=e["t1"])
