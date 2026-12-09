@@ -1,0 +1,79 @@
+
+══ plan ══  (0 с)
+$ /usr/local/bin/python3 /home/user/generator_stickman/videos/189_rasskazal_vsem/story/plan.py
+s01 hook 0.0 0.88 0.88 
+s02 friends 0.88 2.88 2.0 
+s03 dusty 2.88 4.96 2.08 
+s04 clap 4.96 7.36 2.4 
+s05 pleased 7.36 9.36 2.0 
+s06 why 9.36 10.64 1.28 
+s07 sofa 10.64 12.4 1.76 
+s08 medal 12.4 14.56 2.16 
+s09 done 14.56 16.4 1.84 
+s10 nyc 16.4 19.2 2.8 
+s11 listen 19.2 20.773 1.57 
+s12 less 20.773 22.88 2.11 
+s13 silent 22.88 24.373 1.49 
+s14 now 24.373 26.4 2.03 
+s15 ten 26.4 28.827 2.43 
+s16 week 28.827 30.72 1.89 
+s17 catbook 30.72 33.04 2.32 
+s18 cta 33.04 34.8 1.76 
+s19 cta_b 34.8 36.96 2.16 
+s20 loop 36.96 37.85 0.89 
+end 37.85 sfx 41
+
+══ must ══  (0 с)
+рамки кадров сцены: 33 с; богатство {'moving': 0.588, 'inserts': 0.353, 'acting': 0.294, 'labels': 3, 'hero_ok': 1.0} (медиана эталонов {'moving': 0.3305, 'inserts': 0.1025, 'acting': 0.0785, 'labels': 2.0, 'hero_ok': 1.0})
+обязательные элементы плана: на месте
+
+══ frames ══  (33 с)
+лист кадров без клипов: /home/user/generator_stickman/videos/189_rasskazal_vsem/story/.sheet_frames.jpg
+лист кадров: 11 с
+
+══ render ══  (44 с)
+s01: 32 кадров за 21 с
+s03: 74 кадров за 59 с
+s02: 72 кадров за 59 с
+s06: 50 кадров за 25 с
+s05: 72 кадров за 37 с
+s07: 65 кадров за 29 с
+s04: 84 кадров за 120 с
+s08: 77 кадров за 51 с
+s09: 67 кадров за 33 с
+s12: 75 кадров за 32 с
+s11: 59 кадров за 35 с
+s10: 96 кадров за 53 с
+s13: 57 кадров за 40 с
+s14: 73 кадров за 50 с
+s15: 85 кадров за 52 с
+s16: 69 кадров за 41 с
+s18: 65 кадров за 31 с
+s17: 82 кадров за 46 с
+s20: 33 кадров за 16 с
+s19: 77 кадров за 56 с
+клипы: нарисовано 20, из кэша 0, 320 с
+
+══ build ══  (365 с)
+$ /usr/local/bin/python3 /home/user/generator_stickman/studio/assemble.py /home/user/generator_stickman/videos/189_rasskazal_vsem/story
+Готово: /home/user/generator_stickman/videos/189_rasskazal_vsem/story/reel.mp4
+
+══ loud ══  (424 с)
+громкость -17.1 LUFS, пик -4.0 dBFS (норма -18…-15, пик < -1)
+
+══ qc ══  (427 с)
+замечание: s01 0.00s: герой (Дима) 38% высоты кадра (норма ≥ 45%)
+замечание: s20 37.63s: герой (Дима) 40% высоты кадра (норма ≥ 45%)
+story_qc: чисто
+
+══ sheet ══  (435 с)
+лист: /home/user/generator_stickman/videos/189_rasskazal_vsem/story/.sheet.jpg (20 планов, 360 px)
+
+всё за 439 с
+
+── отчёт (studio/REPORT.md) ──
+Путь: videos/189_rasskazal_vsem/story/reel.mp4
+Длина: 37.9 с
+LUFS: -17.1 (пик -4.0 dBFS)
+Коммит: 15b2d88
+Недостатки: story_qc чисто; замечаний 2 (герой (Дима)); глазами по листу: …
