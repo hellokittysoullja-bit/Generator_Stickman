@@ -1,0 +1,251 @@
+{
+ "_": "Звуки рилса 191 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  20,
+  82
+ ],
+ "sfx": [
+  {
+   "name": "shock",
+   "why": "пустое облако выскочило над Димой",
+   "t": 0.05,
+   "gain_db": -3
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "level_up",
+   "why": "«семь»: 7 выскакивает",
+   "word": 3,
+   "gain_db": -4,
+   "word_text": "семь"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.08
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "билет перевернулся",
+   "word": 6,
+   "word_text": "на"
+  },
+  {
+   "name": "oof",
+   "why": "«пусто»: пустое облако",
+   "word": 10,
+   "word_text": "пусто!"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«потеют»: капли с рук",
+   "word": 12,
+   "gain_db": -6,
+   "word_text": "потеют,"
+  },
+  {
+   "name": "shock",
+   "why": "«сердце»: удар сердца",
+   "word": 13,
+   "gain_db": -5,
+   "word_text": "сердце"
+  },
+  {
+   "name": "oof",
+   "why": "«стучит»: ещё удар",
+   "word": 14,
+   "gain_db": -3,
+   "word_text": "стучит,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "пузырь мысли",
+   "word": 19,
+   "word_text": "мысль:"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 20,
+   "word_text": "«Я"
+  },
+  {
+   "name": "oof",
+   "why": "«Я завалю»",
+   "word": 21,
+   "word_text": "завалю»."
+  },
+  {
+   "name": "level_up",
+   "why": "кот поднимает лапу",
+   "word": 22,
+   "gain_db": -3,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "shock",
+   "why": "«занимает»: туча вползает",
+   "word": 28,
+   "gain_db": -5,
+   "word_text": "занимает"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "билет выскальзывает",
+   "word": 35,
+   "gain_db": -6,
+   "word_text": "ответ."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s09",
+   "t": 15.653
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "листок в руке студента",
+   "word": 38,
+   "word_text": "студенты"
+  },
+  {
+   "name": "level_up",
+   "why": "«десять»: 10 выскакивает",
+   "word": 41,
+   "gain_db": -4,
+   "word_text": "десять"
+  },
+  {
+   "name": "typing",
+   "why": "ручка пишет страхи",
+   "word": 43,
+   "gain_db": -5,
+   "word_text": "писали"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 47,
+   "word_text": "боятся."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s11",
+   "t": 20.053
+  },
+  {
+   "name": "level_up",
+   "why": "«лучше»: галочка",
+   "word": 50,
+   "word_text": "лучше,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 21.2
+  },
+  {
+   "name": "oof",
+   "why": "«ждал»: туча над ждущим",
+   "word": 57,
+   "gain_db": -2,
+   "word_text": "ждал."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея",
+   "word": 58,
+   "gain_db": -3,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "typing",
+   "why": "рука выписывает страхи",
+   "word": 63,
+   "gain_db": -5,
+   "word_text": "выписывает"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ВСЕ СТРАХИ НА ЛИСТОК»",
+   "t": 25.63
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "значок страха на листке",
+   "word": 65,
+   "word_text": "страхи"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 67,
+   "word_text": "листок."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s15",
+   "t": 27.013
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "листок в карман",
+   "word": 70,
+   "word_text": "кармане,"
+  },
+  {
+   "name": "level_up",
+   "why": "«спокойно рассказывает»",
+   "word": 73,
+   "gain_db": -4,
+   "word_text": "рассказывает"
+  },
+  {
+   "name": "level_up",
+   "why": "кот подмигивает",
+   "word": 77,
+   "word_text": "подмигивает"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s17",
+   "t": 32.32
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 32.42,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 82,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 33.96
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«пропадает»: Дима спокоен",
+   "word": 89,
+   "word_text": "пропадает"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 36.3
+  }
+ ]
+}
