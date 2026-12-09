@@ -1,0 +1,246 @@
+{
+ "_": "Звуки рилса 189 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  16,
+  87
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "shock",
+   "why": "пыль с учебника: кот чихает",
+   "word": 1,
+   "word_text": "рассказал"
+  },
+  {
+   "name": "level_up",
+   "why": "друзья выскакивают",
+   "word": 2,
+   "gain_db": -3,
+   "word_text": "пяти"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "пузырь «английский»",
+   "word": 6,
+   "word_text": "английский,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.88
+  },
+  {
+   "name": "oof",
+   "why": "«не открыл»: облако пыли",
+   "word": 11,
+   "word_text": "открыл"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 12,
+   "word_text": "учебник!"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s04",
+   "t": 4.96
+  },
+  {
+   "name": "typing",
+   "why": "хлопки друзей",
+   "word": 14,
+   "gain_db": -4,
+   "word_text": "хлопали,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "пузырь «молодец!»",
+   "word": 16,
+   "word_text": "«молодец»,"
+  },
+  {
+   "name": "level_up",
+   "why": "«приятно»: сердечки",
+   "word": 21,
+   "gain_db": -3,
+   "word_text": "приятно."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s06",
+   "t": 9.36
+  },
+  {
+   "name": "shock",
+   "why": "кот поднимает лапу: «?»",
+   "word": 23,
+   "word_text": "почему"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s07",
+   "t": 10.64
+  },
+  {
+   "name": "oof",
+   "why": "Дима валится на кровать",
+   "word": 28,
+   "word_text": "хочется"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s08",
+   "t": 12.4
+  },
+  {
+   "name": "level_up",
+   "why": "медаль на шею",
+   "word": 34,
+   "gain_db": -3,
+   "word_text": "даёт"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "галочка в пузыре",
+   "word": 39,
+   "word_text": "сделано."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s10",
+   "t": 16.4
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 43,
+   "word_text": "рассказывали"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "студентка кивает",
+   "word": 51,
+   "word_text": "выслушивал."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s12",
+   "t": 20.773
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«меньше»: стрелка вниз",
+   "word": 57,
+   "word_text": "меньше,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s13",
+   "t": 22.88
+  },
+  {
+   "name": "level_up",
+   "why": "«промолчал»: учебник открыт",
+   "word": 61,
+   "gain_db": -3,
+   "word_text": "промолчал."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s14",
+   "t": 24.373
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 63,
+   "word_text": "теперь"
+  },
+  {
+   "name": "oof",
+   "why": "телефон экраном вниз",
+   "word": 65,
+   "word_text": "молчит"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s15",
+   "t": 26.4
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 70,
+   "word_text": "делает"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "таймер заведён",
+   "word": 72,
+   "word_text": "десять"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 28.827
+  },
+  {
+   "name": "typing",
+   "why": "галочки на календаре",
+   "word": 77,
+   "gain_db": -4,
+   "word_text": "неделю"
+  },
+  {
+   "name": "level_up",
+   "why": "«спит»: zzz",
+   "word": 81,
+   "gain_db": -4,
+   "word_text": "спит"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 33.04
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 33.14,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 87,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 34.8
+  },
+  {
+   "name": "shock",
+   "why": "«не начинаешь»",
+   "word": 96,
+   "word_text": "начинаешь."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 36.96
+  }
+ ]
+}
