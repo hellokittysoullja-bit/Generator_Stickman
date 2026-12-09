@@ -543,7 +543,10 @@ def main(video_dir):
                 import alive_find
                 import alive_pic
                 head += [["alive", hashlib.sha256(b"".join(open(m.__file__, "rb").read()
-                                                           for m in (alive_pic, alive_find))).hexdigest()[:12]]]
+                                                           for m in (alive_pic, alive_find))).hexdigest()[:12]],
+                         ["blink", [frame_clip.BLINK_SETTLE, frame_clip.BLINK_LEN, frame_clip.BLINK_TAIL,
+                                    frame_clip.BLINK_MIN_PLAN, frame_clip.BLINK_MIN_EYE_PX, frame_clip.BLINK_MAX_EYE_PX,
+                                    frame_clip.BLINK_EVERY_RUN, list(frame_clip.BLINK_BUSY)]]]
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]

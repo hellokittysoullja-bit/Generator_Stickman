@@ -705,7 +705,7 @@ def _roll(f, deg):
 # BLINK_SETTLE, моргание BLINK_LEN, до следующей склейки запас BLINK_TAIL. Длина планов не меняется.
 BLINK_SETTLE, BLINK_LEN, BLINK_TAIL = 0.45, 0.25, 0.30
 BLINK_MIN_PLAN = 1.4
-BLINK_MIN_EYE_PX, BLINK_MAX_EYE_PX = 25, 170
+BLINK_MIN_EYE_PX, BLINK_MAX_EYE_PX = 25, 300   # 216 px — ещё средний план (L03 фр.10), 300+ — морда на весь кадр
 BLINK_EVERY_RUN = 2
 BLINK_BUSY = ("punch_from", "shake", "spot", "whip", "whip_out", "trans", "trans_out", "transition", "parallax")
 
@@ -737,6 +737,7 @@ def blink_plan(al, runs, winf, scale, seed=0):
         best = None
         for s_ in segs:
             if s_["t1"] - s_["t0"] < BLINK_MIN_PLAN or any(s_.get(k) for k in BLINK_BUSY):
+                al.why.setdefault("blink", []).append(f"{s_['t1'] - s_['t0']:.1f}с " + ",".join(k for k in BLINK_BUSY if s_.get(k)))
                 continue
             lo, hi = s_["t0"] + BLINK_SETTLE, s_["t1"] - BLINK_TAIL - BLINK_LEN
             tb = lo + (hi - lo)*rng.uniform(0.3, 0.7)
@@ -746,6 +747,10 @@ def blink_plan(al, runs, winf, scale, seed=0):
                 k = W/max(1e-6, w[2] - w[0])
                 return all(b[0] >= w[0] and b[1] >= w[1] and b[2] <= w[2] and b[3] <= w[3]
                            and BLINK_MIN_EYE_PX <= (b[2] - b[0])*k <= BLINK_MAX_EYE_PX for b in boxes)
+            if not (seen(tb) and seen(tb + BLINK_LEN)):
+                w = winf(s_, tb)
+                al.why.setdefault("blink", []).append(
+                    f"окно: глаз {[(round(b[0] - w[0]), round(w[2] - b[2]), round((b[2] - b[0])*W/(w[2] - w[0]))) for b in boxes]}")
             if seen(tb) and seen(tb + BLINK_LEN) and (best is None or s_["t1"] - s_["t0"] > best[0]):
                 best = (s_["t1"] - s_["t0"], tb)
         if best:
