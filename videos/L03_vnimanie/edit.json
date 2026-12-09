@@ -889,6 +889,7 @@
         ]
        }
       ],
+      "close": true,
       "from_at": "^",
       "at": "двух",
       "enter": false
@@ -977,6 +978,7 @@
         ]
        }
       ],
+      "close": true,
       "from_at": "^",
       "at": "а",
       "enter": false
@@ -1173,6 +1175,7 @@
         "at": "двадцать"
        }
       ],
+      "close": true,
       "from_at": "возвращаются",
       "enter": false
      }

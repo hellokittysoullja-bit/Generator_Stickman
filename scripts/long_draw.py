@@ -271,6 +271,7 @@ PRESENTER_SHEET = (720, 110, 1830, 1010)
 PRESENTER_CROP = (220, 140, 1700, 1010)    # где рисунки long_motion живут на кадре: середина без пустых полей
 PRESENTER_CX = 0.17
 PRESENTER_SHEET_IN = 0.26     # лист влетает за столько секунд
+PRESENTER_CLOSE = 1.1         # «close»: лист по центру почти на весь рост кадра (900 px -> 990, скотч в кадре), кот не рисуется
 PRESENTER_PUSH_SEC = 4.0      # наезд на лист — за 4 с от его появления, одной скоростью через склейки
 PRESENTER_CONT = 1.0          # продолжение листа: время сдвинуто, лист и кот уже на месте, заголовок дописан
 PRESENTER_SWAY = 0.35         # покачивание листа, градусы (09.12, микродвижение)
@@ -297,6 +298,7 @@ class Presenter:
         self.tape = spec.get("tape", "blue")           # "blue" | "pink" — чередовать от листа к листу в edit.json
         self.enter = spec.get("enter", True)            # "enter": false — продолжение того же листа (план ≤ 3,5 с)
         self.since = 0.0 if self.enter else float(spec.get("since", PRESENTER_CONT))
+        self.close = bool(spec.get("close")) and not self.enter
         dur = dur + self.since
         n = long_fx.Narrator(dur, cx=PRESENTER_CX, height=0.62, seed=11)
         acts = [dict(t=long_fx.GROW_SEC + 0.1, do="look", x=0.9, y=0.1, dur=max(0.5, dur - 0.6))]
@@ -318,6 +320,12 @@ class Presenter:
             R = M.cv2.getRotationMatrix2D(((x0 + x1)/2, y0), sway, 1.0)
             g = M.cv2.warpAffine(g, R, (M.W, M.H), borderMode=M.cv2.BORDER_REPLICATE)
         z = 1 + PRESENTER_PUSH*min(1.0, t/PRESENTER_PUSH_SEC)   # камера медленно наезжает: кадр не стоит
+        if self.close:                                  # 09.12: продолжение листа крупно, кот за кадром
+            x0, y0, x1, y1 = PRESENTER_SHEET
+            R = M.cv2.getRotationMatrix2D(((x0 + x1)/2, (y0 + y1)/2), 0, PRESENTER_CLOSE*z)
+            R[0, 2] += M.W/2 - (x0 + x1)/2
+            R[1, 2] += M.H/2 - (y0 + y1)/2
+            return M.cv2.warpAffine(g, R, (M.W, M.H), borderMode=M.cv2.BORDER_REPLICATE)
         if z > 1.0005:
             R = M.cv2.getRotationMatrix2D((M.W*0.62, M.H*0.52), 0, z)
             g = M.cv2.warpAffine(g, R, (M.W, M.H), borderMode=M.cv2.BORDER_REPLICATE)
