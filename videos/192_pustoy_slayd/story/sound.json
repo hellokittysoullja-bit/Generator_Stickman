@@ -1,0 +1,260 @@
+{
+ "_": "Звуки рилса 192 «ДВА ЧАСА НАД ПУСТЫМ СЛАЙДОМ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  87
+ ],
+ "sfx": [
+  {
+   "name": "keyboard_soft",
+   "why": "пальцы барабанят по столу",
+   "t": 0.08,
+   "gain_db": -4
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 0,
+   "word_text": "Дима"
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "oof",
+   "why": "«пустой»: Дима клонит голову",
+   "word": 5,
+   "gain_db": -3,
+   "word_text": "пустой"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.4
+  },
+  {
+   "name": "typing",
+   "why": "рука печатает заголовок",
+   "word": 8,
+   "gain_db": -5,
+   "word_text": "придумал"
+  },
+  {
+   "name": "level_up",
+   "why": "«заголовок» встал на слайде",
+   "word": 10,
+   "gain_db": -4,
+   "word_text": "заголовок!"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 4.32
+  },
+  {
+   "name": "oof",
+   "why": "«остыл»: холодный кофе",
+   "word": 12,
+   "word_text": "остыл,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "курсор мигает",
+   "word": 14,
+   "word_text": "мигает,"
+  },
+  {
+   "name": "shock",
+   "why": "«нет»: голова на стол",
+   "word": 18,
+   "gain_db": -5,
+   "word_text": "нет."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот встаёт к зрителю",
+   "word": 19,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 20,
+   "word_text": "почему"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 10.12
+  },
+  {
+   "name": "fast_glitch",
+   "why": "часы крутятся",
+   "word": 26,
+   "gain_db": -6,
+   "word_text": "долго"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 27,
+   "word_text": "сидишь"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "мысли по кругу",
+   "word": 34,
+   "gain_db": -6,
+   "word_text": "ходят"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 37,
+   "word_text": "кругу."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 13.813
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "тусклая лампочка «сидя»",
+   "word": 44,
+   "word_text": "сидя,"
+  },
+  {
+   "name": "level_up",
+   "why": "«на ходу»: лампочка вспыхнула",
+   "word": 47,
+   "gain_db": -3,
+   "word_text": "ходу."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s11",
+   "t": 17.2
+  },
+  {
+   "name": "level_up",
+   "why": "«заметно больше»",
+   "word": 52,
+   "gain_db": -3,
+   "word_text": "заметно"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 53,
+   "word_text": "больше,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s12",
+   "t": 19.28
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "дорожка",
+   "word": 58,
+   "word_text": "дорожке"
+  },
+  {
+   "name": "level_up",
+   "why": "лампочки у стены",
+   "word": 61,
+   "gain_db": -4,
+   "word_text": "стене."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s13",
+   "t": 21.733
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«застрял»: стул отъезжает",
+   "word": 66,
+   "word_text": "застрял,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 68,
+   "word_text": "ходит"
+  },
+  {
+   "name": "typing",
+   "why": "надиктовывает в телефон",
+   "word": 72,
+   "gain_db": -6,
+   "word_text": "надиктовывает"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 75,
+   "word_text": "телефон."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 26.8
+  },
+  {
+   "name": "level_up",
+   "why": "«готовы»",
+   "word": 77,
+   "gain_db": -3,
+   "word_text": "готовы,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 27.92
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот вышагивает",
+   "word": 80,
+   "word_text": "вышагивает"
+  },
+  {
+   "name": "level_up",
+   "why": "«начальник»",
+   "word": 85,
+   "gain_db": -4,
+   "word_text": "начальник."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 30.693
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 30.793000000000003,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 87,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 94,
+   "word_text": "ждёшь"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 34.14
+  }
+ ]
+}
