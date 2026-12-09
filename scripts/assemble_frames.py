@@ -561,6 +561,7 @@ def main(video_dir):
                                         sort_keys=True, default=str).encode()).hexdigest()[:16]
         return os.path.join(work, f"clip_{k:04d}_{sig}.mp4")
     last_punch, last_key, shot_log, written = -1e9, -1e9, [], []
+    alive_runs = 0                                         # 09.12: показов картинок до клипа (моргание через один)
     for k, job in enumerate(jobs):                         # план — по порядку: наезды и мысли не чаще порога
         fr = _prepare(job)
         reserved = sum(len(j["key"].split()) for j in jobs[k + 1:]
@@ -599,6 +600,9 @@ def main(video_dir):
                     last["light_to"] = job["edge_rgb"][0]
                     first["light_from"] = prev["edge_rgb"][1]
                 prev["out"] = _clip_out(prev, k - 1)
+        if (job.get("look") or {}).get("alive"):         # 09.12: моргает каждый второй показ картинки — счёт через весь ролик
+            job["look"] = dict(job["look"], alive_run0=alive_runs)
+            alive_runs += len(frame_clip.picture_runs(p["segments"]))
         job["out"] = _clip_out(job, k)
         shot_log.append({"index": kept[k], "duration": round(job["dur"], 3),
                          "views": [[round(s_["t0"], 2), "lean" if s_.get("lean") else ("assemble" if s_.get("pushes")

@@ -695,47 +695,61 @@ def _roll(f, deg):
                           borderMode=cv2.BORDER_REFLECT)
 
 
-# 09.12, владелец: «пусть моргает там, где успеет моргнуть… если кадр супер быстрый… не моргать… не удлинять».
-# Моргание — одно на план и только в «стоячем» плане: глазу зрителя после склейки ~0,45 с привыкнуть, само моргание
-# 0,25 с, до следующей склейки запас 0,3 с — план короче BLINK_MIN_PLAN без моргания. Глаза целиком в окне камеры и не
-# мельче BLINK_MIN_EYE_PX на экране; между морганиями одной картинки ≥ BLINK_GAP (не тик на каждой склейке).
+# 09.12, владелец: «пусть моргает там, где успеет моргнуть… если кадр супер быстрый… не моргать… не удлинять»; вечером:
+# «чтобы слишком много моргающих не было, на супер близком плане… не должно быть морганий, а также там, где это смотрится
+# неестественно, а также чтобы подряд две картинки не моргали, только некоторые».
+# Картинка на экране подряд (её планы до смены картинки) — «показ». Моргает только каждый второй показ ролика
+# (BLINK_EVERY_RUN), в показе — одно моргание, в самом спокойном плане: длина ≥ BLINK_MIN_PLAN, без удара-наезда, тряски,
+# прожектора, хлёста и перехода; глаза целиком в окне, на экране не мельче BLINK_MIN_EYE_PX и не крупнее
+# BLINK_MAX_EYE_PX (морда на весь кадр — моргание там слишком крупное и неживое). После склейки глаз привыкает
+# BLINK_SETTLE, моргание BLINK_LEN, до следующей склейки запас BLINK_TAIL. Длина планов не меняется.
 BLINK_SETTLE, BLINK_LEN, BLINK_TAIL = 0.45, 0.25, 0.30
-BLINK_MIN_PLAN = BLINK_SETTLE + BLINK_LEN + BLINK_TAIL
-BLINK_GAP = 2.2
-BLINK_MIN_EYE_PX = 25
+BLINK_MIN_PLAN = 1.4
+BLINK_MIN_EYE_PX, BLINK_MAX_EYE_PX = 25, 170
+BLINK_EVERY_RUN = 2
+BLINK_BUSY = ("punch_from", "shake", "spot", "whip", "whip_out", "trans", "trans_out", "transition", "parallax")
 
 
-def blink_plan(al, segs, winf, scale, seed=0):
-    """Времена морганий (секунды клипа) для картинки al (alive_pic.Alive) по её планам segs; winf(seg, t) — окно камеры
-    в координатах холста (мир — в scale раз крупнее)."""
+def picture_runs(segments):
+    """Показы картинок клипа по порядку: [(ключ, [планы])]; ключ — "pic" плана или "main"; сцены на бумаге — не показ."""
+    runs = []
+    for s_ in sorted(segments, key=lambda x: x["t0"]):
+        if s_.get("stage"):
+            runs.append((None, [s_]))
+            continue
+        key = s_.get("pic") or "main"
+        if runs and runs[-1][0] == key:
+            runs[-1][1].append(s_)
+        else:
+            runs.append((key, [s_]))
+    return [r for r in runs if r[0] is not None]
+
+
+def blink_plan(al, runs, winf, scale, seed=0):
+    """Времена морганий (секунды клипа) картинки al (alive_pic.Alive): по одному на показ из runs (списки планов),
+    в самом длинном подходящем плане; winf(seg, t) — окно камеры в координатах холста (мир в scale раз крупнее)."""
     if not al.eyes:
         return []
     rng = np.random.default_rng(seed)
     boxes = [tuple(v/scale for v in e["box"]) for e in al.eyes]
-    out, last = [], -1e9
-    for s_ in sorted(segs, key=lambda x: x["t0"]):
-        lo = s_["t0"] + BLINK_SETTLE + (0.15 if s_.get("trans") or s_.get("whip") or s_.get("transition") else 0.0)
-        hi = s_["t1"] - BLINK_TAIL - BLINK_LEN
-        if hi < lo:
-            continue
-        tb = lo + (hi - lo)*rng.uniform(0.25, 0.75)
-        if tb - last < BLINK_GAP:
-            tb = last + BLINK_GAP
-            if tb > hi:
+    out = []
+    for segs in runs:
+        best = None
+        for s_ in segs:
+            if s_["t1"] - s_["t0"] < BLINK_MIN_PLAN or any(s_.get(k) for k in BLINK_BUSY):
                 continue
+            lo, hi = s_["t0"] + BLINK_SETTLE, s_["t1"] - BLINK_TAIL - BLINK_LEN
+            tb = lo + (hi - lo)*rng.uniform(0.3, 0.7)
 
-        def seen(tt, s_=s_):
-            w = winf(s_, tt)
-            k = W/max(1e-6, w[2] - w[0])
-            return all(b[0] >= w[0] and b[1] >= w[1] and b[2] <= w[2] and b[3] <= w[3] and (b[2] - b[0])*k >= BLINK_MIN_EYE_PX
-                       for b in boxes)
-        if not (seen(tb) and seen(tb + BLINK_LEN)):
-            continue
-        out.append(tb)
-        last = tb
-        if rng.random() < 0.2 and tb + 0.34 + BLINK_LEN <= s_["t1"] - BLINK_TAIL:   # иногда двойное
-            out.append(tb + 0.34)
-            last = tb + 0.34
+            def seen(tt, s_=s_):
+                w = winf(s_, tt)
+                k = W/max(1e-6, w[2] - w[0])
+                return all(b[0] >= w[0] and b[1] >= w[1] and b[2] <= w[2] and b[3] <= w[3]
+                           and BLINK_MIN_EYE_PX <= (b[2] - b[0])*k <= BLINK_MAX_EYE_PX for b in boxes)
+            if seen(tb) and seen(tb + BLINK_LEN) and (best is None or s_["t1"] - s_["t0"] > best[0]):
+                best = (s_["t1"] - s_["t0"], tb)
+        if best:
+            out.append(best[1])
     return out
 
 
@@ -765,16 +779,16 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
             al = alive_pic.Alive(img, seed=seed)
             pic = next((k for k, fp in (pics or {}).items() if fp["world"] is img), None)
             if pic is None:
-                segs = [s_ for s_ in p["segments"] if not s_.get("pic") and not s_.get("stage")]
-
                 def winf(s_, tt):
                     return shots.window_at(p, tt, SW, SH)
             else:
-                segs = [s_ for s_ in p["segments"] if s_.get("pic") == pic]
-
                 def winf(s_, tt):
                     return long_edit.window_at(s_, tt)
-            al.blinks = blink_plan(al, segs, winf, UPSCALE, seed)
+            run0 = int((look or {}).get("alive_run0", 0))     # сколько показов было в ролике до этого клипа
+            runs = [segs for n, (key, segs) in enumerate(picture_runs(p["segments"]))
+                    if key == (pic or "main") and (run0 + n) % BLINK_EVERY_RUN == 0]
+            segs = [s_ for r in runs for s_ in r]
+            al.blinks = blink_plan(al, runs, winf, UPSCALE, seed)
             if os.environ.get("ALIVE_LOG"):
                 print(f"alive {out}: глаз {len(al.eyes)} огонёк {bool(al.flame)} моргания {[round(b, 2) for b in al.blinks]} "
                       f"планы {[round(x['t1'] - x['t0'], 2) for x in segs]} {al.why}", flush=True)
