@@ -242,3 +242,6 @@ trig_01YYY2DmaUy4A5vAcFuP24pr (:03) и запасная trig_012jwscUZi3X1QtVeZ9
 - 09.12: владелец «делай ещё 5 рилс» → пачка 188–192 (`docs/story_batch_0912.md`). Голос заказан диспетчером сразу
   (ключ работает) и закоммичен; исполнители (облачные сессии, по одной на рилс) делают план → сцены → чистовую сборку
   `--from plan`, story_qc; диспетчер смотрит лист, `--ship`, файл владельцу.
+- 09.12 19:34 UTC исполнители 188–192 (родитель session_01WL83YHdupNJiw52fjyDVVG): 188 `session_01XV6HF9nmtzo45MpXW35kFJ`,
+  189 `session_01XV6HF9uoKwCEnfHDNRoxz5`, 190 `session_01XV6HF9UsseQPfoTQYtq9Na`, 191 `session_01XV6HF8PiYeDn18pmM1kM6X`,
+  192 `session_01XV6HF62oQN7bmm3quXHs55`. Проверка: `get_session`, `git log`.
