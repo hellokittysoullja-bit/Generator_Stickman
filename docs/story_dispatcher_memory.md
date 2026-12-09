@@ -245,3 +245,6 @@ trig_01YYY2DmaUy4A5vAcFuP24pr (:03) и запасная trig_012jwscUZi3X1QtVeZ9
 - 09.12 19:34 UTC исполнители 188–192 (родитель session_01WL83YHdupNJiw52fjyDVVG): 188 `session_01XV6HF9nmtzo45MpXW35kFJ`,
   189 `session_01XV6HF9uoKwCEnfHDNRoxz5`, 190 `session_01XV6HF9UsseQPfoTQYtq9Na`, 191 `session_01XV6HF8PiYeDn18pmM1kM6X`,
   192 `session_01XV6HF62oQN7bmm3quXHs55`. Проверка: `get_session`, `git log`.
+- 09.12 21:10: 188–192 готовы (исполнители собрали чистовые с настоящим голосом, коммиты 818337f1, 34943987, 94230d6d,
+  667dbd3d, 3b4d8ae0), story_qc чисто, −16,9…−17,2 LUFS, 35–38 с; листы диспетчер смотрел — чисто. Отправлены
+  владельцу. Замечания: 190 — одна комната на весь рилс; 189 — в петле Дима мелкий.
