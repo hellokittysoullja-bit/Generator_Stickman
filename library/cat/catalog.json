@@ -4843,5 +4843,23 @@
   "quality": "medium",
   "price": 197550,
   "source": "-"
+ },
+ {
+  "file": "2026-12-09_gen_cx_gpt-image-2_5_85034e0c.png",
+  "sha256": "85034e0c934620b8327b19530277a02b513c91ce885d0ffa89e9fad3b1f3c531",
+  "bytes": 1638214,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Image 1 is the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin line. Colour only on a few objects, each its own soft muted tone, everything else ink with light grey shadow. Image 2 is the main character: a small fluffy black kitten, left ear folded, big round yellow-green eyes with a white highlight, small pink nose, tiny soft mouth, two orange stripes on each cheek, dark pink paw pads, a small flame with a wisp of smoke on the tail tip. Keep the face exactly like the references: round head, eyes facing the viewer. Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and book is blank.\n\nSCENE: a cosy living room. The kitten sits on a soft round cushion on the floor in front of a small retro TV showing a blank cartoon frame, but the kitten has already turned away from the TV and stares down at a phone under its paw, bored half-closed eyes. A bowl of popcorn stands forgotten beside it. Colour: TV body muted teal, popcorn bowl soft red, cushion dusty pink.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "-"
  }
 ]

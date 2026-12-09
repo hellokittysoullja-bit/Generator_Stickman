@@ -1,10 +1,10 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **269**, 512 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **270**, 514 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
-## генерация (184)
+## генерация (185)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -192,6 +192,7 @@
 | ![](thumbs/2026-12-09_gen_anymedia_fibo-2_35b5f2e3.jpg) | [2026-12-09_gen_anymedia_fibo-2_35b5f2e3.png](originals/2026-12-09_gen_anymedia_fibo-2_35b5f2e3.png)<br>1248×832, 2026-12-09 | videos/L03_vnimanie/gen0912/gen.py p06_mult | Images 1-3 are the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin… |
 | ![](thumbs/2026-12-09_gen_anymedia_fibo-2_aa92016b.jpg) | [2026-12-09_gen_anymedia_fibo-2_aa92016b.png](originals/2026-12-09_gen_anymedia_fibo-2_aa92016b.png)<br>1248×832, 2026-12-09 | videos/L03_vnimanie/gen0912/gen.py p06_mult | Images 1-3 are the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin… |
 | ![](thumbs/2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.jpg) | [2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.png](originals/2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.png)<br>1536×1024, 2026-12-09 | - | Style: thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin line. Colour only on a few objects, each its ow… |
+| ![](thumbs/2026-12-09_gen_cx_gpt-image-2_5_85034e0c.jpg) | [2026-12-09_gen_cx_gpt-image-2_5_85034e0c.png](originals/2026-12-09_gen_cx_gpt-image-2_5_85034e0c.png)<br>1536×1024, 2026-12-09 | - | Image 1 is the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin lin… |
 
 ## герой: состояние (3)
 
