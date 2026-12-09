@@ -1,10 +1,10 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **259**, 493 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **269**, 512 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
-## генерация (181)
+## генерация (184)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -189,6 +189,9 @@
 | ![](thumbs/2026-12-03_gen_cx_gpt-image-2_5_d02530e0.jpg) | [2026-12-03_gen_cx_gpt-image-2_5_d02530e0.png](originals/2026-12-03_gen_cx_gpt-image-2_5_d02530e0.png)<br>1531×1027, 2026-12-03 | scripts/frame_generator.py videos/L04_ambicii --only | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the m… |
 | ![](thumbs/2026-12-03_gen_cx_gpt-image-2_5_eac1aa0e.jpg) | [2026-12-03_gen_cx_gpt-image-2_5_eac1aa0e.png](originals/2026-12-03_gen_cx_gpt-image-2_5_eac1aa0e.png)<br>1536×1024, 2026-12-03 | scripts/frame_generator.py videos/L04_ambicii --only | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the m… |
 | ![](thumbs/2026-12-03_gen_cx_gpt-image-2_5_f5c753dc.jpg) | [2026-12-03_gen_cx_gpt-image-2_5_f5c753dc.png](originals/2026-12-03_gen_cx_gpt-image-2_5_f5c753dc.png)<br>1199×1312, 2026-12-03 | scripts/frame_generator.py videos/L04_ambicii --only | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). SCENE: two young graduates… |
+| ![](thumbs/2026-12-09_gen_anymedia_fibo-2_35b5f2e3.jpg) | [2026-12-09_gen_anymedia_fibo-2_35b5f2e3.png](originals/2026-12-09_gen_anymedia_fibo-2_35b5f2e3.png)<br>1248×832, 2026-12-09 | videos/L03_vnimanie/gen0912/gen.py p06_mult | Images 1-3 are the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin… |
+| ![](thumbs/2026-12-09_gen_anymedia_fibo-2_aa92016b.jpg) | [2026-12-09_gen_anymedia_fibo-2_aa92016b.png](originals/2026-12-09_gen_anymedia_fibo-2_aa92016b.png)<br>1248×832, 2026-12-09 | videos/L03_vnimanie/gen0912/gen.py p06_mult | Images 1-3 are the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin… |
+| ![](thumbs/2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.jpg) | [2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.png](originals/2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.png)<br>1536×1024, 2026-12-09 | - | Style: thin black hand-drawn ink line, soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin line. Colour only on a few objects, each its ow… |
 
 ## герой: состояние (3)
 
@@ -262,7 +265,7 @@
 | ![](thumbs/2026-10-07_look_style_1_desk_1c1c5a17.jpg) | [2026-10-07_look_style_1_desk_1c1c5a17.jpg](originals/2026-10-07_look_style_1_desk_1c1c5a17.jpg)<br>1264×848, 2026-10-07 | `look/style/1_desk.png` |  |
 | ![](thumbs/2026-10-07_look_style_2_objects_3fa15648.jpg) | [2026-10-07_look_style_2_objects_3fa15648.jpg](originals/2026-10-07_look_style_2_objects_3fa15648.jpg)<br>1264×848, 2026-10-07 | `look/style/2_objects.png` |  |
 
-## от владельца (20)
+## от владельца (27)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -286,6 +289,13 @@
 | ![](thumbs/2026-11-13_owner_IMG_4952_708b771e.jpg) | [2026-11-13_owner_IMG_4952_708b771e.png](originals/2026-11-13_owner_IMG_4952_708b771e.png)<br>1532×1027, 2026-11-13 | владелец 13.11, сделал сам |  |
 | ![](thumbs/2026-11-15_owner_IMG_5176_bac0a666.jpg) | [2026-11-15_owner_IMG_5176_bac0a666.png](originals/2026-11-15_owner_IMG_5176_bac0a666.png)<br>1536×1024, 2026-11-15 | владелец 15.11, навсегда в оригиналы |  |
 | ![](thumbs/2026-11-15_owner_IMG_5182_f148f3ea.jpg) | [2026-11-15_owner_IMG_5182_f148f3ea.png](originals/2026-11-15_owner_IMG_5182_f148f3ea.png)<br>1536×1024, 2026-11-15 | владелец 15.11, навсегда в оригиналы |  |
+| ![](thumbs/2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.jpg) | [2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png](originals/2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png)<br>1535×1024, 2026-12-07 |  |  |
+| ![](thumbs/2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.jpg) | [2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png](originals/2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png)<br>1672×941, 2026-12-07 |  |  |
+| ![](thumbs/2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.jpg) | [2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.png](originals/2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.png)<br>1672×941, 2026-12-07 |  |  |
+| ![](thumbs/2026-12-07_owner_kot_kuhnya_stirka_1c983547.jpg) | [2026-12-07_owner_kot_kuhnya_stirka_1c983547.png](originals/2026-12-07_owner_kot_kuhnya_stirka_1c983547.png)<br>1536×1024, 2026-12-07 |  |  |
+| ![](thumbs/2026-12-07_owner_kot_stikery_utro_19ef331d.jpg) | [2026-12-07_owner_kot_stikery_utro_19ef331d.png](originals/2026-12-07_owner_kot_stikery_utro_19ef331d.png)<br>1536×1024, 2026-12-07 |  |  |
+| ![](thumbs/2026-12-07_owner_kot_u_stiralki_d575d0d4.jpg) | [2026-12-07_owner_kot_u_stiralki_d575d0d4.png](originals/2026-12-07_owner_kot_u_stiralki_d575d0d4.png)<br>1536×1024, 2026-12-07 |  |  |
+| ![](thumbs/2026-12-07_owner_kot_zhdet_chainik_27aed65d.jpg) | [2026-12-07_owner_kot_zhdet_chainik_27aed65d.png](originals/2026-12-07_owner_kot_zhdet_chainik_27aed65d.png)<br>1536×1024, 2026-12-07 |  |  |
 
 ## предмет (1)
 
