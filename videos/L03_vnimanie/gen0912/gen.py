@@ -18,14 +18,19 @@ LIB = os.path.join(ROOT, "library", "cat", "originals")
 REFS = [os.path.join(LIB, f) for f in ("2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
                                        "2026-12-07_owner_kot_stikery_utro_19ef331d.png",
                                        "2026-12-07_owner_kot_zhdet_chainik_27aed65d.png")] + [os.path.join(ROOT, "look", "hero.png")]
-STYLE = ("Images 1-3 are the style reference: copy exactly their thin black hand-drawn ink line, soft flat colour fills with a "
-         "light watercolour shadow, clean near-white background without paper texture or frame, floor as one thin line. "
-         "Colour only on a few objects, each its own soft muted tone, everything else ink with light grey shadow. "
-         "Image 4 is the main character: a small fluffy black kitten, left ear folded, big round yellow-green eyes with a "
-         "white highlight, small pink nose, tiny soft mouth, two orange stripes on each cheek, dark pink paw pads, a small "
-         "flame with a wisp of smoke on the tail tip. Keep the face exactly like the references: round head, eyes facing "
-         "the viewer. Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and book "
-         "is blank.\n\nSCENE: ")
+STYLE = ("Images 1-3 are the owner's pictures and the exact target style: copy their thin dark-brown hand-drawn ink line, "
+         "soft flat colour fills with a light watercolour shadow, clean near-white background without paper texture or "
+         "frame. Copy their composition too: a WIDE shot of a cosy, tidy home interior seen from a few steps away; the "
+         "kitten takes only about one third of the picture height; the room is drawn around it with a few calm homely "
+         "details (a window with a checked curtain, a potted plant, a shelf, a lamp, a round rug), floor as one thin "
+         "line, plenty of light empty wall. Colour only on a few objects, each its own soft muted tone (dusty pink, sage "
+         "green, pale blue, butter yellow), everything else ink with a light warm-grey shadow. "
+         "The kitten is the same as in images 1-3 (image 4 is its model sheet when given): small, fluffy, soft charcoal "
+         "fur drawn with short light strokes (not a solid black blob), left ear folded, big round yellow-green eyes with "
+         "a white highlight, small pink nose, tiny soft mouth, two short orange stripes on each cheek, dark pink paw pads, "
+         "a small flame with a wisp of smoke on the tail tip. Cute and expressive, the emotion of the scene shown by eyes, "
+         "ears and pose. Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and "
+         "book is blank.\n\nSCENE: ")
 SCENES = json.load(open(os.path.join(HERE, "scenes.json"), encoding="utf-8"))
 
 
@@ -47,6 +52,9 @@ QUALITY = os.environ.get("GEN_QUALITY", "medium") or None
 def main(names):
     g = G.Gateway()
     nref = int(os.environ.get("GEN_REFS", "4"))
+    if os.environ.get("GEN_REFS_OWNER"):               # только три картинки владельца (кот в них уже есть)
+        REFS[:] = REFS[:3]
+        nref = 3
     if os.environ.get("GEN_REF_STYLE"):                  # один референс — картинка владельца (в ней и стиль, и кот)
         REFS[:] = [REFS[0]]
         nref = 1
