@@ -15,6 +15,7 @@ prepare() — дорогая часть, общая для плана и рен�
 (последовательно по ролику); render() — клип в mp4 (параллельно)."""
 import math
 import json
+import hashlib
 import os
 import subprocess
 
@@ -694,6 +695,50 @@ def _roll(f, deg):
                           borderMode=cv2.BORDER_REFLECT)
 
 
+# 09.12, владелец: «пусть моргает там, где успеет моргнуть… если кадр супер быстрый… не моргать… не удлинять».
+# Моргание — одно на план и только в «стоячем» плане: глазу зрителя после склейки ~0,45 с привыкнуть, само моргание
+# 0,25 с, до следующей склейки запас 0,3 с — план короче BLINK_MIN_PLAN без моргания. Глаза целиком в окне камеры и не
+# мельче BLINK_MIN_EYE_PX на экране; между морганиями одной картинки ≥ BLINK_GAP (не тик на каждой склейке).
+BLINK_SETTLE, BLINK_LEN, BLINK_TAIL = 0.45, 0.25, 0.30
+BLINK_MIN_PLAN = BLINK_SETTLE + BLINK_LEN + BLINK_TAIL
+BLINK_GAP = 2.2
+BLINK_MIN_EYE_PX = 25
+
+
+def blink_plan(al, segs, winf, scale, seed=0):
+    """Времена морганий (секунды клипа) для картинки al (alive_pic.Alive) по её планам segs; winf(seg, t) — окно камеры
+    в координатах холста (мир — в scale раз крупнее)."""
+    if not al.eyes:
+        return []
+    rng = np.random.default_rng(seed)
+    boxes = [tuple(v/scale for v in e["box"]) for e in al.eyes]
+    out, last = [], -1e9
+    for s_ in sorted(segs, key=lambda x: x["t0"]):
+        lo = s_["t0"] + BLINK_SETTLE + (0.15 if s_.get("trans") or s_.get("whip") or s_.get("transition") else 0.0)
+        hi = s_["t1"] - BLINK_TAIL - BLINK_LEN
+        if hi < lo:
+            continue
+        tb = lo + (hi - lo)*rng.uniform(0.25, 0.75)
+        if tb - last < BLINK_GAP:
+            tb = last + BLINK_GAP
+            if tb > hi:
+                continue
+
+        def seen(tt, s_=s_):
+            w = winf(s_, tt)
+            k = W/max(1e-6, w[2] - w[0])
+            return all(b[0] >= w[0] and b[1] >= w[1] and b[2] <= w[2] and b[3] <= w[3] and (b[2] - b[0])*k >= BLINK_MIN_EYE_PX
+                       for b in boxes)
+        if not (seen(tb) and seen(tb + BLINK_LEN)):
+            continue
+        out.append(tb)
+        last = tb
+        if rng.random() < 0.2 and tb + 0.34 + BLINK_LEN <= s_["t1"] - BLINK_TAIL:   # иногда двойное
+            out.append(tb + 0.34)
+            last = tb + 0.34
+    return out
+
+
 def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, look=None, pics=None):
     """Клип в out. Возвращает [(t0, t1, kind)] штрихов карандаша (от начала клипа).
     anim — сцена движения внутри рисунка (videos/NN/anim/<имя>.py, класс Scene): frame(t, world) -> world с
@@ -705,13 +750,41 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
     SW, SH = fr["SW"], fr["SH"]
     track = None
 
+    alive_on = bool((look or {}).get("alive"))
+    alive_cache = {}
+
+    def live(img, t):
+        """09.12, look.alive: живой кот на картинке (scripts/alive_pic: моргание, огонёк, дыхание — каждое только
+        где без артефактов). Без поля — сама картинка, байт в байт."""
+        if not alive_on:
+            return img
+        a = alive_cache.get(id(img))
+        if a is None or a[0] is not img:
+            import alive_pic
+            seed = int(hashlib.sha256(np.ascontiguousarray(img[::37, ::37]).tobytes()).hexdigest()[:6], 16)
+            al = alive_pic.Alive(img, seed=seed)
+            pic = next((k for k, fp in (pics or {}).items() if fp["world"] is img), None)
+            if pic is None:
+                segs = [s_ for s_ in p["segments"] if not s_.get("pic") and not s_.get("stage")]
+
+                def winf(s_, tt):
+                    return shots.window_at(p, tt, SW, SH)
+            else:
+                segs = [s_ for s_ in p["segments"] if s_.get("pic") == pic]
+
+                def winf(s_, tt):
+                    return long_edit.window_at(s_, tt)
+            al.blinks = blink_plan(al, segs, winf, UPSCALE, seed)
+            a = alive_cache[id(img)] = (img, al)
+        return a[1].frame_u8(t)
+
     def pic_screen(seg, t, with_win=False):
         """Экран плана с другой картинкой (edit.json "pic", 04.12): её мир, окно — по её холсту."""
         fp = pics[seg["pic"]]
         w = long_edit.window_at(seg, t)
         w = camera.window((w[0] + w[2])/2, (w[1] + w[3])/2, w[2] - w[0], fp["SW"], fp["SH"])
         dx, dy = long_edit.shake_px(seg, t)
-        f = _screen(fp["world"], w, UPSCALE)
+        f = _screen(live(fp["world"], t), w, UPSCALE)
         if dx or dy:
             f = np.roll(f, (int(round(dy)), int(round(dx))), axis=(0, 1))
         return (f, w) if with_win else f
@@ -851,7 +924,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
                 dx, dy = long_edit.shake_px(seg, t)
                 if dx or dy:
                     win = _cam_window(win, {"dx": dx, "dy": dy}, SW, SH)
-            base = anim.frame(t, world) if anim is not None else world
+            base = anim.frame(t, world) if anim is not None else (live(world, t) if not assemble else world)
             mwin = moved_window(seg, t, win)
             if mwin is not None:                       # переход move/through: камера едет по миру рисунка
                 win = mwin

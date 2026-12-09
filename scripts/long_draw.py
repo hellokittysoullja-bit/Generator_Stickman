@@ -176,6 +176,7 @@ def _elements(spec):
 def beats(spec):
     """Моменты на экране (секунды от начала плана): к ним прилипает звук слова (long_sfx.snap)."""
     out = [e["t"] for e in _elements(spec) if "t" in e]
+    out += [p["t"] for c in spec.get("curves") or [] for p in c.get("points") or [] if p.get("t") is not None]
     out += [spec[k] for k in ("fill_t", "tip_t", "loop_t", "t_run", "tap_t") if spec.get(k) is not None]
     if spec["kind"] in long_polish.DRAW_KINDS and spec.get("t_in") is not None:
         out.append(spec["t_in"])
@@ -191,6 +192,10 @@ def sounds(spec):
     for k in ("fill", "tip", "loop"):
         if spec.get(f"{k}_sound") and spec.get(f"{k}_t") is not None:
             out.append((spec[f"{k}_t"], spec[f"{k}_sound"], f"рисунок {spec['kind']}: {k}"))
+    for c in spec.get("curves") or []:                    # 09.12: щелчок на каждой точке графика — на её слове
+        for p in c.get("points") or []:
+            if p.get("sound") and p.get("t") is not None and p["t"] >= 0:
+                out.append((p["t"], p["sound"], f"рисунок graph: точка {p.get('label') or ''}"))
     if spec.get("sound") and spec.get("t_run") is not None and spec["kind"] in ("pie", "timer"):
         out.append((spec["t_run"], spec["sound"], f"рисунок {spec['kind']}"))
     if spec.get("sound") and spec["kind"] in long_polish.DRAW_KINDS:     # звук нового вида — на его слове at
@@ -264,6 +269,7 @@ PRESENTER_CROP = (220, 140, 1700, 1010)    # где рисунки long_motion �
 PRESENTER_CX = 0.17
 PRESENTER_SHEET_IN = 0.26     # лист влетает за столько секунд
 PRESENTER_CONT = 1.0          # продолжение листа: время сдвинуто, лист и кот уже на месте, заголовок дописан
+PRESENTER_SWAY = 0.35         # покачивание листа, градусы (09.12, микродвижение)
 PRESENTER_PUSH = 0.07         # наезд камеры за план (07.12: «тухло, медленно» — вдвое сильнее)
 
 
@@ -301,6 +307,11 @@ class Presenter:
         if u < 1:                                       # лист влетает справа со смазом
             dx = (1 - M.ease_out(u, 3))*M.W*0.55
             g = M._motion_blur(M._shift(g, dx, 0), -M.W*0.55*3*(1 - u)**2/PRESENTER_SHEET_IN/30, 0)
+        sway = PRESENTER_SWAY*M.math.sin(2*M.math.pi*t/4.2)*min(1.0, max(0.0, (t - PRESENTER_SHEET_IN)/0.4))
+        if abs(sway) > 1e-3:                            # 09.12: лист едва покачивается, пока говорят (не стоит)
+            x0, y0, x1, y1 = PRESENTER_SHEET
+            R = M.cv2.getRotationMatrix2D(((x0 + x1)/2, y0), sway, 1.0)
+            g = M.cv2.warpAffine(g, R, (M.W, M.H), borderMode=M.cv2.BORDER_REPLICATE)
         z = 1 + PRESENTER_PUSH*min(1.0, t/max(1.0, self.dur))    # камера медленно наезжает: кадр не стоит
         if z > 1.0005:
             R = M.cv2.getRotationMatrix2D((M.W*0.62, M.H*0.52), 0, z)

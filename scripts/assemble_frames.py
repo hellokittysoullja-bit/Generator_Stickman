@@ -539,6 +539,11 @@ def main(video_dir):
                                for sp, pp in sorted(job["pics"].items())}]]
         if job.get("look"):                                   # без поля look — прежний ключ кэша
             head += [["look", {k: v for k, v in job["look"].items() if k != "why"}]]
+            if job["look"].get("alive"):                      # 09.12: живой кот — по коду оживления
+                import alive_find
+                import alive_pic
+                head += [["alive", hashlib.sha256(b"".join(open(m.__file__, "rb").read()
+                                                           for m in (alive_pic, alive_find))).hexdigest()[:12]]]
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]

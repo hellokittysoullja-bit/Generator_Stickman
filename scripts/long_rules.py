@@ -507,15 +507,22 @@ def _edit_sounds(video_dir, blocks, frames, starts, ends):
                 if sp.get("type") == "draw":          # рисунок тушью: звуки элементов и событий (long_draw.sounds)
                     import long_draw
                     marks = [(e.get("at"), e.get("sound")) for e in long_draw._elements(sp)] + \
+                            [(q.get("at"), q.get("sound")) for c in sp.get("curves") or [] for q in c.get("points") or []] + \
                             [(sp.get(f"{x}_at"), sp.get(f"{x}_sound")) for x in ("fill", "tip", "loop")] + \
                             ([(sp.get("at"), sp.get("sound"))] if sp.get("kind") in ("pie", "timer") else [])
                 if sp.get("type") == "board":         # доска: звук на каждом переезде камеры (long_board.sounds)
                     marks = [(c.get("at"), c.get("sound", "fast_whoosh")) for c in els[1:]] + \
                             [(sp.get("overview_at"), sp.get("overview_sound", "swoosh_deep"))]
+                # 09.12, владелец: «звуки на каждом событии инфографики» — тихие щелчки и удары инфографики с котом
+                # и карточек исследования в лимит «≤ 2 на 10 с» не идут, как звуки переходов
+                infx = sp.get("type") == "draw" and (sp.get("presenter") or sp.get("pop") or sp.get("kind") == "study")
                 for at, snd in marks:
                     if at and snd:
                         try:
-                            out.append((starts[i] + long_edit.word_time(at, ws), i, snd))
+                            tt = starts[i] + long_edit.word_time(at, ws)
+                            out.append((tt, i, snd))
+                            if infx:
+                                _TRANSITION_SOUND_T.setdefault(os.path.abspath(video_dir), []).append(round(tt, 3))
                         except ValueError:
                             pass
             if not p.get("sound"):

@@ -5,7 +5,9 @@
 - огонёк: язык пламени колышется (смещение растёт к кончику, шум из трёх синусов), яркость дрожит, тёплое свечение
   вокруг дышит; под огоньком — фон, восстановленный заранее (inpaint), поэтому дыр не остаётся;
 - дыхание: кот чуть-чуть растягивается вверх от лап (±0,9 %), фон не трогается.
-    python experiments/alive_pic/alive.py OUT.mp4 картинка.png [...]"""
+Только где без артефактов: каждая часть проходит свою проверку (why — почему нет), иначе её на картинке нет.
+В сборке длинного — edit.json look.alive = true (frame_clip: мир кадра и картинки планов "pic"); без поля — прежняя.
+    python scripts/alive_pic.py OUT.mp4 картинка.png [...]      # пробник было/стало"""
 import math
 import os
 import subprocess
@@ -15,14 +17,23 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from find import find  # noqa: E402
+from alive_find import find  # noqa: E402
 
 W, H, FPS = 1920, 1080, 30
+
+
+def _inside(a, b):
+    return a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
 
 
 def _ease(u):
     u = min(max(u, 0.0), 1.0)
     return u*u*(3 - 2*u)
+
+
+# Просмотрено глазами 09.12 по листу закрытых глаз всех картинок L03: проверка кода пропустила, а артефакт виден —
+# моргания здесь нет (sha256 первых 12 знаков → причина).
+DENY_EYES = {"704a0335712d": "кот с лупой: один глаз за стеклом — веко ложится на лупу"}
 
 
 class Alive:
@@ -37,7 +48,12 @@ class Alive:
                 self.blinks.append(t + 0.34)                  # двойное моргание
             t += rng.uniform(2.6, 4.8)
         self.ph = rng.uniform(0, 6.28, 4)
+        self.why = {}
+        import hashlib
+        self.sha = hashlib.sha256(np.ascontiguousarray(img).tobytes()).hexdigest()[:12]
         self._eyes()
+        if self.sha in DENY_EYES and self.eyes:
+            self.eyes, self.why["eyes"] = [], DENY_EYES[self.sha]
         self._flame()
         self._cat()
 
@@ -86,8 +102,10 @@ class Alive:
                 sc -= 0.0004*(abs(dy) + abs(dx))/max(hh_, 1)                       # при равенстве — ближе
                 if sc > best:
                     best, fur = sc, img8[a0:a0 + hh_, b0:b0 + ww_]
-            if fur is None:
-                continue
+            if fur is None or best < 0.85:
+                self.why["eyes"] = f"нет чистой шерсти рядом для века ({best:.2f} < 0,85)"
+                self.eyes = []
+                return
             fur = cv2.GaussianBlur(fur, (0, 0), 1.2).astype(np.float32)
             ring = (cv2.dilate(hull, np.ones((25, 25), np.uint8)) - hull).astype(bool) & furlike[Y0:Y1, X0:X1].astype(bool)
             if ring.sum() > 50:                                                 # тон шерсти века — как вокруг глаза
@@ -102,8 +120,45 @@ class Alive:
             th = max(3, int(round((x1 - x0)*0.055)))
             soft = cv2.GaussianBlur(hull.astype(np.float32), (0, 0), 1.6)
             self.eyes.append(dict(box=(X0, Y0, X1, Y1), fur=fur, hull=np.maximum(soft, hull*0.0),
-                                  cols=cols, top=top, bot=bot, shut=shut, th=th))
+                                  cols=cols, top=top, bot=bot, shut=shut, th=th, ring=ring,
+                                  solid=float(core.sum())/max(1.0, float(hull.sum())), w=x1 - x0))
+        self._gate_eyes(img8)
 
+    def _gate_eyes(self, img8):
+        """Моргание — только без артефактов (владелец 09.12: «только где несложно сделать это без артефактов»):
+        оба глаза, не мелкие, оболочка глаза без лишнего, а в закрытом кадре не осталось жёлтого и шерсть века по
+        цвету как вокруг. Не прошло хоть одно — моргания на этой картинке нет совсем."""
+        why = None
+        if len(self.eyes) != 2:
+            why = f"глаз найдено {len(self.eyes)}, нужно 2"
+        elif min(e["w"] for e in self.eyes) < 0.022*img8.shape[1]:
+            why = "глаза мелкие — моргание не разглядеть, а шов заметить можно"
+        elif max(e["w"] for e in self.eyes) > 0.12*img8.shape[1]:
+            why = "сверхкрупный глаз — на нём виден любой шов века"
+        elif max(e["w"] for e in self.eyes)/max(1, min(e["w"] for e in self.eyes)) > 1.9 \
+                and max(e["hull"].shape[0] for e in self.eyes)/max(1, min(e["hull"].shape[0] for e in self.eyes)) > 1.6:
+            why = "глаза разного размера (лупа, ракурс) — моргание выйдет неестественным"
+        elif min(e["solid"] for e in self.eyes) < 0.55:
+            why = "в оболочку глаза попало лишнее"
+        else:
+            shut = self.img.copy()
+            self._apply_eyes(shut, None, k=1.0)
+            hsv = cv2.cvtColor(np.clip(shut, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(int)
+            for e in self.eyes:
+                X0, Y0, X1, Y1 = e["box"]
+                hs, m = hsv[Y0:Y1, X0:X1], e["hull"] > 0.5
+                yel = ((hs[..., 0] >= 24) & (hs[..., 0] <= 50) & (hs[..., 1] > 70) & (hs[..., 2] > 120))[m].mean()
+                lid = shut[Y0:Y1, X0:X1][m & (np.arange(m.shape[0])[:, None] < (e["top"].mean() + e["bot"].mean())/2)]
+                ring = self.img[Y0:Y1, X0:X1][e["ring"]] if e["ring"].sum() > 50 else None
+                if yel > 0.01:
+                    why = f"веко не закрывает глаз целиком (жёлтого {yel:.1%})"
+                elif ring is None or not len(lid) or np.abs(lid.mean(0) - ring.mean(0)).max() > 16:
+                    why = "шерсть века отличается по тону от шерсти вокруг"
+                if why:
+                    break
+        if why:
+            self.eyes = []
+            self.why["eyes"] = why
     def lid(self, t):
         k = 0.0
         for b in self.blinks:
@@ -116,13 +171,16 @@ class Alive:
                 k = max(k, 1 - _ease((u - 0.12)/0.13))
         return k
 
-    def _apply_eyes(self, f, t):
-        k = self.lid(t)
+    def _apply_eyes(self, f, t, k=None):
+        k = self.lid(t) if k is None else k
         if k <= 0.01:
             return
         for e in self.eyes:
             X0, Y0, X1, Y1 = e["box"]
-            reg = f[Y0:Y1, X0:X1]
+            self._lid_on(f[Y0:Y1, X0:X1], e, k)
+
+    def _lid_on(self, reg, e, k):
+        if k > 0:
             edge = e["top"] + (e["bot"] - e["top"])*k                    # край века по изгибу глаза
             line = e["top"] + (e["shut"] - e["top"])*k                    # линия ресниц: к закрытию — мягкая дуга
             ys = np.arange(reg.shape[0], dtype=np.float32)[:, None]
@@ -148,6 +206,15 @@ class Alive:
         hsv = cv2.cvtColor(np.clip(reg, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(int)
         m = ((hsv[..., 0] <= 36) & (hsv[..., 1] > 90) & (hsv[..., 2] > 150)).astype(np.uint8)
         m = cv2.dilate(m, np.ones((5, 5), np.uint8))
+        if m.sum() < 250:
+            self.why["flame"] = "огонёк слишком маленький"
+            return
+        band = (cv2.dilate(m, np.ones((21, 21), np.uint8)) - m).astype(bool)
+        tail = (hsv[..., 2] < 110) & band                                   # хвост под огоньком — это нормально
+        paper = band & ~cv2.dilate(tail.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
+        if paper.sum() < 100 or hsv[..., 2][paper].mean() < 200 or hsv[..., 2][paper].std() > 28:
+            self.why["flame"] = "за огоньком не чистый фон — под колыханием проступил бы рисунок"
+            return
         bg = cv2.inpaint(np.clip(reg, 0, 255).astype(np.uint8), m, 5, cv2.INPAINT_TELEA).astype(np.float32)
         ys, xs = np.nonzero(m)
         base = ys.max() if len(ys) else h
@@ -158,6 +225,11 @@ class Alive:
         fl = self.flame
         if fl is None:
             return
+        X0, Y0, X1, Y1 = fl["box"]
+        self._flame_on(f[Y0:Y1, X0:X1], t)
+
+    def _flame_on(self, reg, t):
+        fl = self.flame
         X0, Y0, X1, Y1 = fl["box"]
         hh, ww = Y1 - Y0, X1 - X0
         yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
@@ -176,7 +248,6 @@ class Alive:
         out = out + glow*np.float32((255, 160, 60))*(0.22 + 0.06*n)              # тёплое свечение дышит
         orig = fl["mask"][..., None]
         keep = np.clip(np.maximum(orig, glow*1.5), 0, 1)                         # правим только у огонька
-        reg = f[Y0:Y1, X0:X1]
         reg[:] = reg*(1 - keep) + np.clip(out, 0, 255)*keep
 
     # ------------------------------------------------------------------ дыхание
@@ -197,8 +268,19 @@ class Alive:
         if best is None:
             return
         x, y, w, h, _ = st[best]
-        m = cv2.dilate((lab == best).astype(np.uint8), np.ones((31, 31), np.uint8)).astype(np.float32)
-        self.cat = dict(mask=cv2.GaussianBlur(m, (0, 0), 14), bottom=y + h, top=y)
+        catm = (lab == best).astype(np.uint8)
+        m = cv2.dilate(catm, np.ones((31, 31), np.uint8)).astype(np.float32)
+        band = (cv2.dilate(catm, np.ones((61, 61), np.uint8)) - catm).astype(bool)
+        other = ((v < 170) & band & ~cv2.dilate(catm, np.ones((9, 9), np.uint8)).astype(bool)).mean() if band.any() else 1
+        if h < 0.18*self.img.shape[0] or other > 0.04*band.mean():
+            self.why["breath"] = "рядом с котом другие линии рисунка — дыхание их бы гнуло" if h >= 0.18*self.img.shape[0] \
+                else "кот мелкий"
+            return
+        mk = cv2.GaussianBlur(m, (0, 0), 14)
+        ys_, xs_ = np.nonzero(mk > 0.01)
+        H_, W_ = self.img.shape[:2]
+        box = (max(0, xs_.min() - 4), max(0, ys_.min() - 4), min(W_, xs_.max() + 5), min(H_, ys_.max() + 5))
+        self.cat = dict(mask=mk, bottom=y + h, top=y, box=tuple(int(v) for v in box))
 
     def _apply_breath(self, f, t):
         if self.cat is None:
@@ -209,6 +291,79 @@ class Alive:
         b = self.cat["bottom"]
         dy = (b - yy)*(1 - 1/(1 + a))*self.cat["mask"]
         return cv2.remap(f, xx, (yy + dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    def regions(self):
+        """Прямоугольники, которые меняются: глаза, огонёк, кот (дыхание)."""
+        out = [e["box"] for e in self.eyes]
+        if self.flame is not None:
+            out.append(self.flame["box"])
+        if self.cat is not None:
+            out.append(self.cat["box"])
+        return out
+
+    def frame_u8(self, t):
+        """Кадр uint8 для сборки: копия картинки один раз, дальше на каждом кадре правятся только свои области."""
+        if not hasattr(self, "_u8"):
+            self._base8 = np.clip(self.img, 0, 255).astype(np.uint8)
+            self._u8 = self._base8.copy()
+            self._regs = self.regions()
+        if not self._regs:
+            return self._base8
+        for x0, y0, x1, y1 in self._regs:
+            self._u8[y0:y1, x0:x1] = self._base8[y0:y1, x0:x1]
+        if self.cat is not None:                             # дыхание — по области кота, остальное — на ней же
+            x0, y0, x1, y1 = self.cat["box"]
+            sub = self.img[y0:y1, x0:x1].copy()
+            self._apply_eyes_local(sub, t, x0, y0)
+            self._apply_flame_local(sub, t, x0, y0)
+            sub = self._breath_local(sub, t, x0, y0)
+            self._u8[y0:y1, x0:x1] = np.clip(sub, 0, 255).astype(np.uint8)
+            rest_e = [e for e in self.eyes if not _inside(e["box"], self.cat["box"])]
+            rest_f = self.flame is not None and not _inside(self.flame["box"], self.cat["box"])
+        else:
+            rest_e, rest_f = self.eyes, self.flame is not None
+        if rest_e or rest_f:
+            for e in rest_e:
+                X0, Y0, X1, Y1 = e["box"]
+                sub = self.img[Y0:Y1, X0:X1].copy()
+                self._apply_eyes_local(sub, t, X0, Y0, only=e)
+                self._u8[Y0:Y1, X0:X1] = np.clip(sub, 0, 255).astype(np.uint8)
+            if rest_f:
+                X0, Y0, X1, Y1 = self.flame["box"]
+                sub = self.img[Y0:Y1, X0:X1].copy()
+                self._apply_flame_local(sub, t, X0, Y0)
+                self._u8[Y0:Y1, X0:X1] = np.clip(sub, 0, 255).astype(np.uint8)
+        return self._u8
+
+    def _apply_eyes_local(self, sub, t, ox, oy, only=None):
+        k = self.lid(t)
+        if k <= 0.01:
+            return
+        for e in ([only] if only else self.eyes):
+            X0, Y0, X1, Y1 = e["box"]
+            a0, b0 = Y0 - oy, X0 - ox
+            if a0 < 0 or b0 < 0 or a0 + (Y1 - Y0) > sub.shape[0] or b0 + (X1 - X0) > sub.shape[1]:
+                continue
+            view = sub[a0:a0 + (Y1 - Y0), b0:b0 + (X1 - X0)]
+            self._lid_on(view, e, k)
+
+    def _apply_flame_local(self, sub, t, ox, oy):
+        if self.flame is None:
+            return
+        X0, Y0, X1, Y1 = self.flame["box"]
+        a0, b0 = Y0 - oy, X0 - ox
+        if a0 < 0 or b0 < 0 or a0 + (Y1 - Y0) > sub.shape[0] or b0 + (X1 - X0) > sub.shape[1]:
+            return
+        self._flame_on(sub[a0:a0 + (Y1 - Y0), b0:b0 + (X1 - X0)], t)
+
+    def _breath_local(self, sub, t, ox, oy):
+        a = 0.009*math.sin(2*math.pi*t/3.3 + self.ph[0])
+        h, w = sub.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        b = self.cat["bottom"] - oy
+        m = self.cat["mask"][oy:oy + h, ox:ox + w]
+        dy = (b - yy)*(1 - 1/(1 + a))*m
+        return cv2.remap(sub, xx, (yy + dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
     def frame(self, t, life=True):
         f = self.img.copy()

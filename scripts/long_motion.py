@@ -587,6 +587,15 @@ class Graph:
                 cv2.circle(f, (int(xy[0]), int(xy[1])), int(15*k), tuple(float(v) for v in INK), -1, cv2.LINE_AA)
                 if p.get("label"):
                     hand_text(f, p["label"], xy[0], xy[1] - 62*k, int(110*max(0.3, k)), t, p["t"], per=0.0, anchor="mm")
+        last = max((i for i, p in enumerate(P) if t >= p["t"] and i < len(pts)), default=None)
+        if last is not None and len(pts) > 1:            # 09.12: от последней точки расходится кольцо — график живой
+            xy = self._px((P[last]["x"], P[last]["y"]))
+            u = ((t - P[last]["t"] - 0.3) % 1.15)/1.15
+            if t - P[last]["t"] > 0.3:
+                lay = f.copy()
+                cv2.circle(lay, (int(xy[0]), int(xy[1])), int(16 + 34*u), tuple(float(v) for v in tone), 4, cv2.LINE_AA)
+                a = 0.55*(1 - u)
+                f[:] = f*(1 - a) + lay*a
         tip = pts[-1]
         if not done:
             cv2.circle(f, (int(tip[0]), int(tip[1])), 13, tuple(float(v) for v in tone), -1, cv2.LINE_AA)
@@ -715,7 +724,8 @@ class Bars:
                 hand_text(f, b["label"], cx, y1 + 66, 80, t, b["t"] + 0.15, anchor="mm")
             if b.get("value_label") and t >= b["t"] + 0.22:              # цифра над столбиком — только звучащая
                 k = back_out(min(1.0, (t - b["t"] - 0.22)/0.18), 2.4)
-                hand_text(f, b["value_label"], cx, top - 78*k, int(132*max(0.3, k)), t, b["t"] + 0.22, per=0.0,
+                bob = 5*math.sin(2*math.pi*(t - b["t"])/1.6) if self.pop and t - b["t"] > 0.5 else 0.0   # 09.12: цифра дышит
+                hand_text(f, b["value_label"], cx, top - 78*k + bob, int(132*max(0.3, k)), t, b["t"] + 0.22, per=0.0,
                           anchor="mm")
         return f
 
