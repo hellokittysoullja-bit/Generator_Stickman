@@ -171,6 +171,76 @@
    "cut": true
   },
   {
+   "name": "typing_iphone",
+   "t": 82.0,
+   "vs_voice_db": -12.0,
+   "why": "рисунок study: элемент",
+   "cut": true
+  },
+  {
+   "name": "keyboard_soft",
+   "t": 89.5,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 2,5 мин",
+   "cut": true
+  },
+  {
+   "name": "keyboard_soft",
+   "t": 89.5,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 2,5 мин",
+   "cut": true
+  },
+  {
+   "name": "typing_iphone",
+   "t": 91.625,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 75 с",
+   "cut": true
+  },
+  {
+   "name": "typing_iphone",
+   "t": 91.625,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 75 с",
+   "cut": true
+  },
+  {
+   "name": "typing_iphone",
+   "t": 91.625,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 75 с",
+   "cut": true
+  },
+  {
+   "name": "oof",
+   "t": 94.375,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 47 с",
+   "cut": true
+  },
+  {
+   "name": "oof",
+   "t": 94.375,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 47 с",
+   "cut": true
+  },
+  {
+   "name": "oof",
+   "t": 94.375,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 47 с",
+   "cut": true
+  },
+  {
+   "name": "oof",
+   "t": 94.375,
+   "vs_voice_db": -12.0,
+   "why": "рисунок graph: точка 47 с",
+   "cut": true
+  },
+  {
    "name": "keyboard_soft",
    "t": 96.042,
    "vs_voice_db": -12.0,
@@ -216,6 +286,20 @@
    "t": 104.821,
    "vs_voice_db": -12.0,
    "why": "провал: даже фильм проиграл телефону"
+  },
+  {
+   "name": "keyboard_soft",
+   "t": 114.042,
+   "vs_voice_db": -12.0,
+   "why": "рисунок bars: отвлёкся",
+   "cut": true
+  },
+  {
+   "name": "shock",
+   "t": 115.667,
+   "vs_voice_db": -12.0,
+   "why": "рисунок bars: вернулся",
+   "cut": true
   },
   {
    "name": "swoosh_deep",
@@ -333,6 +417,13 @@
    "t": 197.083,
    "vs_voice_db": -12.0,
    "why": "склейка: карточка исследования влетает",
+   "cut": true
+  },
+  {
+   "name": "typing_iphone",
+   "t": 199.833,
+   "vs_voice_db": -12.0,
+   "why": "рисунок study: элемент",
    "cut": true
   },
   {
