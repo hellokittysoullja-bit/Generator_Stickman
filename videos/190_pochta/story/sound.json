@@ -1,0 +1,260 @@
+{
+ "_": "Звуки рилса 190 (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  88
+ ],
+ "sfx": [
+  {
+   "name": "keyboard_soft",
+   "why": "Дима жмёт на ноутбук в хуке",
+   "t": 0.15,
+   "gain_db": -3
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "shock",
+   "why": "«сорок»: 40",
+   "word": 3,
+   "gain_db": -3,
+   "word_text": "сорок"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.48
+  },
+  {
+   "name": "oof",
+   "why": "«не написал»: пустой лист",
+   "word": 13,
+   "word_text": "написал!"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«Открыл»: крышка",
+   "word": 14,
+   "word_text": "Открыл,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "«закрыл»: крышка хлопнула",
+   "word": 17,
+   "gain_db": -3,
+   "word_text": "закрыл,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«пять минут»: стрелка прыгает",
+   "word": 20,
+   "gain_db": -6,
+   "word_text": "пять"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«опять открыл»",
+   "word": 23,
+   "word_text": "открыл."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот прыгает на стол",
+   "word": 24,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 25,
+   "word_text": "почему"
+  },
+  {
+   "name": "shock",
+   "why": "«срочное»: красный восклицательный",
+   "word": 32,
+   "gain_db": -5,
+   "word_text": "срочное,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "щелчок проверки",
+   "word": 33,
+   "word_text": "проверка"
+  },
+  {
+   "name": "level_up",
+   "why": "«успокаивает»",
+   "word": 36,
+   "gain_db": -5,
+   "word_text": "успокаивает,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 14.16
+  },
+  {
+   "name": "oof",
+   "why": "«возвращается»: тучка вернулась",
+   "word": 40,
+   "word_text": "возвращается."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 16.24
+  },
+  {
+   "name": "typing",
+   "why": "офис опыта",
+   "word": 42,
+   "gain_db": -6,
+   "word_text": "Ванкувере"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«неделю»: полоса недели",
+   "word": 44,
+   "word_text": "неделю"
+  },
+  {
+   "name": "level_up",
+   "why": "«три»: 3",
+   "word": 48,
+   "gain_db": -4,
+   "word_text": "три"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s12",
+   "t": 20.133
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "клетки зачёркиваются",
+   "word": 54,
+   "word_text": "концу"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 55,
+   "word_text": "недели"
+  },
+  {
+   "name": "level_up",
+   "why": "«меньше»: тучка растаяла",
+   "word": 61,
+   "word_text": "меньше."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 23.333
+  },
+  {
+   "name": "level_up",
+   "why": "«теперь»: лампочка-идея",
+   "word": 64,
+   "gain_db": -5,
+   "word_text": "Дима"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«утром»: открыл почту",
+   "word": 67,
+   "word_text": "утром,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«обед»: стрелки прыгнули",
+   "word": 69,
+   "gain_db": -7,
+   "word_text": "обед"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«вечером»: стрелки прыгнули",
+   "word": 71,
+   "gain_db": -7,
+   "word_text": "вечером,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 27.16
+  },
+  {
+   "name": "typing",
+   "why": "печатает своё письмо",
+   "word": 75,
+   "gain_db": -5,
+   "word_text": "пишет"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 78,
+   "word_text": "Почта"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«закрыта»: почта закрыта",
+   "word": 79,
+   "word_text": "закрыта,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ПИСЬМО ОТПРАВЛЕНО»",
+   "t": 30.23
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«отправлено»: самолётик вылетел",
+   "word": 81,
+   "word_text": "отправлено,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 31.24
+  },
+  {
+   "name": "level_up",
+   "why": "«мышке»: кот уснул",
+   "word": 86,
+   "gain_db": -4,
+   "word_text": "мышке."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 32.84
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 32.940000000000005,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 88,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 34.32
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s21",
+   "t": 36.54
+  }
+ ]
+}
