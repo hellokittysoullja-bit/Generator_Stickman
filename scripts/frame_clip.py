@@ -775,6 +775,9 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
                 def winf(s_, tt):
                     return long_edit.window_at(s_, tt)
             al.blinks = blink_plan(al, segs, winf, UPSCALE, seed)
+            if os.environ.get("ALIVE_LOG"):
+                print(f"alive {out}: глаз {len(al.eyes)} огонёк {bool(al.flame)} моргания {[round(b, 2) for b in al.blinks]} "
+                      f"планы {[round(x['t1'] - x['t0'], 2) for x in segs]} {al.why}", flush=True)
             a = alive_cache[id(img)] = (img, al)
         return a[1].frame_u8(t)
 
