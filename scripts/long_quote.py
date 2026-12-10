@@ -377,8 +377,8 @@ class Scene:
         self.view = spec.get("view", "card")
         cont = spec.get("enter") is False                  # продолжение той же карточки в следующем плане
         self.base = float(spec.get("since", 1.0)) if cont else -spec.get("t_in", 0.0)   # t плана -> время карточки
-        if self.view == "lines" and not cont:
-            self.base = 0.0                                # строки — без въезда: в них влетают переходом
+        if (self.view == "lines" or spec.get("still")) and not cont:
+            self.base = 1.0                                # без въезда: в карточку влетают переходом (still у титула)
         self.m0 = spec.get("mark_t", spec.get("t_in", 0.0) + 0.55) + self.base           # маркер во времени карточки
         if self.view == "title":
             self.bt = caption(spec["label"], spec.get("label_t", spec.get("t_in", 0.0) + 0.25)) if spec.get("label") else None

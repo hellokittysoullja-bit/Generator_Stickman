@@ -822,7 +822,8 @@ def draw_checks(video_dir, blocks):
                     err.append(f"DRAW: {where}: рисунок «{kd}» не по смыслу — в тексте картинки не звучит "
                                f"{long_draw.MEANING[kd][1]}; без этого рисунок ставить нельзя (владелец 04.12)")
                 if sp.get("enter") is not False:           # 07.12: продолжение того же листа в следующем плане — не повтор
-                    draws.append((n, k, kd))
+                    # 10.12: титул статьи и её строки крупно — одна цепочка исследования, а не тот же рисунок дважды
+                    draws.append((n, k, kd + (":" + sp.get("view", "card") if kd == "quote" else "")))
             ov = p.get("overlay")
             if ov:
                 if ov.get("kind") != "meter":

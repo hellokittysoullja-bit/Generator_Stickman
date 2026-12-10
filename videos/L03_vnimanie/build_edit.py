@@ -604,6 +604,98 @@ _c2 = cont(_q_w2, "мыслями")
 _c2["stage"]["close"] = True
 put("30", "мыслями", _c2)
 
+# ---------------------------------------------------------------- 10.12: «сцена живёт» (образец владельца), 2:44–3:37
+# Реже смены картинки, каждая — быстрым переходом 0,24–0,33 с по смыслу; исследование одной цепочкой: титул статьи →
+# влёт в строки с маркером → тезис по словам; никаких вставок между. Длины планов — по смыслу, не по правилу.
+def tr(kind, why, sec, **kw):
+    return {"kind": kind, "why": why, "sec": sec, **kw}
+
+
+def lib_plan(at, name, why, win, to=None, **kw):
+    return {"at": at, "pic": f"lib:{name}", "win": win, "to": to or [win[0], win[1], round(win[2]*0.95)], "why": why, **kw}
+
+
+_pie = copy.deepcopy(_plan("30", "две"))
+_well, _scroll, _sorry = ("2026-12-10_gen_cx_gpt-image-2_5_2617398c.png", "2026-11-04_gen_cx_gpt-image-2_5_7d784013.png",
+                          "2026-10-27_gen_cx_gpt-image-2_fb58bf98.png")
+_cloud, _eraser, _leave = ("2026-12-10_gen_cx_gpt-image-2_5_5b0c4cf8.png", "2026-12-10_gen_cx_gpt-image-2_5_35f8f2b4.png",
+                           "2026-11-04_gen_cx_gpt-image-2_5_e0fe5af3.png")
+_button = "2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.png"
+
+E["26"] = [
+    {"win": [836, 470, 1600], "why": "«у ленты нет дна» — котик лежит в бесконечной ленте",
+     "transition": tr("push", "лента едет дальше: из автомата — в бесконечную ленту", 0.26, dir="up")},
+    lib_plan("дна", _well, "«нет дна» — бездонный колодец из карточек", [768, 406, 1444],
+             transition=tr("zoom", "проваливаемся в ленту — колодец без дна", 0.28, screen=[960, 560]), sound="fast_whoosh",
+             sound_why="падение в колодец ленты"),
+    lib_plan("прокрутку", _scroll, "«бесконечную прокрутку» — лента карточек без конца", [766, 537, 1439],
+             transition=tr("push", "прокрутка: лента уезжает вверх, как пальцем", 0.26, dir="up")),
+    lib_plan("жалеет", _sorry, "«потом говорил, что жалеет… не за что зацепиться» — кот виновато держит лист",
+             [766, 405, 1439], transition=tr("slash", "поворот: изобретатель жалеет о своей ленте", 0.26)),
+]
+_title_m = quote("Мюнхена", "Мюнхен: титул статьи — что за исследование, на слове «Мюнхена»", "chiossi2023",
+                 "the combination of short videos and rapid context-switching impairs intention recall and execution",
+                 "ПОСЛЕ ЛЕНТЫ ЗАБЫВАЕШЬ ПЛАНЫ", "clip", "После")
+_title_m["stage"].update(view="title", label="ИССЛЕДОВАНИЕ 2023", label_at="Мюнхена", still=True)
+_title_m["transition"] = tr("push", "от людей на скамейке — к самой статье", 0.26, dir="left")
+_title_m["sound"], _title_m["sound_why"] = "swoosh", "статья влетает"
+_lines_m = quote("После", "Мюнхен: влёт в строки статьи — маркер на выводе, тезис по словам", "chiossi2023",
+                 "the combination of short videos and rapid context-switching impairs intention recall and execution",
+                 "ПОСЛЕ ЛЕНТЫ ЗАБЫВАЕШЬ ПЛАНЫ", "clip", "После")
+_lines_m["stage"].update(view="lines", thesis_at="труднее")
+_lines_m["transition"] = tr("zoom", "влёт в текст той же статьи — к выводу", 0.28, screen=[960, 500])
+E["27"] = [
+    {"win": [760, 560, 1500], "why": "«исследователи из Мюнхена» — люди с облачками мыслей о планах",
+     "transition": tr("defocus", "другой опыт: кадр плывёт и собирается на людях с мыслями", 0.3),
+     "sound": "fast_whoosh", "sound_why": "смена мысли — к новому опыту"},
+    _title_m, _lines_m,
+    lib_plan("собирались", _cloud, "«что собирались сделать… каждый новый ролик» — пустое облачко, стикеры",
+             [768, 406, 1444], transition=tr("push", "из статьи — в голову: план исчез, облачко пустое", 0.26, dir="left")),
+    lib_plan("стирает", _eraser, "«ролик стирает прошлую мысль» — ластик стирает облачко", [768, 505, 1444],
+             transition=tr("slash", "взмах ластика — косой полосой", 0.26)),
+    {"at": "Но", "win": [760, 560, 1500], "why": "«но есть причина ещё глубже» — общий план, кот среди людей",
+     "transition": tr("iris", "глубже: круг раскрывается из кота", 0.33, screen=[960, 560]), "sound": "fast_glitch",
+     "sound_why": "поворот: причина глубже"},
+    {"at": "глубже", "win": [755, 455, 860], "spot": [755, 513, 220], "to": [755, 455, 826],
+     "why": "«глубже» — морда крупно, прожектор"},
+    lib_plan("бросаешь", _leave, "«почему бросаешь на десятой секунде» — кот уходит от экрана", [768, 509, 1444],
+             transition=tr("push", "кот уходит вправо — и кадр уходит за ним", 0.26, dir="right")),
+]
+_win30, _to30 = full(30)
+_title_w = quote(None, "Уилсон: титул статьи — что за опыт", "wilson2014",
+                 "spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+                 "15 МИНУТ НАЕДИНЕ С МЫСЛЯМИ", "torn", "пустой")
+_title_w.pop("at")
+_title_w["stage"].pop("at")
+_title_w["stage"].update(view="title", label="ИССЛЕДОВАНИЕ 2014", label_at="Уилсон", still=True)
+_title_w["transition"] = tr("push", "новая глава: к статье Уилсона", 0.26, dir="left")
+_title_w["sound"], _title_w["sound_why"] = "swoosh_deep", "рваная страница статьи влетает"
+_lines_w1 = quote("одних", "Уилсон: влёт в строки — 6–15 минут одни, только думать", "wilson2014",
+                  "spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+                  "15 МИНУТ НАЕДИНЕ С МЫСЛЯМИ", "torn", "пустой")
+_lines_w1["stage"].update(view="lines", thesis_at="пятнадцать")
+_lines_w1["transition"] = tr("zoom", "влёт в текст статьи — к условию опыта", 0.28, screen=[960, 500])
+_lines_w2 = quote("лишь", "Уилсон: те же строки — вывод: лучше ток, чем свои мысли", "wilson2014",
+                  "many preferred to administer electric shocks to themselves instead of being left alone with their thoughts",
+                  "ЛУЧШЕ ТОК, ЧЕМ СВОИ МЫСЛИ", "torn", "лишь")
+_lines_w2["stage"].update(view="lines", thesis_at="наедине")
+_lines_w2["transition"] = tr("zoom", "обратно в ту же статью — к её выводу", 0.28, screen=[960, 500])
+_lines_w2["sound"], _lines_w2["sound_why"] = "fast_whoosh", "возврат к статье: главный вывод"
+_pie["transition"] = tr("push", "доли людей: круг выезжает снизу", 0.26, dir="up")
+E["30"] = [
+    _title_w, _lines_w1,
+    {"at": "нельзя", "win": _win30, "to": _to30, "why": "«делать ничего нельзя, только думать» — кот один в пустой комнате",
+     "transition": tr("push", "из статьи — в саму комнату", 0.26, dir="down")},
+    lib_plan("кнопка", _button, "«кнопка, которая била током» — кот тянется к красной кнопке, искры", [836, 470, 1572],
+             transition=tr("slash", "в комнате появляется кнопка — искрой наискось", 0.26)),
+    lib_plan("током", _button, "«била током» — та же кнопка, удар тряской", [836, 470, 1500], shake=10),
+    {"at": "больно", "win": [600, 550, 900], "why": "«это больно» — котик сжался на стуле",
+     "transition": tr("push", "от искр — обратно к коту, который знает, что больно", 0.24, dir="left")},
+    _pie, _lines_w2,
+]
+_p = E["33"][0]
+_p["transition"] = tr("defocus", "«вот что такое десятая секунда» — главная находка, кадр собирается заново", 0.3)
+
 edit = {
     "_": base["_"] if "_" in base else "",
     "note": "Монтаж L03 по стандартам L01 (build_edit.py, 06.12): хук — картинка ≤ 5 с и приём ≤ 12 с, дальше приём ≤ 30 с, "
