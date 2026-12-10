@@ -1,0 +1,401 @@
+[
+{
+"word": "Курсовая",
+"start": 0.07,
+"end": 0.4,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "до",
+"start": 0.453,
+"end": 0.56,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "полуночи.",
+"start": 0.624,
+"end": 1.12,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Начинаю!",
+"start": 1.61,
+"end": 2.08,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Ты",
+"start": 2.38,
+"end": 2.47,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "открыл",
+"start": 2.55,
+"end": 2.95,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "документ.",
+"start": 2.99,
+"end": 3.59,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "Да!",
+"start": 3.89,
+"end": 4.21,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "И",
+"start": 4.6,
+"end": 4.67,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "поменял",
+"start": 4.65,
+"end": 4.93,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "шрифт.",
+"start": 5.01,
+"end": 5.33,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Три",
+"start": 5.63,
+"end": 5.76,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "раза.",
+"start": 5.84,
+"end": 6.24,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "Шрифт",
+"start": 6.54,
+"end": 6.868,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "важен",
+"start": 6.928,
+"end": 7.268,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "для",
+"start": 7.288,
+"end": 7.348,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "настроения!",
+"start": 7.401,
+"end": 8.068,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Сейчас",
+"start": 8.368,
+"end": 8.798,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "одиннадцать.",
+"start": 8.878,
+"end": 9.598,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "Почему",
+"start": 9.898,
+"end": 10.148,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "время",
+"start": 10.215,
+"end": 10.548,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "так",
+"start": 10.608,
+"end": 10.788,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "быстро?!",
+"start": 10.857,
+"end": 11.268,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 11.568,
+"end": 12.078,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "одно",
+"start": 12.158,
+"end": 12.478,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "предложение.",
+"start": 12.558,
+"end": 13.278,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Самое",
+"start": 13.558,
+"end": 14.078,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "тупое.",
+"start": 14.158,
+"end": 14.718,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Тема",
+"start": 15.018,
+"end": 15.208,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "важная,",
+"start": 15.288,
+"end": 15.688,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "потому",
+"start": 15.825,
+"end": 16.168,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "что…",
+"start": 16.268,
+"end": 16.568,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "О,",
+"start": 16.988,
+"end": 17.058,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "а",
+"start": 17.338,
+"end": 17.408,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "дальше",
+"start": 17.408,
+"end": 17.628,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "само!",
+"start": 17.692,
+"end": 17.948,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Видишь?",
+"start": 18.248,
+"end": 18.688,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "Страшно",
+"start": 19.008,
+"end": 19.568,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "только",
+"start": 19.648,
+"end": 19.808,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "до",
+"start": 19.888,
+"end": 20.048,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "первой",
+"start": 20.128,
+"end": 20.288,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "строки.",
+"start": 20.368,
+"end": 20.848,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "Я",
+"start": 21.148,
+"end": 21.218,
+"line": 11,
+"speaker": "k"
+},
+{
+"word": "гений!",
+"start": 21.258,
+"end": 21.658,
+"line": 11,
+"speaker": "k"
+},
+{
+"word": "Ну",
+"start": 22.028,
+"end": 22.098,
+"line": 11,
+"speaker": "k"
+},
+{
+"word": "почти.",
+"start": 22.105,
+"end": 22.438,
+"line": 11,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 22.738,
+"end": 23.158,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "«НАЧАТЬ»,",
+"start": 23.398,
+"end": 23.878,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 24.198,
+"end": 24.438,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "садиться",
+"start": 24.518,
+"end": 24.838,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "за",
+"start": 24.918,
+"end": 24.998,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "дело",
+"start": 25.118,
+"end": 25.318,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "без",
+"start": 25.478,
+"end": 25.718,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "паники",
+"start": 25.798,
+"end": 26.198,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "в",
+"start": 26.238,
+"end": 26.278,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "последний",
+"start": 26.318,
+"end": 26.758,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "час.",
+"start": 26.838,
+"end": 27.158,
+"line": 12,
+"speaker": "c"
+}
+]
