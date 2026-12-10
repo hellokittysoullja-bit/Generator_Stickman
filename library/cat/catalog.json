@@ -1,5 +1,20 @@
 [
  {
+  "file": "2026-10-03_look_hero_old_3e246aef.png",
+  "sha256": "3e246aefb9e5fbfeba98669942b9df1202e3e8ca836d4dbb7cf73289ddb2fd59",
+  "bytes": 567231,
+  "size": [
+   1264,
+   848
+  ],
+  "date": "2026-10-03",
+  "kind": "герой: эталон",
+  "used_in": [
+   "look/hero.png (прежняя версия)"
+  ],
+  "origin": "референс героя"
+ },
+ {
   "file": "2026-10-07_experiments_alive_cat_doll_assets_envelope_98b79707.png",
   "sha256": "98b79707f30239b52c5896f47d7cd517b6f1fff6c3e890c3e19df8c43d264fa6",
   "bytes": 51276,
@@ -210,7 +225,8 @@
   "date": "2026-10-07",
   "kind": "образец стиля",
   "used_in": [
-   "look/style/1_desk.png"
+   "look/style/1_desk.png",
+   "look/style/1_desk.png (удалён из репозитория)"
   ],
   "origin": "образец стиля",
   "prompt": null,
@@ -228,7 +244,8 @@
   "date": "2026-10-07",
   "kind": "образец стиля",
   "used_in": [
-   "look/style/2_objects.png"
+   "look/style/2_objects.png",
+   "look/style/2_objects.png (удалён из репозитория)"
   ],
   "origin": "образец стиля",
   "prompt": null,
@@ -3626,6 +3643,636 @@
   "source": "scripts/frame_generator.py videos/L03_vnimanie --confirm-spend"
  },
  {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d1_clock_be3805ae.png",
+  "sha256": "be3805aee157d9afee83469c11f9c34dbc38d29103e69a2888dcba99b3bde749",
+  "bytes": 1821889,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d1_clock.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d1_clock_f2663085.png",
+  "sha256": "f2663085d39df05ea6bedb3ad886921e1ef2845aaac4aace1269b881a38a1690",
+  "bytes": 2638919,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d1_clock.png (удалён из репозитория)",
+   "videos/19_opozdal/reel/gen/room/d1_clock.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d2_sock_4de8eec6.png",
+  "sha256": "4de8eec6ad4b5f4c5c7a23169c58db6960523a4c37c833764e86ebaa8c298afc",
+  "bytes": 2002117,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d2_sock.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d2_sock_dc2018e7.png",
+  "sha256": "dc2018e7fdc90d7a3719f476d59920938c1a7e69f214a083a43963a88336ab1a",
+  "bytes": 2712142,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d2_sock.png (удалён из репозитория)",
+   "videos/19_opozdal/reel/gen/room/d2_sock.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d3_door_1c6630af.png",
+  "sha256": "1c6630af142aab08738478568d53d2ef8ec0605688b84c0ca7cb7e921f9816f0",
+  "bytes": 1775747,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d3_door.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d3_door_322ad94c.png",
+  "sha256": "322ad94c86206579ea52ed7460e1fe0d65d164a408c75006a96713f5b14c1d38",
+  "bytes": 2611236,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d3_door.png (удалён из репозитория)",
+   "videos/19_opozdal/reel/gen/room/d3_door.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d4_first_730f759c.png",
+  "sha256": "730f759c2c92dfee050c755e6c7c0e138304ccef858749f601fdbb9e23f87e6a",
+  "bytes": 2482678,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d4_first.png (удалён из репозитория)",
+   "videos/19_opozdal/reel/gen/room/d4_first.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d4_first_9721931f.png",
+  "sha256": "9721931fbfa91740b3cf2ae9c78b7fe2fdc8cab5db629160857ac9e2e280a93d",
+  "bytes": 1750362,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d4_first.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d5_timer_19109087.png",
+  "sha256": "1910908756040db36b4f4bd7d05e30fcf15f36eeff18a95b77e6be618e8a313e",
+  "bytes": 2660362,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d5_timer.png (удалён из репозитория)",
+   "videos/19_opozdal/reel/gen/room/d5_timer.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d5_timer_b3b8e9f6.png",
+  "sha256": "b3b8e9f6ff0618d2015d61547f8f2c0be93377a4baa10734a08fc72ae603de14",
+  "bytes": 1972710,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d5_timer.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_19_opozdal_reel_gen_d6_out_6540c7a1.png",
+  "sha256": "6540c7a1143104159a85c22dee6fb4ccd61b8c98a23d0866971ebedc900607a5",
+  "bytes": 2468334,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/19_opozdal/reel/gen/d6_out.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g1_hook_0e9a7ada.png",
+  "sha256": "0e9a7ada202ec1793bec93d576bd2ab0dc24bb82d64e39c44508ec3383254f08",
+  "bytes": 2477977,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g1_hook.png (удалён из репозитория)",
+   "videos/20_abonement/reel/gen/room/g1_hook.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g1_hook_a560ac80.png",
+  "sha256": "a560ac804e6a0f5fb516029f7283df8ccbfbc99369adf7ceedb802300e6e8c9e",
+  "bytes": 1927500,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g1_hook.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g2_wallet_383cfccf.png",
+  "sha256": "383cfccf1c22853a19eabbaba25fbb06bc0b7c5e130dd48c36f2fa845e0142b7",
+  "bytes": 1705674,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g2_wallet.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g2_wallet_47c2544e.png",
+  "sha256": "47c2544e6554cce6b79848995d37ab18f42b187b5d071f38bb4804ef31bd533f",
+  "bytes": 2280669,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g2_wallet.png (удалён из репозитория)",
+   "videos/20_abonement/reel/gen/room/g2_wallet.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g3_gym_3bf372ca.png",
+  "sha256": "3bf372ca02d409cdd85b208fed64e5cc57d4f689c4d0b7d58dfb250ce227da83",
+  "bytes": 2704490,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g3_gym.png (удалён из репозитория)",
+   "videos/20_abonement/reel/gen/room/g3_gym.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g3_gym_f81a6739.png",
+  "sha256": "f81a6739756e5c03fc8dba8e2d8b7023209694d60343e64dc530696e60ac6efe",
+  "bytes": 1841609,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g3_gym.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g4_door_3f5491d6.png",
+  "sha256": "3f5491d602a8f3e9702ace32b9e08e6f71a3c819d76fe22fab0d0ae4b4e5749a",
+  "bytes": 2598569,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g4_door.png (удалён из репозитория)",
+   "videos/20_abonement/reel/gen/room/g4_door.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g4_door_6667ac63.png",
+  "sha256": "6667ac638318e9f8ad7d4b5a0c44c56169bf65874b70bde6e9379c4b18b10a18",
+  "bytes": 1921832,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g4_door.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g5_trip_a530ce92.png",
+  "sha256": "a530ce92714b21438c3714738fa85332b7e88da0802bf62f0d40646ffb2736ea",
+  "bytes": 2334581,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g5_trip.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_20_abonement_reel_gen_g6_win_b354df6b.png",
+  "sha256": "b354df6b1ba7680ec2471a5deac03adfb7118a5b161481d631d8b4aaeb5657e4",
+  "bytes": 2456658,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/20_abonement/reel/gen/g6_win.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k1_tips_23890a3f.png",
+  "sha256": "23890a3f54210ed646cc1c4f3a29d35a2c4ef6758363d2e103ac226e94b7ab4a",
+  "bytes": 1781509,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k1_tips.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k1_tips_781f6b97.png",
+  "sha256": "781f6b9794d98dfd480b917afb673cbfbce66f2f8e0606759ba21da9893b775d",
+  "bytes": 2582163,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k1_tips.png (удалён из репозитория)",
+   "videos/21_znayu/reel/gen/room/k1_tips.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k2_videos_4bf8fd8c.png",
+  "sha256": "4bf8fd8c95befacfea36fdda1988db80408a766d1ba23bd59246f147ee22d1b0",
+  "bytes": 2403651,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k2_videos.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k2_videos_a5ec08c6.png",
+  "sha256": "a5ec08c629d5d50582149db725f287f4d4f68ec468e0c4961c0fd60e9e129d59",
+  "bytes": 3026354,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k2_videos.png (удалён из репозитория)",
+   "videos/21_znayu/reel/gen/room/k2_videos.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k3_plan_13a9cc00.png",
+  "sha256": "13a9cc00d3ee99aebf7020591cf3fcbd03b0100b1d47b31fc357fd174df1ccf9",
+  "bytes": 2584352,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k3_plan.png (удалён из репозитория)",
+   "videos/21_znayu/reel/gen/room/k3_plan.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k3_plan_862b239c.png",
+  "sha256": "862b239c4d36a24b60f1a61a17d81312d4e1de117b86d78360aea06e3f850e24",
+  "bytes": 2356588,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k3_plan.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k3_plan_91386aab.png",
+  "sha256": "91386aab20230c7ecf010ec17a4b80c4eb9b2c37d5062d6258f1998146524044",
+  "bytes": 1895038,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k3_plan.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k4_table_68b5e494.png",
+  "sha256": "68b5e494b3238bbc9054fb57badd17b37e5e303fea354220c5b284b6bb69406a",
+  "bytes": 2672750,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k4_table.png (удалён из репозитория)",
+   "videos/21_znayu/reel/gen/room/k4_table.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k4_table_c0eae5e8.png",
+  "sha256": "c0eae5e8875fb1241bf3f99c87e8e111c71523b7ccf957ed8d795952be9fe97b",
+  "bytes": 1916874,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k4_table.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k4_table_f1e3f5dc.png",
+  "sha256": "f1e3f5dc6d0f8236caf70266e8ade00e4e49b880676e9c21900c80f6f479c5d6",
+  "bytes": 2008949,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k4_table.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k5_book_1ec8c122.png",
+  "sha256": "1ec8c122c0ecc7c6435facf06b0f020688e7d699df2a6f662b4d7a5b911ea6f6",
+  "bytes": 2094731,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k5_book.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k5_book_d80264fe.png",
+  "sha256": "d80264fe72953cc6bec9530166c5ba9ab99e81c9e9fad7b2730150470701a6bd",
+  "bytes": 2605870,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k5_book.png (удалён из репозитория)",
+   "videos/21_znayu/reel/gen/room/k5_book.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k6_together_21f82d9a.png",
+  "sha256": "21f82d9a876d77eefc1b01a933e4fcbd60c7b9900f76a137264c169f10de191e",
+  "bytes": 2659332,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k6_together.png (удалён из репозитория)",
+   "videos/21_znayu/reel/gen/room/k6_together.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_21_znayu_reel_gen_k6_together_5072a43e.png",
+  "sha256": "5072a43e74948d73c5eb51a744429975a3cd1add6c76d02498737b00949abd85",
+  "bytes": 2231770,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/21_znayu/reel/gen/k6_together.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_22_minutka_reel_gen_p1_hook_aef2619a.png",
+  "sha256": "aef2619aebb5af8823d435d0e7f6811094a38a48b274d95ff5d45552f079f99d",
+  "bytes": 2306813,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/22_minutka/reel/gen/p1_hook.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_22_minutka_reel_gen_p2_wake_69845f5b.png",
+  "sha256": "69845f5b6a5ce3cc1231503506859dcd673b9b9f238b19110532c3009dcc9c5c",
+  "bytes": 2385418,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/22_minutka/reel/gen/p2_wake.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_22_minutka_reel_gen_p3_call_d082ed95.png",
+  "sha256": "d082ed9551a38560fc47157a60e59ff01e20082959440d0b7ae4ff909442245e",
+  "bytes": 2375880,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/22_minutka/reel/gen/p3_call.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_22_minutka_reel_gen_p4_sink_92f9d24e.png",
+  "sha256": "92f9d24e30d6d8e49b365727d9e4b9919325231528bbf4ca2c3f1a14f1b5ecbb",
+  "bytes": 2404206,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/22_minutka/reel/gen/p4_sink.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_22_minutka_reel_gen_p5_sit_13fc985e.png",
+  "sha256": "13fc985e13b9122a1d27bae0e08dd99a7d1634b3dd54d0b73e01b75c77672a21",
+  "bytes": 2247919,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/22_minutka/reel/gen/p5_sit.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-04_videos_22_minutka_reel_gen_p6_up_de868051.png",
+  "sha256": "de868051703712f84227353dfc1ad89dc1351419fc08ef77ca4d2fcdcc30ec4d",
+  "bytes": 2236208,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-04",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/22_minutka/reel/gen/p6_up.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
   "file": "2026-11-04_videos_L03_vnimanie_frames_008_757c7b66.png",
   "sha256": "757c7b66f952520ae760a52039a04bfd4801de5efef4a14b21d5cfb1db273196",
   "bytes": 2256650,
@@ -3732,6 +4379,186 @@
   "scene": "кот спит на подушках у ноутбука, в облачке список дел с галочками, ZZZ, рядом белая плюшевая игрушка-котик и растение; огонька на хвосте нет"
  },
  {
+  "file": "2026-11-05_videos_23_stirka_reel_gen_p1_hook_1d1ab9d2.png",
+  "sha256": "1d1ab9d27ea92c5a7826a6de15a8c95c9c1601383dbb84d991e05f1ef7ae6143",
+  "bytes": 2178432,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/23_stirka/reel/gen/p1_hook.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_23_stirka_reel_gen_p2_smell_227a9c52.png",
+  "sha256": "227a9c527c66401c4537db737a314752896c64e5eaf85e804446dae3906493b1",
+  "bytes": 2326007,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/23_stirka/reel/gen/p2_smell.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_23_stirka_reel_gen_p3_call_07922b90.png",
+  "sha256": "07922b906230145b100c4b1992a169bbb0646b5467bd82aba0d5c9d847297e71",
+  "bytes": 2304990,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/23_stirka/reel/gen/p3_call.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_23_stirka_reel_gen_p4_done_1501ad95.png",
+  "sha256": "1501ad9577b59ef1bbac18dea104cb7ec6595a6c1d210ff68743737507961137",
+  "bytes": 2215366,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/23_stirka/reel/gen/p4_done.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_23_stirka_reel_gen_p5_basin_1fb13eaf.png",
+  "sha256": "1fb13eaf8a0e5b26bc29647567cbf43269870fb0361c90601339d1d0587068e0",
+  "bytes": 2305933,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/23_stirka/reel/gen/p5_basin.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_23_stirka_reel_gen_p6_trip_1703d057.png",
+  "sha256": "1703d0576b52bd1f6e2513ad2552eaaa3361ce996731fa9a9114d9e865b8ed43",
+  "bytes": 2457970,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/23_stirka/reel/gen/p6_trip.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_24_bloknot_reel_gen_p1_hook_e2a0a780.png",
+  "sha256": "e2a0a7803cf934ec5aa6509b8d5d5c414ed24eba672dcbf361fb2ad7e41d22d3",
+  "bytes": 2381177,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/24_bloknot/reel/gen/p1_hook.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_24_bloknot_reel_gen_p2_pile_502f2795.png",
+  "sha256": "502f279591c8f211b589d9938ad855d39c982102e4267e2623a92371bd20e3e7",
+  "bytes": 2209768,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/24_bloknot/reel/gen/p2_pile.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_24_bloknot_reel_gen_p3_call_38bdf947.png",
+  "sha256": "38bdf947adf2792adc271a2b952499b57613894927d4b02ea009a2b5b029efe4",
+  "bytes": 2316911,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/24_bloknot/reel/gen/p3_call.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_24_bloknot_reel_gen_p4_museum_1694370d.png",
+  "sha256": "1694370dc51a11aa412bb9dfd529b0ce21d639060933384885b061e45b48d10a",
+  "bytes": 2293250,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/24_bloknot/reel/gen/p4_museum.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_24_bloknot_reel_gen_p5_scribble_7bafc548.png",
+  "sha256": "7bafc54819110ba19e6a937e5abfd583a75a4cb0bddc45f2ac124030f16731ad",
+  "bytes": 2357153,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/24_bloknot/reel/gen/p5_scribble.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
+  "file": "2026-11-05_videos_24_bloknot_reel_gen_p6_write_231ae36a.png",
+  "sha256": "231ae36a2b383959d04d4b8ce5db25bccbb64cd2a4fa20c9566e23344fca790f",
+  "bytes": 2448012,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-11-05",
+  "kind": "рисунок рилса",
+  "used_in": [
+   "videos/24_bloknot/reel/gen/p6_write.png (удалён из репозитория)"
+  ],
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
+ },
+ {
   "file": "2026-11-11_gen_cx_gpt-image-2_5_1bdb80dc.png",
   "sha256": "1bdb80dc2066d3c67b66059a8a038b540048d0c73aad2b909a400071aa1d9361",
   "bytes": 2392380,
@@ -3741,13 +4568,16 @@
   ],
   "date": "2026-11-11",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/21_son/reel/gen/s3_zones.png"
+  ],
   "model": "cx/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a plain wall in a plain room. Two big round wall clocks with blank faces hang side by side high on the wall with a wide gap between them: above the left clock floats a small moon with three little stars, above the right clock a small bright sun. The hands of the two clocks point in clearly different directions. Below them the main character stands in the middle, confused and torn, one front paw on its head, looking up at the left clock with one eye and at the right clock with the other, ears pulled in two directions. The flame on its tail flickers unsure. LAYOUT: both clocks whole and large in the upper half with a clear gap between them; the character whole in the lower half; plain wall and floor; the clock faces are blank, no numbers or letters anywhere. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 197550,
-  "source": "scripts/reel_draw.py videos/21_son/reel"
+  "source": "scripts/reel_draw.py videos/21_son/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-11_gen_cx_gpt-image-2_5_1d86a697.png",
@@ -3759,13 +4589,16 @@
   ],
   "date": "2026-11-11",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/21_son/reel/gen/s4_fresh.png"
+  ],
   "model": "cx/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a bright fresh morning in a plain bedroom, soft sunlight from a small window. The main character sits up in a neatly made bed, wide awake and cheerful, eyes bright and open, a big happy smile, stretching one front paw up high; with the other front paw it gently rests on top of one old-style round twin-bell alarm clock on the bedside table, which is silent and has not rung yet. A few small sparkles float around its head. The flame on its tail burns big and golden. LAYOUT: the character is big and whole in the middle; the alarm clock whole on the bedside table on the right under its paw; plain wall; the clock face is blank, no numbers or letters anywhere. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 197550,
-  "source": "scripts/reel_draw.py videos/21_son/reel"
+  "source": "scripts/reel_draw.py videos/21_son/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-11_gen_cx_gpt-image-2_5_ad2ec490.png",
@@ -3777,13 +4610,16 @@
   ],
   "date": "2026-11-11",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/21_son/reel/gen/s2_weekend.png"
+  ],
   "model": "cx/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture made of two equal panels one above the other with a plain gap between them, the same plain bedroom in both. TOP PANEL: late night in deep blue-grey shadow, a thin crescent moon in a small window: the main character sits up in bed wide awake, eyes wide and glassy, holding one phone up in both front paws so that we see the black back of the phone with its camera block, its face lit by the glow of the screen. BOTTOM PANEL: bright midday, warm sunlight pours through the same window across the bed: the same character is fast asleep sprawled across the bed, paws spread, mouth open, the blanket kicked off. The flame on its tail is dim in both panels. LAYOUT: both panels the same size; the character whole in each panel; the window in the same place in both; the phone screen is blank; no letters or numbers anywhere. Every phone in the picture is the same modern smartphone drawn correctly: a black iPhone 14 Pro with a thin black frame and rounded corners; from the back a plain matte black back with one square camera block in the upper corner holding three round lenses, no logo; from the front one blank glowing screen with a small pill cutout at the top; normal proportions, held naturally, never bent, doubled, cut or melted into a paw. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 197550,
-  "source": "scripts/reel_draw.py videos/21_son/reel"
+  "source": "scripts/reel_draw.py videos/21_son/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-11_gen_cx_gpt-image-2_5_c10b7880.png",
@@ -3795,13 +4631,16 @@
   ],
   "date": "2026-11-11",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/21_son/reel/gen/s1_alarm.png"
+  ],
   "model": "cx/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: early morning in a plain bedroom in pale grey dawn light. The main character lies in a plain bed under a plain blanket, head on a plain pillow, completely wrecked after a full night of sleep: eyes only half open under heavy lids, soft dark bags under the eyes, fur messy and flattened on one side, ears drooping, mouth a tired wavy line. On a small plain bedside table on the right stands one old-style round twin-bell alarm clock with a blank face, ringing, small vibration lines around it. The tail hangs out from under the blanket over the edge of the bed, its flame a small dim ember with a thin wisp of smoke. LAYOUT: the character's head on the pillow is big and whole in the middle of the picture; the alarm clock stands apart on the bedside table with a clear gap between it and the bed; plain wall; the clock face is blank, no numbers or letters anywhere. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 197550,
-  "source": "scripts/reel_draw.py videos/21_son/reel"
+  "source": "scripts/reel_draw.py videos/21_son/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
@@ -3867,13 +4706,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/68_uborka_vmesto/reel/gen/g2_whole_flat.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a spotless room, everything gleaming, folded towels, vacuum cleaner parked, the main character sits exhausted but proud in the middle holding a duster, while the laptop in the corner still shows a blank screen. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/68_uborka_vmesto/reel"
+  "source": "scripts/reel_draw.py videos/68_uborka_vmesto/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_01c71d04.jpg",
@@ -3885,13 +4727,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/53_mif_pauki/reel/gen/g1_mouth_guard.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: night bedroom in soft dark blue light. The main character lies in bed on its back with its mouth wide open, eyes wide and terrified, paws holding the blanket up to the chin; a tiny cartoon spider dangles on a thread from the ceiling far above. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/53_mif_pauki/reel"
+  "source": "scripts/reel_draw.py videos/53_mif_pauki/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_021741fc.jpg",
@@ -3903,13 +4748,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/53_mif_pauki/reel/gen/g3_slept_well.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: bright morning bedroom, sunlight from the window. The main character stretches happily in bed after a good sleep, eyes closed in a smile, fur fluffy, flame on the tail bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/53_mif_pauki/reel"
+  "source": "scripts/reel_draw.py videos/53_mif_pauki/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
@@ -3921,13 +4769,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/65_idealno/reel/gen/g2_waiting.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character lies on a plain sofa staring at the ceiling, waiting, a calendar on the wall behind with many crossed-out days drawn as plain marks; the bowl visible far away on the floor. Bored half-closed eyes, tail hanging down, flame a small dim ember. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/65_idealno/reel"
+  "source": "scripts/reel_draw.py videos/65_idealno/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_092f54e8.jpg",
@@ -3939,13 +4790,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/65_idealno/reel/gen/g1_bowl_museum.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a plain kitchen corner. The main character sits on the floor and stares in mock horror at its own food bowl, which is crusted and grimy like a museum exhibit, with a tiny rope barrier around it. Eyes wide, ears back, one paw raised to the cheek. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/65_idealno/reel --only"
+  "source": "scripts/reel_draw.py videos/65_idealno/reel --only",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_1f19e37c.jpg",
@@ -3957,13 +4811,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/68_uborka_vmesto/reel/gen/g1_wipe_desk.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character polishes a plain desk with a cloth so hard that the desk shines with sparkles, an open laptop pushed aside with a blank screen. Intense focused face, tongue slightly out, sparkle stars around. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/68_uborka_vmesto/reel"
+  "source": "scripts/reel_draw.py videos/68_uborka_vmesto/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_1f5944d1.jpg",
@@ -3975,13 +4832,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/66_sreda/reel/gen/g2_wednesday.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: Wednesday evening. The main character lies flat on the floor under the same long paper list draped over it like a blanket, only its face peeking out, staring at the ceiling with a sulky offended expression. Flame a dim ember. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/66_sreda/reel"
+  "source": "scripts/reel_draw.py videos/66_sreda/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_22f91386.jpg",
@@ -3993,13 +4853,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/gen/g1_dunce_genius.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a plain school classroom corner. The main character sits at a small school desk, shocked, holding up a blank test sheet with one big red tick-free scribble mark, while above its head floats a big glowing light bulb and a small chalkboard behind it is covered only in chalk drawings of circles, triangles and arrows. Eyes wide, ears up, mouth open in surprise, flame on the tail flickering high. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/52_mif_ejnshtejn/reel"
+  "source": "scripts/reel_draw.py videos/52_mif_ejnshtejn/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_28efa9ae.jpg",
@@ -4011,13 +4874,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/gen/g2_newspaper.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits on a plain armchair and peers through a big magnifying glass at a huge old yellowed newspaper unfolded in its paws; the newspaper pages show only grey blocks and a blank photo frame, no writing. Suspicious squinting eyes, one ear forward. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/52_mif_ejnshtejn/reel"
+  "source": "scripts/reel_draw.py videos/52_mif_ejnshtejn/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_32e0f3fe.jpg",
@@ -4029,13 +4895,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/65_idealno/reel/gen/g3_wash.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character stands on a stool at a plain sink and happily scrubs its bowl with a sponge, foam and bubbles flying, a little clumsy, water splashing. Big smile, eyes bright, flame on the tail bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/65_idealno/reel"
+  "source": "scripts/reel_draw.py videos/65_idealno/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_458570bd.jpg",
@@ -4047,13 +4916,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/54_mif_stena/reel/gen/g1_space_look.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character floats in a little round space helmet next to a round space station window and looks down through binoculars at a big blue-green planet below, puzzled, one ear bent, sweat drop. The planet shows only clouds and land shapes. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/54_mif_stena/reel"
+  "source": "scripts/reel_draw.py videos/54_mif_stena/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_4656f346.jpg",
@@ -4065,13 +4937,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/54_mif_stena/reel/gen/g3_week_wall.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits on top of a long winding wall of small bricks that curves away across plain hills, looking back at it amazed, with a small sticky note pinned on the nearest brick showing only drawn tick marks. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/54_mif_stena/reel"
+  "source": "scripts/reel_draw.py videos/54_mif_stena/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
@@ -4083,13 +4958,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/66_sreda/reel/gen/g3_one_card.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits at a plain desk with one small square sticky note in front of it, ticking a single big checkbox with a pencil, five small plain sticky notes lined up behind it each with one tick mark. Calm happy face, flame bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/66_sreda/reel"
+  "source": "scripts/reel_draw.py videos/66_sreda/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_7b1e0344.jpg",
@@ -4101,13 +4979,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/69_odin_chelovek/reel/gen/g1_one_unread.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits on the floor holding a small glowing handheld screen with a blank glowing screen and one small red dot in the corner; it looks at the screen worried, a small sweat drop on the forehead. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/69_odin_chelovek/reel"
+  "source": "scripts/reel_draw.py videos/69_odin_chelovek/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_7f4c6000.jpg",
@@ -4119,13 +5000,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/53_mif_pauki/reel/gen/g2_spider_away.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a cozy bedroom floor seen low: a tiny friendly cartoon spider walks away from the bed carrying a little bundle on a stick, looking back nervously at the huge sleeping main character, who snores with a small cloud of breath. The spider is small, the main character is big in the back. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/53_mif_pauki/reel"
+  "source": "scripts/reel_draw.py videos/53_mif_pauki/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_951cdf03.jpg",
@@ -4137,13 +5021,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/54_mif_stena/reel/gen/g2_bricks_close.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character stands on the ground right next to a low wall it built, proudly patting one fresh brick with a paw; a trowel and a small bucket of mortar beside it; each brick is drawn clearly. Proud happy face, flame on the tail bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/54_mif_stena/reel"
+  "source": "scripts/reel_draw.py videos/54_mif_stena/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_956be7cd.jpg",
@@ -4155,13 +5042,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/66_sreda/reel/gen/g1_monday_list.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: Monday morning. The main character stands proudly on a plain desk holding up a very long paper list that unrolls down to the floor in loops, covered only with plain lines and blank checkboxes, no writing. Chest puffed, confident grin. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/66_sreda/reel"
+  "source": "scripts/reel_draw.py videos/66_sreda/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_a269ed09.jpg",
@@ -4173,13 +5063,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/67_holodilnik/reel/gen/g1_fridge_glow.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: night kitchen, the open fridge glowing cold light. The main character stands on its hind legs in front of the open fridge, face lit by the light, staring blankly at a wedge of yellow cheese on the shelf as if watching television. Vacant eyes, mouth slightly open. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/67_holodilnik/reel"
+  "source": "scripts/reel_draw.py videos/67_holodilnik/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_ae00416b.jpg",
@@ -4191,13 +5084,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/69_odin_chelovek/reel/gen/g2_dark_door.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character stands at a half-open door, peeking through the gap with one paw on the handle, holding a small glowing handheld screen in the other paw; worried wide eyes, ears flat. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/69_odin_chelovek/reel"
+  "source": "scripts/reel_draw.py videos/69_odin_chelovek/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_bf9860a8.jpg",
@@ -4209,13 +5105,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/68_uborka_vmesto/reel/gen/g3_timer_work.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits at the desk typing on the laptop with both paws, a small kitchen timer next to it, a little dust still on the shelf behind, totally absorbed. Focused calm face, flame bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/68_uborka_vmesto/reel"
+  "source": "scripts/reel_draw.py videos/68_uborka_vmesto/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_c04ff3af.jpg",
@@ -4227,13 +5126,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/67_holodilnik/reel/gen/g2_again.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the same kitchen, the main character walks away from the closed fridge, then the same character peeks back at it over the shoulder with longing, motion lines behind it. Sheepish expression. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/67_holodilnik/reel"
+  "source": "scripts/reel_draw.py videos/67_holodilnik/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
@@ -4245,13 +5147,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/67_holodilnik/reel/gen/g3_balcony.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: a small plain balcony at dusk with a plant in a pot. The main character stands on the balcony railing ledge stretching, breathing fresh air, eyes closed, calm smile, a light breeze in its fur, the city as soft simple shapes behind. Flame bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/67_holodilnik/reel"
+  "source": "scripts/reel_draw.py videos/67_holodilnik/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_daf6b085.jpg",
@@ -4263,13 +5168,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/gen/g3_ten_minutes.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits calmly at a plain desk by a lamp in the evening, drawing circles and arrows in an open notebook with a pencil, a small round kitchen timer beside it with no numbers. Focused content face, flame on the tail bright and steady. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/52_mif_ejnshtejn/reel"
+  "source": "scripts/reel_draw.py videos/52_mif_ejnshtejn/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_gen_anymedia_gpt-image-2_5_faf01a7c.jpg",
@@ -4281,13 +5189,16 @@
   ],
   "date": "2026-11-13",
   "kind": "генерация",
-  "used_in": [],
+  "used_in": [
+   "videos/69_odin_chelovek/reel/gen/g3_smiley_reply.png"
+  ],
   "model": "anymedia/gpt-image-2.5",
   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: tall vertical picture: the main character sits relaxed on a sofa holding a small glowing handheld screen; above it floats one round speech bubble with a simple drawn smiling face. The character laughs with relief, flame on the tail bright. LAYOUT: the main character is big and whole in the middle of the picture, with plain empty space at the top for a caption. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: black ink lines and soft grey washes on plain cream paper, like the style reference. Soft watercolour colour goes only on one or two things that matter in the picture, the main object and maybe one detail, each in its own natural muted colour (blue water, a green plant, a pink cushion, a red heart, a yellow lamp light), and not everything in the same orange; furniture, clothes, walls, floors and everything else stay ink and light grey. Some of the things are coloured, never all of them. The background always stays the plain cream paper, never a coloured wall or a tinted background. Never neon, never harsh. The main character stays black with green eyes, orange cheek marks and an orange tail flame.. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1024x1536",
   "quality": "medium",
   "price": 131700,
-  "source": "scripts/reel_draw.py videos/69_odin_chelovek/reel"
+  "source": "scripts/reel_draw.py videos/69_odin_chelovek/reel",
+  "origin": "GPT-Image-2 medium (scripts/reel_draw.py)"
  },
  {
   "file": "2026-11-13_owner_IMG_4930_442d86df.png",
@@ -4444,6 +5355,2272 @@
   "kind": "от владельца",
   "used_in": [],
   "source": "владелец 13.11, сделал сам"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__01aaa8c4.png",
+  "sha256": "01aaa8c427734a3f80648d7eb18be0a9cf64026ea05235700ebe5b24e385d6d5",
+  "bytes": 2834954,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000028.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__09dfc6ef.png",
+  "sha256": "09dfc6ef08ac191c96db5496d6826de95ba0b312b981fc54e122ca6f592960a9",
+  "bytes": 2834341,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000048.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__0a2ef3ff.png",
+  "sha256": "0a2ef3ffc314ac3da89bd3fc9194a39776833a857941fdeb95cf052af6796012",
+  "bytes": 2825192,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000022.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__0a522c42.png",
+  "sha256": "0a522c427ddfcdaca270c2f5cfe2bea83c000022b882ed28e9abb4217a17cf88",
+  "bytes": 2831742,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000040.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__0b5c6251.png",
+  "sha256": "0b5c625188972544281d67e7ddb482beacc6665a8642ad02f8843a05f350ee56",
+  "bytes": 2839759,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000059.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__0c555977.png",
+  "sha256": "0c555977966b5645f526d04832607559968d239a67ae477ebf5cc2bd81b644f0",
+  "bytes": 2829814,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000012.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__0cb8a7a1.png",
+  "sha256": "0cb8a7a12ac80234f42e2c1adbf75087ac828b940a512274a2bd00a4e1aee831",
+  "bytes": 2812303,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000049.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__105e64df.png",
+  "sha256": "105e64df661dfca5faaf8bb9ddc2afbe8b3af003862115db45ac3dc023790b6d",
+  "bytes": 2816092,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000029.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__1b9a5902.png",
+  "sha256": "1b9a5902f3a766dad8a2e156549eadd3013c36bf3ee8fc8b21c879dbb17a6572",
+  "bytes": 2836117,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000051.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__22f37dc1.png",
+  "sha256": "22f37dc1f7572b28d36451e2d86eb2a10ed18e0f5ce4cac02f57896b815fb911",
+  "bytes": 2812708,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000019.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__240a08d7.png",
+  "sha256": "240a08d7e2b09b2a0f76c884144400eef2d9e1c0ac05572728272ceec37d0cd7",
+  "bytes": 2829157,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000047.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__2794f457.png",
+  "sha256": "2794f457d917a660afd2cbad43f34510c51c57bd0f248aa4fd549a2de6ef6c79",
+  "bytes": 2813858,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000033.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__308e7252.png",
+  "sha256": "308e72520fe47f02527d2f68bb46664b3e7bc1d12fadcaaf2020c9a4e819374c",
+  "bytes": 2845961,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000008.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__32a43399.png",
+  "sha256": "32a43399be6c86de18be6b85e06d11538a0b1b0742da087bb5e1840848947151",
+  "bytes": 2810622,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000050.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__33ac3d92.png",
+  "sha256": "33ac3d9242dd69e47fc09509c8454d04c044b06f8697ae5225f68a47cabd4222",
+  "bytes": 2829456,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000031.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__34f755ba.png",
+  "sha256": "34f755ba844233b019ebf338ab5ed33b6e86eba4fc0c01e83e3a1f1e429d4e27",
+  "bytes": 2836468,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000020.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__36cff9b7.png",
+  "sha256": "36cff9b72015071cf0508da6d2db5fee2b15d95101a6d81885f3243443dd09b2",
+  "bytes": 2811702,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000017.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__39dc68a0.png",
+  "sha256": "39dc68a084f2378c127a8a4ccf4c35d8beecf596010c227da6af6dd16db0c77d",
+  "bytes": 2812312,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000053.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__4c17ea7b.png",
+  "sha256": "4c17ea7b8fc29049d87be45ddc8304045c7eaed3551959df7ed9395b18c3b87d",
+  "bytes": 2813868,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000013.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__4ec1e931.png",
+  "sha256": "4ec1e9310f14484ba5d0e548bdd8275ac9037b836451a2fa4091088bd05433d8",
+  "bytes": 2816159,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000057.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__51a3f195.png",
+  "sha256": "51a3f195f9d24688dd6b444dd57fc019717f2dde89077ca43e96e0bd7f5b44e4",
+  "bytes": 2821447,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000021.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__57306969.png",
+  "sha256": "57306969548ef70543e8d4c9b5bc4702e98ec6f3f19c145ef634f260ce8269ce",
+  "bytes": 2812250,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000041.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__589c0758.png",
+  "sha256": "589c07583d963f3529bcd6b5015f2bc41ac9c75623122e1830d05fff4bc0dea6",
+  "bytes": 2821497,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000009.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__5e0cb83d.png",
+  "sha256": "5e0cb83da638a1530f6a6bd151703e20f54e4653ce478409c328695579db87ef",
+  "bytes": 2828718,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000035.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__5efa04f0.png",
+  "sha256": "5efa04f0516e75b06688f2876af393eb5085eb74e4dac72f653800218a67611c",
+  "bytes": 2808215,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000046.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__6f2c6446.png",
+  "sha256": "6f2c64465d254468c3d64d719e8fe18cd076c9c776d83d597f7585df2953932b",
+  "bytes": 2820082,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000045.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__7a0760c5.png",
+  "sha256": "7a0760c5dff575385871167c6b4af13dd8217b4e10f9c483c48ba6f46c49b7f7",
+  "bytes": 2839708,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000024.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__7c2df935.png",
+  "sha256": "7c2df93593e007c45bd01f07e4ae5e991d306a495ab8b7bd86dd227c34b6510d",
+  "bytes": 2835993,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000056.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__7f020ff3.png",
+  "sha256": "7f020ff30b14f3db0f0897a726ae871d21a9008ac28f4e7c633279073c97f9bc",
+  "bytes": 2827358,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000004.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__833fc1cf.png",
+  "sha256": "833fc1cf0d0329e2abf9fa66b2e62403fc36fcbd0fc9f561e62b302375812fd6",
+  "bytes": 2806085,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000007.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__8d2fa5f4.png",
+  "sha256": "8d2fa5f41d08c3abf7ea46bac67ef2dcd37d5a90b2fe98196642272a3f2a59a9",
+  "bytes": 2828690,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000039.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__93dd9bc8.png",
+  "sha256": "93dd9bc8b3df3c32e082e28dd13cf58cd758e2410eba9cf8d61bab789d4504b1",
+  "bytes": 2807702,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000005.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__9974f0ed.png",
+  "sha256": "9974f0ed024f150db003107f85c3c6f6e941f384a35d5208088ee6d80a89b67d",
+  "bytes": 2821515,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000058.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__9a77cff6.png",
+  "sha256": "9a77cff6b7a88c7d145c11a0333716044507a039539ba0ee6c22279a99bda5df",
+  "bytes": 2834907,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000043.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__9b745b71.png",
+  "sha256": "9b745b7179a9ad020b5b90a1c9f1686088639138f9cbee8b1dd4fce72f04421f",
+  "bytes": 2845514,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000001.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__a50724ce.png",
+  "sha256": "a50724cefd2136e850a120670803624f29e96a85784dc08f1c191a03b011faee",
+  "bytes": 2819927,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000027.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__ac394315.png",
+  "sha256": "ac39431518f8093c37792b2f237125cf4fa8e2dd3bd728eec346478beb91b713",
+  "bytes": 2841791,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000052.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__b23dcb01.png",
+  "sha256": "b23dcb0117510e8f87303c9bd641f1cabd9c187d18d7e8af28cd674004b1b130",
+  "bytes": 2825285,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000006.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__b2ce60d0.png",
+  "sha256": "b2ce60d02a23feb5bc1748519530c360f495a0949804091c22400ec580045048",
+  "bytes": 2828671,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000023.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__b4798eeb.png",
+  "sha256": "b4798eeb10961d534bac97b844ffa78a4989c7e0ee9488555d9979564dbbd75b",
+  "bytes": 2794322,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000054.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__b66b1edf.png",
+  "sha256": "b66b1edf7dfa3b02916b23993e3cdd23794823b72b6c26e085fe2cd6ceecce48",
+  "bytes": 2846892,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000044.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__bc32708f.png",
+  "sha256": "bc32708f9fac5ce13490b9cc1f3741729f026e37a683b488ca5557dc4d327f17",
+  "bytes": 2829195,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000014.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__bcda2032.png",
+  "sha256": "bcda2032e86a5b94a1a430e28e685db85f13aebed2e5e1f82c0d86a272cdda79",
+  "bytes": 2836831,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000060.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__c257c5b0.png",
+  "sha256": "c257c5b0f5caca96a62e3c9d350b192d764abeb934d7b2a0fa58546143ddee4d",
+  "bytes": 2838361,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000032.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__c5db0bd8.png",
+  "sha256": "c5db0bd87c6e3caed6cafd0743d98c128919ec4610afa4648bcfc193a6ae04ca",
+  "bytes": 2796752,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000026.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__c61bbe11.png",
+  "sha256": "c61bbe1148de2087132e8635c03ce4c2c9fc26a664ce6958999da27d51dc051d",
+  "bytes": 2806919,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000042.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__c894aafc.png",
+  "sha256": "c894aafc87a94a7942eb01b05799558fd2fd02c72c294fb92f5c62889956553f",
+  "bytes": 2805604,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000034.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__dd66f5c4.png",
+  "sha256": "dd66f5c4a611e3f9b161daf0ccc527e0902f61f48cd53dc43c0562ce8a66e0ac",
+  "bytes": 2814362,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000025.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__e09b57c8.png",
+  "sha256": "e09b57c89f2b678395eacf94fe0e29d910236068e47c0c0945edb80f4ad2efe5",
+  "bytes": 2830722,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000037.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__e17c7b74.png",
+  "sha256": "e17c7b74d473fc865caece32021226cd5880f54ecb3392865f96db8deb704d08",
+  "bytes": 2819130,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000002.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__e50f6849.png",
+  "sha256": "e50f6849b3fe58b356a9ee318f9320314b91dc55d505cbe2085a45746ba68a6a",
+  "bytes": 2829162,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000010.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__e7139df6.png",
+  "sha256": "e7139df60e46854d34b17f3b40c509c8deba7925320210bc92418188fcac6667",
+  "bytes": 2833078,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000055.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__ede0e89c.png",
+  "sha256": "ede0e89c0df90405de9c7ac57dddd3d9c7b60069fa59f328b86f811c74010b3f",
+  "bytes": 2803325,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000011.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__f0df40c0.png",
+  "sha256": "f0df40c0a98c6b832363be6ae3ef77eb8abb0d47bb3462be39104dfb449513b8",
+  "bytes": 2819800,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000018.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__f0e0f680.png",
+  "sha256": "f0e0f6803a22f79fa103cf195737b522fe2a37a7ad74354c1216e8f90827271a",
+  "bytes": 2797455,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000015.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__f168ad8d.png",
+  "sha256": "f168ad8d35d5e83aaa2391ec4eba542c2d3ce765ef324baa87fd3770204a89a9",
+  "bytes": 2843109,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000036.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__f48c727a.png",
+  "sha256": "f48c727a16031b130a2fc5603364ddb3b6cd15f7a9670f6cdde4eead1107797e",
+  "bytes": 2803746,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000003.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__f91c38a8.png",
+  "sha256": "f91c38a834db47d0e4b959a83728076927dd3d49063c424972b870468726c365",
+  "bytes": 2825019,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000030.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__fbb29c3c.png",
+  "sha256": "fbb29c3c36eff756262451199646ac922a98f2e5150d3a837680e1418f88bc13",
+  "bytes": 2810581,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000038.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_52_mif_ejnshtejn_reel__cache_anim_genius__fe9eb7b5.png",
+  "sha256": "fe9eb7b52b4f13e569acc3e9609fabb474c6c746de62bce3ded6507bc05dfefb",
+  "bytes": 2835623,
+  "size": [
+   1664,
+   1475
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/52_mif_ejnshtejn/reel/.cache/anim/genius_hf_b553054c44d2/frames/frame_000016.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_040b72d9.png",
+  "sha256": "040b72d91260e28945b41fe31315cf8acba1d25c99e2eee199625f4449977be8",
+  "bytes": 3572231,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000025.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000025.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_0c863d08.png",
+  "sha256": "0c863d08b7f40f7af6e7c4de13057b551b971d81d124921cd2d00054f40e3672",
+  "bytes": 3561118,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000004.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000004.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_0e86235f.png",
+  "sha256": "0e86235f5eeceb55fe840fe8e6bc701c24b656a485c5a1ff4c5138351b702740",
+  "bytes": 3555658,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000018.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000018.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_11ff093e.png",
+  "sha256": "11ff093e95fc4c614ba957eacc8ab6757cb94932a577c278c5cc8afa414bd029",
+  "bytes": 3616943,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000051.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_1814324d.png",
+  "sha256": "1814324d03639af857616feceab1fae0e5918ab88dbe48c556652961e8cd1ee9",
+  "bytes": 3537957,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000011.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000011.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_1c84757b.png",
+  "sha256": "1c84757ba2ae8c5ab65eb4608f34c2ca160064d791f09b253dec79e2d0b61a5c",
+  "bytes": 3553819,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000024.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000024.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_26ba8244.png",
+  "sha256": "26ba8244c2afbc843d8b0df7d744892c934a619aab0dd8e4bc79682b7d44d69f",
+  "bytes": 3575966,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000001.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000001.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_29059c2d.png",
+  "sha256": "29059c2d323c116d5088bb47245e8a5a76546d91b445c6511c737530bbde1657",
+  "bytes": 3564551,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000047.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_2ac13579.png",
+  "sha256": "2ac13579288f519a8398bfb9e646d2d88263a4037bc6f97f536cb2536c47c9cb",
+  "bytes": 3572351,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000048.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_341b3072.png",
+  "sha256": "341b307263d10fd1bd988e9c165eb4014a1ff91bc0af0b9eb4351a433a324103",
+  "bytes": 3135234,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000002.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000002.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_36e5d6b2.png",
+  "sha256": "36e5d6b28ab4a1d39f5364aba2fd48fb4725393deb0ba91ed5c46e7252f2a783",
+  "bytes": 3304272,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000044.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_3b3f6fb0.png",
+  "sha256": "3b3f6fb0b8fc991f5376cb5b8c52da7fcb9e9141218ab3da41242a0d1912ee52",
+  "bytes": 3578845,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000060.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_42f58445.png",
+  "sha256": "42f584452109733d7d0e80d3d1b9f7a0cbfcc71c5a0d56ee0e1db7a5e54e924d",
+  "bytes": 3451582,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000031.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000031.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_438bd452.png",
+  "sha256": "438bd452bac4766bf3eec49b135d2735dab0354725a7f0f2bdb5b24c870f2403",
+  "bytes": 3537138,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000007.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000007.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_4688ca62.png",
+  "sha256": "4688ca62a2ceb9bf0e5cde875186f492ac6259b2f6915f4958da48790f4f0fab",
+  "bytes": 3586995,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000008.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000008.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_46c7e932.png",
+  "sha256": "46c7e93293b88f49341c7a1262e94453bb3d66b350dafb626c17f8689361fd23",
+  "bytes": 3611806,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000009.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000009.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_47b86b5f.png",
+  "sha256": "47b86b5fb8589842e7d709420b69f2d54338d729a1cc908be0e2c3a25bbae3f3",
+  "bytes": 3601176,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000057.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_490e8a43.png",
+  "sha256": "490e8a438eaf03308b7a617a6570f245153430b409288408879635bd93e658cc",
+  "bytes": 3527421,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000036.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_50ef6a33.png",
+  "sha256": "50ef6a3339a0bb777a3366de3ce6bb489584254dc5f361733761c3acc7b81332",
+  "bytes": 3402538,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000003.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000003.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_52347a43.png",
+  "sha256": "52347a43bcd9d903e2dcb5ba777627846032a6d8b8f1fcdd84b7081adfba6f17",
+  "bytes": 3437876,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000043.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_566085e9.png",
+  "sha256": "566085e90ccc3d01aa55a85665744b0b735ae0ec6ede59a0021a24275fd57340",
+  "bytes": 3591559,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000014.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000014.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_59a33aa6.png",
+  "sha256": "59a33aa669c40e066a2ad51a12fc3d4994826d6c3fd9960b461a5dcf35962a2f",
+  "bytes": 3581812,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000013.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000013.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_5ab8881a.png",
+  "sha256": "5ab8881a6b98f754bf7ecfbb817dbd28b4b0280de98515bcba82d938d06d492a",
+  "bytes": 3578807,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000017.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000017.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_5c6681bd.png",
+  "sha256": "5c6681bd27080a59da15873bcc7de65409b2803efd3ddf402ac6d2d94369e827",
+  "bytes": 3572821,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000049.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_6094b300.png",
+  "sha256": "6094b300eac2b1765bdebbee73bee212012a6b8c04d4036819ad252ceeda686f",
+  "bytes": 3559084,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000010.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000010.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_6129c79e.png",
+  "sha256": "6129c79e6c57636329ec4bd64ca7bb7e145ba46729623952343576a7f664c40d",
+  "bytes": 3378032,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000041.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_662aa5ae.png",
+  "sha256": "662aa5ae5f48224bbec18be53d479dbc1b864980430eda248c39e608511dc07b",
+  "bytes": 3566565,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000027.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000027.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_6c81ba6b.png",
+  "sha256": "6c81ba6b5e977cb42d3100cd899e8b842f0928f9a500d6a600f422596bb80cac",
+  "bytes": 3543219,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000030.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000030.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_71775745.png",
+  "sha256": "71775745294e6c4b695062981dd1252e94c5ad661110210b3cefe9b2303058b6",
+  "bytes": 3588936,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000034.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_759e3c8e.png",
+  "sha256": "759e3c8ef247d53a00a3e882e4b16c867234daeaf1e7bf7ecdac6c756705c5bf",
+  "bytes": 3585962,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000005.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000005.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_79ea1a57.png",
+  "sha256": "79ea1a5797dde24827b271a77e741cd7daa3ca898501c8b96ccd5ca5571e851f",
+  "bytes": 3545397,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000058.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_7d80f836.png",
+  "sha256": "7d80f83664d6ee9b9850cba06bb74c67cd802237430e27b87ae74824b525a676",
+  "bytes": 3598060,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000045.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_8282d360.png",
+  "sha256": "8282d360ef5e5b934a7c845a12e4c86073d157479b114c361c8bafdfd8d86f7f",
+  "bytes": 3272058,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000038.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_86b9a722.png",
+  "sha256": "86b9a72295edd937e9867699909533a25b704f203f070ea08ea7b5bd74e97a17",
+  "bytes": 3543219,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000023.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000023.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_88d51586.png",
+  "sha256": "88d515861095ef4c7c347ba255db963969dce8d4b8d7fa6b5b7cbfe631c80251",
+  "bytes": 3338010,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000040.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_89e172e4.png",
+  "sha256": "89e172e4a7db075598525054105482c60fa164d001ff21b3678022b60f9b5201",
+  "bytes": 3536635,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000019.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000019.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_8c73b545.png",
+  "sha256": "8c73b545f821c260d035d1005357f29b354d7288d0b61c8bb1a49a3d78a56bc0",
+  "bytes": 3679086,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000033.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_8e6d232d.png",
+  "sha256": "8e6d232df558e655ce4d4a2ec813722ad20aafafa8856f873b0f8c0e9c4a3bc5",
+  "bytes": 3576531,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000059.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_91063f3c.png",
+  "sha256": "91063f3cddf46ddcf9a44124cf166737bdb3d453f9d827c6782dfa17e948eec1",
+  "bytes": 3573125,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000022.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000022.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_95a061c7.png",
+  "sha256": "95a061c7a3c6a9fbd70ac2ac31f3ae94b2faa3bda6abbde2e5dee9cdeead12d9",
+  "bytes": 3563619,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000046.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_968c3ef5.png",
+  "sha256": "968c3ef50efa4440d7bc69e71abf1844ecfed346140d68adc04a9653f73e0b57",
+  "bytes": 3560957,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000006.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000006.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_9b9cd60b.png",
+  "sha256": "9b9cd60b26279a4abf55823c60bcb5a4880c83af9790abc2ffab673cb3b41b16",
+  "bytes": 3571257,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000032.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_9bd37c56.png",
+  "sha256": "9bd37c560fed04b84632e3d5cb940022f3ee570c48ea016cd30bb25bbdcb8081",
+  "bytes": 3568478,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000055.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_ac75e941.png",
+  "sha256": "ac75e941dde8c4d079d6d30178ca8c70ab8112ad023120a37cea17c54d4219f2",
+  "bytes": 3408755,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000042.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_b4c6d4b1.png",
+  "sha256": "b4c6d4b1503479988a9dd57a3bff45b6033a481d0dd87311d1a54d52d77fa083",
+  "bytes": 3570817,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000026.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000026.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_bc38227f.png",
+  "sha256": "bc38227f101783d5953c86a98ddfe9018ec754ac1409b19d427ab3010ffa14f0",
+  "bytes": 3599745,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000056.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_c37c2e7f.png",
+  "sha256": "c37c2e7f31790586d889f5241bf6cfe500466c5ec76d8041940aa6f649ef56cc",
+  "bytes": 3573985,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000015.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000015.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_c74b2539.png",
+  "sha256": "c74b2539e10a77cdd65997a9866654ef3b952287d7b0d75d2fcf2a09ad73471d",
+  "bytes": 3585098,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000028.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000028.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_c95a05d9.png",
+  "sha256": "c95a05d92a1b416b49eea72f50b70f011bd5181d58ef2f03dd5d944e6b769c5a",
+  "bytes": 3556185,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000016.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000016.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_cc2a6d2e.png",
+  "sha256": "cc2a6d2edaa7a6d293b98ca2c32f010e58b56613fc0ba7afd1bddd685eba17d7",
+  "bytes": 3622935,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000021.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000021.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_cea6bf68.png",
+  "sha256": "cea6bf687084fc77e66436013ce531d26bc3a4cc84ad80e32130e88730e56957",
+  "bytes": 3528142,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000037.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_cf299338.png",
+  "sha256": "cf2993380fc5016ec574147163bb0921db434abf9eb53f8c362daeb017e9bf42",
+  "bytes": 3576880,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000052.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_d1520a78.png",
+  "sha256": "d1520a7884da0354e3bf65c8aec5b8aa2420110e4e15135cce65ab2647d34e7a",
+  "bytes": 3563310,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000012.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000012.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_d160567f.png",
+  "sha256": "d160567ff65ddbfcf8c9ca22260f3630b492a99b5596c7c4b395c3018607abac",
+  "bytes": 3592540,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000020.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000020.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_d5923301.png",
+  "sha256": "d59233014883fe3362e294962dfb3da230debfd00206c5c1a1efd60a00a65f13",
+  "bytes": 3566153,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000054.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_d60c7b72.png",
+  "sha256": "d60c7b72b7d0a0b3cb24cf30d98c5f3a9c40f8bd3c49210f65e2d255f2f4f3b7",
+  "bytes": 3613045,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000050.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_d8d57529.png",
+  "sha256": "d8d57529634882bfba36d0af205fbc631264db2a0925589a960f99ffd0e2fb74",
+  "bytes": 3646399,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000029.png (удалён из репозитория)",
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000029.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_e1cbb733.png",
+  "sha256": "e1cbb733d2ec25e4f85cf6cf4fe29c1b4ed8a5995b3430c4be3eb44c5444c358",
+  "bytes": 3536050,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000035.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_e1e353f9.png",
+  "sha256": "e1e353f974f83748f85f45d0a76dc620741611976159fb16edf12747aea3f60a",
+  "bytes": 3685126,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000053.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_11_f1d83db2.png",
+  "sha256": "f1d83db247d5f6606ee7f5ce5f4f187ccb5d165cfc66bf3cab5a4d8fb7ab655d",
+  "bytes": 3326831,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_1141f3e614df/frames/frame_000039.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_098c69df.png",
+  "sha256": "098c69dfac33c0e15d9b2ca3b22aad479ef0d403da5eea15a28a886fbf297a45",
+  "bytes": 3598335,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000060.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_233609f3.png",
+  "sha256": "233609f3339d4be0cd7831a300bca5c9eeeb2d648fcad021628fd06846afb807",
+  "bytes": 3603875,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000044.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_275dc9bb.png",
+  "sha256": "275dc9bb8db563d1ef165da9abb5eb72e8ee66e26166a1b6a99e0c0756958753",
+  "bytes": 3568238,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000043.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_27d48027.png",
+  "sha256": "27d480276c2d5a261b7d98c334b17ac932ac8d7ba2380878583d2806f56e4d22",
+  "bytes": 3600260,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000050.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_294e3ad7.png",
+  "sha256": "294e3ad796bd0842c82938b65eb46618f0d7de96e047d28ccadf35843c3c4be3",
+  "bytes": 3573646,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000055.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_32c07ffd.png",
+  "sha256": "32c07ffd7f149c296e7d23146373543b88240cd73e2a90b8ab6869bcff417ee2",
+  "bytes": 3446824,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000038.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_40b8a7c4.png",
+  "sha256": "40b8a7c4f6107d53d6750763749a8214a347e0036e63873d408299204c9be5a3",
+  "bytes": 3562174,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000041.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_4d87857b.png",
+  "sha256": "4d87857b2d76078ad3799c28e0730bc694ecbc8a223afda49a81dde06c169e04",
+  "bytes": 3331697,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000035.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_577326a0.png",
+  "sha256": "577326a01e4c32d44345848bda49f9dabc655454c42fa5e2cc9df946e1b32336",
+  "bytes": 3624880,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000048.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_58b266bb.png",
+  "sha256": "58b266bb2703a919f2bb9290e19f30d8458ddc8fbfe8b9a6716bfca7ba511ef4",
+  "bytes": 3541947,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000053.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_5f627d54.png",
+  "sha256": "5f627d5404bb74065c9587f1b294893eb5007988dc3db9ca133e6b3bc127afb1",
+  "bytes": 3585756,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000046.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_62f74080.png",
+  "sha256": "62f740801416648f68b48ed2225b633301d4af7917d838db51c9b3191b097016",
+  "bytes": 3561245,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000049.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_6b8ff472.png",
+  "sha256": "6b8ff4725edce486e24a0a376fff0ff30592ead4bea35052178f6e459801081e",
+  "bytes": 3607539,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000051.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_752d9110.png",
+  "sha256": "752d9110be00b9cc6817ab656eeea39d1fa9a576f6582127dc0333910e5ec5d3",
+  "bytes": 3293602,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000034.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_7f4648d6.png",
+  "sha256": "7f4648d6c1063ab477989b684287d79ea056b6a4a9c154e469aeae70d721d5f0",
+  "bytes": 3344384,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000033.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_874b0a8f.png",
+  "sha256": "874b0a8f28c82b056b7f525784f02f6efd5a2aa75f694ef4dd3372f1e61b16da",
+  "bytes": 3543312,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000059.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_8e91db49.png",
+  "sha256": "8e91db49b8b19fbce59689f334f939b6a1bde795ef7e8335c3975f1967a81f36",
+  "bytes": 3751058,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000057.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_8f2b4c76.png",
+  "sha256": "8f2b4c7659ed7aa4497af75727bbf46cb3ae9bc9f80925d7fa703826ef3a9b0a",
+  "bytes": 3317517,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000039.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_9bf52e79.png",
+  "sha256": "9bf52e799fd4b17657820c5659ed1ad170b360c5781e2ef8e3810e129bd673a4",
+  "bytes": 3551790,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000056.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_aa5c2d28.png",
+  "sha256": "aa5c2d283c7721d4561d30e1958e74a8a209ca6ffee2d0111c227aaeac65908c",
+  "bytes": 3619461,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000045.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_ad79d56b.png",
+  "sha256": "ad79d56b30ae8ef0fb02dd498e129e305aa3677b8740a48129a56701da8edb83",
+  "bytes": 3557032,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000058.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_b5899d6f.png",
+  "sha256": "b5899d6fe7b6a8fdc4d3fc174ac557c01029def954f5964f4d4aceca47353f27",
+  "bytes": 3574269,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000052.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_b68a39ce.png",
+  "sha256": "b68a39cece39b2c680f513429b284792fb95e54b1ad8bf6724a072cfde872a64",
+  "bytes": 3422109,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000037.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_c87a80f8.png",
+  "sha256": "c87a80f8cf359bbc3f1e983fed8361aa26ec85f45aac4532649043b001494545",
+  "bytes": 3564641,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000042.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_d4321ded.png",
+  "sha256": "d4321ded5481d6417c0f6b58ae10ef2597fb6a00ab05da52aec48dc087066c53",
+  "bytes": 3549548,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000032.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_dba7fcaf.png",
+  "sha256": "dba7fcafd60bab2349c165fc979f762ec9f89cbbc3faddf3c823aad99dbc8cdb",
+  "bytes": 3372822,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000036.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_e56c5537.png",
+  "sha256": "e56c55372a3f61dab154017e3b8b3526ddb195732eb923cea3248646de6a9b47",
+  "bytes": 3575048,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000054.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_ebedea3d.png",
+  "sha256": "ebedea3db6c879b7f03297f8eb6eb62b1ba7a4553da2c346d49a92a85bcba8fa",
+  "bytes": 3578670,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000047.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
+ },
+ {
+  "file": "2026-11-14_videos_54_mif_stena_reel__cache_anim_space_hf_88_f51e496d.png",
+  "sha256": "f51e496d9223c924bcfc2792f27bd1e30ef58dab112d052184d19a6a0ee1971b",
+  "bytes": 3565516,
+  "size": [
+   1664,
+   2096
+  ],
+  "date": "2026-11-14",
+  "kind": "кадр эпизода",
+  "used_in": [
+   "videos/54_mif_stena/reel/.cache/anim/space_hf_888fce775b61/frames/frame_000040.png (удалён из репозитория)"
+  ],
+  "origin": "Gemini 3.1 Flash Image (кадры длинных роликов)"
  },
  {
   "file": "2026-11-15_owner_IMG_5176_bac0a666.png",
@@ -4688,7 +7865,8 @@
   ],
   "origin": "картинка владельца 04.12: замена с артефактом (кот за столом: лапы и над столом, и под ним)",
   "model": "cx/gpt-image-2",
-  "price": null
+  "price": null,
+  "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: medium shot: the main character sits on a chair at a wooden table in the left half of the frame, one phone with a blank glowing screen in one hand, head lifted and turned toward the right, tired surprised face; on the right a big dark window with a crescent moon and no light outside, a wide strip of plain light wall between the character and the window; calm empty space above the table. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the the dark window is the biggest single object in the picture, its whole outline visible, with plain empty background around it. The main character and the the dark window sit side by side with a clear gap of plain background between them; neither touches or covers the other. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place. Colours: black ink and soft grey washes on cream paper. The only warm colours in the picture are the main character's orange tail flame and cheek marks; every other object — envelopes, paper, furniture, floors, walls — is ink and grey, never brown, beige or orange. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references."
  },
  {
   "file": "2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
