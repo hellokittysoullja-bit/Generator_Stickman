@@ -93,5 +93,71 @@
   "phrase": 54,
   "why": "10.12: сцены, которых нет в библиотеке",
   "prompt": "the kitten sits in front of a small TV showing a blank cartoon frame; its paw has twitched toward a phone lying beside it, but the other paw holds it back, and the kitten counts on its raised claws, determined, eyes on the TV. A bowl of popcorn. Colour: TV muted teal, phone pale grey, popcorn bowl soft red."
+ },
+ {
+  "name": "m35_bench",
+  "phrase": 35,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten sits on a waiting-room bench between a student, an office worker and an old man; all of them, kitten included, sneak bored glances at their phones, and the kitten looks at the viewer with a sheepish, knowing smile. Colour: bench sage green, phones pale blue, student's backpack dusty pink."
+ },
+ {
+  "name": "m19_count",
+  "phrase": 19,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten sits at a laptop whose screen is crammed with dozens of tiny blank tabs along the top; it counts on its raised paw claws, eyes wide in surprise. A mug beside the laptop. Colour: laptop pale grey, tabs pale blue and butter yellow, mug dusty pink."
+ },
+ {
+  "name": "m39_drawer",
+  "phrase": 39,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten firmly pushes a phone into a desk drawer with one paw and sits proudly upright in front of a laptop playing a long blank video, a bowl of popcorn beside it; chin up, determined face. Colour: drawer sage green, popcorn bowl soft red, laptop pale grey."
+ },
+ {
+  "name": "m58_trophy",
+  "phrase": 58,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten beams with pride, eyes shining, and holds a small gold trophy cup out towards the viewer with both paws; a cushion and a TV remote lie beside it. Colour: trophy warm gold, cushion dusty pink, remote pale grey."
+ },
+ {
+  "name": "m17_overphone",
+  "phrase": 17,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten lies under a blanket on a couch; a TV in front of it plays a blank film frame, but the kitten's face is lit from below by a phone held up close in front of its nose; absorbed and slightly guilty, ears down. Colour: blanket pale blue, couch sage green, TV glow butter yellow."
+ },
+ {
+  "name": "m27_forgot",
+  "phrase": 27,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten stands at a desk covered with faded sticky notes, scratching its head with one paw in confusion, a phone in the other paw; above it an empty thought bubble. Colour: sticky notes butter yellow and pale pink, phone pale blue."
+ },
+ {
+  "name": "m47_doors",
+  "phrase": 47,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten walks down a hallway of half-open doors; from behind each door a soft glow and a little beckoning paw peek out, and the kitten glances sideways, tempted, one paw lifted mid-step. Colour: doors pale blue and sage green, glow butter yellow."
+ },
+ {
+  "name": "m19_pile",
+  "phrase": 19,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten sits surrounded by a high pile of half-read books with bookmarks, paused tablets and folded notes, looking up at the pile, overwhelmed and a little guilty. Colour: books dusty pink, pale blue and sage green, tablets pale grey."
+ },
+ {
+  "name": "m33_bowl",
+  "phrase": 33,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten peers sadly into an empty popcorn bowl in its paws while a TV beside it shows a frozen loading circle; bored and disappointed, ears drooping. Colour: bowl soft red, TV muted teal, loading circle pale grey."
+ },
+ {
+  "name": "m34_paw",
+  "phrase": 34,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten yawns widely at a slow blank video on a laptop while one of its own paws sneaks off on its own along the table toward a phone at the edge; the kitten does not notice. Colour: laptop pale grey, phone pale blue, table warm wood."
+ },
+ {
+  "name": "m13_stopwatch",
+  "phrase": 13,
+  "why": "10.12: разбор L03 — картинка не по словам",
+  "prompt": "the kitten, suddenly serious, pulls a big stopwatch out from behind its back and shows it to the viewer as if revealing evidence; wide eyes, slight worry. Colour: stopwatch sage green with a pale gold button."
  }
 ]
