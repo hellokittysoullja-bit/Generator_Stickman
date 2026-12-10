@@ -1,10 +1,10 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **483**, 1145 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **484**, 1147 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
-## генерация (195)
+## генерация (196)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -203,6 +203,7 @@
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.png](originals/2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py p09_tabs | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_a2563233.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_a2563233.png](originals/2026-12-10_gen_cx_gpt-image-2_5_a2563233.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py s03_speed s18_tower | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_cee80ef7.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_cee80ef7.png](originals/2026-12-10_gen_cx_gpt-image-2_5_cee80ef7.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py s03_speed s18_tower | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
+| ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_f4e48748.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_f4e48748.png](originals/2026-12-10_gen_cx_gpt-image-2_5_f4e48748.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py m35_bench m19_count | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 
 ## герой: состояние (3)
 
