@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "measured_at": "2026-12-10T12:10:19",
+ "measured_at": "2026-12-10T12:50:39",
  "video": "final.mp4",
  "spec": "docs/MONTAGE_SPEC.md",
  "limits": [
@@ -10,15 +10,15 @@
  ],
  "checks": {
   "plan_max_sec": {
-   "value": 3.9170000000000016,
+   "value": 3.0870000000000033,
    "threshold": 3.5416666666666665,
    "op": "<=",
    "level": "block",
    "status": "calibrated",
-   "state": "violation"
+   "state": "ok"
   },
   "plan_len_cv": {
-   "value": 0.4275603212856497,
+   "value": 0.4120263547555723,
    "threshold": 0.25,
    "op": ">=",
    "level": "warn",
@@ -26,7 +26,7 @@
    "state": "ok"
   },
   "plan_near_equal_share": {
-   "value": 0.23574144486692014,
+   "value": 0.2339622641509434,
    "threshold": 0.3,
    "op": "<=",
    "level": "warn",
@@ -34,7 +34,7 @@
    "state": "ok"
   },
   "frozen_share": {
-   "value": 0.02936755952380953,
+   "value": 0.02900499706055262,
    "threshold": 0.05,
    "op": "<=",
    "level": "warn",
@@ -42,7 +42,7 @@
    "state": "ok"
   },
   "speed_max_over_mean": {
-   "value": 1.002611530548601,
+   "value": 1.0026768957150147,
    "threshold": 1.25,
    "op": "<=",
    "level": "warn",
@@ -74,7 +74,7 @@
    "state": "violation"
   },
   "cuts_unconfirmed": {
-   "value": 71,
+   "value": 72,
    "threshold": 0,
    "op": "<=",
    "level": "warn",
@@ -133,7 +133,7 @@
    "state": "ok"
   },
   "cuts_inside_words_share": {
-   "value": 0.0332,
+   "value": 0.0329,
    "threshold": 0.05,
    "op": "<=",
    "level": "block",
@@ -141,9 +141,7 @@
    "state": "ok"
   }
  },
- "blocks": [
-  "plan_max_sec"
- ],
+ "blocks": [],
  "warnings": [
   "cut_luma_jump",
   "cut_paper_de",
@@ -153,33 +151,33 @@
  ],
  "no_signal": [],
  "measured": {
-  "plan_max_sec": 3.9170000000000016,
-  "plan_len_cv": 0.4275603212856497,
-  "plan_near_equal_share": 0.23574144486692014,
-  "plans": 264,
-  "plan_mean_sec": 1.506641412878788,
+  "plan_max_sec": 3.0870000000000033,
+  "plan_len_cv": 0.4120263547555723,
+  "plan_near_equal_share": 0.2339622641509434,
+  "plans": 266,
+  "plan_mean_sec": 1.495313281954887,
   "writing_plans": 16,
-  "frozen_share": 0.02936755952380953,
-  "speed_max_over_mean": 1.002611530548601,
-  "plans_measured": 160,
-  "plans_total": 264,
+  "frozen_share": 0.02900499706055262,
+  "speed_max_over_mean": 1.0026768957150147,
+  "plans_measured": 162,
+  "plans_total": 266,
   "direction_flips_excess": 0,
   "pictures_measured": 28,
   "cut_luma_jump": 123.09091579861112,
-  "cut_luma_jump_median": 21.042543402777767,
+  "cut_luma_jump_median": 20.963276909722225,
   "cut_attention_shift": 0.4967106580734253,
-  "cuts": 249,
+  "cuts": 251,
   "sharpness_cv": 0.024471600193756285,
   "hook_first_cut_sec": 0.041666666666666664,
   "hook_plan_len_sec": 0.8330000000000002,
   "hook_voice_onset_sec": 0.0,
   "hook_plans": 3,
   "cut_paper_de": 3.8032641410827637,
-  "cut_paper_de_median": 0.6614031195640564,
-  "cuts_unconfirmed": 71,
+  "cut_paper_de_median": 0.6631995439529419,
+  "cuts_unconfirmed": 72,
   "cuts_extra_by_scenedetect": 0,
   "cuts_in_silence_share": 0.8947,
-  "cuts_inside_words_share": 0.0332
+  "cuts_inside_words_share": 0.0329
  },
  "per_plan": [
   null,
@@ -598,18 +596,28 @@
   null,
   {
    "frozen": 0.0,
-   "ratio": 1.0201890148005086,
+   "ratio": 1.0142185105272608,
+   "static": false
+  },
+  {
+   "frozen": 0.0,
+   "ratio": 1.0044714004218287,
    "static": false
   },
   null,
   {
    "frozen": 0.0,
-   "ratio": 1.0212790922748078,
+   "ratio": 1.010142443702952,
    "static": false
   },
   {
    "frozen": 0.0,
-   "ratio": 1.0020654170129246,
+   "ratio": 1.0071646832855903,
+   "static": false
+  },
+  {
+   "frozen": 0.0,
+   "ratio": 1.002215081666124,
    "static": false
   },
   {
@@ -2743,10 +2751,10 @@
    },
    {
     "t": 197.083,
-    "de": 1.2,
+    "de": 1.21,
     "lab_a": [
      95.9,
-     0.0,
+     0.1,
      4.9
     ],
     "lab_b": [
@@ -2756,12 +2764,40 @@
     ]
    },
    {
+    "t": 199.833,
+    "de": 0.82,
+    "lab_a": [
+     94.4,
+     -0.4,
+     4.6
+    ],
+    "lab_b": [
+     95.5,
+     -0.7,
+     4.4
+    ]
+   },
+   {
     "t": 201.0,
     "de": 0.07,
     "lab_a": [
-     94.3,
-     -0.5,
-     5.0
+     95.4,
+     -0.7,
+     4.8
+    ],
+    "lab_b": [
+     95.3,
+     -0.8,
+     4.7
+    ]
+   },
+   {
+    "t": 201.875,
+    "de": 0.81,
+    "lab_a": [
+     95.4,
+     -0.8,
+     4.8
     ],
     "lab_b": [
      94.2,
@@ -2770,8 +2806,8 @@
     ]
    },
    {
-    "t": 201.875,
-    "de": 0.74,
+    "t": 203.875,
+    "de": 0.77,
     "lab_a": [
      94.2,
      -0.6,
@@ -2779,13 +2815,13 @@
     ],
     "lab_b": [
      95.3,
-     -0.8,
+     -0.9,
      4.8
     ]
    },
    {
     "t": 205.542,
-    "de": 1.45,
+    "de": 1.4,
     "lab_a": [
      95.4,
      -0.8,
@@ -2794,12 +2830,12 @@
     "lab_b": [
      95.5,
      0.1,
-     5.2
+     5.3
     ]
    },
    {
     "t": 206.875,
-    "de": 0.47,
+    "de": 0.48,
     "lab_a": [
      95.5,
      0.1,
@@ -5775,21 +5811,43 @@
     ]
    },
    {
-    "t": 201.0,
+    "t": 199.833,
     "luma": [
-     229.6,
-     225.9
+     235.5,
+     234.7
     ],
     "cx": [
-     0.499,
-     0.497
+     0.5,
+     0.473
+    ]
+   },
+   {
+    "t": 201.0,
+    "luma": [
+     227.8,
+     223.9
+    ],
+    "cx": [
+     0.478,
+     0.479
     ]
    },
    {
     "t": 201.875,
     "luma": [
-     226.1,
-     224.5
+     223.8,
+     226.1
+    ],
+    "cx": [
+     0.478,
+     0.496
+    ]
+   },
+   {
+    "t": 203.875,
+    "luma": [
+     226.0,
+     224.4
     ],
     "cx": [
      0.497,
@@ -7714,6 +7772,10 @@
   ],
   [
    197.083,
+   199.833
+  ],
+  [
+   199.833,
    201.0
   ],
   [
@@ -7722,6 +7784,10 @@
   ],
   [
    201.875,
+   203.875
+  ],
+  [
+   203.875,
    205.542
   ],
   [
@@ -8385,8 +8451,10 @@
   194.167,
   195.25,
   197.083,
+  199.833,
   201.0,
   201.875,
+  203.875,
   205.542,
   206.875,
   209.25,
@@ -8516,7 +8584,7 @@
   396.125,
   397.458
  ],
- "qc_seconds": 247.9,
+ "qc_seconds": 261.8,
  "video_seconds": 398.1,
- "verdict": "blocked"
+ "verdict": "warnings"
 }
