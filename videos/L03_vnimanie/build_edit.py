@@ -551,7 +551,10 @@ for _ph, _at, _nm, _why in NEWPIC:
     if not _ln:
         print("ещё нет картинки:", _nm)
         continue
-    put(_ph, _at, lib(_at, _ln, _why))
+    if _ph == "18" and _at == "прерванному":            # новое слово между планами — встаёт до «возвращаются»
+        insert_before("18", "возвращаются", lib(_at, _ln, _why))
+    else:
+        put(_ph, _at, lib(_at, _ln, _why))
 
 edit = {
     "_": base["_"] if "_" in base else "",
