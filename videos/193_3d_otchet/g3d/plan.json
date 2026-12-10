@@ -1,0 +1,124 @@
+{
+ "length": 26.059,
+ "shots": [
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/02",
+   "start": 2.4499999999999997
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/03",
+   "start": 4.17
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/04",
+   "start": 5.91
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/05",
+   "start": 7.47
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/06",
+   "start": 8.73
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/07",
+   "start": 10.688
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/08",
+   "start": 11.978000000000002
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/09",
+   "start": 13.098
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/10",
+   "start": 15.788
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/11",
+   "start": 19.008
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/12",
+   "start": 20.087999999999997
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/193_3d_otchet/g3d/shots/13",
+   "start": 20.909
+  }
+ ],
+ "subs": [
+  {
+   "text": "Дима, отчёт через час. Он готов?",
+   "start": 0.09399999999999999,
+   "end": 2.4499999999999997
+  },
+  {
+   "text": "Конечно! Почти!",
+   "start": 2.52,
+   "end": 4.17
+  },
+  {
+   "text": "Ты даже файл не создал.",
+   "start": 4.24,
+   "end": 5.91
+  },
+  {
+   "text": "Я морально готовлюсь.",
+   "start": 5.98,
+   "end": 7.47
+  },
+  {
+   "text": "Пятьдесят минут.",
+   "start": 7.54,
+   "end": 8.73
+  },
+  {
+   "text": "Сначала идеальный план!",
+   "start": 8.799999999999999,
+   "end": 10.688
+  },
+  {
+   "text": "Двадцать минут.",
+   "start": 10.758,
+   "end": 11.978000000000002
+  },
+  {
+   "text": "Всё. Мы обречены.",
+   "start": 12.048,
+   "end": 13.098
+  },
+  {
+   "text": "Напиши одну строку. Плохую.",
+   "start": 13.168,
+   "end": 15.788
+  },
+  {
+   "text": "Одну плохую… О, вторая! Третья!",
+   "start": 15.857999999999999,
+   "end": 19.008
+  },
+  {
+   "text": "Дима, ну что?",
+   "start": 19.078,
+   "end": 20.087999999999997
+  },
+  {
+   "text": "Отправил!",
+   "start": 20.157999999999998,
+   "end": 20.879
+  },
+  {
+   "text": "Напиши «СТАРТ», если ты тоже готовишься вместо того, чтобы начать.",
+   "start": 20.979,
+   "end": 25.709
+  }
+ ]
+}
