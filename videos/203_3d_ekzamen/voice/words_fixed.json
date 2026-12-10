@@ -1,0 +1,359 @@
+[
+{
+"word": "Завтра",
+"start": 0.09,
+"end": 0.32,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "экзамен.",
+"start": 0.373,
+"end": 0.8,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Начну",
+"start": 0.92,
+"end": 1.2,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "учить",
+"start": 1.253,
+"end": 1.44,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "вечером.",
+"start": 1.5,
+"end": 1.92,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Сейчас",
+"start": 2.22,
+"end": 2.64,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "вечер.",
+"start": 2.8,
+"end": 3.28,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "Поздним",
+"start": 3.58,
+"end": 3.92,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "вечером!",
+"start": 4.0,
+"end": 4.56,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Сейчас",
+"start": 4.86,
+"end": 5.28,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "поздний",
+"start": 5.5,
+"end": 5.76,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "вечер.",
+"start": 5.84,
+"end": 6.24,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "Как",
+"start": 6.54,
+"end": 6.61,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "ты",
+"start": 6.637,
+"end": 6.69,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "это",
+"start": 6.75,
+"end": 6.93,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "делаешь?!",
+"start": 6.978,
+"end": 7.41,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Смотрю",
+"start": 7.71,
+"end": 8.13,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "на",
+"start": 8.21,
+"end": 8.29,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "часы.",
+"start": 8.45,
+"end": 8.77,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "Сорок",
+"start": 9.07,
+"end": 9.24,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "билетов!",
+"start": 9.28,
+"end": 9.72,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 9.84,
+"end": 9.88,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 9.933,
+"end": 10.04,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "успею!",
+"start": 10.1,
+"end": 10.6,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Один",
+"start": 10.9,
+"end": 11.17,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "билет.",
+"start": 11.25,
+"end": 11.65,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Первый.",
+"start": 11.88,
+"end": 12.32,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Билет",
+"start": 12.62,
+"end": 12.948,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "один…",
+"start": 13.012,
+"end": 13.268,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Так,",
+"start": 13.748,
+"end": 13.778,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 13.898,
+"end": 13.938,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "это",
+"start": 13.978,
+"end": 14.098,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "знаю!",
+"start": 14.162,
+"end": 14.418,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 14.718,
+"end": 14.758,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "знаю",
+"start": 14.822,
+"end": 15.078,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 15.138,
+"end": 15.318,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "билета!",
+"start": 15.398,
+"end": 15.958,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Это",
+"start": 16.158,
+"end": 16.278,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "почти",
+"start": 16.331,
+"end": 16.598,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "сорок!",
+"start": 16.698,
+"end": 17.238,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Это",
+"start": 17.538,
+"end": 17.878,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "три.",
+"start": 18.158,
+"end": 18.438,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "Напиши",
+"start": 18.738,
+"end": 19.168,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "«УЧЁБА»,",
+"start": 19.408,
+"end": 19.888,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 20.208,
+"end": 20.448,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 20.528,
+"end": 20.608,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "учить",
+"start": 20.688,
+"end": 20.928,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "всё",
+"start": 21.008,
+"end": 21.248,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "в",
+"start": 21.328,
+"end": 21.408,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "последнюю",
+"start": 21.448,
+"end": 21.968,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "ночь.",
+"start": 22.048,
+"end": 22.368,
+"line": 12,
+"speaker": "c"
+}
+]
