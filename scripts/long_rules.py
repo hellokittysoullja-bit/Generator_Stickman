@@ -970,7 +970,31 @@ def hook_soft_checks(video_dir):
     return err
 
 
-def hook_build(video_dir):
+# 10.12, владелец по образцу (видео, где «залипательно смотреть»): «вместо всех этих тупых правил лучше всегда
+# ориентироваться на то, чтобы реально сцена жила… где-то 2 секунды, где-то 3, где-то 4… смотреть, где, как, что
+# сделать по уму». Длина плана, средний план, частота новой картинки, первая склейка, число акцентов и участки без
+# приёма — не ошибки, а советы: печатаются, сборку не останавливают; решение — глазами по смыслу сцены.
+ADVICE_PREFIXES = ("VIDEO-HOOK: план с", "VIDEO-HOOK: средний план", "VIDEO-HOOK: первая склейка",
+                   "VIDEO-HOOK: картинок в видеохуке", "VIDEO-HOOK: акцентов", "VIDEO-HOOK: видов акцентов",
+                   "MANUAL: план с", "PICTURE-GAP", "TECH-GAP")
+
+
+def is_advice(e):
+    return e.startswith(ADVICE_PREFIXES) or (e.startswith("VIDEO-HOOK: с ") and "одна картинка" in e)
+
+
+def hook_build(video_dir, strict=False):
+    """Дыры хука и надписей (без советов — они печатаются, ADVICE_PREFIXES); strict — вместе с советами (тесты)."""
+    err = _hook_build_all(video_dir)
+    if strict:
+        return err
+    for e in err:
+        if is_advice(e):
+            print("· СОВЕТ:", e)
+    return [e for e in err if not is_advice(e)]
+
+
+def _hook_build_all(video_dir):
     """Дыры хука и надписей по раскадровке, сцене и звукам (пусто — как у нынешних рилсов). Без storyboard.json — []."""
     sb_path = os.path.join(video_dir, "storyboard.json")
     if os.path.basename(os.path.normpath(video_dir)) in LEGACY or not os.path.exists(sb_path):

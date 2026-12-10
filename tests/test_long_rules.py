@@ -261,7 +261,7 @@ def test_video_hook_slideshow_without_manual_montage_is_caught(tmp_path):
     ([{"win": [1, 1, 900]}, {"at": "это", "win": [1, 1, 800], "punch": True, "why": "б"}], "нет why"),
 ])
 def test_video_hook_montage_like_reel(tmp_path, shots, part):
-    errs = long_rules.hook_build(hooked(tmp_path, shots=shots))
+    errs = long_rules.hook_build(hooked(tmp_path, shots=shots), strict=True)
     assert any(e.startswith("VIDEO-HOOK") and part in e for e in errs), errs
 
 
@@ -270,7 +270,7 @@ def test_video_hook_needs_new_pictures_often(tmp_path):
     sb = json.load(open(os.path.join(vd, "storyboard.json"), encoding="utf-8"))
     sb["frames"] = [sb["frames"][0]] + [[k, {"absorb": True}] for k, _ in sb["frames"][1:]]
     json.dump(sb, open(os.path.join(vd, "storyboard.json"), "w", encoding="utf-8"))
-    errs = long_rules.hook_build(vd)
+    errs = long_rules.hook_build(vd, strict=True)
     assert any("картинок в видеохуке" in e for e in errs), errs
 
 
@@ -339,8 +339,9 @@ def test_first_three_minutes_are_hand_edited(tmp_path):
     ed = json.load(open(os.path.join(vd, "edit.json"), encoding="utf-8"))
     ed["frames"]["11"] = {"shots": [{"win": [1, 1, 900], "why": "один план на весь блок"}]}
     json.dump(ed, open(os.path.join(vd, "edit.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    errs = [e for e in long_rules.hook_build(vd) if e.startswith("MANUAL")]
+    errs = [e for e in long_rules.hook_build(vd, strict=True) if e.startswith("MANUAL")]
     assert any("вторым планом" in e for e in errs), errs
+    assert not any(long_rules.is_advice(e) for e in long_rules.hook_build(vd))   # 10.12: длина плана — совет
 
 
 def test_manual_shots_never_cut_a_written_thought():
