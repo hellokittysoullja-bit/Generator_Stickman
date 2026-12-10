@@ -321,14 +321,20 @@ def quote(at, why, key, mark, thesis, style, mark_at, frm=None):
 
 
 # 10.12, владелец: старая карточка «study» — «такого никогда быть не должно»; только оригинал статьи (long_quote)
-_q_gm = quote("Глория", "Глория Марк: оригинал статьи 2004 — пара минут в одной программе, и переключение", "mark2004",
+_q_gm = quote("Глория", "Глория Марк: титул статьи 2004 — что за исследование", "mark2004",
               "somewhat more than two minutes using any electronic tool or paper document before switching tasks",
-              "СКОЛЬКО ДЕРЖИМ ОДИН ЭКРАН", "stack", "засекала", frm="We discovered that all of these types")
+              "СКОЛЬКО ДЕРЖИМ ОДИН ЭКРАН", "stack", "засекала")
+_q_gm["stage"].update(view="title", label="ИССЛЕДОВАНИЕ 2004", label_at="Глория", still=True)
+_q_gm["transition"] = {"kind": "push", "why": "от цифры, которая правда настоящая, — к самой статье", "sec": 0.26,
+                       "dir": "left"}
 _q_gm["sound"], _q_gm["sound_why"] = "swoosh", "стопка страниц статьи влетает"
 put("14", "Глория", _q_gm)
-_c = cont(_q_gm, "держат")
-_c["stage"]["close"] = True
-put("14", "держат", _c)
+_l_gm = quote("держат", "Глория Марк: влёт в строки — пара минут в одной программе, и переключение", "mark2004",
+              "somewhat more than two minutes using any electronic tool or paper document before switching tasks",
+              "СКОЛЬКО ДЕРЖИМ ОДИН ЭКРАН", "stack", "держат", frm="We discovered that all of these types")
+_l_gm["stage"].update(view="lines", thesis_at="переключиться")
+_l_gm["transition"] = {"kind": "zoom", "why": "влёт в текст той же статьи — к замеру", "sec": 0.28, "screen": [960, 500]}
+put("14", "держат", _l_gm)
 drop("14", "засекала", "переключиться")
 _graph = draw(None, "внимание на одном экране тает: 2,5 мин → 75 с → 47 с, точки на своих словах", kind="graph",
               presenter=True, tape="pink", title="внимание на одном экране", xlabel="годы",
@@ -697,6 +703,9 @@ E["30"] = [
 ]
 _p = E["33"][0]
 _p["transition"] = tr("defocus", "«вот что такое десятая секунда» — главная находка, кадр собирается заново", 0.3)
+
+import live_pass  # noqa: E402
+live_pass.live(E, VD, keep={"14", "26", "27", "30"}, hook_end=53.9)
 
 edit = {
     "_": base["_"] if "_" in base else "",
