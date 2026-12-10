@@ -1,0 +1,133 @@
+{
+ "length": 26.576,
+ "shots": [
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/02",
+   "start": 1.98
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/03",
+   "start": 3.3899999999999997
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/04",
+   "start": 4.4399999999999995
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/05",
+   "start": 5.26
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/06",
+   "start": 6.92
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/07",
+   "start": 9.8
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/08",
+   "start": 11.31
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/09",
+   "start": 12.680000000000001
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/10",
+   "start": 13.4
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/11",
+   "start": 16.63
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/12",
+   "start": 18.945999999999998
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/13",
+   "start": 20.636
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/194_3d_telefon/g3d/shots/14",
+   "start": 22.066
+  }
+ ],
+ "subs": [
+  {
+   "text": "Проверю телефон. Пять минут.",
+   "start": 0.039999999999999994,
+   "end": 1.98
+  },
+  {
+   "text": "Это было в шесть.",
+   "start": 2.0500000000000003,
+   "end": 3.3899999999999997
+  },
+  {
+   "text": "А сейчас сколько?",
+   "start": 3.46,
+   "end": 4.4399999999999995
+  },
+  {
+   "text": "Девять.",
+   "start": 4.51,
+   "end": 5.26
+  },
+  {
+   "text": "Как?! Я же только открыл!",
+   "start": 5.33,
+   "end": 6.92
+  },
+  {
+   "text": "Ты посмотрел сорок видео про продуктивность.",
+   "start": 6.99,
+   "end": 9.8
+  },
+  {
+   "text": "Зато я теперь всё знаю.",
+   "start": 9.87,
+   "end": 11.31
+  },
+  {
+   "text": "И что ты сделал?",
+   "start": 11.379999999999999,
+   "end": 12.680000000000001
+  },
+  {
+   "text": "Ничего.",
+   "start": 12.75,
+   "end": 13.4
+  },
+  {
+   "text": "Положи телефон в другую комнату. На десять минут.",
+   "start": 13.469999999999999,
+   "end": 16.63
+  },
+  {
+   "text": "Ладно… Ого, я уже пишу!",
+   "start": 16.7,
+   "end": 18.945999999999998
+  },
+  {
+   "text": "Дима, ужинать!",
+   "start": 19.016,
+   "end": 20.636
+  },
+  {
+   "text": "Мам, я работаю!",
+   "start": 20.706,
+   "end": 22.066
+  },
+  {
+   "text": "Напиши «ФОКУС», чтобы вечером делать дела, а не листать.",
+   "start": 22.136,
+   "end": 26.226
+  }
+ ]
+}
