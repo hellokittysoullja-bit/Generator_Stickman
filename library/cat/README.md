@@ -1,10 +1,10 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **480**, 1137 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **481**, 1140 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
-## генерация (192)
+## генерация (193)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -198,6 +198,7 @@
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_0a6672de.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_0a6672de.png](originals/2026-12-10_gen_cx_gpt-image-2_5_0a6672de.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py p25_slot3 | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_31171e86.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_31171e86.png](originals/2026-12-10_gen_cx_gpt-image-2_5_31171e86.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py p25_slot | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_54121a03.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_54121a03.png](originals/2026-12-10_gen_cx_gpt-image-2_5_54121a03.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py p12_fish | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on white cold-press watercolour paper with visible paper grain; thin dark ink outlines over transparent watercol… |
+| ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_5f042ad0.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_5f042ad0.png](originals/2026-12-10_gen_cx_gpt-image-2_5_5f042ad0.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py s03_speed s18_tower | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_6606b416.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_6606b416.png](originals/2026-12-10_gen_cx_gpt-image-2_5_6606b416.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py p06_mult | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on white cold-press watercolour paper with visible paper grain; thin dark ink outlines over transparent watercol… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.png](originals/2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.png)<br>1536×1024, 2026-12-10 | videos/L03_vnimanie/gen0912/gen.py p09_tabs | Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black in… |
 
