@@ -1041,7 +1041,7 @@ class FrameFx:
 # =========================================================================== рисунки-сцены пачки 2–3 (long_draw)
 
 DRAW_KINDS = ("search", "document", "phone", "thermometer", "cause", "hop", "wave", "flicker", "rewind", "morph", "push",
-              "study")
+              "study", "quote")
 DRAW_MEANING = {
     "search": (r"\bвидео\b|\bпоиск|\bзапрос|\bнабра|\bискал|\bролик", "поиск, видео, запрос"),
     "document": (r"\bисследова|\bучён|\bзапис|\bданны|\bответ\b|\bстать|\bкниг|\bпосчитал", "документ, данные, ответ"),
@@ -1055,6 +1055,8 @@ DRAW_MEANING = {
     "morph": (r"\bшаг|\bвместо\b|\bпревраща|\bстанов", "одно превращается в другое"),
     "push": (r"\bбез\b|\bне нужн|\bмиф|\bне про\b", "неверная мысль, которую отбрасываем"),
     "study": (r"\bисследова|\bучён|\bпсихолог|\bпосчитал|\bзасекал|\bпровери|\bопыт|\bработ", "исследование: кто и что нашёл"),
+    "quote": (r"\bисследова|\bучён|\bпсихолог|\bпосчитал|\bзасекал|\bпровери|\bопыт|\bработ|\bнажимал|\bоставлял",
+              "цитата из статьи: оригинал, маркер, тезис"),
 }
 
 
@@ -1072,6 +1074,9 @@ def draw_check(spec):
                 err.append(f"{k}: нет картинки {p}")
     if k == "push" and spec.get("cut") and not os.path.exists(asset(spec["cut"])):
         err.append(f"push: нет вырезки {spec['cut']}")
+    if k == "quote":
+        import long_quote
+        err += long_quote.check(spec)
     if k == "study" and not any(ln.get("mark") for ln in spec.get("lines") or []):
         err.append("study: хотя бы одна строка с mark — её маркер выделяет на слове at, камера наезжает")
     if k == "cause" and len(spec.get("labels") or []) != 2:
@@ -1218,6 +1223,9 @@ class DrawScene:
             self.o = Document(spec["mode"], spec["reveal"], t_in)
         elif k == "study":
             self.o = Study(spec, t_in)
+        elif k == "quote":                                # 10.12: цитата из статьи (long_quote)
+            import long_quote
+            self.o = long_quote.Scene(spec, dur)
         elif k == "phone":
             self.o = Phone(t_in, text=spec["text"], tap=spec.get("tap_t"))
         elif k == "thermometer":
@@ -1246,7 +1254,7 @@ class DrawScene:
 
     def frame(self, t):
         s, k, t_in = self.s, self.s["kind"], self.s.get("t_in", 0.0)
-        if k in ("search", "document", "phone", "thermometer", "study"):
+        if k in ("search", "document", "phone", "thermometer", "study", "quote"):
             f = self.o.frame(t)
             if k == "thermometer" and s.get("label"):
                 f = hand(f, s["label"], W/2 + 140, 300, 80)

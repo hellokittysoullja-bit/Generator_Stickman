@@ -185,13 +185,19 @@ def red_pen(f, pts, prog, seed=5):
     return f*(1 - a) + np.float32((200, 40, 40))*a
 
 
-def frame(q, mark, thesis, style, t, dur=5.0):
-    """Кадр 1920x1080 (float RGB) вида style в момент t от начала плана."""
+def frame(q, mark, thesis, style, t, dur=5.0, m0=0.55, mdur=1.05, cache=None):
+    """Кадр 1920x1080 (float RGB) вида style в момент t от начала плана; маркер — с m0 за mdur."""
     f = long_stage.background().astype(np.float32).copy()
     t_in = 0.32
-    m0, m1 = 0.55, 1.6                                     # маркер идёт по фразе
+    m1 = m0 + mdur                                         # маркер идёт по фразе
     prog = min(1.0, max(0.0, (t - m0)/(m1 - m0)))
-    card, words, idx, (ox, oy), s = card_rgba(q, mark, style, ease_io(prog))
+    key = (style, round(ease_io(prog)*24))
+    if cache is not None and key in cache:
+        card, words, idx, (ox, oy), s = cache[key]
+    else:
+        card, words, idx, (ox, oy), s = card_rgba(q, mark, style, key[1]/24)
+        if cache is not None:
+            cache[key] = (card, words, idx, (ox, oy), s)
     ch, cw = card.shape[:2]
     scale = min(1.0, 780/(ch/SS), 1640/(cw/SS))
     cx, cy = W/2, 60 + ch/SS*scale/2
@@ -277,6 +283,61 @@ def frame(q, mark, thesis, style, t, dur=5.0):
     Rz = cv2.getRotationMatrix2D((W/2, H*0.45), 0, z)
     f = cv2.warpAffine(f, Rz, (W, H), borderMode=cv2.BORDER_REPLICATE)
     return f
+
+
+STYLES_USED = ("clip", "torn", "stack")     # владелец 10.12: три вида по очереди, два одинаковых подряд — нельзя
+THESIS_Y = 985
+
+
+class Scene:
+    """Сцена draw kind "quote" (long_draw): spec — key (docs/sources/quotes.json), mark (фраза дословно), thesis
+    (русский тезис), style (clip | torn | stack); времена от long_draw.times: t_in — карточка, mark_t — маркер."""
+
+    def __init__(self, spec, dur):
+        self.q = excerpt(quotes()[spec["key"]], spec.get("from"))
+        self.s, self.dur, self.cache = spec, dur, {}
+        cont = spec.get("enter") is False                  # продолжение той же карточки в следующем плане
+        self.base = float(spec.get("since", 1.0)) if cont else -spec.get("t_in", 0.0)   # t плана -> время карточки
+        self.m0 = spec.get("mark_t", spec.get("t_in", 0.0) + 0.55) + self.base           # маркер во времени карточки
+        t0 = self.m0 + 1.1 - self.base                                                    # тезис — в t плана
+        self.bt = long_fx.BoldText(spec["thesis"], W/2, THESIS_Y, size=96, t0=t0,
+                                   per=long_fx.fit_per(spec["thesis"], t0, dur, per=0.04) if t0 > 0 else 0.0)
+        self.close = bool(spec.get("close")) and cont
+
+    def frame(self, t):
+        f = frame(self.q, self.s["mark"], self.s["thesis"], self.s.get("style", "clip"), t + self.base,
+                  self.dur + max(0.0, self.base), m0=self.m0, cache=self.cache)
+        if self.close:                                     # продолжение крупно на фразе: склейка видна
+            R = cv2.getRotationMatrix2D((W/2, H*0.42), 0, 1.22 + 0.02*min(1.0, t/max(0.5, self.dur)))
+            f = cv2.warpAffine(f, R, (W, H), borderMode=cv2.BORDER_REPLICATE)
+        return self.bt.composite(f, t, t_end=self.dur + 5)
+
+
+def excerpt(q, start):
+    """Отрывок аннотации с фразы start (дословно) до конца; начало — «[…]», как принято в цитатах."""
+    if not start:
+        return q
+    i = q["text"].find(start)
+    if i < 0:
+        raise ValueError(f"начала отрывка нет в аннотации: {start!r}")
+    return dict(q, text="[…] " + q["text"][i:])
+
+
+def check(spec):
+    """Ошибки сцены quote: цитата есть в базе, фраза дословно в ней, вид из трёх."""
+    err = []
+    q = quotes().get(spec.get("key"))
+    if q is None:
+        return [f"quote: нет цитаты {spec.get('key')!r} в docs/sources/quotes.json"]
+    if spec.get("from") and spec["from"] not in q["text"]:
+        err.append("quote: from — не дословное начало отрывка из аннотации")
+    if spec.get("mark") not in q["text"]:
+        err.append("quote: mark — не дословная фраза из аннотации")
+    if spec.get("style") not in STYLES_USED:
+        err.append(f"quote: style — один из {STYLES_USED}")
+    if not spec.get("thesis"):
+        err.append("quote: нет thesis — русского вывода снизу")
+    return err
 
 
 def demo(out, key="wilson2014"):

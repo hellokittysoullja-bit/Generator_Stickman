@@ -369,6 +369,22 @@ put("27", "стирает", lib("стирает", "2026-10-28_gen_cx_gpt-image-2
                          "«стирает прошлую мысль» — облачка мыслей полные, потом пустые"))
 put("27", "бросаешь", lib("бросаешь", "2026-11-04_gen_cx_gpt-image-2_5_e0fe5af3.png",
                           "«почему бросаешь» — кот уходит от экрана"))
+# 10.12, владелец: исследования — оригиналом статьи (long_quote), вид по очереди clip → torn → stack
+def quote(at, why, key, mark, thesis, style, mark_at, frm=None):
+    q = draw(at, why, kind="quote", key=key, mark=mark, thesis=thesis, style=style, mark_at=mark_at)
+    if frm:
+        q["stage"]["from"] = frm
+    return q
+
+
+_q_mun = quote("памятью", "Мюнхен: оригинал статьи — короткие ролики мешают помнить намерения", "chiossi2023",
+               "the combination of short videos and rapid context-switching impairs intention recall and execution",
+               "ПОСЛЕ ЛЕНТЫ ЗАБЫВАЕШЬ ПЛАНЫ", "clip", "После", frm="We found that the TikTok condition")
+_q_mun["sound"], _q_mun["sound_why"] = "swoosh", "вырезка статьи влетает"
+put("27", "памятью", _q_mun)
+_c = cont(_q_mun, "людям")
+_c["stage"]["close"] = True
+put("27", "людям", _c)
 _study_w = draw(None, "карточка опыта Тимоти Уилсона: одни в пустой комнате, только думать — маркер на словах", kind="study",
                 years="2014", title="Наедине со своими мыслями",
                 author="Тимоти Уилсон · Виргинский университет",
@@ -382,7 +398,15 @@ _study_w.pop("at")
 _study_w["stage"].pop("at")
 _study_w["sound"], _study_w["sound_why"] = "swoosh_deep", "карточка исследования влетает"
 E["30"] = [p for p in E["30"] if p.get("at") not in (None, "пустой", "пятнадцать", "Делать", "думать")]
-E["30"][:0] = [_study_w, cont(_study_w, "пустой"), cont(_study_w, "Делать"), cont(_study_w, "думать")]
+_q_w1 = quote(None, "Уилсон: оригинал статьи — 6–15 минут наедине, только думать", "wilson2014",
+              "spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+              "15 МИНУТ НАЕДИНЕ С МЫСЛЯМИ", "torn", "пустой")
+_q_w1.pop("at")
+_q_w1["stage"].pop("at")
+_q_w1["sound"], _q_w1["sound_why"] = "swoosh_deep", "рваная страница статьи влетает"
+_c1 = cont(_q_w1, "Делать")
+_c1["stage"]["close"] = True
+E["30"][:0] = [_q_w1, _c1]
 put("30", "кнопка", lib("кнопка", "2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.png",
                         "«кнопка, которая била током» — кот тянется к красной кнопке, искры"))
 FX.pop("30", None)                                    # «Тимоти Уилсон» — на карточке
@@ -558,6 +582,15 @@ for _ph, _at, _nm, _why in NEWPIC:
         insert_before("18", "возвращаются", lib(_at, _ln, _why))
     else:
         put(_ph, _at, lib(_at, _ln, _why))
+
+_q_w2 = quote("лишь", "Уилсон: оригинал статьи — многие выбрали удар током, лишь бы не оставаться с мыслями", "wilson2014",
+              "many preferred to administer electric shocks to themselves instead of being left alone with their thoughts",
+              "ЛУЧШЕ ТОК, ЧЕМ СВОИ МЫСЛИ", "stack", "наедине")
+_q_w2["sound"], _q_w2["sound_why"] = "fast_whoosh", "стопка страниц статьи влетает"
+put("30", "лишь", _q_w2)
+_c2 = cont(_q_w2, "мыслями")
+_c2["stage"]["close"] = True
+put("30", "мыслями", _c2)
 
 edit = {
     "_": base["_"] if "_" in base else "",

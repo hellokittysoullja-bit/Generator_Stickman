@@ -156,6 +156,8 @@ def times(spec, word_time, t0):
     for side in ("left", "right"):
         if spec.get(side):
             spec[side]["t"] = wt(spec[side].get("at"), 0.2)
+    if spec.get("mark_at"):                               # 10.12: цитата — маркер на своём слове
+        spec["mark_t"] = wt(spec["mark_at"])
     for key in ("fill_at", "tip_at", "loop_at", "tap_at"):
         if spec.get(key):
             spec[key.replace("_at", "_t")] = wt(spec[key])
