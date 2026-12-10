@@ -1,4 +1,16 @@
 [
- {"name": "p06_mult", "phrase": 6, "at": "досмотреть", "why": "«не могу досмотреть мультик про котов» — кот отвернулся от телевизора с мультиком, лапа уже на телефоне",
-  "prompt": "a cosy living room. The kitten sits on a soft round cushion on the floor in front of a small retro TV showing a blank cartoon frame, but the kitten has already turned away from the TV and stares down at a phone under its paw, bored half-closed eyes. A bowl of popcorn stands forgotten beside it. Colour: TV body muted teal, popcorn bowl soft red, cushion dusty pink."}
+ {
+  "name": "p06_mult",
+  "phrase": 6,
+  "at": "досмотреть",
+  "why": "«не могу досмотреть мультик про котов» — кот отвернулся от телевизора с мультиком, лапа уже на телефоне",
+  "prompt": "a cosy living room. The kitten sits on a soft round cushion on the floor in front of a small retro TV showing a blank cartoon frame, but the kitten has already turned away from the TV and stares down at a phone under its paw, bored half-closed eyes. A bowl of popcorn stands forgotten beside it. Colour: TV body muted teal, popcorn bowl soft red, cushion dusty pink."
+ },
+ {
+  "name": "p12_fish",
+  "phrase": 12,
+  "at": "Рыбку",
+  "why": "«рыбку тоже оклеветали» — кот обнимает аквариум и защищает рыбку",
+  "prompt": "the kitten sits on the floor hugging a small round fishbowl with both front paws, a little orange goldfish inside looks out happily. The kitten looks straight at the viewer with wide open, determined, protective eyes, ears up, chest out. Nothing else around but a small rug under them. Colour: goldfish warm orange, water pale blue, rug dusty sage."
+ }
 ]
