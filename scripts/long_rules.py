@@ -854,8 +854,9 @@ def draw_checks(video_dir, blocks):
                 err.append(f"JOINT: {where}: переход без звука — на переходе звук есть всегда (владелец 04.12)")
             tr = p.get("transition") or {}
             if tr.get("kind") in long_joints.KINDS:
-                joints.append((n, k, tr["kind"]))
-                if not p.get("sound"):
+                joints.append((n, k, tr["kind"] + (":" + tr.get("dir", "left") if tr["kind"] == "push" else "")))
+                fast = float(tr.get("sec") or 9) <= FAST_JOINT_SEC   # 10.12: быстрый переход — звук по смыслу, не всегда
+                if not p.get("sound") and not fast:
                     err.append(f"JOINT: {where}: переход «{tr['kind']}» — движение, ему нужен свой \"sound\" у плана")
                 if p.get("whip") or p.get("tear"):
                     err.append(f"JOINT: {where}: переход «{tr['kind']}» вместе с whip/tear — один переход на стык")
@@ -866,6 +867,10 @@ def draw_checks(video_dir, blocks):
         err.append(f"JOINT: фраза {joints[i][0]}, план {joints[i][1]}: переход «{joints[i][2]}» второй раз подряд — "
                    f"переходы разные (владелец 04.12)")
     return err
+
+
+FAST_JOINT_SEC = 0.35     # 10.12, владелец по образцу: почти каждая смена картинки — быстрый переход 0,2–0,33 с; звук
+#                           на каждом был бы шумом — у быстрого перехода звук по смыслу (поворот мысли), не обязателен
 
 
 def head_cuts(video_dir):

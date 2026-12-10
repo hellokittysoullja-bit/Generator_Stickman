@@ -253,12 +253,12 @@ def _motion_blur(f, vx, vy):
 PUSH_SEC = 0.42
 
 
-def push(A, B, u, direction="up", tilt=0.0, seed=0, fps=30):
+def push(A, B, u, direction="up", tilt=0.0, seed=0, fps=30, sec=PUSH_SEC):
     """Толчок: A уезжает, B входит следом без зазора; шов — линия тушью; смаз по скорости; tilt — поворот в
-    градусах, который за переход возвращается в 0 (как в образце 8,9 с)."""
+    градусах, который за переход возвращается в 0 (как в образце 8,9 с). sec — длина перехода (смаз по ней)."""
     h, w = A.shape[:2]
     e = ease_io(u)
-    de = ease_io(min(1, u + 1/(fps*PUSH_SEC))) - e
+    de = ease_io(min(1, u + 1/(fps*sec))) - e
     dx, dy = {"up": (0, -h), "down": (0, h), "left": (-w, 0), "right": (w, 0)}[direction]
     a = _shift(A, dx*e, dy*e)
     b = _shift(B, dx*(e - 1), dy*(e - 1))
@@ -405,12 +405,46 @@ def paper_fade(A, B, u):
     return PAPER*(1 - m[..., None]) + B*m[..., None]
 
 
+ZOOM_SEC = 0.28
+
+
+def _zoom_about(img, k, cx, cy):
+    h, w = img.shape[:2]
+    M = np.float32([[k, 0, cx*(1 - k)], [0, k, cy*(1 - k)]])
+    return cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def zoom(A, B, u, center=None, n=14, **_):
+    """Влёт в деталь (10.12, по образцу владельца — так входят в текст статьи): A летит на камеру к точке center с
+    радиальным смазом, на середине — B, который долетает из крупного и садится, смаз гаснет. Точка — то, что
+    связывает две мысли (карточка статьи → её строки)."""
+    h, w = A.shape[:2]
+    cx, cy = center or (w/2, h/2)
+    if u < 0.5:
+        v = ease_io(u*2)
+        src, k, spread = A, 1 + 0.9*v**2, 0.22*v
+    else:
+        v = 1 - ease_out((u - 0.5)*2)
+        src, k, spread = B, 1 + 0.35*v, 0.18*v
+    f = _zoom_about(src, k, cx, cy)
+    if spread > 0.01:                                      # радиальный смаз: среднее копий, увеличенных от центра
+        small = cv2.resize(f, (w//3, h//3), interpolation=cv2.INTER_AREA)
+        acc = small.astype(np.float32).copy()
+        for i in range(1, n):
+            acc += _zoom_about(small, 1 + spread*i/(n - 1), cx/3, cy/3)
+        blur = cv2.resize(cv2.GaussianBlur(acc/n, (0, 0), 1.2), (w, h), interpolation=cv2.INTER_LINEAR)
+        mix = min(1.0, spread/0.12)
+        f = f*(1 - mix) + blur*mix
+    return f
+
+
 TRANSITION_SEC = {"push": PUSH_SEC, "slash": SLASH_SEC, "iris": IRIS_SEC, "split": SPLIT_SEC,
-                  "defocus": DEFOCUS_SEC, "paper": PAPER_SEC}
+                  "defocus": DEFOCUS_SEC, "paper": PAPER_SEC, "zoom": ZOOM_SEC}
 
 
 def transition(kind, A, B, u, **kw):
-    fn = {"push": push, "slash": slash, "iris": iris, "split": split, "defocus": defocus, "paper": paper_fade}[kind]
+    fn = {"push": push, "slash": slash, "iris": iris, "split": split, "defocus": defocus, "paper": paper_fade,
+          "zoom": zoom}[kind]
     return fn(A, B, u, **kw)
 
 

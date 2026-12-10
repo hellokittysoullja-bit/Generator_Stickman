@@ -18,7 +18,8 @@ import long_motion as M
 
 POLISH_KINDS = ("ink", "page", "sheet", "ball")   # 05.12, пачка 1 владельца: клякса туши, лист переворачивается,
 #                                                   лист пролетает перед камерой, бумажный комок в камеру (long_polish)
-KINDS = ("push", "slash", "iris", "split", "defocus", "paper") + POLISH_KINDS
+KINDS = ("push", "slash", "iris", "split", "defocus", "paper", "zoom") + POLISH_KINDS
+FAST_MIN, FAST_MAX = 0.16, 0.9   # 10.12, владелец по образцу: «sec» перехода — быстрые 0,2–0,33 с, как у образца
 
 
 def _sec(kind):
@@ -28,10 +29,10 @@ def _sec(kind):
     return M.TRANSITION_SEC[kind]
 
 
-def window(kind, tc, fps):
-    """(первый кадр, кадр склейки, последний кадр + 1) окна перехода."""
+def window(kind, tc, fps, sec=None):
+    """(первый кадр, кадр склейки, последний кадр + 1) окна перехода; sec — своя длина (поле "sec" перехода)."""
     ic = int(round(tc*fps))
-    h = max(2, int(round(_sec(kind)*fps/2)))
+    h = max(2, int(round((sec or _sec(kind))*fps/2)))
     return ic - h, ic, ic + h
 
 
@@ -42,6 +43,10 @@ def params(tr):
         kw["direction"] = tr.get("dir", "left")
         if tr.get("tilt"):
             kw["tilt"] = float(tr["tilt"])
+        if tr.get("sec"):
+            kw["sec"] = float(tr["sec"])
+    elif k == "zoom":
+        kw["center"] = tuple(float(v) for v in (tr.get("screen") or (M.W/2, M.H/2)))
     elif k == "slash":
         kw["angle"] = float(tr.get("angle", 62))
     elif k == "iris":
@@ -62,7 +67,7 @@ def blend(kind, A, B, u, kw, seed=0, fps=24):
         return fn(A, B, u, **kw)
     if kind == "push":                                   # смаз толчка — по скорости за кадр ЭТОГО ролика (аудит 05.12:
         return M.transition(kind, A, B, u, seed=seed, fps=fps, **kw)   # по умолчанию 30 к/с, смаз на 20 % короче)
-    if kind in ("slash", "iris", "split"):
+    if kind in ("slash", "iris", "split", "zoom"):
         return M.transition(kind, A, B, u, seed=seed, **kw)
     return M.transition(kind, A, B, u, **kw)
 
@@ -87,7 +92,7 @@ def apply(src, dst, joints, fps, w=1920, h=1080, crf="16"):
     """joints — [(секунда склейки, transition-словарь)]; видео src -> dst со всеми переходами."""
     wins = []
     for tc, tr in sorted(joints, key=lambda j: j[0]):
-        a, ic, b = window(tr["kind"], tc, fps)
+        a, ic, b = window(tr["kind"], tc, fps, tr.get("sec"))
         wins.append((a, ic, b, tr, params(tr)))
     wins = fit_windows(wins)
     reach = max((b - a for a, _, b, _, _ in wins), default=0) + 2
