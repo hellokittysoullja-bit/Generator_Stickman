@@ -1,0 +1,115 @@
+{
+ "length": 22.968,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/02",
+   "start": 2.1
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/03",
+   "start": 3.46
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/04",
+   "start": 4.74
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/05",
+   "start": 6.42
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/06",
+   "start": 7.59
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/07",
+   "start": 8.950000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/08",
+   "start": 10.780000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/09",
+   "start": 12.5
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/10",
+   "start": 14.598
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/11",
+   "start": 17.418
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/203_3d_ekzamen/g3d/shots/12",
+   "start": 18.618
+  }
+ ],
+ "subs": [
+  {
+   "text": "Завтра экзамен. Начну учить вечером.",
+   "start": 0.039999999999999994,
+   "end": 2.1
+  },
+  {
+   "text": "Сейчас вечер.",
+   "start": 2.1700000000000004,
+   "end": 3.46
+  },
+  {
+   "text": "Поздним вечером!",
+   "start": 3.5300000000000002,
+   "end": 4.74
+  },
+  {
+   "text": "Сейчас поздний вечер.",
+   "start": 4.8100000000000005,
+   "end": 6.42
+  },
+  {
+   "text": "Как ты это делаешь?!",
+   "start": 6.49,
+   "end": 7.59
+  },
+  {
+   "text": "Смотрю на часы.",
+   "start": 7.66,
+   "end": 8.950000000000001
+  },
+  {
+   "text": "Сорок билетов! Я не успею!",
+   "start": 9.02,
+   "end": 10.780000000000001
+  },
+  {
+   "text": "Один билет. Первый.",
+   "start": 10.85,
+   "end": 12.5
+  },
+  {
+   "text": "Билет один… Так, я это знаю!",
+   "start": 12.569999999999999,
+   "end": 14.598
+  },
+  {
+   "text": "Я знаю три билета! Это почти сорок!",
+   "start": 14.668,
+   "end": 17.418
+  },
+  {
+   "text": "Это три.",
+   "start": 17.488,
+   "end": 18.618
+  },
+  {
+   "text": "Напиши «УЧЁБА», чтобы не учить всё в последнюю ночь.",
+   "start": 18.688,
+   "end": 22.618
+  }
+ ]
+}
