@@ -27,7 +27,7 @@ STYLE = ("Images 1-3 are the target style, match them as closely as possible: a 
          "the 2-3 objects the scene needs around it. "
          "The kitten looks exactly like in images 1-4: a fluffy kitten painted in deep near-black watercolour (the darkest, highest-contrast "
          "shape in the picture, never mid-grey) with visible soft brush strokes in the fur and only slightly lighter "
-         "warm-grey on the chest and cheeks, fluffy ragged "
+         "neutral grey on the chest and cheeks (no brown tint in the fur), fluffy ragged "
          "outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a "
          "thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short "
          "bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled "

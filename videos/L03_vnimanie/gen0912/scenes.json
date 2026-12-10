@@ -19,5 +19,12 @@
   "at": "открыто",
   "why": "«сколько вкладок открыто» — кот за ноутбуком, вокруг головы куча окошек",
   "prompt": "the kitten sits at a small desk in front of an open laptop; around its head float about ten small blank browser windows of different sizes, like a cloud of tabs. The kitten looks overwhelmed: wide eyes, ears slightly back, one paw raised to the screen. A mug on the desk. Colour: laptop pale grey, windows pale blue and butter yellow, mug dusty pink."
+ },
+ {
+  "name": "p25_slot",
+  "phrase": 25,
+  "at": "работает",
+  "why": "«так работает игровой автомат: выигрыш не каждый раз, но вдруг именно сейчас»",
+  "prompt": "the kitten stands on its hind legs pulling the lever of a small old-fashioned slot machine with blank reels, eyes wide and hopeful, tongue slightly out, tail flame bright. Two coins lie on the floor. Colour: slot machine soft red with a pale gold top, coins warm gold."
  }
 ]
