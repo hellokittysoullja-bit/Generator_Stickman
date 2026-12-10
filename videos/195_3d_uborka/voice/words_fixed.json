@@ -1,0 +1,436 @@
+[
+{
+"word": "Дима,",
+"start": 0.06,
+"end": 0.4,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "убери",
+"start": 0.71,
+"end": 0.96,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "комнату.",
+"start": 1.04,
+"end": 1.6,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Сегодня.",
+"start": 2.04,
+"end": 2.4,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Сейчас!",
+"start": 2.7,
+"end": 3.08,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Только",
+"start": 3.48,
+"end": 3.64,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "план",
+"start": 3.688,
+"end": 3.88,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "составлю.",
+"start": 3.926,
+"end": 4.36,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Ты",
+"start": 4.66,
+"end": 4.71,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "составляешь",
+"start": 4.75,
+"end": 5.27,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "план",
+"start": 5.35,
+"end": 5.59,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "уборки",
+"start": 5.67,
+"end": 6.23,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "уже",
+"start": 6.35,
+"end": 6.59,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "час.",
+"start": 6.71,
+"end": 7.19,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "Там",
+"start": 7.49,
+"end": 7.56,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "четыре",
+"start": 7.6,
+"end": 8.0,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "цвета",
+"start": 8.08,
+"end": 8.48,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "маркеров!",
+"start": 8.54,
+"end": 9.04,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 9.34,
+"end": 9.41,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "носок",
+"start": 9.47,
+"end": 9.75,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "на",
+"start": 9.83,
+"end": 9.91,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "полу",
+"start": 10.03,
+"end": 10.31,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "всё",
+"start": 10.39,
+"end": 10.63,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "ещё",
+"start": 10.71,
+"end": 10.95,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "там.",
+"start": 10.99,
+"end": 11.27,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "Комната",
+"start": 11.57,
+"end": 11.81,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "слишком",
+"start": 11.86,
+"end": 12.21,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "большая.",
+"start": 12.25,
+"end": 12.69,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 13.09,
+"end": 13.17,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "сдаюсь.",
+"start": 13.21,
+"end": 13.65,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Убери",
+"start": 13.95,
+"end": 14.29,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "только",
+"start": 14.37,
+"end": 14.53,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "стол.",
+"start": 14.61,
+"end": 15.01,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Одну",
+"start": 15.29,
+"end": 15.56,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "вещь.",
+"start": 15.64,
+"end": 16.04,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Одну",
+"start": 16.34,
+"end": 16.447,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "кружку…",
+"start": 16.527,
+"end": 17.007,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "О,",
+"start": 17.427,
+"end": 17.447,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "и",
+"start": 17.567,
+"end": 17.607,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "тарелку…",
+"start": 17.647,
+"end": 18.167,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "И",
+"start": 18.837,
+"end": 18.907,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "книги!",
+"start": 18.93,
+"end": 19.047,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Ничего",
+"start": 19.347,
+"end": 19.627,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "себе.",
+"start": 19.707,
+"end": 20.027,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "Кто",
+"start": 20.427,
+"end": 20.597,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "ты",
+"start": 20.677,
+"end": 20.837,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "и",
+"start": 20.957,
+"end": 21.077,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "где",
+"start": 21.137,
+"end": 21.317,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "мой",
+"start": 21.357,
+"end": 21.477,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "сын?",
+"start": 21.557,
+"end": 21.797,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "Это",
+"start": 22.097,
+"end": 22.207,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "всё",
+"start": 22.307,
+"end": 22.607,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "одна",
+"start": 22.719,
+"end": 23.167,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "кружка!",
+"start": 23.247,
+"end": 23.807,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 24.107,
+"end": 24.537,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "«ШАГ»,",
+"start": 24.857,
+"end": 25.177,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 25.537,
+"end": 25.817,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "большие",
+"start": 25.937,
+"end": 26.297,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "дела",
+"start": 26.377,
+"end": 26.617,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "начинались",
+"start": 26.777,
+"end": 27.417,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "с",
+"start": 27.497,
+"end": 27.577,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "маленького.",
+"start": 27.657,
+"end": 28.217,
+"line": 11,
+"speaker": "c"
+}
+]
