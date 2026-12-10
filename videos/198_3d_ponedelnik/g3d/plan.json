@@ -1,0 +1,106 @@
+{
+ "length": 26.6,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/02",
+   "start": 1.7000000000000002
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/03",
+   "start": 3.9299999999999997
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/04",
+   "start": 5.51
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/05",
+   "start": 6.62
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/06",
+   "start": 8.600000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/07",
+   "start": 11.81
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/08",
+   "start": 13.870000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/09",
+   "start": 17.32
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/10",
+   "start": 19.709999999999997
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/198_3d_ponedelnik/g3d/shots/11",
+   "start": 21.689999999999998
+  }
+ ],
+ "subs": [
+  {
+   "text": "С понедельника начинаю бегать!",
+   "start": 0.039999999999999994,
+   "end": 1.7000000000000002
+  },
+  {
+   "text": "Ты так говорил в прошлый понедельник.",
+   "start": 1.77,
+   "end": 3.9299999999999997
+  },
+  {
+   "text": "Тогда у меня не было кроссовок.",
+   "start": 4.0,
+   "end": 5.51
+  },
+  {
+   "text": "Теперь есть.",
+   "start": 5.58,
+   "end": 6.62
+  },
+  {
+   "text": "Теперь нужны новые наушники.",
+   "start": 6.69,
+   "end": 8.600000000000001
+  },
+  {
+   "text": "И идеальная погода. И настроение.",
+   "start": 8.67,
+   "end": 11.81
+  },
+  {
+   "text": "Ну да. А пока я полежу.",
+   "start": 11.879999999999999,
+   "end": 13.870000000000001
+  },
+  {
+   "text": "Встань и дойди до двери. Просто до двери.",
+   "start": 13.94,
+   "end": 17.32
+  },
+  {
+   "text": "До двери… А может, до подъезда?",
+   "start": 17.39,
+   "end": 19.709999999999997
+  },
+  {
+   "text": "Я пробежал целый двор!",
+   "start": 19.779999999999998,
+   "end": 21.689999999999998
+  },
+  {
+   "text": "Напиши «СЕГОДНЯ», чтобы начинать не с понедельника, а сейчас.",
+   "start": 21.759999999999998,
+   "end": 26.25
+  }
+ ]
+}
