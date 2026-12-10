@@ -148,6 +148,49 @@ def card_rgba(q, mark, style, prog, width=1560, size=56, t=0.0):
     return np.dstack([rgb, alpha*255]).astype(np.float32), words, idx, (pad, oy), s
 
 
+def title_rgba(q, style, width=1500):
+    """Титул статьи (10.12, по образцу владельца — сначала «что за статья»): журнал и год красным, название крупно,
+    авторы курсивом, doi мелко. Края — как у карточки того же вида (лента, рваная, стопка)."""
+    pad = 70*SS
+    ft, fj, fa, fd = (ImageFont.truetype(FONT_B, 62*SS), ImageFont.truetype(FONT_B, 30*SS),
+                      ImageFont.truetype(FONT_I, 30*SS), ImageFont.truetype(FONT_I, 24*SS))
+    _, tw, th = layout(q.get("title", ""), width*SS - 2*pad, 62*SS, FONT_B, lead=1.18)
+    tw = [w for w in tw]
+    _, aw, ah = layout(q.get("authors", ""), width*SS - 2*pad, 30*SS, FONT_I, lead=1.3)
+    head = 64*SS
+    cw, ch = width*SS, int(pad + head + th + 24*SS + ah + 60*SS + pad*0.6)
+    rgb = np.zeros((ch, cw, 3), np.float32) + CARD
+    if style in ("torn", "stack"):
+        rng = np.random.default_rng(7)
+        n = cv2.GaussianBlur(rng.normal(0, 1, (ch//4, cw//4)).astype(np.float32), (0, 0), 1.5)
+        rgb *= (1 + 0.012*cv2.resize(n, (cw, ch))[..., None])
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    src = f"{q.get('journal', '')}, {q.get('year', '')}".upper()
+    d.text((pad, pad), src, font=fj, fill=(170, 40, 60))
+    d.line((pad, pad + 46*SS, cw - pad, pad + 46*SS), fill=(200, 196, 188), width=2*SS)
+    y0 = pad + head
+    for w in tw:
+        d.text((pad + w[1], y0 + w[2]), w[0], font=ft, fill=INK)
+    y1 = y0 + th + 24*SS
+    for w in aw:
+        d.text((pad + w[1], y1 + w[2]), w[0], font=fa, fill=(95, 95, 105))
+    d.text((cw - pad, ch - pad*0.5), "doi:" + q.get("doi", ""), font=fd, fill=(130, 130, 140), anchor="rs")
+    rgb = np.asarray(im, np.float32)
+    alpha = np.ones((ch, cw), np.float32)
+    if style == "torn":
+        rng = np.random.default_rng(11)
+        xs = np.arange(0, cw + 8*SS, 8*SS)
+        top = np.clip(14*SS + rng.normal(0, 4*SS, len(xs)).cumsum()*0.25, 2*SS, 28*SS)
+        bot = np.clip(ch - 14*SS - rng.normal(0, 4*SS, len(xs)).cumsum()*0.25, ch - 28*SS, ch - 2*SS)
+        alpha[:] = 0
+        cv2.fillPoly(alpha, [np.int32(list(zip(xs, top)) + list(zip(xs[::-1], bot[::-1])))], 1.0)
+        alpha = cv2.GaussianBlur(alpha, (0, 0), 0.8)
+    else:
+        cv2.rectangle(rgb, (0, 0), (cw - 1, ch - 1), (60, 60, 66) if style == "clip" else (170, 168, 160), 3*SS)
+    return np.dstack([rgb, alpha*255]).astype(np.float32), [], [], (pad, pad + head), 62*SS
+
+
 def paste(f, rgba, cx, cy, scale, rot=0.0, shadow=0.25, blur=22):
     """RGBA (масштаб SS) на кадр f по центру (cx, cy), поворот в градусах, мягкая тень."""
     h, w = rgba.shape[:2]
@@ -185,25 +228,46 @@ def red_pen(f, pts, prog, seed=5):
     return f*(1 - a) + np.float32((200, 40, 40))*a
 
 
-def frame(q, mark, thesis, style, t, dur=5.0, m0=0.55, mdur=1.05, cache=None):
-    """Кадр 1920x1080 (float RGB) вида style в момент t от начала плана; маркер — с m0 за mdur."""
+LINES_PX = 70              # 10.12, по образцу владельца: влёт в строки — буквы на экране такого кегля, 3–4 строки
+LINES_LEFT = 70            # левое поле листа видно (строки начинаются в кадре), обрезан только правый край
+LINES_Y = 430              # куда на экране встаёт середина отмеченной фразы
+
+
+def frame(q, mark, thesis, style, t, dur=5.0, m0=0.55, mdur=1.05, cache=None, view="card"):
+    """Кадр 1920x1080 (float RGB) вида style в момент t от начала плана; маркер — с m0 за mdur. view: card — карточка
+    целиком; title — титул статьи; lines — крупно отмеченные строки (в них влетают переходом zoom, без въезда)."""
     f = long_stage.background().astype(np.float32).copy()
     t_in = 0.32
     m1 = m0 + mdur                                         # маркер идёт по фразе
     prog = min(1.0, max(0.0, (t - m0)/(m1 - m0)))
-    key = (style, round(ease_io(prog)*24))
+    key = (style, view, round(ease_io(prog)*24) if view != "title" else 0)
     if cache is not None and key in cache:
         card, words, idx, (ox, oy), s = cache[key]
     else:
-        card, words, idx, (ox, oy), s = card_rgba(q, mark, style, key[1]/24)
+        card, words, idx, (ox, oy), s = (title_rgba(q, style) if view == "title" else card_rgba(q, mark, style, key[2]/24))
         if cache is not None:
             cache[key] = (card, words, idx, (ox, oy), s)
     ch, cw = card.shape[:2]
     scale = min(1.0, 780/(ch/SS), 1640/(cw/SS))
     cx, cy = W/2, 60 + ch/SS*scale/2
+    if view == "title":
+        cy = 470
     u = min(1.0, t/t_in)
     e = ease_out(u)
-    if style == "clip":
+    if view == "lines":                                    # крупно: середина фразы — в LINES_Y, въезда нет
+        scale = LINES_PX/(s/SS)
+        sel_ = [words[i] for i in idx] or words
+        mx = (min(w_[1] for w_ in sel_) + max(w_[3] for w_ in sel_))/2 + ox
+        my = (min(w_[2] for w_ in sel_) + max(w_[4] for w_ in sel_))/2 + oy
+        cx = W/2 - (mx - cw/2)/SS*scale
+        if cw/SS*scale > W - 2*LINES_LEFT:                 # лист шире кадра — видно левое поле, обрезан правый край
+            cx = LINES_LEFT + cw/SS*scale/2 - ox/SS*scale*0.55
+        cy = LINES_Y - (my - ch/2)/SS*scale
+        e = 1.0
+    if view == "lines":
+        f, R = paste(f, card, cx, cy, scale, rot=-0.6 if style == "stack" else (-1.0 if style == "torn" else 0.0),
+                     shadow=0.3)
+    elif style == "clip":
         f, R = paste(f, card, cx, cy + (1 - e)*H*0.6, scale)
         f = tape(f, cx, cy - ch/SS*scale/2 + 4 + (1 - e)*H*0.6)
     elif style == "torn":
@@ -289,28 +353,50 @@ STYLES_USED = ("clip", "torn", "stack")     # владелец 10.12: три в�
 THESIS_Y = 985
 
 
+CAPTION_STEP = 0.12        # 10.12, по образцу: слова подписи встают друг за другом быстро, строка целиком за ~0,3 с
+CAPTION_Y = 905
+
+
+def caption(text, t0, y=CAPTION_Y, size=96):
+    """Жирная подпись по словам, проявляется из расфокуса (как у образца владельца)."""
+    n = len(text.split())
+    return long_fx.BoldText(text, W/2, y, size=size, style="focus", t0=t0,
+                            word_times=[t0 + CAPTION_STEP*i for i in range(n)])
+
+
 class Scene:
     """Сцена draw kind "quote" (long_draw): spec — key (docs/sources/quotes.json), mark (фраза дословно), thesis
-    (русский тезис), style (clip | torn | stack); времена от long_draw.times: t_in — карточка, mark_t — маркер."""
+    (русский тезис), style (clip | torn | stack); времена от long_draw.times: t_in — карточка, mark_t — маркер.
+    view (10.12, по образцу владельца — исследование одной цепочкой): title — титул статьи с подписью label
+    («ИССЛЕДОВАНИЕ 2023», на label_at); lines — крупно отмеченные строки, маркер на mark_at, тезис по словам на
+    thesis_at; card — прежняя карточка целиком."""
 
     def __init__(self, spec, dur):
         self.q = excerpt(quotes()[spec["key"]], spec.get("from"))
         self.s, self.dur, self.cache = spec, dur, {}
+        self.view = spec.get("view", "card")
         cont = spec.get("enter") is False                  # продолжение той же карточки в следующем плане
         self.base = float(spec.get("since", 1.0)) if cont else -spec.get("t_in", 0.0)   # t плана -> время карточки
+        if self.view == "lines" and not cont:
+            self.base = 0.0                                # строки — без въезда: в них влетают переходом
         self.m0 = spec.get("mark_t", spec.get("t_in", 0.0) + 0.55) + self.base           # маркер во времени карточки
-        t0 = self.m0 + 1.1 - self.base                                                    # тезис — в t плана
-        self.bt = long_fx.BoldText(spec["thesis"], W/2, THESIS_Y, size=96, t0=t0,
-                                   per=long_fx.fit_per(spec["thesis"], t0, dur, per=0.04) if t0 > 0 else 0.0)
+        if self.view == "title":
+            self.bt = caption(spec["label"], spec.get("label_t", spec.get("t_in", 0.0) + 0.25)) if spec.get("label") else None
+        elif self.view == "lines":
+            self.bt = caption(spec["thesis"], spec.get("thesis_t", self.m0 + 0.9 - self.base))
+        else:
+            t0 = self.m0 + 1.1 - self.base                                                # тезис — в t плана
+            self.bt = long_fx.BoldText(spec["thesis"], W/2, THESIS_Y, size=96, t0=t0,
+                                       per=long_fx.fit_per(spec["thesis"], t0, dur, per=0.04) if t0 > 0 else 0.0)
         self.close = bool(spec.get("close")) and cont
 
     def frame(self, t):
         f = frame(self.q, self.s["mark"], self.s["thesis"], self.s.get("style", "clip"), t + self.base,
-                  self.dur + max(0.0, self.base), m0=self.m0, cache=self.cache)
+                  self.dur + max(0.0, self.base), m0=self.m0, cache=self.cache, view=self.view)
         if self.close:                                     # продолжение крупно на фразе: склейка видна
             R = cv2.getRotationMatrix2D((W/2, H*0.42), 0, 1.22 + 0.02*min(1.0, t/max(0.5, self.dur)))
             f = cv2.warpAffine(f, R, (W, H), borderMode=cv2.BORDER_REPLICATE)
-        return self.bt.composite(f, t, t_end=self.dur + 5)
+        return self.bt.composite(f, t, t_end=self.dur + 5) if self.bt else f
 
 
 def excerpt(q, start):
@@ -333,6 +419,10 @@ def check(spec):
         err.append("quote: from — не дословное начало отрывка из аннотации")
     if spec.get("mark") not in q["text"]:
         err.append("quote: mark — не дословная фраза из аннотации")
+    if spec.get("view", "card") not in ("card", "title", "lines"):
+        err.append("quote: view — card, title или lines")
+    if spec.get("view") == "title" and not (q.get("title") and q.get("journal")):
+        err.append("quote: для титула в базе нужны title и journal статьи")
     if spec.get("style") not in STYLES_USED:
         err.append(f"quote: style — один из {STYLES_USED}")
     if not spec.get("thesis"):
