@@ -64,11 +64,11 @@ def shot_cat(sc):
     """Кот на столе, в упор: «Ты даже файл не создал.»"""
     rig, base = people.make("dima", loc=(-0.6, 0.62, -0.42), rot_z=math.pi)
     kit.bvh(rig, "callharvey3d_sittingdefault")
-    root = kit.cat((-0.15, 1.35, 0.77), rot_z=math.radians(200), scale=0.6)
+    root = kit.cat((-0.28, 1.28, 0.77), rot_z=math.radians(-12), scale=0.6)
     kit.cat_talk(root, sec(0.1), sec(1.7))
-    cam = kit.camera((0.05, 0.85, 0.98), (-0.15, 1.35, 0.92), lens=35)
+    cam = kit.camera((-0.12, 0.82, 0.98), (-0.28, 1.28, 0.9), lens=35)
     cam.keyframe_insert("location", frame=1)
-    cam.location = (0.03, 0.92, 0.96)
+    cam.location = (-0.14, 0.9, 0.96)
     cam.keyframe_insert("location", frame=sec(2.0))
     return sec(2.0)
 
