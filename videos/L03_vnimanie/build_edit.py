@@ -312,17 +312,23 @@ put("11", "Журналисты", lib("Журналисты", "2026-11-13_gen_an
 put("12", "Рыбку", lib("Рыбку", "2026-11-05_owner_fish_hug_13982999.png",
                        "«рыбку тоже оклеветали» — кот обнимает рыбку: защищает"))
 put("12", "настоящая", pic("настоящая", 15, "«цифра правда настоящая» — свечи тают: настоящая цифра впереди"))
-_study_gm = draw("Глория", "карточка исследования Глории Марк: что и как мерили — маркер на словах", kind="study",
-                 years="2004–2021", title="Сколько длится внимание на одном экране",
-                 author="Глория Марк · Калифорнийский университет в Ирвайне",
-                 lines=[{"text": "Засекали, сколько секунд человек работает", "mark": True, "at": "засекала",
-                         "sound": "typing_iphone"},
-                        {"text": "в одном окне, прежде чем переключиться.", "mark": True, "at": "одном"},
-                        {"text": "Сначала секундомером, потом программой"},
-                        {"text": "на компьютере. Наблюдения 2004–2021 годов."}])
-_study_gm["sound"], _study_gm["sound_why"] = "swoosh", "карточка исследования влетает"
-put("14", "Глория", _study_gm)
-put("14", "держат", cont(_study_gm, "держат"))
+# 10.12, владелец: исследования — оригиналом статьи (long_quote), вид по очереди clip → torn → stack
+def quote(at, why, key, mark, thesis, style, mark_at, frm=None):
+    q = draw(at, why, kind="quote", key=key, mark=mark, thesis=thesis, style=style, mark_at=mark_at)
+    if frm:
+        q["stage"]["from"] = frm
+    return q
+
+
+# 10.12, владелец: старая карточка «study» — «такого никогда быть не должно»; только оригинал статьи (long_quote)
+_q_gm = quote("Глория", "Глория Марк: оригинал статьи 2004 — пара минут в одной программе, и переключение", "mark2004",
+              "somewhat more than two minutes using any electronic tool or paper document before switching tasks",
+              "СКОЛЬКО ДЕРЖИМ ОДИН ЭКРАН", "stack", "засекала", frm="We discovered that all of these types")
+_q_gm["sound"], _q_gm["sound_why"] = "swoosh", "стопка страниц статьи влетает"
+put("14", "Глория", _q_gm)
+_c = cont(_q_gm, "держат")
+_c["stage"]["close"] = True
+put("14", "держат", _c)
 drop("14", "засекала", "переключиться")
 _graph = draw(None, "внимание на одном экране тает: 2,5 мин → 75 с → 47 с, точки на своих словах", kind="graph",
               presenter=True, tape="pink", title="внимание на одном экране", xlabel="годы",
@@ -369,14 +375,6 @@ put("27", "стирает", lib("стирает", "2026-10-28_gen_cx_gpt-image-2
                          "«стирает прошлую мысль» — облачка мыслей полные, потом пустые"))
 put("27", "бросаешь", lib("бросаешь", "2026-11-04_gen_cx_gpt-image-2_5_e0fe5af3.png",
                           "«почему бросаешь» — кот уходит от экрана"))
-# 10.12, владелец: исследования — оригиналом статьи (long_quote), вид по очереди clip → torn → stack
-def quote(at, why, key, mark, thesis, style, mark_at, frm=None):
-    q = draw(at, why, kind="quote", key=key, mark=mark, thesis=thesis, style=style, mark_at=mark_at)
-    if frm:
-        q["stage"]["from"] = frm
-    return q
-
-
 _q_mun = quote("памятью", "Мюнхен: оригинал статьи — короткие ролики мешают помнить намерения", "chiossi2023",
                "the combination of short videos and rapid context-switching impairs intention recall and execution",
                "ПОСЛЕ ЛЕНТЫ ЗАБЫВАЕШЬ ПЛАНЫ", "clip", "После", frm="We found that the TikTok condition")

@@ -1074,6 +1074,9 @@ def draw_check(spec):
                 err.append(f"{k}: нет картинки {p}")
     if k == "push" and spec.get("cut") and not os.path.exists(asset(spec["cut"])):
         err.append(f"push: нет вырезки {spec['cut']}")
+    if k == "study":                                   # 10.12, владелец о пересказе исследования своими словами:
+        err.append("study: карточка-пересказ снята владельцем 10.12 («такого никогда быть не должно») — исследование "
+                   "только оригиналом статьи: kind \"quote\" (long_quote, docs/sources/quotes.json)")
     if k == "quote":
         import long_quote
         err += long_quote.check(spec)

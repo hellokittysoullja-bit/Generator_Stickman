@@ -48,10 +48,19 @@ SPECS = {
     # 07.12: карточка исследования (long_polish.Study)
     "study": {"title": "Сколько длится внимание", "author": "Глория Марк", "years": "2004–2021", "at": "a",
               "lines": [{"text": "Засекали секунды в одном окне", "mark": True, "at": "b"}, {"text": "до переключения"}]},
+    # 10.12: исследование — только оригиналом статьи (long_quote)
+    "quote": {"key": "wilson2014", "mark": "spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+              "thesis": "15 МИНУТ НАЕДИНЕ", "style": "clip", "at": "a", "mark_at": "b"},
 }
+RETIRED = {"study"}          # 10.12, владелец: пересказ исследования своими словами — «такого никогда быть не должно»
 
 
-@pytest.mark.parametrize("kind", long_draw.KINDS)
+def test_retired_study_card_is_refused():
+    sp = dict(SPECS["study"], type="draw", kind="study", why="рисунок показывает сказанное голосом")
+    assert any("study" in e and "quote" in e for e in long_draw.check(sp))
+
+
+@pytest.mark.parametrize("kind", [k for k in long_draw.KINDS if k not in RETIRED])
 def test_every_kind_draws_on_paper_and_changes_on_its_words(kind):
     sp = dict(SPECS[kind], type="draw", kind=kind, why="рисунок показывает сказанное голосом")
     assert long_draw.check(sp) == []
