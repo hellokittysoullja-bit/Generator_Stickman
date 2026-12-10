@@ -211,6 +211,7 @@ class Draw:
 
     def __init__(self, spec, dur):
         k, s = spec["kind"], spec
+        self.dur = dur
         if k == "battery":
             fills = []
             for g in s.get("fills") or []:
@@ -258,7 +259,11 @@ class Draw:
 
 
     def frame(self, t):
-        f = self.obj.frame(t)
+        M.HAND_DEADLINE = self.dur           # 10.12: подписи рисунка дописываются до конца плана
+        try:
+            f = self.obj.frame(t)
+        finally:
+            M.HAND_DEADLINE = None
         return self.presenter.frame(f, t) if self.presenter else f
 
 

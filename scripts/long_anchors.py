@@ -252,7 +252,7 @@ def plan(video_dir, src):
             cap = groups[i + 1]["words"][0]["t"] - LEAD - 0.05 if i + 1 < len(groups) else cs[-1]
             if nxt and nxt <= cap:
                 r2 = place(g["words"], busy | busy_map(src, end + 0.02, nxt))
-                if r2[1] <= COVER_MAX:
+                if r2[1] <= max(COVER_MAX, float(g.get("cover_max", COVER_MAX))):   # 10.12: допуск группы (глазами)
                     end, res = nxt, r2
         _score, share, size, pos, band, kind = res
         row = {"phrase": g["phrase"], "text": " / ".join(w["text"] for w in g["words"]), "start": round(t0, 2),

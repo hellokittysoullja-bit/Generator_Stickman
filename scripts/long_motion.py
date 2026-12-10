@@ -184,8 +184,17 @@ def circle_pts(cx, cy, r, n=48):
     return [(cx + r*math.cos(a), cy + r*math.sin(a)) for a in np.linspace(0, 2*math.pi, n, endpoint=False)]
 
 
+HAND_DEADLINE = None   # 10.12: конец плана (с плана), ставит long_draw.Draw — подпись успевает дописаться и прочитаться
+HAND_READ = 0.7
+
+
 def hand_text(img, text, x, y, size, t=0.0, t0=0.0, per=0.05, anchor="lm", color=INK):
-    """Подпись от руки (Caveat), пишется по буквам с t0: буква проявляется за 0,12 с."""
+    """Подпись от руки (Caveat), пишется по буквам с t0: буква проявляется за 0,12 с. Если до конца плана
+    (HAND_DEADLINE) не успевает дописаться и простоять HAND_READ, пишется быстрее, а то и сразу целиком."""
+    if HAND_DEADLINE is not None and per > 0 and text:
+        avail = HAND_DEADLINE - HAND_READ - 0.12 - t0
+        if avail < len(text)*per:
+            per = max(0.0, avail/len(text)) if avail >= len(text)*0.012 else 0.0
     f = ImageFont.truetype(HAND_FONT, int(size))
     try:
         f.set_variation_by_axes([700])
