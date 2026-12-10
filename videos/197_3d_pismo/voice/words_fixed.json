@@ -1,0 +1,352 @@
+[
+{
+"word": "Дима,",
+"start": 0.144,
+"end": 0.4,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "ты",
+"start": 0.507,
+"end": 0.56,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "ответил",
+"start": 0.627,
+"end": 1.04,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "клиенту?",
+"start": 1.12,
+"end": 1.76,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Ещё",
+"start": 2.06,
+"end": 2.25,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "нет.",
+"start": 2.33,
+"end": 2.57,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Письмо",
+"start": 2.94,
+"end": 3.11,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "сложное.",
+"start": 3.19,
+"end": 3.67,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Там",
+"start": 3.97,
+"end": 4.06,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "вопрос:",
+"start": 4.14,
+"end": 4.62,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "да",
+"start": 4.97,
+"end": 5.34,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "или",
+"start": 5.64,
+"end": 5.74,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "нет.",
+"start": 5.82,
+"end": 6.14,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "Но",
+"start": 6.44,
+"end": 6.55,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "надо",
+"start": 6.614,
+"end": 6.87,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "же",
+"start": 6.923,
+"end": 7.03,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "ответить",
+"start": 7.083,
+"end": 7.51,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "идеально!",
+"start": 7.59,
+"end": 8.15,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Письмо",
+"start": 8.45,
+"end": 8.77,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "висит",
+"start": 8.89,
+"end": 9.17,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "три",
+"start": 9.31,
+"end": 9.41,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "дня.",
+"start": 9.49,
+"end": 9.81,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "Он",
+"start": 10.11,
+"end": 10.18,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "меня",
+"start": 10.18,
+"end": 10.4,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "уже",
+"start": 10.46,
+"end": 10.64,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "ненавидит!",
+"start": 10.7,
+"end": 11.2,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 11.5,
+"end": 12.01,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "«да».",
+"start": 12.37,
+"end": 12.49,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Одно",
+"start": 12.87,
+"end": 13.06,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "слово.",
+"start": 13.14,
+"end": 13.54,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Да…",
+"start": 13.84,
+"end": 13.893,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Отправить…",
+"start": 14.423,
+"end": 14.953,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Всё?!",
+"start": 15.373,
+"end": 15.513,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Клиент",
+"start": 15.813,
+"end": 16.143,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "пишет:",
+"start": 16.196,
+"end": 16.543,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "спасибо,",
+"start": 16.903,
+"end": 17.423,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "быстро!",
+"start": 17.683,
+"end": 18.063,
+"line": 9,
+"speaker": "n"
+},
+{
+"word": "Быстро!",
+"start": 18.363,
+"end": 18.691,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Через",
+"start": 19.111,
+"end": 19.251,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "три",
+"start": 19.291,
+"end": 19.411,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "дня!",
+"start": 19.471,
+"end": 19.651,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 19.951,
+"end": 20.361,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "«ОТВЕТ»,",
+"start": 20.601,
+"end": 21.081,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 21.361,
+"end": 21.561,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "письма",
+"start": 21.641,
+"end": 22.041,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 22.121,
+"end": 22.201,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "висели",
+"start": 22.321,
+"end": 22.601,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "в",
+"start": 22.681,
+"end": 22.721,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "голове",
+"start": 22.761,
+"end": 23.081,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "неделями.",
+"start": 23.161,
+"end": 23.721,
+"line": 11,
+"speaker": "c"
+}
+]
