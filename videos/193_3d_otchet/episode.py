@@ -21,3 +21,22 @@ LINES = [
 ]
 GAPS = [0.25, 0.3, 0.3, 0.35, 0.3, 0.35, 0.3, 0.35, 0.3, 0.35, 0.25, 0.4]
 TAIL = 0.6
+
+# ─── формат «3D-игра» (scripts/game3d/director.py): план на реплику ───
+VISITOR = "boss"
+O = "office"
+SHOTS = [
+    dict(set=O, dima="sit", vis="stand", cam="vis", face={"vis": "angry"}),
+    dict(set=O, dima="sit", cat="desk", cam="dima", face={"dima": "smile"}, zoom=True),
+    dict(set=O, dima="sit", cat="desk", cam="cat", zoom=True),
+    dict(set=O, dima="sit", cat="desk", cam="dima", face={"dima": "smug"}),
+    dict(set=O, dima="sit", cat="desk", cam="cat"),
+    dict(set=O, dima="joy", cam="stand", face={"dima": "smile"}),
+    dict(set=O, dima="sit", cat="desk", cam="cat", zoom=True),
+    dict(set=O, dima="despair", cam="dima", face={"dima": "sad"}, zoom=True),
+    dict(set=O, dima="sit", cat="desk", cam="dima_wide", face={"dima": "sad"}),
+    dict(set=O, dima="type", cat="desk", cam="screen", screen="ОТЧЁТ\nплохая строка\nвторая!\nтретья!!"),
+    dict(set=O, dima="type", vis="stand", cam="vis", face={"vis": "angry"}),
+    dict(set=O, dima="joy", cam="stand", face={"dima": "smile"}, zoom=True),
+    dict(set=O, dima="sit", cat="desk", cam="cat"),
+]

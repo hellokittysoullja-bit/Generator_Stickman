@@ -115,8 +115,9 @@ def aim(cam, loc, target, roll=0.0):
 
 
 # ─── комната Димы ───
-def room(evening=True):
-    wall = mat("wall", (0.62, 0.55, 0.47), 0.9)
+def room(evening=True, kind="home"):
+    office = kind == "office"
+    wall = mat("wall", (0.5, 0.58, 0.62) if office else (0.62, 0.55, 0.47), 0.9)
     floor = mat("floor", (0.36, 0.24, 0.15), 0.5)
     box("floor", (8, 8, 0.05), (0, 0, -0.025), floor, bevel=0)
     box("wall_back", (8, 0.1, 3.2), (0, 2.2, 1.6), wall, bevel=0)
@@ -143,6 +144,20 @@ def room(evening=True):
         h = 0.22 + 0.04 * ((i * 5) % 3)
         box(f"book{i}", (w, 0.18, h), (x + w / 2, 2.03, 1.715 + h / 2), mat(f"book{i % 5}", cols[i % 5], 0.7))
         x += w + 0.01
+    if office:
+        # офис: вместо кровати — доска, растение, второй стол
+        box("board", (0.03, 1.4, 0.9), (2.53, 0.6, 1.5), mat("board", (0.92, 0.93, 0.95), 0.3))
+        for i, c in enumerate([(0.8, 0.2, 0.15), (0.15, 0.35, 0.7), (0.2, 0.55, 0.3)]):
+            box(f"note{i}", (0.01, 0.15, 0.15), (2.51, 0.15 + 0.3 * i, 1.65 - 0.12 * (i % 2)), mat(f"note{i}", c, 0.8), bevel=0)
+        box("desk2", (1.2, 0.7, 0.04), (2.0, 0.4, 0.75), mat("desk2", (0.75, 0.75, 0.72), 0.4))
+        for dx in (-0.55, 0.55):
+            box(f"desk2_leg{dx}", (0.05, 0.6, 0.73), (2.0 + dx, 0.4, 0.365), mat("metal2", (0.3, 0.3, 0.32), 0.4))
+        cyl("pot", 0.15, 0.35, (-2.2, 1.8, 0.175), mat("pot", (0.75, 0.4, 0.25), 0.7))
+        sphere("plant", 0.32, (-2.2, 1.8, 0.65), mat("plant", (0.15, 0.4, 0.15), 0.9), (1, 1, 1.3))
+        light("sun_window", "AREA", (1.3, 1.9, 1.75), 60, (0.9, 0.95, 1.0), 1.2, (math.radians(90), 0, 0))
+        light("ceiling", "AREA", (0, 0, 3.0), 260, (0.95, 0.97, 1.0), 3.0)
+        light("fill", "AREA", (0, -3.0, 1.8), 120, (0.85, 0.9, 1.0), 2.5, (math.radians(80), 0, 0))
+        return
     # кровать справа
     box("bed", (1.0, 2.0, 0.45), (2.0, 0.6, 0.225), mat("bedframe", (0.45, 0.32, 0.22), 0.6))
     box("blanket", (1.02, 1.6, 0.12), (2.0, 0.4, 0.5), mat("blanket", (0.25, 0.35, 0.6), 0.95), bevel=0.04)
@@ -179,7 +194,13 @@ def laptop(loc, rot_z=0.0, screen="blank"):
     keys = mat("keys", (0.08, 0.08, 0.09), 0.6)
     box("laptop_keys", (0.32, 0.14, 0.004), (loc[0], loc[1] - 0.02, loc[2] + 0.01), keys, bevel=0)
     lid = box("laptop_lid", (0.36, 0.012, 0.24), (loc[0], loc[1] + 0.13, loc[2] + 0.12), shell, rot=(math.radians(-12), 0, 0), bevel=0.004)
-    scr = mat("screen_" + screen, (0.9, 0.92, 0.95), emit=(0.85, 0.9, 1.0), strength=1.2)
+    scr = mat("screen_" + os.path.basename(screen), (0.9, 0.92, 0.95), emit=(0.85, 0.9, 1.0), strength=1.2)
+    if screen != "blank" and os.path.exists(screen):
+        img = bpy.data.images.load(screen)
+        nt = scr.node_tree
+        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img
+        bs = nt.nodes["Principled BSDF"]
+        nt.links.new(tx.outputs[0], bs.inputs["Emission Color"]); nt.links.new(tx.outputs[0], bs.inputs["Base Color"])
     box("laptop_screen", (0.33, 0.002, 0.21), (loc[0], loc[1] + 0.122, loc[2] + 0.121), scr, rot=(math.radians(-12), 0, 0), bevel=0)
     for o in ("laptop_keys", "laptop_lid", "laptop_screen"):
         bpy.data.objects[o].parent = base

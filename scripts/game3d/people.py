@@ -12,10 +12,19 @@ PEOPLE = {
                  skin="young_caucasian_male/young_caucasian_male.mhmat", hair="cortu_short_messy_hair/cortu_short_messy_hair.mhclo",
                  clothes=["male_casualsuit06/male_casualsuit06.mhclo", "elvs_hooded_sweat_jacket1/elvs_hooded_sweat_jacket1.mhclo",
                           "shoes01/shoes01.mhclo"],
-                 tint={"elvs_hooded_sweat_jacket1": (0.5, 0.5, 0.52)}, brows="eyebrow001/eyebrow001.mhclo"),
+                 tint={"elvs_hooded_sweat_jacket1": (0.5, 0.5, 0.52)}, puff=("elvs_hooded_sweat_jacket1",),
+                 brows="eyebrow001/eyebrow001.mhclo"),
     "boss": dict(gender=0.0, age=0.62, weight=0.5, muscle=0.5, height=0.5, race=(0.0, 0.0, 1.0),
                  skin="middleage_caucasian_female/middleage_caucasian_female.mhmat", hair="bob02/bob02.mhclo",
-                 clothes=["female_elegantsuit01/female_elegantsuit01.mhclo", "shoes02/shoes02.mhclo"], tint={},
+                 clothes=["female_elegantsuit01/female_elegantsuit01.mhclo", "shoes02/shoes02.mhclo"], tint={"bob02": (0.07, 0.045, 0.03)},
+                 brows="eyebrow009/eyebrow009.mhclo"),
+    "mama": dict(gender=0.0, age=0.75, weight=0.6, muscle=0.4, height=0.45, race=(0.0, 0.0, 1.0),
+                 skin="old_caucasian_female/old_caucasian_female.mhmat", hair="rehmanpolanski_hair_bun_brown/rehmanpolanski_hair_bun_brown.mhclo",
+                 clothes=["janexx_old_female_sweater/janexx_old_female_sweater.mhclo", "female_casualsuit02/female_casualsuit02.mhclo",
+                          "shoes05/shoes05.mhclo"], tint={}, brows="eyebrow009/eyebrow009.mhclo"),
+    "girl": dict(gender=0.0, age=0.4, weight=0.45, muscle=0.45, height=0.5, race=(0.0, 0.0, 1.0),
+                 skin="young_caucasian_female/young_caucasian_female.mhmat", hair="ponytail01/ponytail01.mhclo",
+                 clothes=["female_casualsuit01/female_casualsuit01.mhclo", "shoes03/shoes03.mhclo"], tint={},
                  brows="eyebrow009/eyebrow009.mhclo"),
 }
 
@@ -40,7 +49,8 @@ def make(name, loc=(0, 0, 0), rot_z=0.0):
         for key, col in p["tint"].items():
             if key in ob.name and ob.type == "MESH":
                 tint(ob, col)
-                d = ob.modifiers.new("puff", "DISPLACE"); d.strength = 0.012; d.mid_level = 0.0
+                if key in p.get("puff", ()):
+                    d = ob.modifiers.new("puff", "DISPLACE"); d.strength = 0.012; d.mid_level = 0.0
     return rig, base
 
 

@@ -37,8 +37,9 @@ def write_lines(vdir, ep):
         d = os.path.join(vdir, "lines", f"{k + 1:02d}")
         os.makedirs(d, exist_ok=True)
         j = {"_": f"{ep.TITLE}, реплика {k + 1}, говорит {getattr(ep, 'NAMES', NAMES)[spk]}", "speaker": spk, "beats": [{"text": text, "voice": voice}]}
-        if spk in VOICE:
-            j["voice"] = VOICE[spk]
+        vm = getattr(ep, "VOICE", VOICE)
+        if spk in vm:
+            j["voice"] = vm[spk]
         p = os.path.join(d, "reel.json")
         if not os.path.exists(p) or json.load(open(p)) != j:
             json.dump(j, open(p, "w"), ensure_ascii=False, indent=1)
