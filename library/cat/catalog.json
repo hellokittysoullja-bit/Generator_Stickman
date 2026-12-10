@@ -4831,5 +4831,113 @@
   "used_in": [],
   "origin": "картинка владельца 09.12, оригинал как прислан",
   "scene": "кот лежит в кровати под голубым одеялом с лапками, торчит только голова: взъерошенный, сонный, мешки под глазами, недовольный; на тумбочке звенит будильник 7:30; на стене картинки с луной и следом лапы"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_00b4659a.png",
+  "sha256": "00b4659a953c527a23f13c0b829517ec041f36eb5c098bf0d00146030b1f6219",
+  "bytes": 1733574,
+  "size": [
+   941,
+   1672
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "The young man in his small kitchen polishes one single coffee mug with a towel very carefully and proudly, holding it up to the light; the cat sits on the counter next to the sink, staring at him, unimpressed. The young man is the same character as in the third reference image: about 22, messy dark brown hair, mustard-yellow hoodie, dark blue jeans. The black cat is the same cat as in the third reference image: black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of its curled tail. Render in the exact visual style of the first two reference images: a 3D video game cutscene of the 2000s-2010s, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. Vertical 9:16 frame. No text, no letters, no numbers, no logos anywhere: every screen, paper and surface is clean.",
+  "gen_size": "1024x1536",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/193_3d_otchet/gen_images.py"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_0e12328e.png",
+  "sha256": "0e12328e5d1dac7d0804093564944331a9dba1bd1ab2fe4f49ee8bbaf325f06e",
+  "bytes": 1825087,
+  "size": [
+   941,
+   1672
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "A young man about 22 years old with messy dark brown hair, wearing a mustard-yellow hoodie and dark blue jeans, sits at a desk in a small evening apartment room, staring in shock at an open laptop; next to the laptop on the desk sits a black cat looking at him. Medium shot, both clearly visible, faces visible. Render it exactly in the visual style of the first two reference images: a 3D video game cutscene from the 2000s-2010s era, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. The black cat must look exactly like the cat in the third reference image (black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of the tail), but rendered as a 3D game model in the same style. Vertical 9:16 frame, no text, no letters, no logos anywhere, every surface clean.",
+  "gen_size": "1024x1536",
+  "quality": "medium",
+  "price": 197550,
+  "source": "../../../tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/gen.py /tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/t1.png A young man about 22 years old with messy dark brown hair, wearing a mustard-yellow hoodie and dark blue jeans, sits at a desk in a small evening apartment room, staring in shock at an open laptop; next to the laptop on the desk sits a black cat looking at him. Medium shot, both clearly visible, faces visible. Render it exactly in the visual style of the first two reference images: a 3D video game cutscene from the 2000s-2010s era, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. The black cat must look exactly like the cat in the third reference image (black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of the tail), but rendered as a 3D game model in the same style. Vertical 9:16 frame, no text, no letters, no logos anywhere, every surface clean."
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_3a43f3c2.png",
+  "sha256": "3a43f3c203df35c9ef8e1bad16e51b9274fa43b0c0d7efa530bf6ea91df12ad7",
+  "bytes": 1846836,
+  "size": [
+   941,
+   1672
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Close-up of a young man about 22 years old with messy dark brown hair in a mustard-yellow hoodie, standing in a university corridor, mouth open in panic, holding an exam ticket; a black cat sits on his shoulder looking at the camera. Render it exactly in the visual style of the first two reference images: a 3D video game cutscene from the 2000s-2010s era, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. The black cat must look exactly like the cat in the third reference image (black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of the tail), but rendered as a 3D game model in the same style. Vertical 9:16 frame, no text, no letters, no logos anywhere, every surface clean.",
+  "gen_size": "1024x1536",
+  "quality": "medium",
+  "price": 197550,
+  "source": "../../../tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/gen.py /tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/t2.png Close-up of a young man about 22 years old with messy dark brown hair in a mustard-yellow hoodie, standing in a university corridor, mouth open in panic, holding an exam ticket; a black cat sits on his shoulder looking at the camera. Render it exactly in the visual style of the first two reference images: a 3D video game cutscene from the 2000s-2010s era, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. The black cat must look exactly like the cat in the third reference image (black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of the tail), but rendered as a 3D game model in the same style. Vertical 9:16 frame, no text, no letters, no logos anywhere, every surface clean."
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_63703bfb.png",
+  "sha256": "63703bfb9468f80575a1e3fe0b79cc6411977d06be266b3ebe5000b96ef7635d",
+  "bytes": 1596620,
+  "size": [
+   941,
+   1672
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "The young man sits at his desk in a small evening apartment room, facing the laptop webcam, a huge fake confident grin, giving a thumbs up, sweat drop on his temple; the cat sits on the desk beside the laptop looking at him with a flat unimpressed stare. The young man is the same character as in the third reference image: about 22, messy dark brown hair, mustard-yellow hoodie, dark blue jeans. The black cat is the same cat as in the third reference image: black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of its curled tail. Render in the exact visual style of the first two reference images: a 3D video game cutscene of the 2000s-2010s, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. Vertical 9:16 frame. No text, no letters, no numbers, no logos anywhere: every screen, paper and surface is clean.",
+  "gen_size": "1024x1536",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/193_3d_otchet/gen_images.py"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_8469c157.png",
+  "sha256": "8469c157260ec99425fd064aeeb745cdfe557fe732d5c01f78b5ab3394dbb561",
+  "bytes": 1888819,
+  "size": [
+   941,
+   1672
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "The young man lies flat on his back on the carpet of his apartment room, arms spread, staring at the ceiling dreamily; the cat sits on his chest looking down at his face with a judging look. Top-down camera. The young man is the same character as in the third reference image: about 22, messy dark brown hair, mustard-yellow hoodie, dark blue jeans. The black cat is the same cat as in the third reference image: black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of its curled tail. Render in the exact visual style of the first two reference images: a 3D video game cutscene of the 2000s-2010s, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. Vertical 9:16 frame. No text, no letters, no numbers, no logos anywhere: every screen, paper and surface is clean.",
+  "gen_size": "1024x1536",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/193_3d_otchet/gen_images.py d_floor"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_dff822fc.png",
+  "sha256": "dff822fc197d440be8795704a884c894bcd15c7e362c6d371e8f40ddbcac036e",
+  "bytes": 1761471,
+  "size": [
+   941,
+   1672
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Medium close-up of a strict woman of about 45 with a short dark bob haircut and glasses, in a grey business jacket, sitting in a modern office in front of a webcam, leaning toward the camera, one eyebrow raised, impatient strict look, pointing at her wristwatch. Render in the exact visual style of the first two reference images: a 3D video game cutscene of the 2000s-2010s, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. Vertical 9:16 frame. No text, no letters, no numbers, no logos anywhere: every screen, paper and surface is clean.",
+  "gen_size": "1024x1536",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/193_3d_otchet/gen_images.py a_boss"
  }
 ]
