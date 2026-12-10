@@ -1,0 +1,106 @@
+{
+ "length": 28.817,
+ "shots": [
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/02",
+   "start": 2.58
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/03",
+   "start": 4.54
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/04",
+   "start": 7.37
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/05",
+   "start": 9.22
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/06",
+   "start": 11.450000000000001
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/07",
+   "start": 13.83
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/08",
+   "start": 16.22
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/09",
+   "start": 19.227
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/10",
+   "start": 21.977
+  },
+  {
+   "dir": "/home/user/Generator_Stickman/videos/195_3d_uborka/g3d/shots/11",
+   "start": 23.987
+  }
+ ],
+ "subs": [
+  {
+   "text": "Дима, убери комнату. Сегодня.",
+   "start": 0.009999999999999995,
+   "end": 2.58
+  },
+  {
+   "text": "Сейчас! Только план составлю.",
+   "start": 2.6500000000000004,
+   "end": 4.54
+  },
+  {
+   "text": "Ты составляешь план уборки уже час.",
+   "start": 4.61,
+   "end": 7.37
+  },
+  {
+   "text": "Там четыре цвета маркеров!",
+   "start": 7.44,
+   "end": 9.22
+  },
+  {
+   "text": "А носок на полу всё ещё там.",
+   "start": 9.29,
+   "end": 11.450000000000001
+  },
+  {
+   "text": "Комната слишком большая. Я сдаюсь.",
+   "start": 11.52,
+   "end": 13.83
+  },
+  {
+   "text": "Убери только стол. Одну вещь.",
+   "start": 13.899999999999999,
+   "end": 16.22
+  },
+  {
+   "text": "Одну кружку… О, и тарелку… И книги!",
+   "start": 16.29,
+   "end": 19.227
+  },
+  {
+   "text": "Ничего себе. Кто ты и где мой сын?",
+   "start": 19.297,
+   "end": 21.977
+  },
+  {
+   "text": "Это всё одна кружка!",
+   "start": 22.047,
+   "end": 23.987
+  },
+  {
+   "text": "Напиши «ШАГ», чтобы большие дела начинались с маленького.",
+   "start": 24.057,
+   "end": 28.467
+  }
+ ]
+}
