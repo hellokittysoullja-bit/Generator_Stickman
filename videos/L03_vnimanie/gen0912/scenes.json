@@ -33,5 +33,65 @@
   "at": "работает",
   "why": "«так работает игровой автомат: выигрыш не каждый раз, но вдруг именно сейчас» — по образцу попытки 3",
   "prompt": "the kitten sits on a tall round stool in front of an old-fashioned slot machine standing on a small table, one paw pulling the lever, the other paw raised in excitement. Its eyes are huge and hopeful, ears up, a small sweat drop of tension. The three reels are blank. A little paper cup of coins stands on the table and two coins lie on the floor. Colour: slot machine soft red with a pale gold top, coins warm gold, cup pale blue, stool dusty pink."
+ },
+ {
+  "name": "s03_speed",
+  "phrase": 3,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits at a small desk in front of an open laptop whose screen shows a blank video with big fast-forward double-arrow shapes glowing; in its other paw it holds a phone; eyes darting, tense, ears forward. A tiny stopwatch on the desk. Colour: laptop pale grey, fast-forward glow butter yellow, phone case dusty pink, stopwatch sage green."
+ },
+ {
+  "name": "s18_tower",
+  "phrase": 18,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten comes back to a half-built tower of wooden toy blocks it left long ago: a thin cobweb hangs from the top block and a little dust lies on them; the kitten stands next to it with one paw raised, puzzled, trying to remember where it stopped. A small wall clock on the empty wall with blank face. Colour: blocks pale blue, butter yellow and dusty pink, clock sage green."
+ },
+ {
+  "name": "s22_lost",
+  "phrase": 22,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits on the floor holding a phone, looking up and around in confusion with a question-mark pose, ears tilted; behind it a long dotted footprint trail loops in curls across the floor and comes from far away, showing it wandered without noticing. A small cushion where it started, far behind. Colour: phone case pale blue, cushion dusty pink, footprints soft grey."
+ },
+ {
+  "name": "s23_baskets",
+  "phrase": 23,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits on the floor holding a phone, surrounded by many woven bamboo baskets of different sizes stacked around it, looking slightly guilty and surprised; behind it a window with grey rain streaks outside. Colour: baskets warm straw yellow, window frame pale grey, rain pale blue."
+ },
+ {
+  "name": "s26_well",
+  "phrase": 26,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten leans over the stone rim of a round well and peers down into it; the well is filled with an endless spiral of small blank photo cards going down into darkness, no bottom visible. The kitten's eyes are wide, slightly scared, paws gripping the rim. Colour: stone rim soft grey, cards pale blue and butter yellow, depth dark blue-grey."
+ },
+ {
+  "name": "s28_eraser",
+  "phrase": 28,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits with a phone in its paws; above its head floats a big thought cloud with a simple drawn sun and a little house inside it, and a giant pink eraser is rubbing out half of the cloud, leaving crumbs. The kitten looks up at it, worried, ears down. Colour: eraser dusty pink, sun butter yellow, house pale blue, phone pale grey."
+ },
+ {
+  "name": "s40_hundred",
+  "phrase": 40,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "night: the kitten slumps on a small sofa, face lit from below by a phone in its paws, eyes tired with dark circles but still scrolling; around it on the sofa and floor lie many crumpled snack wrappers and an empty bowl; a dark window with a moon behind. Colour: phone glow pale blue, sofa sage green, wrappers dusty pink and butter yellow, window night dark blue."
+ },
+ {
+  "name": "s45_itch",
+  "phrase": 45,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits very straight on a cushion, eyes squeezed in effort and a tiny sweat drop, holding one back paw down with a front paw to stop itself from scratching; small wiggly itch marks near its shoulder. Colour: cushion dusty pink, itch marks soft orange."
+ },
+ {
+  "name": "s48_list",
+  "phrase": 48,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits at a desk holding up a long paper list with many blank lines, the laptop beside it is closed; the kitten breathes out with relief, eyes softly closed, a small smile, shoulders relaxed. A cup of tea with steam. Colour: list warm white, laptop pale grey, cup sage green."
+ },
+ {
+  "name": "s54_twitch",
+  "phrase": 54,
+  "why": "10.12: сцены, которых нет в библиотеке",
+  "prompt": "the kitten sits in front of a small TV showing a blank cartoon frame; its paw has twitched toward a phone lying beside it, but the other paw holds it back, and the kitten counts on its raised claws, determined, eyes on the TV. A bowl of popcorn. Colour: TV muted teal, phone pale grey, popcorn bowl soft red."
  }
 ]
