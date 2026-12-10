@@ -20,13 +20,14 @@ REFS = [os.path.join(LIB, f) for f in ("2026-12-04_owner_kot_lenta_telefon_d7931
                                        "2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png",
                                        "2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.png")] + [os.path.join(ROOT, "look", "hero.png")]
 STYLE = ("Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on "
-         "white cold-press watercolour paper with visible paper grain; thin dark ink outlines over transparent watercolour "
+         "cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black ink outlines over transparent watercolour "
          "washes; soft muted colours with gentle brush texture and light grey watercolour shadows; lots of light empty "
          "paper around the scene. "
          "The kitten is the hero and is drawn BIG, close to the viewer, taking about half of the picture height, with only "
          "the 2-3 objects the scene needs around it. "
-         "The kitten looks exactly like in images 1-4: a fluffy kitten painted in dark charcoal-black watercolour with "
-         "visible soft brush strokes in the fur and slightly lighter warm-grey on the chest and cheeks, fluffy ragged "
+         "The kitten looks exactly like in images 1-4: a fluffy kitten painted in deep near-black watercolour (the darkest, highest-contrast "
+         "shape in the picture, never mid-grey) with visible soft brush strokes in the fur and only slightly lighter "
+         "warm-grey on the chest and cheeks, fluffy ragged "
          "outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a "
          "thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short "
          "bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled "

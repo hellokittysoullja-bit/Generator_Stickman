@@ -12,5 +12,12 @@
   "at": "Рыбку",
   "why": "«рыбку тоже оклеветали» — кот обнимает аквариум и защищает рыбку",
   "prompt": "the kitten sits on the floor hugging a small round fishbowl with both front paws, a little orange goldfish inside looks out happily. The kitten looks straight at the viewer with wide open, determined, protective eyes, ears up, chest out. Nothing else around but a small rug under them. Colour: goldfish warm orange, water pale blue, rug dusty sage."
+ },
+ {
+  "name": "p09_tabs",
+  "phrase": 9,
+  "at": "открыто",
+  "why": "«сколько вкладок открыто» — кот за ноутбуком, вокруг головы куча окошек",
+  "prompt": "the kitten sits at a small desk in front of an open laptop; around its head float about ten small blank browser windows of different sizes, like a cloud of tabs. The kitten looks overwhelmed: wide eyes, ears slightly back, one paw raised to the screen. A mug on the desk. Colour: laptop pale grey, windows pale blue and butter yellow, mug dusty pink."
  }
 ]
