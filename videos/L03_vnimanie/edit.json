@@ -1886,11 +1886,46 @@
       "style": "torn",
       "mark_at": "пустой",
       "from_at": "^",
-      "at": "Делать",
+      "at": "пустой",
       "enter": false,
       "close": true
      },
+     "at": "пустой"
+    },
+    {
+     "why": "Уилсон: оригинал статьи — 6–15 минут наедине, только думать (продолжение)",
+     "stage": {
+      "type": "draw",
+      "why": "Уилсон: оригинал статьи — 6–15 минут наедине, только думать (продолжение)",
+      "kind": "quote",
+      "key": "wilson2014",
+      "mark": "spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+      "thesis": "15 МИНУТ НАЕДИНЕ С МЫСЛЯМИ",
+      "style": "torn",
+      "mark_at": "пустой",
+      "from_at": "^",
+      "at": "Делать",
+      "enter": false
+     },
      "at": "Делать"
+    },
+    {
+     "why": "Уилсон: оригинал статьи — 6–15 минут наедине, только думать (продолжение)",
+     "stage": {
+      "type": "draw",
+      "why": "Уилсон: оригинал статьи — 6–15 минут наедине, только думать (продолжение)",
+      "kind": "quote",
+      "key": "wilson2014",
+      "mark": "spending 6 to 15 minutes in a room by themselves with nothing to do but think",
+      "thesis": "15 МИНУТ НАЕДИНЕ С МЫСЛЯМИ",
+      "style": "torn",
+      "mark_at": "пустой",
+      "from_at": "^",
+      "at": "думать",
+      "enter": false,
+      "close": true
+     },
+     "at": "думать"
     },
     {
      "at": "кнопка",

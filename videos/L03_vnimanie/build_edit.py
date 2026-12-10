@@ -404,9 +404,12 @@ _q_w1 = quote(None, "Уилсон: оригинал статьи — 6–15 ми
 _q_w1.pop("at")
 _q_w1["stage"].pop("at")
 _q_w1["sound"], _q_w1["sound_why"] = "swoosh_deep", "рваная страница статьи влетает"
-_c1 = cont(_q_w1, "Делать")
+_c1 = cont(_q_w1, "пустой")
 _c1["stage"]["close"] = True
-E["30"][:0] = [_q_w1, _c1]
+_c1b = cont(_q_w1, "Делать")
+_c1c = cont(_q_w1, "думать")
+_c1c["stage"]["close"] = True
+E["30"][:0] = [_q_w1, _c1, _c1b, _c1c]
 put("30", "кнопка", lib("кнопка", "2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.png",
                         "«кнопка, которая била током» — кот тянется к красной кнопке, искры"))
 FX.pop("30", None)                                    # «Тимоти Уилсон» — на карточке
