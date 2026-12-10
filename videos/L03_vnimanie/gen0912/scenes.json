@@ -26,5 +26,12 @@
   "at": "работает",
   "why": "«так работает игровой автомат: выигрыш не каждый раз, но вдруг именно сейчас»",
   "prompt": "the kitten stands on its hind legs pulling the lever of a small old-fashioned slot machine with blank reels, eyes wide and hopeful, tongue slightly out, tail flame bright. Two coins lie on the floor. Colour: slot machine soft red with a pale gold top, coins warm gold."
+ },
+ {
+  "name": "p25_slot3",
+  "phrase": 25,
+  "at": "работает",
+  "why": "«так работает игровой автомат: выигрыш не каждый раз, но вдруг именно сейчас» — по образцу попытки 3",
+  "prompt": "the kitten sits on a tall round stool in front of an old-fashioned slot machine standing on a small table, one paw pulling the lever, the other paw raised in excitement. Its eyes are huge and hopeful, ears up, a small sweat drop of tension. The three reels are blank. A little paper cup of coins stands on the table and two coins lie on the floor. Colour: slot machine soft red with a pale gold top, coins warm gold, cup pale blue, stool dusty pink."
  }
 ]
