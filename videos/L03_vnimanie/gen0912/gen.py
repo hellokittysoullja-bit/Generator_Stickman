@@ -15,22 +15,24 @@ import llm_gateway as G  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(ROOT, "library", "cat", "originals")
-REFS = [os.path.join(LIB, f) for f in ("2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
-                                       "2026-12-07_owner_kot_stikery_utro_19ef331d.png",
-                                       "2026-12-07_owner_kot_zhdet_chainik_27aed65d.png")] + [os.path.join(ROOT, "look", "hero.png")]
-STYLE = ("Images 1-3 are the owner's pictures and the exact target style: copy their confident dark ink outline, soft flat "
-         "colour fills with a light watercolour shadow, clean near-white background without paper texture or frame, and "
-         "their strong contrast: the kitten is the darkest, most solid shape in the picture. "
-         "Composition: a medium shot; the kitten is the clear hero in the foreground and takes about HALF of the picture "
-         "height; only 2-3 simple homely objects around it that tell the scene, floor as one thin line, light empty wall. "
-         "Colour only on a few objects, each its own soft muted tone (dusty pink, sage green, pale blue, butter yellow), "
-         "everything else ink with a light warm-grey shadow. "
-         "The kitten is exactly the one from images 1-3 and image 4 (its model sheet): deep jet-black fluffy fur, almost "
-         "pure black body with short soft strokes only along its outline (never grey, never washed out), left ear folded, "
-         "big round yellow-green eyes with a white highlight, small pink nose, tiny soft mouth, two short orange stripes "
-         "on each cheek, dark pink paw pads, a small flame with a wisp of smoke on the tail tip. Cute and expressive, the "
-         "emotion of the scene shown by eyes, ears and pose. Horizontal 3:2 picture. No letters, digits or symbols "
-         "anywhere: every screen, page, label and book is blank.\n\nSCENE: ")
+# 10.12, владелец: «чтобы было так» — три его картинки (акварель по бумаге, кот крупно) — образцы стиля; эталон кота — 4-й.
+REFS = [os.path.join(LIB, f) for f in ("2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
+                                       "2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png",
+                                       "2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.png")] + [os.path.join(ROOT, "look", "hero.png")]
+STYLE = ("Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on "
+         "white cold-press watercolour paper with visible paper grain; thin dark ink outlines over transparent watercolour "
+         "washes; soft muted colours with gentle brush texture and light grey watercolour shadows; lots of light empty "
+         "paper around the scene. "
+         "The kitten is the hero and is drawn BIG, close to the viewer, taking about half of the picture height, with only "
+         "the 2-3 objects the scene needs around it. "
+         "The kitten looks exactly like in images 1-4: a fluffy kitten painted in dark charcoal-black watercolour with "
+         "visible soft brush strokes in the fur and slightly lighter warm-grey on the chest and cheeks, fluffy ragged "
+         "outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a "
+         "thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short "
+         "bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled "
+         "tail tip. Cute, expressive face; the emotion of the scene is shown by eyes, ears and pose. "
+         "Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and book is blank."
+         "\n\nSCENE: ")
 SCENES = json.load(open(os.path.join(HERE, "scenes.json"), encoding="utf-8"))
 
 
