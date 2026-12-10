@@ -8185,6 +8185,24 @@
   "source": "videos/L03_vnimanie/gen0912/gen.py p12_fish"
  },
  {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_5b0c4cf8.png",
+  "sha256": "5b0c4cf836815f5f21f2cb879df78c2486528f8445ac59da47c20f297bee7ab0",
+  "bytes": 2341126,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black ink outlines over transparent watercolour washes; soft muted colours with gentle brush texture and light grey watercolour shadows; lots of light empty paper around the scene. The kitten is the hero and is drawn BIG, close to the viewer, taking about half of the picture height, with only the 2-3 objects the scene needs around it. The kitten looks exactly like in images 1-4: a fluffy kitten painted in deep near-black watercolour (the darkest, highest-contrast shape in the picture, never mid-grey) with visible soft brush strokes in the fur and only slightly lighter warm-grey on the chest and cheeks, fluffy ragged outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled tail tip. Cute, expressive face; the emotion of the scene is shown by eyes, ears and pose. Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and book is blank.\n\nSCENE: the kitten stands at a desk covered with faded sticky notes, scratching its head with one paw in confusion, a phone in the other paw; above it an empty thought bubble. Colour: sticky notes butter yellow and pale pink, phone pale blue.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/L03_vnimanie/gen0912/gen.py m35_bench m19_count"
+ },
+ {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_5f042ad0.png",
   "sha256": "5f042ad0f0c73377593c5a4455b1818040a250a80646df7b1877691f9ab99602",
   "bytes": 2509642,
