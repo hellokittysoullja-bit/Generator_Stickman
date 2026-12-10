@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 SHORT_SEC = 1.2
+LEAD = 0.12                # с: картинка встаёт на 0,12 с раньше своего слова (образец: на слове или до 0,3 с раньше)
 SEC = {"push": 0.26, "slash": 0.26, "zoom": 0.28, "defocus": 0.3, "iris": 0.33}
 TURN = {"но", "а", "однако", "зато", "хотя", "только"}
 DIRS = ("left", "up", "right", "down")
@@ -131,4 +132,6 @@ def live(E, vd, keep=(), hook_end=0.0):
                     break
     for r in seq:
         (r[3].get("transition") or {}).pop("auto", None)
+        if r[2] > 0 and not isinstance(r[3].get("at"), (int, float)):
+            r[3]["lead"] = LEAD                      # склейка чуть до слова, не посреди его начала
     return E

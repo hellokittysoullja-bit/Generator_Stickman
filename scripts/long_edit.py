@@ -103,7 +103,8 @@ def segments(fr, shots, words, D, pics=None):
     for s in shots:
         if not s.get("why"):
             raise ValueError(f"план {s.get('at')}: нет why — зачем он")
-    ts = [0.0] + [word_time(s["at"], words) for s in shots[1:]]
+    # 10.12, владелец по образцу: картинка встаёт на своём слове или чуть раньше — "lead" (с) сдвигает склейку до слова
+    ts = [0.0] + [word_time(s["at"], words) - float(s.get("lead", 0.0)) for s in shots[1:]]
     if any(b <= a for a, b in zip(ts, ts[1:])) or ts[-1] >= D:
         raise ValueError(f"планы не по порядку или за концом клипа: {[round(t, 2) for t in ts]} при длине {D:.2f}")
     segs, prev, prev_pic = [], None, None
