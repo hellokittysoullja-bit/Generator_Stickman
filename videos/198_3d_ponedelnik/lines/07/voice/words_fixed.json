@@ -1,0 +1,36 @@
+[
+{
+"word": "Ну",
+"start": 0.09,
+"end": 0.16,
+"fixed_from": 0.0
+},
+{
+"word": "да.",
+"start": 0.213,
+"end": 0.32
+},
+{
+"word": "А",
+"start": 0.95,
+"end": 1.02,
+"fixed_from": 0.64
+},
+{
+"word": "пока",
+"start": 1.02,
+"end": 1.2,
+"fixed_from": 0.944
+},
+{
+"word": "я",
+"start": 1.28,
+"end": 1.36
+},
+{
+"word": "полежу.",
+"start": 1.66,
+"end": 2.0,
+"fixed_from": 1.44
+}
+]
