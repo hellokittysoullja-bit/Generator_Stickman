@@ -1,0 +1,106 @@
+{
+ "length": 24.200000000000003,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/02",
+   "start": 2.58
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/03",
+   "start": 3.6399999999999997
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/04",
+   "start": 5.88
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/05",
+   "start": 7.94
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/06",
+   "start": 10.83
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/07",
+   "start": 12.92
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/08",
+   "start": 14.63
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/09",
+   "start": 16.74
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/10",
+   "start": 18.419999999999998
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/199_3d_sozvon/g3d/shots/11",
+   "start": 19.369999999999997
+  }
+ ],
+ "subs": [
+  {
+   "text": "Дима, созвон через минуту. Ты где?",
+   "start": 0.09399999999999999,
+   "end": 2.58
+  },
+  {
+   "text": "Какой созвон?!",
+   "start": 2.6500000000000004,
+   "end": 3.6399999999999997
+  },
+  {
+   "text": "Тот, что в календаре. Красный.",
+   "start": 3.71,
+   "end": 5.88
+  },
+  {
+   "text": "Я думал, это просто красивый цвет!",
+   "start": 5.95,
+   "end": 7.94
+  },
+  {
+   "text": "Камера, наушники. Десять секунд.",
+   "start": 8.01,
+   "end": 10.83
+  },
+  {
+   "text": "Я не готов! Я в худи!",
+   "start": 10.899999999999999,
+   "end": 12.92
+  },
+  {
+   "text": "Все в худи. Включай.",
+   "start": 12.989999999999998,
+   "end": 14.63
+  },
+  {
+   "text": "О, Дима! Отлично выглядишь.",
+   "start": 14.7,
+   "end": 16.74
+  },
+  {
+   "text": "Спасибо. Я всегда готов.",
+   "start": 16.81,
+   "end": 18.419999999999998
+  },
+  {
+   "text": "Конечно.",
+   "start": 18.49,
+   "end": 19.369999999999997
+  },
+  {
+   "text": "Напиши «ВОВРЕМЯ», чтобы не узнавать о делах за минуту до них.",
+   "start": 19.439999999999998,
+   "end": 23.85
+  }
+ ]
+}
