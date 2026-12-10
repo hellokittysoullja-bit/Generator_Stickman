@@ -1,0 +1,359 @@
+[
+{
+"word": "Ты",
+"start": 0.24,
+"end": 0.31,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "записался",
+"start": 0.31,
+"end": 0.8,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "к",
+"start": 0.84,
+"end": 0.88,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "врачу?",
+"start": 0.92,
+"end": 1.28,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Почти.",
+"start": 1.58,
+"end": 1.93,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 2.23,
+"end": 2.33,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 2.357,
+"end": 2.41,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "этапе",
+"start": 2.463,
+"end": 2.81,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "«скоро».",
+"start": 3.05,
+"end": 3.45,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Ты",
+"start": 3.75,
+"end": 3.83,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "на",
+"start": 3.87,
+"end": 3.91,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "этом",
+"start": 3.99,
+"end": 4.15,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "этапе",
+"start": 4.23,
+"end": 4.63,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "месяц.",
+"start": 4.95,
+"end": 5.51,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "А",
+"start": 5.81,
+"end": 5.88,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "вдруг",
+"start": 5.88,
+"end": 6.05,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "там",
+"start": 6.09,
+"end": 6.21,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "спросят",
+"start": 6.263,
+"end": 6.61,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "что-то",
+"start": 6.65,
+"end": 6.85,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "сложное?",
+"start": 6.914,
+"end": 7.33,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Спросят",
+"start": 7.63,
+"end": 8.12,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "имя.",
+"start": 8.2,
+"end": 8.52,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "А",
+"start": 8.82,
+"end": 8.89,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "если",
+"start": 8.89,
+"end": 9.1,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 9.18,
+"end": 9.26,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "его",
+"start": 9.32,
+"end": 9.5,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "забуду?!",
+"start": 9.56,
+"end": 9.98,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 10.28,
+"end": 10.39,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "подскажу.",
+"start": 10.47,
+"end": 10.95,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Дима.",
+"start": 11.37,
+"end": 11.77,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Алло?",
+"start": 12.07,
+"end": 12.29,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Да.",
+"start": 12.69,
+"end": 12.9,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Запишите",
+"start": 13.3,
+"end": 13.78,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "на",
+"start": 13.807,
+"end": 13.86,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "пятницу.",
+"start": 13.92,
+"end": 14.34,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 14.64,
+"end": 14.71,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "записался!",
+"start": 14.717,
+"end": 15.37,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 15.7,
+"end": 15.77,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "взрослый!",
+"start": 15.77,
+"end": 16.33,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Горжусь.",
+"start": 16.63,
+"end": 17.13,
+"line": 10,
+"speaker": "n"
+},
+{
+"word": "Теперь",
+"start": 17.5,
+"end": 17.77,
+"line": 10,
+"speaker": "n"
+},
+{
+"word": "стоматолог.",
+"start": 17.823,
+"end": 18.57,
+"line": 10,
+"speaker": "n"
+},
+{
+"word": "Нет!",
+"start": 18.87,
+"end": 19.23,
+"line": 11,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 19.53,
+"end": 20.04,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "«ЗВОНОК»,",
+"start": 20.2,
+"end": 20.68,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 21.0,
+"end": 21.24,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "страшные",
+"start": 21.36,
+"end": 21.72,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "звонки",
+"start": 21.84,
+"end": 22.2,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 22.28,
+"end": 22.36,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "висели",
+"start": 22.44,
+"end": 22.84,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "месяцами.",
+"start": 22.92,
+"end": 23.56,
+"line": 12,
+"speaker": "c"
+}
+]
