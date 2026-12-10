@@ -1,0 +1,106 @@
+{
+ "length": 24.321,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/02",
+   "start": 1.94
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/03",
+   "start": 3.85
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/04",
+   "start": 6.32
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/05",
+   "start": 8.33
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/06",
+   "start": 9.99
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/07",
+   "start": 11.38
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/08",
+   "start": 13.72
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/09",
+   "start": 15.693000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/10",
+   "start": 18.243
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/197_3d_pismo/g3d/shots/11",
+   "start": 19.831
+  }
+ ],
+ "subs": [
+  {
+   "text": "Дима, ты ответил клиенту?",
+   "start": 0.09399999999999999,
+   "end": 1.94
+  },
+  {
+   "text": "Ещё нет. Письмо сложное.",
+   "start": 2.0100000000000002,
+   "end": 3.85
+  },
+  {
+   "text": "Там вопрос: да или нет.",
+   "start": 3.9200000000000004,
+   "end": 6.32
+  },
+  {
+   "text": "Но надо же ответить идеально!",
+   "start": 6.390000000000001,
+   "end": 8.33
+  },
+  {
+   "text": "Письмо висит три дня.",
+   "start": 8.399999999999999,
+   "end": 9.99
+  },
+  {
+   "text": "Он меня уже ненавидит!",
+   "start": 10.059999999999999,
+   "end": 11.38
+  },
+  {
+   "text": "Напиши «да». Одно слово.",
+   "start": 11.45,
+   "end": 13.72
+  },
+  {
+   "text": "Да… Отправить… Всё?!",
+   "start": 13.79,
+   "end": 15.693000000000001
+  },
+  {
+   "text": "Клиент пишет: спасибо, быстро!",
+   "start": 15.763,
+   "end": 18.243
+  },
+  {
+   "text": "Быстро! Через три дня!",
+   "start": 18.313,
+   "end": 19.831
+  },
+  {
+   "text": "Напиши «ОТВЕТ», чтобы письма не висели в голове неделями.",
+   "start": 19.901,
+   "end": 23.971
+  }
+ ]
+}
