@@ -1,0 +1,422 @@
+[
+{
+"word": "С",
+"start": 0.09,
+"end": 0.16,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "понедельника",
+"start": 0.16,
+"end": 0.72,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "начинаю",
+"start": 0.766,
+"end": 1.12,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "бегать!",
+"start": 1.16,
+"end": 1.52,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Ты",
+"start": 1.82,
+"end": 1.87,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "так",
+"start": 1.91,
+"end": 2.07,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "говорил",
+"start": 2.23,
+"end": 2.47,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "в",
+"start": 2.69,
+"end": 2.76,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "прошлый",
+"start": 2.76,
+"end": 2.95,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "понедельник.",
+"start": 3.03,
+"end": 3.75,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "Тогда",
+"start": 4.05,
+"end": 4.21,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "у",
+"start": 4.25,
+"end": 4.29,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "меня",
+"start": 4.322,
+"end": 4.45,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 4.503,
+"end": 4.61,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "было",
+"start": 4.642,
+"end": 4.77,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "кроссовок.",
+"start": 4.81,
+"end": 5.33,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 5.63,
+"end": 5.96,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "есть.",
+"start": 6.04,
+"end": 6.44,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "Теперь",
+"start": 6.74,
+"end": 6.9,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "нужны",
+"start": 6.96,
+"end": 7.3,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "новые",
+"start": 7.62,
+"end": 7.86,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "наушники.",
+"start": 7.913,
+"end": 8.42,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "И",
+"start": 8.72,
+"end": 8.83,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "идеальная",
+"start": 8.99,
+"end": 9.63,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "погода.",
+"start": 9.71,
+"end": 10.27,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "И",
+"start": 10.64,
+"end": 10.71,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "настроение.",
+"start": 10.75,
+"end": 11.63,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "Ну",
+"start": 11.93,
+"end": 12.0,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "да.",
+"start": 12.053,
+"end": 12.16,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 12.64,
+"end": 12.71,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "пока",
+"start": 12.71,
+"end": 12.89,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 12.97,
+"end": 13.05,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "полежу.",
+"start": 13.35,
+"end": 13.69,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Встань",
+"start": 13.99,
+"end": 14.43,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "и",
+"start": 14.59,
+"end": 14.67,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "дойди",
+"start": 14.75,
+"end": 15.07,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "до",
+"start": 15.11,
+"end": 15.15,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "двери.",
+"start": 15.23,
+"end": 15.63,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Просто",
+"start": 15.98,
+"end": 16.34,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "до",
+"start": 16.58,
+"end": 16.66,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "двери.",
+"start": 16.7,
+"end": 17.14,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "До",
+"start": 17.44,
+"end": 17.55,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "двери…",
+"start": 17.614,
+"end": 18.03,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 18.42,
+"end": 18.586,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "может,",
+"start": 18.597,
+"end": 18.65,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "до",
+"start": 18.97,
+"end": 19.04,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "подъезда?",
+"start": 19.03,
+"end": 19.53,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 19.83,
+"end": 19.91,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "пробежал",
+"start": 19.974,
+"end": 20.55,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "целый",
+"start": 20.63,
+"end": 20.95,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "двор!",
+"start": 21.062,
+"end": 21.51,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 21.81,
+"end": 22.32,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "«СЕГОДНЯ»,",
+"start": 22.56,
+"end": 23.12,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 23.44,
+"end": 23.68,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "начинать",
+"start": 23.76,
+"end": 24.08,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 24.12,
+"end": 24.16,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "с",
+"start": 24.2,
+"end": 24.24,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "понедельника,",
+"start": 24.32,
+"end": 25.04,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "а",
+"start": 25.36,
+"end": 25.43,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "сейчас.",
+"start": 25.44,
+"end": 26.0,
+"line": 11,
+"speaker": "c"
+}
+]

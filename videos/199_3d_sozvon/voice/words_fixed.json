@@ -1,0 +1,373 @@
+[
+{
+"word": "Дима,",
+"start": 0.144,
+"end": 0.48,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "созвон",
+"start": 0.6,
+"end": 0.88,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "через",
+"start": 0.933,
+"end": 1.2,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "минуту.",
+"start": 1.267,
+"end": 1.76,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Ты",
+"start": 1.92,
+"end": 2.0,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "где?",
+"start": 2.1,
+"end": 2.4,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Какой",
+"start": 2.7,
+"end": 2.9,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "созвон?!",
+"start": 2.94,
+"end": 3.46,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Тот,",
+"start": 3.76,
+"end": 3.93,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "что",
+"start": 4.01,
+"end": 4.09,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "в",
+"start": 4.17,
+"end": 4.25,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "календаре.",
+"start": 4.29,
+"end": 4.81,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "Красный.",
+"start": 5.2,
+"end": 5.7,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "Я",
+"start": 6.0,
+"end": 6.08,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "думал,",
+"start": 6.12,
+"end": 6.32,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "это",
+"start": 6.47,
+"end": 6.56,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "просто",
+"start": 6.606,
+"end": 6.88,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "красивый",
+"start": 6.937,
+"end": 7.36,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "цвет!",
+"start": 7.44,
+"end": 7.76,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "Камера,",
+"start": 8.06,
+"end": 8.48,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "наушники.",
+"start": 8.8,
+"end": 9.44,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "Десять",
+"start": 9.85,
+"end": 10.13,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "секунд.",
+"start": 10.17,
+"end": 10.65,
+"line": 5,
+"speaker": "c"
+},
+{
+"word": "Я",
+"start": 10.95,
+"end": 10.97,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 11.023,
+"end": 11.13,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "готов!",
+"start": 11.21,
+"end": 11.61,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 11.95,
+"end": 12.1,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "в",
+"start": 12.18,
+"end": 12.26,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "худи!",
+"start": 12.34,
+"end": 12.74,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Все",
+"start": 13.04,
+"end": 13.17,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "в",
+"start": 13.21,
+"end": 13.25,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "худи.",
+"start": 13.29,
+"end": 13.65,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Включай.",
+"start": 14.06,
+"end": 14.45,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "О,",
+"start": 14.75,
+"end": 14.8,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "Дима!",
+"start": 14.96,
+"end": 15.36,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "Отлично",
+"start": 15.58,
+"end": 15.92,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "выглядишь.",
+"start": 15.973,
+"end": 16.56,
+"line": 8,
+"speaker": "n"
+},
+{
+"word": "Спасибо.",
+"start": 16.86,
+"end": 17.2,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 17.45,
+"end": 17.52,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "всегда",
+"start": 17.566,
+"end": 17.84,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "готов.",
+"start": 17.907,
+"end": 18.24,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Конечно.",
+"start": 18.54,
+"end": 19.19,
+"line": 10,
+"speaker": "c"
+},
+{
+"word": "Напиши",
+"start": 19.49,
+"end": 20.0,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "«ВОВРЕМЯ»,",
+"start": 20.28,
+"end": 20.8,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 21.08,
+"end": 21.28,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 21.36,
+"end": 21.44,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "узнавать",
+"start": 21.48,
+"end": 21.92,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "о",
+"start": 21.96,
+"end": 22.0,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "делах",
+"start": 22.12,
+"end": 22.4,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "за",
+"start": 22.56,
+"end": 22.64,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "минуту",
+"start": 22.72,
+"end": 23.12,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "до",
+"start": 23.2,
+"end": 23.28,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "них.",
+"start": 23.44,
+"end": 23.6,
+"line": 11,
+"speaker": "c"
+}
+]
