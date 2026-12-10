@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "measured_at": "2026-12-10T02:38:52",
+ "measured_at": "2026-12-10T03:01:38",
  "video": "final.mp4",
  "spec": "docs/MONTAGE_SPEC.md",
  "limits": [
@@ -8549,7 +8549,7 @@
   396.125,
   397.458
  ],
- "qc_seconds": 276.2,
+ "qc_seconds": 261.8,
  "video_seconds": 398.1,
  "verdict": "warnings"
 }
