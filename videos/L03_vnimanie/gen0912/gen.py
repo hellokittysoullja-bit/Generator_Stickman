@@ -15,6 +15,7 @@ import llm_gateway as G  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(ROOT, "library", "cat", "originals")
+# 10.12, владелец выбрал попытку 3 (p09_tabs__gpt-image-2.5_w3.png) — ТЗ ниже ровно её.
 # 10.12, владелец: «чтобы было так» — три его картинки (акварель по бумаге, кот крупно) — образцы стиля; эталон кота — 4-й.
 REFS = [os.path.join(LIB, f) for f in ("2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
                                        "2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png",
@@ -27,7 +28,7 @@ STYLE = ("Images 1-3 are the target style, match them as closely as possible: a 
          "the 2-3 objects the scene needs around it. "
          "The kitten looks exactly like in images 1-4: a fluffy kitten painted in deep near-black watercolour (the darkest, highest-contrast "
          "shape in the picture, never mid-grey) with visible soft brush strokes in the fur and only slightly lighter "
-         "neutral grey on the chest and cheeks (no brown tint in the fur), fluffy ragged "
+         "warm-grey on the chest and cheeks, fluffy ragged "
          "outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a "
          "thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short "
          "bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled "
