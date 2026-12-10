@@ -1,0 +1,106 @@
+{
+ "length": 22.528000000000002,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/02",
+   "start": 2.7399999999999998
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/03",
+   "start": 4.5
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/04",
+   "start": 5.52
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/05",
+   "start": 6.7299999999999995
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/06",
+   "start": 8.638
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/07",
+   "start": 10.398000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/08",
+   "start": 12.708
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/09",
+   "start": 15.188
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/10",
+   "start": 16.398
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/200_3d_spisok/g3d/shots/11",
+   "start": 18.268
+  }
+ ],
+ "subs": [
+  {
+   "text": "Пишу список дел. Двадцать пунктов!",
+   "start": 0.05,
+   "end": 2.7399999999999998
+  },
+  {
+   "text": "А первый пункт какой?",
+   "start": 2.81,
+   "end": 4.5
+  },
+  {
+   "text": "Составить список.",
+   "start": 4.57,
+   "end": 5.52
+  },
+  {
+   "text": "Вычеркни его.",
+   "start": 5.59,
+   "end": 6.7299999999999995
+  },
+  {
+   "text": "Готово! Я продуктивный!",
+   "start": 6.8,
+   "end": 8.638
+  },
+  {
+   "text": "Осталось девятнадцать.",
+   "start": 8.707999999999998,
+   "end": 10.398000000000001
+  },
+  {
+   "text": "Девятнадцать?! Я устал читать.",
+   "start": 10.468,
+   "end": 12.708
+  },
+  {
+   "text": "Выбери один. Самый маленький.",
+   "start": 12.777999999999999,
+   "end": 15.188
+  },
+  {
+   "text": "Выбросить фантик.",
+   "start": 15.258,
+   "end": 16.398
+  },
+  {
+   "text": "Всё! Минус один! Давай ещё!",
+   "start": 16.468,
+   "end": 18.268
+  },
+  {
+   "text": "Напиши «ОДНО», чтобы список не пугал, а делался.",
+   "start": 18.338,
+   "end": 22.178
+  }
+ ]
+}

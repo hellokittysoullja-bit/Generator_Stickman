@@ -1,0 +1,115 @@
+{
+ "length": 24.16,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/02",
+   "start": 1.46
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/03",
+   "start": 3.63
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/04",
+   "start": 5.6899999999999995
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/05",
+   "start": 7.51
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/06",
+   "start": 8.700000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/07",
+   "start": 10.16
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/08",
+   "start": 11.950000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/09",
+   "start": 14.520000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/10",
+   "start": 16.509999999999998
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/11",
+   "start": 18.75
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/201_3d_vrach/g3d/shots/12",
+   "start": 19.41
+  }
+ ],
+ "subs": [
+  {
+   "text": "Ты записался к врачу?",
+   "start": 0.19,
+   "end": 1.46
+  },
+  {
+   "text": "Почти. Я на этапе «скоро».",
+   "start": 1.53,
+   "end": 3.63
+  },
+  {
+   "text": "Ты на этом этапе месяц.",
+   "start": 3.7,
+   "end": 5.6899999999999995
+  },
+  {
+   "text": "А вдруг там спросят что-то сложное?",
+   "start": 5.76,
+   "end": 7.51
+  },
+  {
+   "text": "Спросят имя.",
+   "start": 7.58,
+   "end": 8.700000000000001
+  },
+  {
+   "text": "А если я его забуду?!",
+   "start": 8.77,
+   "end": 10.16
+  },
+  {
+   "text": "Я подскажу. Дима.",
+   "start": 10.229999999999999,
+   "end": 11.950000000000001
+  },
+  {
+   "text": "Алло? Да. Запишите на пятницу.",
+   "start": 12.02,
+   "end": 14.520000000000001
+  },
+  {
+   "text": "Я записался! Я взрослый!",
+   "start": 14.59,
+   "end": 16.509999999999998
+  },
+  {
+   "text": "Горжусь. Теперь стоматолог.",
+   "start": 16.58,
+   "end": 18.75
+  },
+  {
+   "text": "Нет!",
+   "start": 18.82,
+   "end": 19.41
+  },
+  {
+   "text": "Напиши «ЗВОНОК», чтобы страшные звонки не висели месяцами.",
+   "start": 19.48,
+   "end": 23.81
+  }
+ ]
+}
