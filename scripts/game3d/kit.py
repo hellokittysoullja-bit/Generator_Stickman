@@ -184,7 +184,7 @@ def desk(x=-0.6, y=1.4, seat=(None, 0.58, 0.40)):
     lap = laptop((x, y - 0.12, top + 0.02))
     box("mug", (0.0, 0, 0), (0, 0, 0), wood, bevel=0)
     bpy.data.objects.remove(bpy.data.objects["mug"])
-    m = cyl("mug", 0.045, 0.1, (x + 0.5, y - 0.05, top + 0.07), mat("mug", (0.75, 0.2, 0.15), 0.4))
+    m = cyl("mug", 0.045, 0.1, (x + 0.6, y + 0.22, top + 0.07), mat("mug", (0.75, 0.2, 0.15), 0.4))
     return lap, m
 
 
