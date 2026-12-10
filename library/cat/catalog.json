@@ -8075,5 +8075,23 @@
   "quality": "medium",
   "price": 197550,
   "source": "videos/L03_vnimanie/gen0912/gen.py p06_mult"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_6606b416.png",
+  "sha256": "6606b416cb54611b0b8fca34059ec9cd37692ff0057f98c359926d2859f1fa78",
+  "bytes": 2717344,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on white cold-press watercolour paper with visible paper grain; thin dark ink outlines over transparent watercolour washes; soft muted colours with gentle brush texture and light grey watercolour shadows; lots of light empty paper around the scene. The kitten is the hero and is drawn BIG, close to the viewer, taking about half of the picture height, with only the 2-3 objects the scene needs around it. The kitten looks exactly like in images 1-4: a fluffy kitten painted in dark charcoal-black watercolour with visible soft brush strokes in the fur and slightly lighter warm-grey on the chest and cheeks, fluffy ragged outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled tail tip. Cute, expressive face; the emotion of the scene is shown by eyes, ears and pose. Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and book is blank.\n\nSCENE: a cosy living room. The kitten sits on a soft round cushion on the floor in front of a small retro TV showing a blank cartoon frame, but the kitten has already turned away from the TV and stares down at a phone under its paw, bored half-closed eyes. A bowl of popcorn stands forgotten beside it. Colour: TV body muted teal, popcorn bowl soft red, cushion dusty pink.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/L03_vnimanie/gen0912/gen.py p06_mult"
  }
 ]
