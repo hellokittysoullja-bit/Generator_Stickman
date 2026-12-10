@@ -1,0 +1,115 @@
+{
+ "length": 27.758000000000003,
+ "shots": [
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/01",
+   "start": 0.0
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/02",
+   "start": 2.26
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/03",
+   "start": 3.77
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/04",
+   "start": 5.51
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/05",
+   "start": 6.42
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/06",
+   "start": 8.248000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/07",
+   "start": 9.778
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/08",
+   "start": 11.448
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/09",
+   "start": 14.898000000000001
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/10",
+   "start": 18.128
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/11",
+   "start": 21.028
+  },
+  {
+   "dir": "/home/user/generator_stickman/videos/196_3d_kursovaya/g3d/shots/12",
+   "start": 22.618
+  }
+ ],
+ "subs": [
+  {
+   "text": "Курсовая до полуночи. Начинаю!",
+   "start": 0.020000000000000004,
+   "end": 2.26
+  },
+  {
+   "text": "Ты открыл документ.",
+   "start": 2.33,
+   "end": 3.77
+  },
+  {
+   "text": "Да! И поменял шрифт.",
+   "start": 3.8400000000000003,
+   "end": 5.51
+  },
+  {
+   "text": "Три раза.",
+   "start": 5.58,
+   "end": 6.42
+  },
+  {
+   "text": "Шрифт важен для настроения!",
+   "start": 6.49,
+   "end": 8.248000000000001
+  },
+  {
+   "text": "Сейчас одиннадцать.",
+   "start": 8.318,
+   "end": 9.778
+  },
+  {
+   "text": "Почему время так быстро?!",
+   "start": 9.847999999999999,
+   "end": 11.448
+  },
+  {
+   "text": "Напиши одно предложение. Самое тупое.",
+   "start": 11.517999999999999,
+   "end": 14.898000000000001
+  },
+  {
+   "text": "Тема важная, потому что… О, а дальше само!",
+   "start": 14.968,
+   "end": 18.128
+  },
+  {
+   "text": "Видишь? Страшно только до первой строки.",
+   "start": 18.198,
+   "end": 21.028
+  },
+  {
+   "text": "Я гений! Ну почти.",
+   "start": 21.098,
+   "end": 22.618
+  },
+  {
+   "text": "Напиши «НАЧАТЬ», чтобы садиться за дело без паники в последний час.",
+   "start": 22.688,
+   "end": 27.408
+  }
+ ]
+}
