@@ -419,7 +419,9 @@ class Stage:
                     for j, (line, sz) in enumerate(lines):
                         y = (150 + j*sz*1.05) if top else (880 - (len(lines) - 1 - j)*sz*1.05)
                         self.label_x.append(xs[k])
-                        self.labels.append((long_fx.BoldText(line, xs[k], y, size=sz, t0=it["t"] + 0.25 + 0.08*j), None))
+                        t0 = it["t"] + 0.25 + 0.08*j
+                        self.labels.append((long_fx.BoldText(line, xs[k], y, size=sz, t0=t0,
+                                                             per=long_fx.fit_per(line, t0, dur)), None))
         else:
             self.xs = [W*0.25, W*0.75]
             for k, c in enumerate(spec["cards"]):
@@ -428,8 +430,10 @@ class Stage:
                     for j, (line, sz) in enumerate(label_lines(c["label"], c.get("label_size", LABEL_SIZE),
                                                                 (self.xs[1] - self.xs[0])*LABEL_GAP)):
                         self.label_x.append(self.xs[k])
-                        self.labels.append((long_fx.BoldText(line, self.xs[k], 150 + j*sz*1.05, size=sz,
-                                                             t0=c["t"] + 0.25 + 0.08*j), end))
+                        t0 = c["t"] + 0.25 + 0.08*j
+                        self.labels.append((long_fx.BoldText(line, self.xs[k], 150 + j*sz*1.05, size=sz, t0=t0,
+                                                             per=long_fx.fit_per(line, t0, dur if end is None else end)),
+                                            end))
 
     def shift(self, t):
         """Сдвиг группы по x: появившиеся элементы стоят по центру кадра, новый раздвигает их (а не один в углу)."""

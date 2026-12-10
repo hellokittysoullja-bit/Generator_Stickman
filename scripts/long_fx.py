@@ -597,6 +597,19 @@ def after_writing(evs, write_ends, hold):
     return bold_after_narrator(out)
 
 
+TEXT_READ_SEC = 0.7          # 10.12, владелец: «не даёшь тексту даже отобразиться, уже меняешь кадр» — строка
+TEXT_POP_SEC = 0.12          # дописана и стоит хотя бы столько до склейки; иначе печатается быстрее или сразу целиком
+
+
+def fit_per(text, t0, t_end, per=0.05):
+    """Скорость печати по буквам, чтобы строка с t0 дописалась и простояла TEXT_READ_SEC до t_end."""
+    n = max(1, len(text))
+    avail = t_end - TEXT_READ_SEC - t0 - TEXT_POP_SEC
+    if avail >= n*per:
+        return per
+    return max(0.0, avail/n) if avail >= n*0.012 else 0.0
+
+
 BOLD_COVER_MAX = 0.06       # доля чернил под строкой на следующем плане, выше — строка уходит до этого плана
 BOLD_COVER_STEP = 0.2
 
@@ -662,6 +675,7 @@ class Track:
                     if self.peek is not None:  # 09.12 (L03 5:26 «3. 10 минут» на морде): план, где место строки
                         e["t1"] = bold_clear_until(self.peek, e, cx, cy, sz, self.D)   # занято рисунком, — строка уходит до него
                 e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"], word_times=e.get("word_times"),
+                                    per=fit_per(e["text"], e["t0"], e["t1"] - BOLD_EXIT_SEC),
                                     opts={k: e[k] for k in ("underline", "key", "icon", "colors") if e.get(k)})
             f = e["obj"].composite(f, t, t_end=e["t1"])
         return f
