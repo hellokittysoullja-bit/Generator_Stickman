@@ -11,7 +11,6 @@ apt-get install -y -q libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 l
 get() { [ -s "$2" ] || curl -sfL -o "$2" "$1"; }
 A=https://files.makehumancommunity.org/asset_packs
 get https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz blender.tar.xz &
-get https://codeload.github.com/makehumancommunity/mpfb2/zip/refs/heads/master mpfb2.zip &
 get $A/makehuman_system_assets/makehuman_system_assets_cc0.zip mh_sys.zip &
 get $A/shirts01/shirts01_cc0.zip shirts01_cc0.zip &
 get $A/shirts02/shirts02_ccby.zip shirts02_ccby.zip &
@@ -22,7 +21,8 @@ get https://files.makehumancommunity.org/functional/faceunits01.zip faceunits01.
 wait
 [ -x /opt/blender/blender ] || (tar xJf blender.tar.xz -C /opt && ln -sfn /opt/blender-4.2.5-linux-x64 /opt/blender)
 if [ ! -d /root/.config/blender/4.2/extensions/user_default/mpfb ]; then
-  rm -rf mpfb2 && unzip -qo mpfb2.zip && mv mpfb2-master mpfb2
+  # zip с codeload прокси облака отдаёт 403 (JSON вместо архива) — берём git clone, он проходит
+  [ -d mpfb2/src/mpfb ] || (rm -rf mpfb2 && GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2 mpfb2)
   (cd mpfb2/src && rm -f $D/mpfb_ext.zip && zip -qr $D/mpfb_ext.zip mpfb)
   /opt/blender/blender -c extension install-file -r user_default -e $D/mpfb_ext.zip
 fi
