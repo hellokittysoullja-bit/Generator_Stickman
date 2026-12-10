@@ -1,0 +1,373 @@
+[
+{
+"word": "Что",
+"start": 0.11,
+"end": 0.24,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "делаешь",
+"start": 0.288,
+"end": 0.64,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "в",
+"start": 0.68,
+"end": 0.72,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "выходной?",
+"start": 0.773,
+"end": 1.28,
+"line": 1,
+"speaker": "n"
+},
+{
+"word": "Отдыхаю!",
+"start": 1.58,
+"end": 2.04,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Ну,",
+"start": 2.48,
+"end": 2.62,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "точнее,",
+"start": 2.74,
+"end": 3.1,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "думаю",
+"start": 3.2,
+"end": 3.34,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "о",
+"start": 3.38,
+"end": 3.42,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "делах.",
+"start": 3.48,
+"end": 3.82,
+"line": 2,
+"speaker": "k"
+},
+{
+"word": "Он",
+"start": 4.12,
+"end": 4.22,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "лежит",
+"start": 4.3,
+"end": 4.78,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "и",
+"start": 5.02,
+"end": 5.1,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "переживает.",
+"start": 5.18,
+"end": 5.98,
+"line": 3,
+"speaker": "c"
+},
+{
+"word": "Это",
+"start": 6.28,
+"end": 6.34,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "активный",
+"start": 6.407,
+"end": 6.9,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "отдых.",
+"start": 6.94,
+"end": 7.22,
+"line": 4,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 7.52,
+"end": 7.59,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "дела?",
+"start": 7.57,
+"end": 7.89,
+"line": 5,
+"speaker": "n"
+},
+{
+"word": "Дела",
+"start": 8.19,
+"end": 8.38,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "я",
+"start": 8.46,
+"end": 8.54,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "тоже",
+"start": 8.572,
+"end": 8.7,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "не",
+"start": 8.753,
+"end": 8.86,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "делаю.",
+"start": 8.9,
+"end": 9.18,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Двойной",
+"start": 9.67,
+"end": 10.14,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "провал.",
+"start": 10.188,
+"end": 10.54,
+"line": 6,
+"speaker": "k"
+},
+{
+"word": "Одно",
+"start": 10.84,
+"end": 11.11,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "дело",
+"start": 11.19,
+"end": 11.43,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "на",
+"start": 11.51,
+"end": 11.59,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "двадцать",
+"start": 11.67,
+"end": 11.99,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "минут.",
+"start": 12.15,
+"end": 12.47,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Потом",
+"start": 12.76,
+"end": 13.04,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "отдыхай",
+"start": 13.2,
+"end": 13.68,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "честно.",
+"start": 13.76,
+"end": 14.24,
+"line": 7,
+"speaker": "c"
+},
+{
+"word": "Ладно.",
+"start": 14.54,
+"end": 14.796,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Таймер.",
+"start": 15.146,
+"end": 15.436,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Пошли!",
+"start": 15.826,
+"end": 16.076,
+"line": 8,
+"speaker": "k"
+},
+{
+"word": "Сделал!",
+"start": 16.376,
+"end": 16.706,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Теперь",
+"start": 17.006,
+"end": 17.186,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "отдыхаю",
+"start": 17.226,
+"end": 17.666,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "без",
+"start": 17.706,
+"end": 17.826,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "вины!",
+"start": 17.879,
+"end": 18.146,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Кино?",
+"start": 18.446,
+"end": 18.736,
+"line": 10,
+"speaker": "n"
+},
+{
+"word": "Кино!",
+"start": 19.036,
+"end": 19.496,
+"line": 11,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 19.796,
+"end": 20.226,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "«ОТДЫХ»,",
+"start": 20.466,
+"end": 20.946,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 21.146,
+"end": 21.346,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "выходные",
+"start": 21.426,
+"end": 21.986,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "были",
+"start": 22.066,
+"end": 22.386,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "отдыхом,",
+"start": 22.466,
+"end": 23.026,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "а",
+"start": 23.236,
+"end": 23.306,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 23.346,
+"end": 23.426,
+"line": 12,
+"speaker": "c"
+},
+{
+"word": "тревогой.",
+"start": 23.506,
+"end": 23.986,
+"line": 12,
+"speaker": "c"
+}
+]
