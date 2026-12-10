@@ -1,0 +1,289 @@
+[
+{
+"word": "Пишу",
+"start": 0.1,
+"end": 0.32,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "список",
+"start": 0.377,
+"end": 0.72,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "дел.",
+"start": 0.8,
+"end": 1.04,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "Двадцать",
+"start": 1.43,
+"end": 1.92,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "пунктов!",
+"start": 2.22,
+"end": 2.56,
+"line": 1,
+"speaker": "k"
+},
+{
+"word": "А",
+"start": 2.86,
+"end": 2.93,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "первый",
+"start": 3.13,
+"end": 3.36,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "пункт",
+"start": 3.44,
+"end": 3.84,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "какой?",
+"start": 3.92,
+"end": 4.32,
+"line": 2,
+"speaker": "c"
+},
+{
+"word": "Составить",
+"start": 4.62,
+"end": 4.94,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "список.",
+"start": 4.997,
+"end": 5.34,
+"line": 3,
+"speaker": "k"
+},
+{
+"word": "Вычеркни",
+"start": 5.64,
+"end": 6.15,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "его.",
+"start": 6.23,
+"end": 6.55,
+"line": 4,
+"speaker": "c"
+},
+{
+"word": "Готово!",
+"start": 6.85,
+"end": 7.258,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 7.638,
+"end": 7.738,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "продуктивный!",
+"start": 7.795,
+"end": 8.458,
+"line": 5,
+"speaker": "k"
+},
+{
+"word": "Осталось",
+"start": 8.758,
+"end": 9.338,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "девятнадцать.",
+"start": 9.418,
+"end": 10.218,
+"line": 6,
+"speaker": "c"
+},
+{
+"word": "Девятнадцать?!",
+"start": 10.518,
+"end": 11.318,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Я",
+"start": 11.668,
+"end": 11.728,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "устал",
+"start": 11.788,
+"end": 12.128,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "читать.",
+"start": 12.188,
+"end": 12.528,
+"line": 7,
+"speaker": "k"
+},
+{
+"word": "Выбери",
+"start": 12.828,
+"end": 13.178,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "один.",
+"start": 13.258,
+"end": 13.658,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Самый",
+"start": 14.048,
+"end": 14.368,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "маленький.",
+"start": 14.448,
+"end": 15.008,
+"line": 8,
+"speaker": "c"
+},
+{
+"word": "Выбросить",
+"start": 15.308,
+"end": 15.658,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "фантик.",
+"start": 15.738,
+"end": 16.218,
+"line": 9,
+"speaker": "k"
+},
+{
+"word": "Всё!",
+"start": 16.518,
+"end": 16.648,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Минус",
+"start": 16.918,
+"end": 17.048,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "один!",
+"start": 17.096,
+"end": 17.288,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Давай",
+"start": 17.608,
+"end": 17.768,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "ещё!",
+"start": 17.848,
+"end": 18.088,
+"line": 10,
+"speaker": "k"
+},
+{
+"word": "Напиши",
+"start": 18.388,
+"end": 18.808,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "«ОДНО»,",
+"start": 19.048,
+"end": 19.448,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "чтобы",
+"start": 19.808,
+"end": 20.008,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "список",
+"start": 20.088,
+"end": 20.408,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "не",
+"start": 20.488,
+"end": 20.568,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "пугал,",
+"start": 20.608,
+"end": 21.048,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "а",
+"start": 21.248,
+"end": 21.288,
+"line": 11,
+"speaker": "c"
+},
+{
+"word": "делался.",
+"start": 21.368,
+"end": 21.928,
+"line": 11,
+"speaker": "c"
+}
+]
