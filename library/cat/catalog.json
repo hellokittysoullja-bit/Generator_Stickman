@@ -8329,6 +8329,24 @@
   "source": "videos/L03_vnimanie/gen0912/gen.py m35_bench m19_count"
  },
  {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_bdd409f1.png",
+  "sha256": "bdd409f1b67ea4a86ced18cd10fe49eb7635f7043c7636b444c980d348e00463",
+  "bytes": 2655752,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Images 1-3 are the target style, match them as closely as possible: a hand-painted WATERCOLOUR illustration on cool pure-white cold-press watercolour paper with visible paper grain (no cream or pink tint); crisp black ink outlines over transparent watercolour washes; soft muted colours with gentle brush texture and light grey watercolour shadows; lots of light empty paper around the scene. The kitten is the hero and is drawn BIG, close to the viewer, taking about half of the picture height, with only the 2-3 objects the scene needs around it. The kitten looks exactly like in images 1-4: a fluffy kitten painted in deep near-black watercolour (the darkest, highest-contrast shape in the picture, never mid-grey) with visible soft brush strokes in the fur and only slightly lighter warm-grey on the chest and cheeks, fluffy ragged outline, left ear folded down, right ear up with brown-pink inside, HUGE round bright lime-green eyes with a thick black outline, big black pupils and a white highlight, tiny pink triangle nose, small mouth, two short bright orange stripes on each cheek, pink paw pads, a small orange flame with a wisp of smoke on the curled tail tip. Cute, expressive face; the emotion of the scene is shown by eyes, ears and pose. Horizontal 3:2 picture. No letters, digits or symbols anywhere: every screen, page, label and book is blank.\n\nSCENE: the kitten sits at a desk holding up a long paper list with many blank lines, the laptop beside it is closed; the kitten breathes out with relief, eyes softly closed, a small smile, shoulders relaxed. A cup of tea with steam. Colour: list warm white, laptop pale grey, cup sage green.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "videos/L03_vnimanie/gen0912/gen.py s45_itch s48_list"
+ },
+ {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_cee80ef7.png",
   "sha256": "cee80ef7d5323bd40f061c4517d0e8c07011ceea049f6b59e4f027825dbec2af",
   "bytes": 2823851,
