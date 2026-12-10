@@ -424,6 +424,10 @@ class Stage:
                                                              per=long_fx.fit_per(line, t0, dur)), None))
         else:
             self.xs = [W*0.25, W*0.75]
+            if spec.get("focus_t") is not None:        # 10.12: фокус ждёт, пока подписи дочитаны (не гаснут недочитанными)
+                need = max((c["t"] + 0.25 + long_fx.TEXT_POP_SEC + long_fx.TEXT_READ_SEC + 0.05*len(c.get("label") or ""))
+                           for c in spec["cards"])
+                spec["focus_t"] = min(max(spec["focus_t"], need), max(spec["focus_t"], dur - 0.6))
             for k, c in enumerate(spec["cards"]):
                 if c.get("label"):
                     end = spec.get("focus_t")
