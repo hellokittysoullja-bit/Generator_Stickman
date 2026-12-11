@@ -685,3 +685,11 @@ def test_draw_headline_1112_required_and_drawn():
     sp2.pop("headline")
     plain = long_draw.Draw(sp2, 3.0).frame(2.5)
     assert np.abs(with_h[60:170] - plain[60:170]).mean() > 1.0          # строка стоит сверху
+
+
+def test_riser_from_zero_1112():
+    """Владелец 11.12: райзер «ни в коем случае не обрезан… прям на 0 секунду, сразу, а не на 5-й»."""
+    import long_rules as R
+    assert R.riser_from_zero([(1.65, "riser"), (132.0, "riser")]) == []          # целиком с 0 с, пик 1,65
+    assert any("начинается" in e for e in R.riser_from_zero([(3.83, "riser")]))  # как было в L03 v8: с 2,2 с
+    assert R.riser_from_zero([(2.0, "swoosh")])                                  # райзера нет совсем

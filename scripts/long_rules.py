@@ -923,6 +923,21 @@ def manual_strength(video_dir, total):
     return err
 
 
+def riser_from_zero(peaks_named):
+    """RISER (владелец 04.12 и 11.12: «райзер… ни в коем случае не должен быть обрезан… поставлен прям на 0 секунду,
+    сразу, а не на 5 секунде»): первый райзер ролика начинается с 0 с и звучит целиком — его пик (время в отчёте) не
+    позже собственной длины до пика, иначе начало звука уехало от нуля."""
+    import reel
+    rs = sorted(t for t, n in peaks_named if n == "riser")
+    if not rs:
+        return ["RISER: в ролике нет райзера на 0 с — интрига хука с первого кадра (владелец 11.12)"]
+    peak = reel.SFX["riser"][1]
+    if rs[0] - peak > 0.05:
+        return [f"RISER: первый райзер начинается на {rs[0] - peak:.2f} с, а не с 0 с — владелец 11.12: «прям на 0 секунду, "
+                f"сразу… и не обрезан»; ставить на план или слово раньше {peak:.2f} с (long_sfx.track кладёт его целиком с 0 с)"]
+    return []
+
+
 FAST_JOINT_SEC = 0.35     # 10.12, владелец по образцу: почти каждая смена картинки — быстрый переход 0,2–0,33 с; звук
 #                           на каждом был бы шумом — у быстрого перехода звук по смыслу (поворот мысли), не обязателен
 
@@ -1125,6 +1140,7 @@ def _hook_build_all(video_dir):
     std0412 = os.path.basename(os.path.normpath(video_dir)) not in OLD_SFX_0412
     if std0412:
         err += sfx_0412(peaks_named, hook_end, total, _TRANSITION_SOUND_T.get(os.path.abspath(video_dir), ()))
+        err += riser_from_zero(peaks_named)
         err += technique_gaps(video_dir, blocks, frames, starts, ends, hook_end)
         if os.path.basename(os.path.normpath(video_dir)) not in PICTURE_0712_SKIP:
             err += picture_gaps(video_dir, blocks, frames, starts, ends, hook_end)
