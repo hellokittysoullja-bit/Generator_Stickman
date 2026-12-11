@@ -240,7 +240,8 @@ class Draw:
             special = rows*cols - 4 if s.get("special", True) else -1
             self.obj = M.People(rows=rows, cols=cols, cy=M.H*0.56, cell=min(92, 1500/cols, 760/rows/1.22),
                                 t_in=s["t_in"] - 0.2, t_fill=s.get("fill_t", s["t_in"] + 1.0),
-                                fill_sec=float(s.get("fill_sec", 1.8)), special=special)
+                                fill_sec=float(s.get("fill_sec", 1.8)), special=special,
+                                fill_tone=s.get("fill_tone", "grey"), spare=s.get("spare", ()))
         elif k == "graph":
             self.obj = M.Graph(t_axes=s["t_in"] - 0.6, xlabel=s.get("xlabel", "время"), curves=[
                 {"pts": c.get("pts") or [(p["x"], p["y"]) for p in c["points"]], "tone": c.get("tone", "red"),

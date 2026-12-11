@@ -622,8 +622,8 @@ class Phone:
 class Search:
     """Окно браузера тушью: строка поиска печатается по буквам (звук печати), курсор мигает."""
 
-    def __init__(self, text, t0, per=0.07):
-        self.text, self.t0, self.per = text, t0, per
+    def __init__(self, text, t0, per=0.07, result=None):
+        self.text, self.t0, self.per, self.result = text, t0, per, result
 
     def frame(self, t, base=None):
         f = M.paper() if base is None else base.copy()
@@ -642,6 +642,14 @@ class Search:
             fn = ImageFont.truetype(M.HAND_FONT, 78)
             xw = fn.getlength(s)
             M.ink_line(f, [(x0 + 196 + xw, y0 + 225), (x0 + 196 + xw, y0 + 300)], 3, thick=5, amp=0.3)
+        td = self.t0 + len(self.text)*self.per + 0.35            # 11.12: выдача после набора — пустая с лупой
+        if self.result and t >= td:
+            u = M.ease_out(min(1.0, (t - td)/0.3), 2)
+            lx, ly = x0 + 300, y0 + 470
+            M.ink_line(f, M.circle_pts(lx, ly, 52*u), sd + 7, thick=8, closed=True, amp=0.8)
+            M.ink_line(f, [(lx + 38*u, ly + 38*u), (lx + 86*u, ly + 86*u)], sd + 8, thick=12, amp=0.6)
+            if u >= 1:
+                f = hand(f, self.result, x0 + 420, y0 + 480, 76, t=99, color=(150, 60, 60))
         return f
 
 
@@ -718,9 +726,16 @@ def cause_line(f, t, a_box, b_box, t0, labels=("потом", "никогда"), 
     """Причина → следствие: рамки с подписями, пунктирная стрелка рисуется (trim path), по ней бежит огонёк."""
     f = f.copy()
     sd = _boil(t, seed)
+    fn = ImageFont.truetype(M.HAND_FONT, 76)
+    boxes = []
     for k, (bx, lab) in enumerate(((a_box, labels[0]), (b_box, labels[1]))):
-        M.ink_line(f, M.rrect(*bx, 22), sd + k, thick=7, closed=True)
-        M.hand_text(f, lab, (bx[0] + bx[2])/2, (bx[1] + bx[3])/2, 86, t=99, anchor="mm")
+        cx_, cy_ = (bx[0] + bx[2])/2, (bx[1] + bx[3])/2          # 11.12: рамка по ширине подписи, цвет по смыслу
+        hw = max((bx[2] - bx[0])/2, fn.getlength(lab)/2 + 44)
+        bx = (cx_ - hw, bx[1], cx_ + hw, bx[3])
+        boxes.append(bx)
+        M.card(f, bx, ("red", "green")[k], sd + k, r=22)
+        M.hand_text(f, lab, cx_, cy_, 76, t=99, anchor="mm")
+    a_box, b_box = boxes
     p0 = (a_box[2] + 20, (a_box[1] + a_box[3])/2)
     p1 = (b_box[0] - 30, (b_box[1] + b_box[3])/2)
     path = [p0, ((p0[0] + p1[0])/2, p0[1] - 120), p1]
@@ -1221,7 +1236,7 @@ class DrawScene:
         self.s, self.dur = spec, dur
         k, t_in = spec["kind"], spec.get("t_in", 0.0)
         if k == "search":
-            self.o = Search(spec["text"], t_in, per=float(spec.get("per", 0.055)))
+            self.o = Search(spec["text"], t_in, per=float(spec.get("per", 0.055)), result=spec.get("result"))
         elif k == "document":
             self.o = Document(spec["mode"], spec["reveal"], t_in)
         elif k == "study":
@@ -1263,7 +1278,7 @@ class DrawScene:
                 f = hand(f, s["label"], W/2 + 140, 300, 80)
             return f
         if k == "cause":
-            return cause_line(M.paper(), t, (220, 400, 700, 640), (1220, 400, 1700, 640), t_in, labels=s["labels"])
+            return cause_line(M.paper(), t, (180, 420, 640, 620), (1280, 420, 1740, 620), t_in, labels=s["labels"])
         if k == "hop":
             xs = [W/2 + (i - 4)*170 for i in range(9)]
             return self.word.composite(figures_hop(M.paper(), t, xs, 760, t_in + 0.16, W/2, s=120), t)

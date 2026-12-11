@@ -450,6 +450,29 @@ def transition(kind, A, B, u, **kw):
 
 # --------------------------------------------------------------------------- рисованные сцены
 
+def shade(c, k):
+    """Тон светлее (k > 1) или темнее (k < 1) — объём заливки."""
+    return tuple(float(min(255.0, max(0.0, v*k + (18 if k > 1 else 0)))) for v in c)
+
+
+def card(f, box, tone, seed, r=24, shadow=True, thick=6, alpha=1.0):
+    """Карточка с деталями (владелец 11.12, «как у конкурента»): мягкая тень, заливка тоном, светлая полоса сверху,
+    тень снизу, контур тушью."""
+    x0, y0, x1, y1 = box
+    c = TONE[tone] if isinstance(tone, str) else tone
+    if shadow:
+        sh = np.zeros(f.shape[:2], np.float32)
+        cv2.rectangle(sh, (int(x0 + 10), int(y0 + 16)), (int(x1 + 10), int(y1 + 16)), 1.0, -1)
+        sh = cv2.GaussianBlur(sh, (0, 0), 12)[..., None]*0.20*alpha
+        f[:] = f*(1 - sh)
+    pts = rrect(x0, y0, x1, y1, r)
+    ink_fill(f, pts, c)
+    hh = (y1 - y0)
+    ink_fill(f, rrect(x0 + 10, y0 + 8, x1 - 10, y0 + max(10, hh*0.22), min(r, hh*0.1)), shade(c, 1.12))
+    ink_fill(f, rrect(x0 + 8, y1 - max(8, hh*0.16), x1 - 8, y1 - 6, min(r, hh*0.08)), shade(c, 0.86))
+    ink_line(f, pts, seed, thick=thick, closed=True, amp=1.0)
+
+
 def charge_tone(level):
     """Цвет заряда (владелец 11.12, по образцу конкурента: «сначала батарейка оранжевая, когда меньше заряда, а когда
     наполняется — зелёная»): мало — оранжевый, середина — жёлтый, полный — зелёный, плавно."""
@@ -561,7 +584,9 @@ class People:
     special — индекс котика тёплым тоном, он встаёт первым и не закрашивается."""
 
     def __init__(self, rows=10, cols=10, cx=W*0.5, cy=H*0.52, cell=78, t_in=0.0, t_fill=1.2, fill_sec=1.6,
-                 special=None, seed=21):
+                 special=None, seed=21, fill_tone="grey", spare=()):
+        # 11.12: fill_tone — цвет волны («почти всем» — тёплым), spare — индексы, что остаются белыми (не все)
+        self.fill_tone, self.spare = fill_tone, set(spare)
         self.rows, self.cols, self.cx, self.cy, self.cell = rows, cols, cx, cy, cell
         self.t_in, self.t_fill, self.fill_sec, self.seed = t_in, t_fill, fill_sec, seed
         self.special = rows*cols - 1 if special is None else special
@@ -590,8 +615,8 @@ class People:
             v = (t - self.t_fill - order*self.fill_sec)/0.14
             tone = np.float32(TONE["white"])
             bump = 1.0
-            if v > 0:
-                tone = tone + (np.float32(TONE["grey"]) - tone)*ease_out(min(1, v))
+            if v > 0 and i not in self.spare:
+                tone = tone + (np.float32(TONE[self.fill_tone]) - tone)*ease_out(min(1, v))
                 bump = 1 + 0.18*math.sin(math.pi*min(1, v))
             _figure(f, x, y, self.cell*0.74*sc*bump, tuple(tone), s + i)
         return f
@@ -870,8 +895,9 @@ class Scales:
         f = paper() if base is None else base.copy()
         s = boil_seed(t, self.seed)
         cx, cy, L = self.cx, self.cy, 520
-        ink_line(f, [(cx, cy), (cx, cy + 430)], s, thick=9, amp=1.0)
-        ink_line(f, [(cx - 170, cy + 440), (cx + 170, cy + 440)], s + 1, thick=9, amp=1.2)
+        card(f, (cx - 180, cy + 420, cx + 180, cy + 462), "grey", s + 9, r=16)       # 11.12: подставка с объёмом
+        ink_fill(f, rrect(cx - 12, cy, cx + 12, cy + 425, 8), shade(TONE["grey"], 0.9))
+        ink_line(f, rrect(cx - 12, cy, cx + 12, cy + 425, 8), s, thick=6, closed=True, amp=0.8)
         cv2.circle(f, (int(cx), int(cy)), 16, tuple(float(c) for c in INK), -1, cv2.LINE_AA)
         a = math.radians(self.angle(t))
         ends = [(cx - L*math.cos(a), cy - L*math.sin(a)), (cx + L*math.cos(a), cy + L*math.sin(a))]
@@ -885,6 +911,15 @@ class Scales:
                                            for q in np.linspace(math.pi, 0, 18)[::-1]][::-1] + [(px + 160, bowl_y)]
             ink_fill(f, bowl, TONE[side.get("tone", "white")])
             ink_line(f, bowl, s + 7 + k, thick=7, closed=True, amp=1.0)
+            wt = _pop(t, side.get("t", 0.0))                # 11.12: гиря на чаше — вес стороны (тяжелее у той, что перевесит)
+            if wt > 0:
+                heavy = (k == 1) == (self.tip > 0)
+                gw, gh = (120 if heavy else 74)*wt, (96 if heavy else 58)*wt
+                g = rrect(px - gw/2, bowl_y - gh, px + gw/2, bowl_y + 4, 14)
+                ink_fill(f, g, shade(TONE[side.get("weight", "orange" if heavy else "blue")], 1.0))
+                ink_fill(f, rrect(px - gw/2 + 8, bowl_y - gh + 6, px + gw/2 - 8, bowl_y - gh + 6 + gh*0.2, 6),
+                         shade(TONE[side.get("weight", "orange" if heavy else "blue")], 1.15))
+                ink_line(f, g, s + 60 + k, thick=5, closed=True, amp=0.8)
             if side.get("label"):
                 hand_text(f, side["label"], px, bowl_y + 125, 84, t, side.get("t", 0.0), anchor="mm")
         return f
@@ -901,9 +936,14 @@ class Timeline:
         f = paper() if base is None else base.copy()
         s = boil_seed(t, self.seed)
         k = ease_out((t - self.t_draw)/0.6, 2)
-        ink_line(f, [(self.x0, self.y), (self.x1, self.y)], s, thick=8, amp=1.6, upto=k)
+        if k > 0:                                       # 11.12: дорога времени — полоса с объёмом, светлеет к концу
+            xe = self.x0 + (self.x1 - self.x0)*k
+            band = rrect(self.x0, self.y - 22, max(self.x0 + 30, xe), self.y + 22, 20)
+            ink_fill(f, band, TONE["grey"])
+            ink_fill(f, rrect(self.x0 + 8, self.y - 18, max(self.x0 + 30, xe) - 8, self.y - 8, 6), shade(TONE["grey"], 1.15))
+            ink_line(f, band, s + 5, thick=5, closed=True, amp=1.0)
         if k >= 1:
-            _arrow_head(f, (self.x1 + 4, self.y), 0.0, s + 1, size=34, thick=7)
+            _arrow_head(f, (self.x1 + 30, self.y), 0.0, s + 1, size=40, thick=8)
         for i, m in enumerate(self.marks):
             sc = _pop(t, m["t"])
             if sc <= 0:
@@ -915,8 +955,12 @@ class Timeline:
                        -1, cv2.LINE_AA)
             up = i % 2 == 0
             ly = self.y - 110 if up else self.y + 110
-            ink_line(f, [(x, self.y + (-30 if up else 30)), (x, ly + (40 if up else -40))], s + 10 + i, thick=4, amp=0.6)
-            hand_text(f, m["label"], x, ly, 80, t, m["t"] + 0.1, anchor="mm")
+            ink_line(f, [(x, self.y + (-30 if up else 30)), (x, ly + (48 if up else -48))], s + 10 + i, thick=4, amp=0.6)
+            fw = ImageFont.truetype(HAND_FONT, 74).getlength(m["label"])
+            hw = (fw/2 + 40)*sc
+            card(f, (x - hw, ly - 46*sc, x + hw, ly + 46*sc), m.get("card", "white"), s + 30 + i, r=22)
+            if sc >= 0.95:
+                hand_text(f, m["label"], x, ly, 74, t, m["t"] + 0.1, anchor="mm")
         return f
 
 
@@ -924,7 +968,7 @@ class Cycle:
     """Замкнутый круг: узлы по кругу встают на своих словах, стрелки-дуги между ними ведёт перо; когда круг замкнут,
     по нему бежит точка — «снова и снова». nodes — [{"label", "t"}], t_loop — когда побежит точка."""
 
-    def __init__(self, nodes, t_loop=None, cx=W/2, cy=H*0.55, r=360, seed=91):
+    def __init__(self, nodes, t_loop=None, cx=W/2, cy=H*0.58, r=300, seed=91):
         self.nodes, self.t_loop, self.cx, self.cy, self.r, self.seed = list(nodes), t_loop, cx, cy, r, seed
 
     def _p(self, a, r=None):
@@ -955,9 +999,7 @@ class Cycle:
             x, y = self._p(angs[i])
             fw = ImageFont.truetype(HAND_FONT, 76).getlength(nd["label"])
             w, h = max(300, fw + 70)*sc, 130*sc
-            box = rrect(x - w/2, y - h/2, x + w/2, y + h/2, 30*sc)
-            ink_fill(f, box, TONE[nd.get("tone", "white")])
-            ink_line(f, box, s + 40 + i, thick=6, closed=True, amp=1.0)
+            card(f, (x - w/2, y - h/2, x + w/2, y + h/2), nd.get("tone", "white"), s + 40 + i, r=30*sc)
             if sc >= 0.95:
                 hand_text(f, nd["label"], x, y, 76, t, nd["t"] + 0.12, anchor="mm")
         if self.t_loop is not None and t >= self.t_loop:
@@ -981,11 +1023,13 @@ class Steps:
         x0, y0, x1, y1 = self.box
         n = len(self.steps)
         sw, sh = (x1 - x0)/n, (y1 - y0)/n
-        pts = [(x0, y1)]
-        for i in range(n):
-            pts += [(x0 + sw*i, y1 - sh*(i + 1)), (x0 + sw*(i + 1), y1 - sh*(i + 1))]
-        pts += [(x1, y1)]
-        ink_line(f, pts, s, thick=8, amp=1.4, upto=ease_out(t/0.7, 2))
+        tones = [charge_tone(0.15 + 0.85*i/max(1, n - 1)) for i in range(n)]   # 11.12: ступени теплеют к зелёному
+        for i in range(n):                                                     # кубики ступеней с объёмом
+            u = ease_out((t - 0.12*i)/0.5, 2)
+            if u <= 0:
+                continue
+            top = y1 - sh*(i + 1)*u
+            card(f, (x0 + sw*i + 6, top, x0 + sw*(i + 1) - 6, y1), tones[i], s + 70 + i, r=14)
         ink_line(f, [(x0 - 20, y1), (x1 + 20, y1)], s + 1, thick=6, amp=1.0)
         cur = -1
         for i, st in enumerate(self.steps):
@@ -1058,6 +1102,13 @@ class Checklist:
     def frame(self, t, base=None):
         f = paper() if base is None else base.copy()
         s = boil_seed(t, self.seed)
+        n = len(self.items)                                     # 11.12: лист бумаги со скотчем и линейками
+        sx0, sy0, sx1, sy1 = self.x - 150, self.y0 - 120, self.x + 900, self.y0 + self.dy*(n - 1) + 120
+        card(f, (sx0, sy0, sx1, sy1), "white", s + 90, r=10)
+        for j in range(n + 1):
+            yy = self.y0 - self.dy/2 + self.dy*j + 2
+            ink_line(f, [(sx0 + 30, yy), (sx1 - 30, yy)], s + 91 + j, thick=2, amp=0.5, color=np.float32((176, 196, 222)))
+        ink_fill(f, rrect((sx0 + sx1)/2 - 90, sy0 - 26, (sx0 + sx1)/2 + 90, sy0 + 22, 6), (226, 214, 180))
         for i, it in enumerate(self.items):
             sc = _pop(t, it["t"])
             if sc <= 0:
@@ -1065,6 +1116,8 @@ class Checklist:
             y = self.y0 + self.dy*i
             b = 56*sc
             box = rrect(self.x - b, y - b, self.x + b, y + b, 10)
+            ct0 = it.get("check_t")
+            ink_fill(f, box, shade(TONE["green"], 1.25) if ct0 is not None and t >= ct0 else TONE["white"])
             ink_line(f, box, s + i, thick=6, closed=True, amp=1.0)
             hand_text(f, it["label"], self.x + 105, y, 92, t, it["t"] + 0.1, anchor="lm")
             ct = it.get("check_t")
