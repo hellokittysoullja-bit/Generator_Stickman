@@ -66,6 +66,10 @@ def live(E, vd, keep=(), hook_end=0.0):
         if same and (p.get("punch") or p.get("spot") or p.get("shake")):
             continue                                 # удар-наезд на той же картинке — акцент, не мелькание
         drop.add(id(p))
+    if os.environ.get("LIVE_DUMP"):
+        import json as _j
+        _j.dump([[r[1], r[3].get("at"), r[3].get("why", "")[:60]] for r in seq if id(r[3]) in drop],
+                open(os.environ["LIVE_DUMP"], "w"), ensure_ascii=False, indent=0)
     for ph in E:
         E[ph] = [p for p in E[ph] if id(p) not in drop]
     seq = [r for r in seq if id(r[3]) not in drop]
