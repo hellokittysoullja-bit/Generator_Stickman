@@ -643,3 +643,28 @@ def test_picture_gap_0712_hook_4s_body_6s():
     err = R.picture_gap_errors([4.0, 8.0, 15.0], hook_end=8.0, total=20.0)   # после хука 7 с
     assert len(err) == 1 and "7.0 с > 6 с" in err[0]
     assert {"L01_potom", "L02_otvlechenie"} <= R.PICTURE_0712_SKIP
+
+
+def test_manual_strength_1112_catches_template_and_losses(tmp_path):
+    """Владелец 11.12: «всё по смыслу… ничего автоматически… ничего нельзя терять» — шаблонные why переходов, один вид
+    перехода на большей части стыков и бедные рисунки против эталона L01 ловятся кодом."""
+    import long_rules as R
+    vd = tmp_path / "L99_test"
+    vd.mkdir()
+    shots = [{"at": f"w{i}", "why": "т", "transition": {"kind": "push", "why": "рассказ идёт дальше: т", "dir": "left"}}
+             for i in range(12)]
+    shots.append({"at": "x", "why": "т", "stage": {"type": "draw", "kind": "graph"}})
+    json.dump({"frames": {"1": {"shots": shots}}}, open(vd / "edit.json", "w", encoding="utf-8"), ensure_ascii=False)
+    err = R.manual_strength(str(vd), 400.0)
+    assert any(e.startswith("MANUAL") and "шаблон" in e for e in err)
+    assert any(e.startswith("STRENGTH") and "push" in e for e in err)
+    assert any(e.startswith("STRENGTH") and "видов рисунков" in e for e in err)
+    assert not any(R.is_advice(e) for e in err)                       # это ошибки, а не советы
+    assert "L01_potom" in R.MANUAL_SKIP
+
+
+def test_battery_charge_colour_1112():
+    """Владелец 11.12: батарейка оранжевая, когда заряда мало, и зелёная, когда наполнилась."""
+    import long_motion as M
+    lo, hi = M.charge_tone(0.1), M.charge_tone(1.0)
+    assert lo[0] > lo[1] and hi[1] > hi[0]                            # мало — оранжевый (R > G), полно — зелёный

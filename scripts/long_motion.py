@@ -450,13 +450,36 @@ def transition(kind, A, B, u, **kw):
 
 # --------------------------------------------------------------------------- рисованные сцены
 
+def charge_tone(level):
+    """Цвет заряда (владелец 11.12, по образцу конкурента: «сначала батарейка оранжевая, когда меньше заряда, а когда
+    наполняется — зелёная»): мало — оранжевый, середина — жёлтый, полный — зелёный, плавно."""
+    o, y, g = (np.float32(TONE[k]) for k in ("orange", "yellow", "green"))
+    v = min(1.0, max(0.0, level))
+    return tuple(o + (y - o)*(v/0.5)) if v < 0.5 else tuple(y + (g - y)*((v - 0.5)/0.5))
+
+
+def _bolt(f, cx, cy, s, seed, alpha=1.0):
+    """Молния зарядки тушью с жёлтой заливкой."""
+    pts = [(cx + s*x, cy + s*y) for x, y in ((0.10, -1.0), (-0.45, 0.12), (-0.02, 0.12), (-0.18, 1.0), (0.48, -0.18),
+                                               (0.05, -0.18), (0.22, -1.0))]
+    if alpha < 1.0:
+        base = f.copy()
+    ink_fill(f, pts, TONE["yellow"])
+    ink_line(f, pts, seed, thick=5, closed=True, amp=0.8)
+    if alpha < 1.0:
+        f[:] = base*(1 - alpha) + f*alpha
+
+
 class Battery:
     """Батарейка: контур рисуется пером, деления встают по одному (pop) на свои моменты.
-    fills — [(t, tone)] на каждое деление; label — функция t -> строка счётчика (или None)."""
+    fills — [(t, tone)] на каждое деление. 11.12, владелец по образцу конкурента: цвет всей батарейки — от заряда
+    (charge_tone: оранжевый → жёлтый → зелёный, перекрашивается, пока наполняется), больше деталей: второй контур
+    внутри, блик стекла, объём делений (светлый верх, тень низа), закрашенный контакт, тень под батарейкой, молния,
+    пока заряд растёт. keep_tones — прежний вид: у каждого деления свой тон из fills."""
 
-    def __init__(self, cx=W/2, cy=H*0.56, bw=1240, bh=440, n=10, t_draw=0.0, fills=(), seed=11):
+    def __init__(self, cx=W/2, cy=H*0.56, bw=1240, bh=440, n=10, t_draw=0.0, fills=(), seed=11, keep_tones=False):
         self.cx, self.cy, self.bw, self.bh, self.n = cx, cy, bw, bh, n
-        self.t_draw, self.fills, self.seed = t_draw, list(fills), seed
+        self.t_draw, self.fills, self.seed, self.keep = t_draw, list(fills), seed, keep_tones
 
     def frame(self, t, base=None):
         f = paper() if base is None else base.copy()
@@ -464,8 +487,16 @@ class Battery:
         x1, y1 = self.cx + self.bw/2, self.cy + self.bh/2
         s = boil_seed(t, self.seed)
         draw = ease_out((t - self.t_draw)/0.6, 2)
+        if not self.keep and draw > 0:                       # мягкая тень под батарейкой
+            sh = np.zeros(f.shape[:2], np.float32)
+            cv2.ellipse(sh, (int(self.cx), int(y1 + 34)), (int(self.bw*0.46), 26), 0, 0, 360, 1.0, -1)
+            sh = cv2.GaussianBlur(sh, (0, 0), 18)[..., None]*0.18*draw
+            f[:] = f*(1 - sh)
         pad, gap = 26, 14
         cw = (self.bw - 2*pad - gap*(self.n - 1))/self.n
+        lit = [(ti, tone) for ti, tone in self.fills[:self.n] if t > ti]
+        level = len(lit)/max(1, self.n)
+        col = charge_tone(level)
         for i, (ti, tone) in enumerate(self.fills[:self.n]):
             k = (t - ti)/0.16
             if k <= 0:
@@ -475,13 +506,33 @@ class Battery:
             ccx, ccy = sx0 + cw/2, self.cy
             hw, hh = cw/2*sc, (self.bh/2 - pad)*sc
             pts = rrect(ccx - hw, ccy - hh, ccx + hw, ccy + hh, min(10, hw*0.3))
-            ink_fill(f, wobble(pts, s + i, amp=1.0, closed=True), TONE[tone])
+            c = TONE[tone] if self.keep else col
+            ink_fill(f, wobble(pts, s + i, amp=1.0, closed=True), c)
+            if not self.keep:                                # объём деления: светлый верх, тень низа
+                top = rrect(ccx - hw*0.78, ccy - hh*0.86, ccx + hw*0.78, ccy - hh*0.55, min(6, hw*0.2))
+                ink_fill(f, top, tuple(min(255.0, v*1.18 + 18) for v in c))
+                bot = rrect(ccx - hw*0.9, ccy + hh*0.62, ccx + hw*0.9, ccy + hh*0.92, min(6, hw*0.2))
+                ink_fill(f, bot, tuple(v*0.82 for v in c))
             ink_line(f, pts, s + 100 + i, thick=4, closed=True, amp=1.0)
         body = rrect(x0, y0, x1, y1, 34)
+        if not self.keep and draw > 0:                       # блик стекла и второй контур внутри
+            gl = rrect(x0 + 40, y0 + 18, x0 + self.bw*0.55, y0 + 34, 8)
+            base = f.copy()
+            ink_fill(f, gl, TONE["white"])
+            f[:] = base*0.45 + f*0.55
+            inner = rrect(x0 + 12, y0 + 12, x1 - 12, y1 - 12, 26)
+            ink_line(f, inner, s + 3, thick=3, closed=True, amp=1.2, upto=draw, color=np.float32((120, 116, 122)))
         ink_line(f, body, s, thick=9, closed=True, amp=2.2, upto=draw)
         nub = rrect(x1 + 4, self.cy - 60, x1 + 52, self.cy + 60, 14)
         if draw >= 1:
+            if not self.keep:
+                ink_fill(f, nub, TONE["grey"])
             ink_line(f, nub, s + 1, thick=8, closed=True, amp=1.6)
+        if not self.keep and lit:                            # молния, пока заряд растёт (0,9 с после деления)
+            last = max(ti for ti, _ in lit)
+            if t - last < 0.9 and len(lit) > 1 and len(lit) < self.n + 1:
+                a = min(1.0, (t - last)/0.12)*min(1.0, (0.9 - (t - last))/0.25)
+                _bolt(f, self.cx, self.cy, self.bh*0.30*back_out(min(1.0, (t - last)/0.2), 2.0), s + 7, alpha=a)
         return f
 
 

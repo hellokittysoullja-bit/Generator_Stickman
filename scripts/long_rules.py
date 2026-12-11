@@ -870,6 +870,51 @@ def draw_checks(video_dir, blocks):
     return err
 
 
+# 11.12, владелец: «всегда по смыслу… ничего автоматически, всё вручную… ничего нельзя терять: если L01 объективно в
+# чём-то силён, всё следующее должно быть не слабее». Код ловит следы автоматики и потери против эталона L01 (05.12:
+# 34 рисунка тушью 20 видов на 6,8 мин, 24 перехода 11 видов, у каждого свой смысл).
+MANUAL_SKIP = {"L01_potom", "L02_otvlechenie", "L04_ambicii"}     # сданы до правила
+TEMPLATE_WHY_MAX = 5          # одно и то же начало why (3 слова) у переходов — не больше 5 раз: дальше это шаблон
+JOINT_KIND_SHARE_MAX = 0.4    # один вид перехода (толчок в любую сторону — один вид) — не больше 40 % переходов
+ETALON_DRAW_KINDS, ETALON_MIN = 20, 6.8
+DRAW_KINDS_SHARE = 0.75       # видов рисунков тушью не меньше 75 % эталона на ту же длину
+
+
+def manual_strength(video_dir, total):
+    """MANUAL / STRENGTH (владелец 11.12): следы автоматики (одинаковые why переходов), один вид перехода на большей
+    части стыков, видов рисунков тушью меньше эталона L01 на ту же длину."""
+    if os.path.basename(os.path.normpath(video_dir)) in MANUAL_SKIP:
+        return []
+    import collections
+    import long_joints
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    edit = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    shots = [p for v in edit.values() for p in (v.get("shots") or [])]
+    joints = [p["transition"] for p in shots if (p.get("transition") or {}).get("kind") in long_joints.KINDS]
+    err = []
+    pref = collections.Counter(" ".join((t.get("why") or "").lower().split()[:3]) for t in joints)
+    for w, n in pref.items():
+        if w and n > TEMPLATE_WHY_MAX:
+            err.append(f"MANUAL: у {n} переходов why начинается одинаково («{w}…») — это шаблон, а не смысл стыка; "
+                       f"владелец 11.12: «ничего не должно быть автоматически, всё вручную» — каждый переход и его вид "
+                       f"выбрать по тому, что продолжается через склейку")
+    kinds = collections.Counter(t["kind"] for t in joints)
+    if len(joints) >= 10:
+        k, n = kinds.most_common(1)[0]
+        if n/len(joints) > JOINT_KIND_SHARE_MAX:
+            err.append(f"STRENGTH: переход «{k}» — {n} из {len(joints)} ({n/len(joints):.0%}) > {JOINT_KIND_SHARE_MAX:.0%}; "
+                       f"у эталона L01 11 видов, каждый по смыслу — владелец 11.12: «ничего нельзя терять»")
+    dk = {(p["stage"].get("kind") or p["stage"].get("type")) for p in shots if p.get("stage")}
+    need = int(round(DRAW_KINDS_SHARE*ETALON_DRAW_KINDS*total/60/ETALON_MIN))
+    if total > 120 and len(dk) < need:
+        err.append(f"STRENGTH: видов рисунков и сцен {len(dk)} ({', '.join(sorted(dk))}) < {need} — у эталона L01 "
+                   f"{ETALON_DRAW_KINDS} видов на {ETALON_MIN} мин; подобрать по смыслу фраз (long_draw_plan, long_polish), "
+                   f"красиво и с деталями, как у конкурента (владелец 11.12)")
+    return err
+
+
 FAST_JOINT_SEC = 0.35     # 10.12, владелец по образцу: почти каждая смена картинки — быстрый переход 0,2–0,33 с; звук
 #                           на каждом был бы шумом — у быстрого перехода звук по смыслу (поворот мысли), не обязателен
 
@@ -1116,6 +1161,7 @@ def _hook_build_all(video_dir):
     err += head_cuts(video_dir)
     err += stage_checks(video_dir)
     err += draw_checks(video_dir, blocks)
+    err += manual_strength(video_dir, ends[-1] if ends else 0.0)
     import long_draw_plan               # 04.12: рисунок вместо платной картинки — решение в раскадровке до заказа
     err += long_draw_plan.check(video_dir, blocks)
     import long_montage                 # переходы по смыслу (edit.json "transition") — форма, why, звук; без поля — ничего
