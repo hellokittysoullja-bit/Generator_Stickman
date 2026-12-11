@@ -158,6 +158,8 @@ def times(spec, word_time, t0):
             spec[side]["t"] = wt(spec[side].get("at"), 0.2)
     if spec.get("mark_at"):                               # 10.12: цитата — маркер на своём слове
         spec["mark_t"] = wt(spec["mark_at"])
+    if isinstance(spec.get("headline"), dict) and spec["headline"].get("at"):   # 11.12: строка над рисунком на слове
+        spec["headline_t"] = wt(spec["headline"]["at"])
     for key in ("label_at", "thesis_at"):                 # 10.12: подпись титула и тезис цитаты — на своих словах
         if spec.get(key):
             spec[key.replace("_at", "_t")] = wt(spec[key])
@@ -211,6 +213,17 @@ def sounds(spec):
     return out
 
 
+HEADLINE_Y, HEADLINE_SIZE, HEADLINE_STEP = 112, 96, 0.12   # строка-пояснение над рисунком (владелец 11.12)
+NO_HEADLINE = ("quote",)                                     # у цитаты свои подписи (титул, тезис)
+
+
+def needs_headline(spec):
+    """Рисунку нужна строка-пояснение сверху (владелец 11.12: «не просто бессмысленный рисунок»): всем, кроме цитаты и
+    листа ведущего со своим заголовком, и кроме продолжения того же рисунка."""
+    return (spec.get("kind") not in NO_HEADLINE and spec.get("enter") is not False
+            and not (spec.get("presenter") and spec.get("title")))
+
+
 class Draw:
     """Сцена draw: кадр в момент t плана."""
 
@@ -261,6 +274,15 @@ class Draw:
         self.presenter = None
         if s.get("presenter"):                     # 07.12: рисунок на листе в клетку справа, кот-ведущий слева
             self.presenter = Presenter(s, dur)
+        self.headline = None
+        hl = s.get("headline")
+        if hl:                                     # 11.12, владелец по образцу конкурента: над рисунком — жирная
+            import long_fx                         # строка-пояснение, зачем он; по словам, из расфокуса, на своём слове
+            text = hl["text"] if isinstance(hl, dict) else hl
+            t0 = s.get("headline_t", s.get("t_in", 0.0) + 0.2)
+            n = len(text.split())
+            self.headline = long_fx.BoldText(text, M.W/2, HEADLINE_Y, size=HEADLINE_SIZE, style="focus", t0=t0,
+                                             word_times=[t0 + HEADLINE_STEP*i for i in range(n)])
 
 
     def frame(self, t):
@@ -269,7 +291,8 @@ class Draw:
             f = self.obj.frame(t)
         finally:
             M.HAND_DEADLINE = None
-        return self.presenter.frame(f, t) if self.presenter else f
+        f = self.presenter.frame(f, t) if self.presenter else f
+        return self.headline.composite(f, t, t_end=self.dur + 5) if self.headline else f
 
 
 # 07.12, владелец по пробнику и образцу конкурента: «кот как был, когда обращался к зрителю, только теперь слева…

@@ -668,3 +668,20 @@ def test_battery_charge_colour_1112():
     import long_motion as M
     lo, hi = M.charge_tone(0.1), M.charge_tone(1.0)
     assert lo[0] > lo[1] and hi[1] > hi[0]                            # мало — оранжевый (R > G), полно — зелёный
+
+
+def test_draw_headline_1112_required_and_drawn():
+    """Владелец 11.12: у отдельного рисунка сверху жирная строка-пояснение, «не просто бессмысленный рисунок»."""
+    import numpy as np
+    import long_draw
+    assert long_draw.needs_headline({"kind": "battery"})
+    assert not long_draw.needs_headline({"kind": "quote"})
+    assert not long_draw.needs_headline({"kind": "battery", "enter": False})
+    sp = {"type": "draw", "kind": "battery", "why": "т", "fills": [{"n": 6, "tone": "green", "at": "a"}],
+          "headline": {"text": "60% ЕЩЁ ВНУТРИ", "at": "a"}}
+    long_draw.times(sp, lambda at: 0.3 if at == "a" else 0.0, 0.0)
+    with_h = long_draw.Draw(sp, 3.0).frame(2.5)
+    sp2 = dict(sp)
+    sp2.pop("headline")
+    plain = long_draw.Draw(sp2, 3.0).frame(2.5)
+    assert np.abs(with_h[60:170] - plain[60:170]).mean() > 1.0          # строка стоит сверху

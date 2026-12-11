@@ -906,6 +906,14 @@ def manual_strength(video_dir, total):
         if n/len(joints) > JOINT_KIND_SHARE_MAX:
             err.append(f"STRENGTH: переход «{k}» — {n} из {len(joints)} ({n/len(joints):.0%}) > {JOINT_KIND_SHARE_MAX:.0%}; "
                        f"у эталона L01 11 видов, каждый по смыслу — владелец 11.12: «ничего нельзя терять»")
+    import long_draw
+    for v_ in edit.values():
+        for p in v_.get("shots") or []:
+            sp = p.get("stage") or {}
+            if sp.get("type") == "draw" and long_draw.needs_headline(sp) and not sp.get("headline"):
+                err.append(f"STRENGTH: рисунок «{sp.get('kind')}» на «{p.get('at')}» без строки-пояснения сверху "
+                           f"(\"headline\": {{\"text\", \"at\"}}) — владелец 11.12: «не просто бессмысленный рисунок», "
+                           f"как у конкурента: над рисунком жирная надпись, зачем он")
     dk = {(p["stage"].get("kind") or p["stage"].get("type")) for p in shots if p.get("stage")}
     need = int(round(DRAW_KINDS_SHARE*ETALON_DRAW_KINDS*total/60/ETALON_MIN))
     if total > 120 and len(dk) < need:
