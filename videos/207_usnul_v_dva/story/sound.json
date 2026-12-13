@@ -1,0 +1,297 @@
+{
+ "_": "Звуки рилса 207 «ЛЁГ В 11, УСНУЛ В 2» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  89
+ ],
+ "sfx": [
+  {
+   "name": "fast_glitch",
+   "why": "экран телефона вспыхивает в кадре 0",
+   "t": 0.1,
+   "gain_db": -6
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "часы 11 «одиннадцать»",
+   "word": 3,
+   "word_text": "одиннадцать,"
+  },
+  {
+   "name": "shock",
+   "why": "стрелки прыгают на 2 «два»",
+   "word": 7,
+   "gain_db": -5,
+   "word_text": "два"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.88
+  },
+  {
+   "name": "swoosh",
+   "why": "палец листает «одно видео»",
+   "word": 10,
+   "gain_db": -6,
+   "word_text": "одно"
+  },
+  {
+   "name": "swoosh",
+   "why": "палец листает «ещё одно»",
+   "word": 13,
+   "gain_db": -6,
+   "word_text": "ещё"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 5.28
+  },
+  {
+   "name": "oof",
+   "why": "будильник «утром»",
+   "word": 16,
+   "gain_db": -4,
+   "word_text": "утром"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "облако ваты «ватная»",
+   "word": 19,
+   "gain_db": -7,
+   "word_text": "ватная."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот к зрителю «Знаешь»",
+   "word": 20,
+   "gain_db": -7,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«?» над котом «идёт»",
+   "word": 26,
+   "word_text": "идёт?"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "экран вспыхивает «Яркий»",
+   "word": 27,
+   "gain_db": -6,
+   "word_text": "Яркий"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "луч света на Диму «говорит»",
+   "word": 31,
+   "gain_db": -6,
+   "word_text": "говорит"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 11.6
+  },
+  {
+   "name": "level_up",
+   "why": "солнце из телефона «день»",
+   "word": 35,
+   "gain_db": -7,
+   "word_text": "день,"
+  },
+  {
+   "name": "oof",
+   "why": "сон улетает «откладывается»",
+   "word": 38,
+   "gain_db": -5,
+   "word_text": "откладывается."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s08",
+   "t": 13.94
+  },
+  {
+   "name": "typing",
+   "why": "кот-учёный пишет «люди»",
+   "word": 41,
+   "gain_db": -6,
+   "word_text": "люди"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "страницы «читали»",
+   "word": 44,
+   "word_text": "читали"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s09",
+   "t": 15.68
+  },
+  {
+   "name": "fast_glitch",
+   "why": "планшет вспыхивает «яркого»",
+   "word": 47,
+   "gain_db": -7,
+   "word_text": "яркого"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s10",
+   "t": 16.88
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "книга раскрывается «бумажную»",
+   "word": 50,
+   "word_text": "бумажную"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s11",
+   "t": 18.24
+  },
+  {
+   "name": "shock",
+   "why": "открытые глаза у планшета «дольше»",
+   "word": 56,
+   "gain_db": -7,
+   "word_text": "дольше,"
+  },
+  {
+   "name": "oof",
+   "why": "зевок «сонными»",
+   "word": 61,
+   "gain_db": -5,
+   "word_text": "сонными."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 62,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 65,
+   "word_text": "ставит"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "телефон ложится «телефон»",
+   "word": 66,
+   "word_text": "телефон"
+  },
+  {
+   "name": "level_up",
+   "why": "зарядка подключена «зарядку»",
+   "word": 68,
+   "gain_db": -7,
+   "word_text": "зарядку"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 70,
+   "word_text": "коридоре"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s15",
+   "t": 24.8
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 72,
+   "word_text": "берёт"
+  },
+  {
+   "name": "swoosh",
+   "why": "кот запрыгивает «кровать»",
+   "word": 74,
+   "gain_db": -6,
+   "word_text": "кровать"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "книга раскрыта «книгу»",
+   "word": 76,
+   "word_text": "книгу."
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "страницы «страниц»",
+   "word": 78,
+   "word_text": "страниц,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ДИМА СПИТ»",
+   "t": 27.63
+  },
+  {
+   "name": "level_up",
+   "why": "Дима уснул «спит»",
+   "word": 81,
+   "gain_db": -6,
+   "word_text": "спит,"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 84,
+   "word_text": "спит"
+  },
+  {
+   "name": "level_up",
+   "why": "кот свернулся на книге «книге»",
+   "word": 87,
+   "gain_db": -7,
+   "word_text": "книге."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 30.4
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 30.5,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 90,
+   "word_text": "если"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот открывает глаз «засыпаешь»",
+   "word": 93,
+   "word_text": "засыпаешь"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 96,
+   "word_text": "утро."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s20",
+   "t": 33.66
+  }
+ ]
+}
