@@ -721,7 +721,7 @@ def frame_s14(t):
     a, b = T0("s14"), T1("s14")
     o = [rect(-1400, -1400, 2600, 2900, "#f3e6cf"), PR.glow(540, 1000, 700, .35, "#fff6dc")]
     o.append(shape(lib.rect_pts(-300, 1200, 1400, 2400), "#c9a47a", "", w=5, seed=70))
-    u = ease_io(ramp(t, W(67) - .3, .32))
+    u = ease_io(ramp(t, a - .25, W(67) - a + .25))
     bx, by = 430, 1260
     k = 1.9
     o.append(spread(bx, by, k, u, seed=71))
