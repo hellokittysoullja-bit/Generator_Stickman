@@ -1,0 +1,312 @@
+{
+ "_": "Звуки рилса 206 «КНИГА ЗА НЕДЕЛЮ, В ГОЛОВЕ НОЛЬ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  82
+ ],
+ "sfx": [
+  {
+   "name": "oof",
+   "why": "книгу захлопнули в кадре 0",
+   "t": 0.12,
+   "gain_db": -3
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«книгу»: пустое облачко",
+   "word": 2,
+   "gain_db": -7,
+   "word_text": "книгу"
+  },
+  {
+   "name": "swoosh",
+   "why": "книга встаёт на полку «неделю»",
+   "word": 4,
+   "gain_db": -6,
+   "word_text": "неделю,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.16
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "друг спрашивает «через день»",
+   "word": 7,
+   "gain_db": -7,
+   "word_text": "день"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "пустые страницы вылетают «пересказать»",
+   "word": 10,
+   "gain_db": -5,
+   "word_text": "пересказать"
+  },
+  {
+   "name": "shock",
+   "why": "«ни одной мысли»",
+   "word": 12,
+   "gain_db": -6,
+   "word_text": "одной"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s04",
+   "t": 5.04
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "страница перелистнулась",
+   "word": 15,
+   "gain_db": -8,
+   "word_text": "страница"
+  },
+  {
+   "name": "level_up",
+   "why": "галочки «знакомой»",
+   "word": 17,
+   "gain_db": -9,
+   "word_text": "знакомой,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s05",
+   "t": 7.04
+  },
+  {
+   "name": "oof",
+   "why": "«нечего»: пустое облачко",
+   "word": 21,
+   "gain_db": -5,
+   "word_text": "нечего."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот к зрителю «Знаешь»",
+   "word": 22,
+   "gain_db": -7,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "swoosh",
+   "why": "страницы улетают «вылетает»",
+   "word": 27,
+   "gain_db": -5,
+   "word_text": "вылетает?"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s07",
+   "t": 11.44
+  },
+  {
+   "name": "level_up",
+   "why": "золотая галочка «выученным»",
+   "word": 30,
+   "gain_db": -7,
+   "word_text": "выученным,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s08",
+   "t": 13.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "дверца шкафа дёргается «достать»",
+   "word": 32,
+   "word_text": "достать"
+  },
+  {
+   "name": "shock",
+   "why": "замок не пускает «ни разу»",
+   "word": 38,
+   "gain_db": -6,
+   "word_text": "разу"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s09",
+   "t": 16.02
+  },
+  {
+   "name": "typing",
+   "why": "кот-учёный пишет «студенты»",
+   "word": 43,
+   "gain_db": -6,
+   "word_text": "студенты"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "карточки на доске «слова»",
+   "word": 45,
+   "gain_db": -7,
+   "word_text": "слова"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "листают книги «перечитывали»",
+   "word": 49,
+   "word_text": "перечитывали,"
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка у вспоминающих «проверяли»",
+   "word": 51,
+   "gain_db": -7,
+   "word_text": "проверяли"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s11",
+   "t": 21.573
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "листки календаря «неделю»",
+   "word": 54,
+   "gain_db": -5,
+   "word_text": "неделю"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 22.72
+  },
+  {
+   "name": "level_up",
+   "why": "лампочки «помнили»",
+   "word": 59,
+   "gain_db": -6,
+   "word_text": "помнили"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 60,
+   "word_text": "гораздо"
+  },
+  {
+   "name": "level_up",
+   "why": "звёзды «больше»",
+   "word": 61,
+   "gain_db": -8,
+   "word_text": "больше."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 62,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 65,
+   "word_text": "главы"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 26.88
+  },
+  {
+   "name": "oof",
+   "why": "книгу захлопнули «закрывает»",
+   "word": 67,
+   "gain_db": -3,
+   "word_text": "закрывает"
+  },
+  {
+   "name": "swoosh",
+   "why": "жест рассказа «пересказывает»",
+   "word": 70,
+   "gain_db": -6,
+   "word_text": "пересказывает"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 72,
+   "word_text": "коту."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s16",
+   "t": 29.84
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "страница приоткрылась «подглядывает»",
+   "word": 75,
+   "word_text": "подглядывает,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s17",
+   "t": 31.387
+  },
+  {
+   "name": "typing",
+   "why": "кот ставит галочки",
+   "word": 78,
+   "gain_db": -6,
+   "word_text": "слушает,"
+  },
+  {
+   "name": "level_up",
+   "why": "«профессор»: кот кивает",
+   "word": 80,
+   "gain_db": -6,
+   "word_text": "профессор."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s18",
+   "t": 33.2
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 33.300000000000004,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 83,
+   "word_text": "если"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "друг подаётся вперёд «читаешь»",
+   "word": 86,
+   "gain_db": -7,
+   "word_text": "читаешь"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет лапой",
+   "word": 90,
+   "word_text": "всё"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 91,
+   "word_text": "забываешь."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s20",
+   "t": 36.86
+  }
+ ]
+}
