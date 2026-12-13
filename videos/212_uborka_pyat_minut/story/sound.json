@@ -1,0 +1,316 @@
+{
+ "_": "Звуки рилса 212 «УБОРКА НА 5 МИНУТ, ПРОШЛО 4 ЧАСА» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  76
+ ],
+ "sfx": [
+  {
+   "name": "fast_whoosh",
+   "why": "удар хука с кадра 0",
+   "t": 0.1
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "Дима шлёпает тряпкой «убраться»",
+   "word": 2,
+   "word_text": "убраться"
+  },
+  {
+   "name": "level_up",
+   "why": "часы подмигивают «пять»",
+   "word": 4,
+   "gain_db": -7,
+   "word_text": "пять"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 2.16
+  },
+  {
+   "name": "fast_glitch",
+   "why": "часы прыгают, день → ночь «прошло»",
+   "word": 7,
+   "gain_db": -5,
+   "word_text": "прошло"
+  },
+  {
+   "name": "shock",
+   "why": "шок среди разгрома «четыре»",
+   "word": 8,
+   "gain_db": -6,
+   "word_text": "четыре"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s04",
+   "t": 4.0
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "тряпка по столу «стола»",
+   "word": 12,
+   "word_text": "стола"
+  },
+  {
+   "name": "level_up",
+   "why": "альбом из ящика «нашёл»",
+   "word": 14,
+   "gain_db": -6,
+   "word_text": "нашёл"
+  },
+  {
+   "name": "swoosh",
+   "why": "альбом поднят к лицу «фотоальбом»",
+   "word": 16,
+   "gain_db": -8,
+   "word_text": "фотоальбом."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s06",
+   "t": 6.64
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "страница перелистнута «листал»",
+   "word": 18,
+   "word_text": "листал"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "страница перелистнута «альбом»",
+   "word": 19,
+   "word_text": "альбом,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 8.0
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 22,
+   "word_text": "разобрать"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "дверцы шкафа распахиваются «шкаф»",
+   "word": 23,
+   "gain_db": -6,
+   "word_text": "шкаф."
+  },
+  {
+   "name": "level_up",
+   "why": "куртка из шкафа «нашёл»",
+   "word": 26,
+   "gain_db": -7,
+   "word_text": "нашёл"
+  },
+  {
+   "name": "shock",
+   "why": "куртка крошечная «куртку»",
+   "word": 28,
+   "gain_db": -8,
+   "word_text": "куртку"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 11.28
+  },
+  {
+   "name": "oof",
+   "why": "рукава по локоть «примерил»",
+   "word": 30,
+   "gain_db": -6,
+   "word_text": "примерил"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот прыскает «зеркалом»",
+   "word": 33,
+   "word_text": "зеркалом."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 13.093
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "охапка летит на кровать «вытащил»",
+   "word": 35,
+   "gain_db": -7,
+   "word_text": "вытащил"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "fly",
+   "word": 38,
+   "word_text": "шкафа"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "вещи шлёпаются «кровать»",
+   "word": 40,
+   "word_text": "кровать,"
+  },
+  {
+   "name": "oof",
+   "why": "спать негде «негде»",
+   "word": 44,
+   "gain_db": -5,
+   "word_text": "негде."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s12",
+   "t": 16.747
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот прыгает в шкаф «залез»",
+   "word": 47,
+   "word_text": "залез"
+  },
+  {
+   "name": "level_up",
+   "why": "кот уснул «уснул»",
+   "word": 52,
+   "gain_db": -8,
+   "word_text": "уснул."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Теперь»",
+   "word": 53,
+   "gain_db": -5,
+   "word_text": "Теперь"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "таймер поставлен «таймер»",
+   "word": 56,
+   "word_text": "таймер"
+  },
+  {
+   "name": "typing",
+   "why": "поворот таймера «пятнадцать»",
+   "word": 58,
+   "gain_db": -6,
+   "word_text": "пятнадцать"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 59,
+   "word_text": "минут"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s15",
+   "t": 21.12
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "вещь на полку «убирает»",
+   "word": 61,
+   "word_text": "убирает"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "вещь на полку «одну»",
+   "word": 63,
+   "word_text": "одну"
+  },
+  {
+   "name": "shock",
+   "why": "таймер звенит «звенит»",
+   "word": 66,
+   "gain_db": -7,
+   "word_text": "звенит,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "появилась надпись «ПОЛКА ЧИСТАЯ»",
+   "t": 24.03
+  },
+  {
+   "name": "level_up",
+   "why": "полка чистая «чистая»",
+   "word": 68,
+   "gain_db": -5,
+   "word_text": "чистая,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 24.96
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 70,
+   "word_text": "кот"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот зевает и сворачивается «спит»",
+   "word": 71,
+   "word_text": "спит"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 74,
+   "word_text": "полке."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 26.8
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 26.900000000000002,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 77,
+   "gain_db": -6,
+   "word_text": "если"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s19",
+   "t": 28.4
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет «растягивается»",
+   "word": 81,
+   "word_text": "растягивается"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "таймер в руке «день»",
+   "word": 84,
+   "word_text": "день."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s20",
+   "t": 30.7
+  }
+ ]
+}
