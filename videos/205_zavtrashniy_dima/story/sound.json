@@ -1,0 +1,292 @@
+{
+ "_": "Звуки рилса 205 «ЗАВТРА ТАК И НЕ ПРИШЛО» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  84
+ ],
+ "sfx": [
+  {
+   "name": "swoosh",
+   "why": "папку отодвинули в кадре 0",
+   "t": 0.08,
+   "gain_db": -5
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "листок календаря слетел",
+   "word": 2,
+   "gain_db": -7,
+   "word_text": "раз"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s02",
+   "t": 1.28
+  },
+  {
+   "name": "oof",
+   "why": "«отложил»: папка шлёпнулась на стопку",
+   "word": 4,
+   "gain_db": -4,
+   "word_text": "налоговую"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "«завтра»: стопка качнулась",
+   "word": 6,
+   "gain_db": -7,
+   "word_text": "завтра,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.88
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "листки календаря улетают пачкой",
+   "word": 8,
+   "gain_db": -5,
+   "word_text": "завтра"
+  },
+  {
+   "name": "shock",
+   "why": "«не пришло»",
+   "word": 12,
+   "gain_db": -6,
+   "word_text": "пришло!"
+  },
+  {
+   "name": "swoosh",
+   "why": "облачко с Димой-завтра",
+   "word": 16,
+   "gain_db": -5,
+   "word_text": "завтрашний"
+  },
+  {
+   "name": "level_up",
+   "why": "«разберётся»: довольный",
+   "word": 18,
+   "gain_db": -8,
+   "word_text": "разберётся."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s05",
+   "t": 7.92
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "крышка ноутбука открылась",
+   "word": 22,
+   "word_text": "открывает"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«почту»: конверт на экране",
+   "word": 23,
+   "gain_db": -6,
+   "word_text": "почту"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s06",
+   "t": 10.0
+  },
+  {
+   "name": "oof",
+   "why": "«закрывает»: хлоп крышкой",
+   "word": 26,
+   "gain_db": -2,
+   "word_text": "закрывает."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот к зрителю «почему»",
+   "word": 28,
+   "gain_db": -6,
+   "word_text": "почему"
+  },
+  {
+   "name": "oof",
+   "why": "«свалить»: стопка на руки",
+   "word": 31,
+   "gain_db": -3,
+   "word_text": "свалить"
+  },
+  {
+   "name": "shock",
+   "why": "«завтрашнего»: шатается",
+   "word": 35,
+   "gain_db": -7,
+   "word_text": "завтрашнего?"
+  },
+  {
+   "name": "swoosh",
+   "why": "отражение машет",
+   "word": 39,
+   "gain_db": -6,
+   "word_text": "голова"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«чужого»: отражение посерело",
+   "word": 43,
+   "gain_db": -4,
+   "word_text": "чужого"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 18.18
+  },
+  {
+   "name": "typing",
+   "why": "кот-учёный записывает",
+   "word": 48,
+   "gain_db": -6,
+   "word_text": "показали"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«состаренные»: лицо меняется",
+   "word": 51,
+   "gain_db": -5,
+   "word_text": "состаренные"
+  },
+  {
+   "name": "shock",
+   "why": "седина «на компьютере»",
+   "word": 53,
+   "gain_db": -7,
+   "word_text": "компьютере,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 57,
+   "word_text": "больше"
+  },
+  {
+   "name": "level_up",
+   "why": "монета в копилке «откладывать»",
+   "word": 58,
+   "gain_db": -6,
+   "word_text": "откладывать"
+  },
+  {
+   "name": "level_up",
+   "why": "«будущее»: вторая монета",
+   "word": 60,
+   "gain_db": -8,
+   "word_text": "будущее."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 61,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "swoosh",
+   "why": "облачко «представляет»",
+   "word": 64,
+   "gain_db": -5,
+   "word_text": "представляет"
+  },
+  {
+   "name": "level_up",
+   "why": "«живым»: Дима-завтра ожил",
+   "word": 67,
+   "gain_db": -6,
+   "word_text": "живым"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 69,
+   "word_text": "дарит"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "бумаги в конверт",
+   "word": 71,
+   "word_text": "первый"
+  },
+  {
+   "name": "level_up",
+   "why": "бант «шаг»",
+   "word": 72,
+   "gain_db": -5,
+   "word_text": "шаг"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 74,
+   "word_text": "сегодня."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s16",
+   "t": 29.893
+  },
+  {
+   "name": "oof",
+   "why": "конверт в ящике «отправлена»",
+   "word": 76,
+   "gain_db": -4,
+   "word_text": "отправлена,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s17",
+   "t": 31.173
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот сопит",
+   "word": 79,
+   "word_text": "спит"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 82,
+   "word_text": "квитанциях."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s18",
+   "t": 33.493
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 33.593,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 85,
+   "word_text": "если"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет лапой",
+   "word": 89,
+   "word_text": "оставляешь"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s20",
+   "t": 37.1
+  }
+ ]
+}
