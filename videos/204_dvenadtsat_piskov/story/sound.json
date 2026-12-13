@@ -1,0 +1,289 @@
+{
+ "_": "Звуки рилса 204 «12 ПИСКОВ ЗА ЧАС» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  90
+ ],
+ "sfx": [
+  {
+   "name": "fast_glitch",
+   "why": "телефон пискнул в кадре 0",
+   "t": 0.05,
+   "gain_db": -6
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "Дима печатает",
+   "word": 2,
+   "gain_db": -4,
+   "word_text": "работать"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s02",
+   "t": 1.28
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«пискнул»: вибрация",
+   "word": 7,
+   "gain_db": -5,
+   "word_text": "пискнул"
+  },
+  {
+   "name": "level_up",
+   "why": "«двенадцать»: 12 значков разом",
+   "word": 8,
+   "gain_db": -4,
+   "word_text": "двенадцать"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 3.92
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«не брал»: печатает дальше",
+   "word": 13,
+   "word_text": "брал"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "телефон снова пищит у локтя",
+   "word": 14,
+   "gain_db": -7,
+   "word_text": "его,"
+  },
+  {
+   "name": "oof",
+   "why": "«не сделал»: лист дел",
+   "word": 20,
+   "word_text": "сделал"
+  },
+  {
+   "name": "shock",
+   "why": "«половины»",
+   "word": 22,
+   "gain_db": -6,
+   "word_text": "половины."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "кот встаёт к зрителю",
+   "word": 24,
+   "word_text": "почему"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s06",
+   "t": 8.693
+  },
+  {
+   "name": "fast_glitch",
+   "why": "красная точка пульсирует",
+   "word": 27,
+   "gain_db": -6,
+   "word_text": "сообщение"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "лапа тычет в экран",
+   "word": 28,
+   "word_text": "сбивает?"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s07",
+   "t": 10.773
+  },
+  {
+   "name": "swoosh",
+   "why": "кусочек внимания улетает в телефон",
+   "word": 31,
+   "gain_db": -3,
+   "word_text": "кусочек"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 38,
+   "word_text": "дело,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "мысль переключилась на телефон",
+   "word": 41,
+   "gain_db": -5,
+   "word_text": "телефон."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 15.2
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 45,
+   "word_text": "Флорида"
+  },
+  {
+   "name": "typing",
+   "why": "кот-учёный записывает",
+   "word": 46,
+   "gain_db": -6,
+   "word_text": "людям"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«сообщения»",
+   "word": 51,
+   "gain_db": -6,
+   "word_text": "сообщения"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«звонки»",
+   "word": 53,
+   "gain_db": -6,
+   "word_text": "звонки."
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«не отвечали»: отодвинул телефон",
+   "word": 56,
+   "word_text": "отвечали,"
+  },
+  {
+   "name": "oof",
+   "why": "«ошибок»",
+   "word": 58,
+   "gain_db": -2,
+   "word_text": "ошибок"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s12",
+   "t": 22.32
+  },
+  {
+   "name": "shock",
+   "why": "крестики «заметно больше»",
+   "word": 62,
+   "gain_db": -6,
+   "word_text": "заметно"
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 64,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 68,
+   "word_text": "работает,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 25.76
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец на кнопке звука",
+   "word": 70,
+   "word_text": "выключает"
+  },
+  {
+   "name": "level_up",
+   "why": "«звук» выключен",
+   "word": 71,
+   "gain_db": -5,
+   "word_text": "звук"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s15",
+   "t": 26.84
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "ящик выдвинулся",
+   "word": 73,
+   "word_text": "кладёт"
+  },
+  {
+   "name": "oof",
+   "why": "ящик задвинут",
+   "word": 76,
+   "gain_db": -4,
+   "word_text": "ящик"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 80,
+   "word_text": "дело"
+  },
+  {
+   "name": "level_up",
+   "why": "«сделано»",
+   "word": 81,
+   "gain_db": -3,
+   "word_text": "сделано,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот сопит",
+   "word": 84,
+   "word_text": "спит"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 86,
+   "word_text": "ящике"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 32.92
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 33.02,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 90,
+   "word_text": "«СТАРТ»,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 34.0
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет лапой",
+   "word": 94,
+   "word_text": "съедает"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s20",
+   "t": 36.53
+  }
+ ]
+}
