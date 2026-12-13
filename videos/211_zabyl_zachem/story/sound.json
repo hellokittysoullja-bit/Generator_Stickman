@@ -1,0 +1,302 @@
+{
+ "_": "Звуки рилса 211 «ПРИШЁЛ И ЗАБЫЛ ЗАЧЕМ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  69,
+  83
+ ],
+ "sfx": [
+  {
+   "name": "shock",
+   "why": "«?» над Димой в кадре 0",
+   "t": 0.06,
+   "gain_db": -8
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 0,
+   "word_text": "Дима"
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец вверх «пошёл»",
+   "word": 1,
+   "word_text": "пошёл"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 3,
+   "word_text": "кухню"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s02",
+   "t": 1.2
+  },
+  {
+   "name": "swoosh",
+   "why": "облачко с ножницами «ножницами»",
+   "word": 5,
+   "gain_db": -7,
+   "word_text": "ножницами,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "облачко лопается «пришёл»",
+   "word": 7,
+   "gain_db": -6,
+   "word_text": "пришёл"
+  },
+  {
+   "name": "oof",
+   "why": "застыл «помнит»",
+   "word": 11,
+   "gain_db": -5,
+   "word_text": "помнит"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "шаг через порог «Вернулся»",
+   "word": 13,
+   "word_text": "Вернулся"
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка «вспомнил»",
+   "word": 18,
+   "gain_db": -6,
+   "word_text": "вспомнил:"
+  },
+  {
+   "name": "shock",
+   "why": "ножницы выскакивают «ножницы»",
+   "word": 19,
+   "gain_db": -7,
+   "word_text": "ножницы!"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "окошко утро «И»",
+   "word": 20,
+   "word_text": "И"
+  },
+  {
+   "name": "level_up",
+   "why": "«3» выскакивает «три»",
+   "word": 23,
+   "gain_db": -7,
+   "word_text": "три"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "окошко вечер «день»",
+   "word": 26,
+   "word_text": "день."
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот поднимает лапу «Знаешь»",
+   "word": 27,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "shock",
+   "why": "«!» у двери «дверь»",
+   "word": 31,
+   "gain_db": -6,
+   "word_text": "дверь?"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 33,
+   "word_text": "проходишь"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "шаг через проём «дверь»",
+   "word": 35,
+   "gain_db": -7,
+   "word_text": "дверь,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "страница переворачивается «закрывает»",
+   "word": 38,
+   "gain_db": -6,
+   "word_text": "закрывает"
+  },
+  {
+   "name": "level_up",
+   "why": "новая страница «открывает»",
+   "word": 42,
+   "gain_db": -8,
+   "word_text": "открывает"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 16.48
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот-учёный ставит галочку «Нотр-Дам»",
+   "word": 46,
+   "word_text": "Нотр-Дам"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s11",
+   "t": 17.84
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 48,
+   "word_text": "забывали"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "облачко пустеет «дверь»",
+   "word": 53,
+   "gain_db": -6,
+   "word_text": "дверь,"
+  },
+  {
+   "name": "oof",
+   "why": "человек забыл «дверь»",
+   "word": 53,
+   "offset": 0.25,
+   "gain_db": -8,
+   "word_text": "дверь,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s12",
+   "t": 20.427
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 56,
+   "word_text": "шли"
+  },
+  {
+   "name": "typing",
+   "why": "кот пишет в планшет «столько»",
+   "word": 57,
+   "gain_db": -8,
+   "word_text": "столько"
+  },
+  {
+   "name": "level_up",
+   "why": "облачко на месте «комнате»",
+   "word": 61,
+   "gain_db": -7,
+   "word_text": "комнате."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 62,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "шаг «повторяет»",
+   "word": 67,
+   "word_text": "повторяет"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s14",
+   "t": 24.88
+  },
+  {
+   "name": "swoosh",
+   "why": "пузырь речи «Ножницы»",
+   "word": 69,
+   "gain_db": -7,
+   "word_text": "«Ножницы,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "пузырь вздрагивает «ножницы»",
+   "word": 70,
+   "word_text": "ножницы»."
+  },
+  {
+   "name": "level_up",
+   "why": "ножницы подняты «Ножницы»",
+   "word": 71,
+   "gain_db": -5,
+   "word_text": "Ножницы"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "щёлк ножницами «руке»",
+   "word": 73,
+   "word_text": "руке,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот поднял бровь «смотрит»",
+   "word": 76,
+   "word_text": "смотрит"
+  },
+  {
+   "name": "shock",
+   "why": "«?» над котом «чудака»",
+   "word": 81,
+   "gain_db": -8,
+   "word_text": "чудака."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s17",
+   "t": 30.88
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 30.98,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 84,
+   "gain_db": -6,
+   "word_text": "если"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s18",
+   "t": 32.08
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет «заходишь»",
+   "word": 87,
+   "word_text": "заходишь"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "щёлк ножницами «забываешь»",
+   "word": 91,
+   "word_text": "забываешь"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s19",
+   "t": 34.7
+  }
+ ]
+}
