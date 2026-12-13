@@ -475,7 +475,7 @@ def reflection(t, k, x, expr, touch=0.0):
     hip = FLR + 200 - (people.LEG_LEN - 12) * k - 6
     if touch > 0:
         f = probe(lambda: pose.reach(lambda arms: people.dima82(x, hip, k, expr, "d82_rest", t=t, feet="stand", flip=True, arms=arms),
-                                     n=(x - 230 * touch, hip - 330)))
+                                     n=(x - 230 * touch, hip - 120)))
     else:
         f = probe(lambda: people.dima82(x, hip, k, expr, "d82_rest", t=t, feet="stand", flip=True))
     return f["svg"]
@@ -486,7 +486,7 @@ def frame_s08(t):
     a, b = T0("s08"), T1("s08")
     P, A, o = hall(t)
     wave = ease_io(ramp(t, W(39) - .2, .4))
-    o.append(mirror_frame(reflection(t, .8, MIR[0] + 60, "calm_smile", wave)))
+    o.append(mirror_frame(reflection(t, .8, MIR[0] + 60, "calm_smile")))
     f = pose.reach(lambda arms: stand(330, t, "calm_smile", "d82_rest", k=.8, fl=FLR, arms=arms, head_add=.04),
                    n=(330 + 130 + 150 * wave, 1100 - 60 * wave))
     o.append(f["svg"])
