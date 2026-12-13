@@ -306,7 +306,7 @@ def frame_s03(t):
     if t >= a + .1:
         s = 1 + .2 * bump(t, W(12), .05, .3)
         o.append(text("×30", C3[0], C3[1] + 300, 150 * s * min(1.0, popu(t, a + .1)), fill="#FFD23F"))
-    layout.prop("календарь и Дима", camera.union([hero_box(), (C3[0] - 140, C3[1] - 175, C3[0] + 140, C3[1] + 160)]))
+    layout.prop("календарь и Дима", camera.union([hero_box(), (C3[0] - 140, C3[1] - 175, C3[0] + 140, C3[1] + 160)]), text_ok=True)
     u = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, W(12), 7)
     return view("".join(o), 560 + dx, 1110 + dy, 1.06 + .04 * u, 0, t=t)
@@ -374,7 +374,7 @@ def frame_s05(t):
     o.append(cat(st[0] - 40, st[1] - 20, .5, t, dict(look=(.7, -.3), perk=.6, tail=10 * math.sin(t * 3), smile=0.0)))
     layout.prop("Дима и ноутбук", camera.union([hero_box(), (lx - 200, ty - 260, lx + 200, ty)]))
     u = ease_io(ramp(t, a, b - a))
-    return view("".join(o), (hx_ + lx) / 2, 1030, 1.12 + .05 * u, 0, t=t)
+    return view("".join(o), (hx_ + lx) / 2, 1000, 1.0 + .05 * u, 0, t=t)
 
 
 def frame_s06(t):
@@ -423,7 +423,7 @@ def frame_s07(t):
     n_add = sum(1 for q in (W(31), W(32), W(34), W(35)) if t >= q)
     n = 3 + n_add
     wob = .3 + .7 * bump(t, W(35), .05, .7)
-    tx2 = 760
+    tx2 = 880
     sway = .08 * math.sin(t * 6) * (.4 + wob)
     f2 = pajama(lambda: stand(tx2, t, "strain" if t > W(31) else "puzzled82", "d82_hold", k=k, fl=FLR, flip=True, lean_add=sway))
     o.append(f2["svg"])
@@ -433,15 +433,15 @@ def frame_s07(t):
     o.append(paper_tower(wx, wy + 10, n, t, wob))
     top = wy + 10 - 46 * n
     toss = (t - max([q for q in (a, W(31), W(32), W(34), W(35)) if t >= q] or [a])) / .3
-    f1 = pose.reach(lambda arms: stand(330, t, "smug", "d82_rest", k=k, fl=FLR, arms=arms, lean_add=.1), n=(wx - 120 + 40 * clamp(toss), top - 20))
+    f1 = pose.reach(lambda arms: stand(250, t, "smug", "d82_rest", k=k, fl=FLR, arms=arms, lean_add=.1), n=(wx - 120 + 40 * clamp(toss), top - 20))
     o.append(f1["svg"])
     if 0 <= toss < 1:
         o.append(folder(wx - 120 + 120 * toss, top - 40 - 60 * math.sin(math.pi * toss), .32, -20 + 20 * toss, seed=440))
     o.append(fx.sweat(hx2 - 60, hy2 - 30, t, W(35), dur=1.2, k=1.0))
     hop = bump(t, W(28), .05, .3)
-    o.append(cat(560, FLR + 10, .62, t, dict(look=(0.0, .1), perk=1.0, smile=.6, tilt=8 * ease_io(ramp(t, W(28), .3)), legs=.4 * hop,
+    o.append(cat(545, FLR + 30, .5, t, dict(look=(0.0, .1), perk=1.0, smile=.6, tilt=8 * ease_io(ramp(t, W(28), .3)), legs=.4 * hop,
                                             tail=16 * math.sin(t * 4))))
-    o.append(fx.question(560, FLR - 330, t, W(28) - .1, dur=2.2, k=.9))
+    o.append(fx.question(545, FLR - 260, t, W(28) - .1, dur=2.2, k=.8))
     layout.prop("два Димы и стопка", camera.union([hero_box(), (wx - 140, top - 60, wx + 140, wy + 20)]))
     u = ease_io(ramp(t, a, b - a))
     dx, dy = fx.shake(t, W(31), 6)
@@ -664,7 +664,7 @@ def frame_s12(t):
     o.append(sci_cat(1000, FLR, .8, t, dict(look=(-.9, .1), perk=1.0, smile=.7, tail=14 * math.sin(t * 4)), write=1.0, ticks=n_in / 3))
     layout.prop("Дима и копилка", camera.union([hero_box(), (px - 100, py - 300, px + 120, py)]))
     u = ease_io(ramp(t, a, b - a))
-    return view("".join(o), 560 + 20 * u, 1060, 1.14 + .05 * u, 0, t=t)
+    return view("".join(o), 640 + 20 * u, 1060, 1.12 + .05 * u, 0, t=t)
 
 
 # ───────────── решение ─────────────
@@ -738,12 +738,11 @@ def frame_s15(t):
     o.append(fig["svg"])
     o.append(envelope(ex, ey, .55, -3, seed=600, bow=bow, papers=papers))
     o.append(fx.sparks(ex, ey - 120, t, W(74), dur=.9, k=1.0, seed=9))
-    st = dict(look=(-.9, .3), perk=1.0, smile=.8, tail=16 * math.sin(t * 4))
-    st.update(pose.paw(ex + 230, ty - 14, .5, (ex + 100, ey + 10)))
-    o.append(cat(ex + 230, ty - 14, .5, t, st))
+    st = dict(look=(.9, .3), perk=1.0, smile=.8, tail=16 * math.sin(t * 4), legs=.3 * bump(t, W(72), .05, .3))
+    o.append(cat(ex - 250, ty - 14, .45, t, st))
     layout.prop("Дима и конверт", camera.union([hero_box(), (ex - 130, ey - 150, ex + 130, ey + 80)]))
     u = ease_io(ramp(t, a, b - a))
-    return view("".join(o), (cx_ + ex) / 2 + 40, 1000, 1.25 + .05 * u, 0, t=t)
+    return view("".join(o), (cx_ + ex) / 2 - 40, 1000, 1.18 + .05 * u, 0, t=t)
 
 
 def mailbox(x, y, k=1.0, slot=0.0, seed=0):
