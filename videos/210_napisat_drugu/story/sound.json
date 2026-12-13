@@ -1,0 +1,326 @@
+{
+ "_": "Звуки рилса 210 «ПОЛГОДА МОЛЧАЛ, СТЫДНО НАПИСАТЬ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  14,
+  58,
+  76
+ ],
+ "sfx": [
+  {
+   "name": "keyboard_soft",
+   "why": "палец дрожит над кнопкой в кадре 0",
+   "t": 0.08
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 0,
+   "word_text": "Дима"
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "shock",
+   "why": "«полгода»",
+   "word": 1,
+   "gain_db": -8,
+   "word_text": "полгода"
+  },
+  {
+   "name": "swoosh",
+   "why": "листки календаря срываются «писал»",
+   "word": 3,
+   "gain_db": -7,
+   "word_text": "писал"
+  },
+  {
+   "name": "level_up",
+   "why": "фото с другом вспыхивает «другу»",
+   "word": 5,
+   "gain_db": -9,
+   "word_text": "другу,"
+  },
+  {
+   "name": "oof",
+   "why": "Дима прячет лицо «стыдно»",
+   "word": 8,
+   "gain_db": -5,
+   "word_text": "стыдно"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 10,
+   "word_text": "начать!"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "экран загорается «Открывает»",
+   "word": 11,
+   "word_text": "Открывает"
+  },
+  {
+   "name": "typing",
+   "why": "печатает «привет»",
+   "word": 13,
+   "gain_db": -5,
+   "word_text": "пишет"
+  },
+  {
+   "name": "typing",
+   "why": "type",
+   "word": 14,
+   "gain_db": -4,
+   "word_text": "«привет»,"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "слово стирается «стирает»",
+   "word": 15,
+   "gain_db": -7,
+   "word_text": "стирает,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s05",
+   "t": 6.96
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "fly",
+   "word": 17,
+   "word_text": "так"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "листки летят «каждую неделю»",
+   "word": 18,
+   "gain_db": -7,
+   "word_text": "каждую"
+  },
+  {
+   "name": "oof",
+   "why": "Дима вздыхает «неделю»",
+   "word": 19,
+   "gain_db": -6,
+   "word_text": "неделю."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s06",
+   "t": 8.8
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«?» над котом «почему»",
+   "word": 21,
+   "word_text": "почему"
+  },
+  {
+   "name": "shock",
+   "why": "«страшно»",
+   "word": 23,
+   "gain_db": -9,
+   "word_text": "страшно"
+  },
+  {
+   "name": "swoosh",
+   "why": "облачко мысли выплывает «Кажется»",
+   "word": 26,
+   "gain_db": -7,
+   "word_text": "Кажется,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 29,
+   "word_text": "долгой"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "друг в мысли хмурится «не»",
+   "word": 33,
+   "gain_db": -7,
+   "word_text": "не"
+  },
+  {
+   "name": "oof",
+   "why": "друг отворачивается «рады»",
+   "word": 34,
+   "gain_db": -5,
+   "word_text": "рады."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 14.293
+  },
+  {
+   "name": "level_up",
+   "why": "солнце над Питтсбургом «университете»",
+   "word": 37,
+   "gain_db": -9,
+   "word_text": "университете"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 15.76
+  },
+  {
+   "name": "typing",
+   "why": "люди пишут «писали»",
+   "word": 39,
+   "gain_db": -6,
+   "word_text": "писали"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 41,
+   "word_text": "сообщения"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "сообщение улетает «знакомым»",
+   "word": 43,
+   "word_text": "знакомым."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s11",
+   "t": 18.667
+  },
+  {
+   "name": "level_up",
+   "why": "телефоны вспыхивают «радовались»",
+   "word": 46,
+   "gain_db": -6,
+   "word_text": "радовались"
+  },
+  {
+   "name": "swoosh",
+   "why": "сердечки взлетают «гораздо»",
+   "word": 48,
+   "gain_db": -7,
+   "word_text": "гораздо"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "маленькое сердечко «ожидали»",
+   "word": 51,
+   "word_text": "ожидали"
+  },
+  {
+   "name": "level_up",
+   "why": "огромное сердце «отправители»",
+   "word": 52,
+   "gain_db": -6,
+   "word_text": "отправители."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 53,
+   "gain_db": -6,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "typing",
+   "why": "Дима печатает «пишет»",
+   "word": 56,
+   "gain_db": -6,
+   "word_text": "пишет"
+  },
+  {
+   "name": "typing",
+   "why": "пузырь сообщения «Привет»",
+   "word": 58,
+   "gain_db": -6,
+   "word_text": "«Привет,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец жмёт «отправить» «как»",
+   "word": 61,
+   "word_text": "как"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "самолётик улетает «ты»",
+   "word": 62,
+   "gain_db": -6,
+   "word_text": "ты?»"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s15",
+   "t": 26.32
+  },
+  {
+   "name": "level_up",
+   "why": "ответ пришёл «ответил»",
+   "word": 64,
+   "gain_db": -5,
+   "word_text": "ответил"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "сердечко на телефоне «минуту»",
+   "word": 66,
+   "word_text": "минуту,"
+  },
+  {
+   "name": "swoosh",
+   "why": "кот сворачивается «кот»",
+   "word": 68,
+   "gain_db": -8,
+   "word_text": "кот"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "мурчание волнами «мурчит»",
+   "word": 74,
+   "word_text": "мурчит."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s17",
+   "t": 30.533
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 30.633000000000003,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 77,
+   "gain_db": -6,
+   "word_text": "если"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет «давно»",
+   "word": 80,
+   "word_text": "давно"
+  },
+  {
+   "name": "level_up",
+   "why": "сердечко «близкому»",
+   "word": 84,
+   "gain_db": -8,
+   "word_text": "близкому."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s19",
+   "t": 33.9
+  }
+ ]
+}
