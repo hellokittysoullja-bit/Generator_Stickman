@@ -247,7 +247,9 @@ def over(t):
 
 
 def _over(t):
-    return title(t) + plate(t, SH.get("label")) + plate(t, SH.get("label2"), w=SH.get("label2", {}).get("w", 560), size=70) + code_small(t)
+    _l2 = SH.get("label2") or {}
+    _lab = None if (_l2 and _l2["t_in"] + .2 <= t <= _l2["t_out"] + .15) else SH.get("label")   # итог не ложится поверх решения
+    return title(t) + plate(t, _lab) + plate(t, SH.get("label2"), w=SH.get("label2", {}).get("w", 560), size=70) + code_small(t)
 
 
 def view(body, cx, cy, s, rot=0.0, bg=BG, t=0.0, extra=""):
