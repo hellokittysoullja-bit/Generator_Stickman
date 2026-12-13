@@ -1,0 +1,361 @@
+{
+ "_": "Звуки рилса 213 «ГОД ПЛАТИТ ЗА ЗАЛ, БЫЛ 3 РАЗА» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  88
+ ],
+ "sfx": [
+  {
+   "name": "shock",
+   "why": "карта зала взлетает в руке в кадре 0",
+   "t": 0.06,
+   "gain_db": -8
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 0,
+   "word_text": "Дима"
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "хруст чипсов «платит»",
+   "word": 1,
+   "word_text": "платит"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "хруст чипсов «зал»",
+   "word": 3,
+   "word_text": "зал"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "монета улетает с карты «целый»",
+   "word": 4,
+   "gain_db": -7,
+   "word_text": "целый"
+  },
+  {
+   "name": "oof",
+   "why": "последняя монета «год»",
+   "word": 5,
+   "gain_db": -8,
+   "word_text": "год,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s03",
+   "t": 2.16
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "галочка 1 «три»",
+   "word": 9,
+   "word_text": "три"
+  },
+  {
+   "name": "level_up",
+   "why": "«3» выскакивает «раза»",
+   "word": 10,
+   "gain_db": -8,
+   "word_text": "раза!"
+  },
+  {
+   "name": "oof",
+   "why": "кот укоризненно «раза»",
+   "word": 10,
+   "offset": 0.25,
+   "gain_db": -9,
+   "word_text": "раза!"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s04",
+   "t": 3.76
+  },
+  {
+   "name": "swoosh",
+   "why": "сумка у двери вздрагивает «сумка»",
+   "word": 13,
+   "gain_db": -8,
+   "word_text": "сумка"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "Дима кивает «двери»",
+   "word": 15,
+   "word_text": "двери,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s05",
+   "t": 5.36
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 17,
+   "word_text": "вечером"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "ноги разворачивают к дому «несут»",
+   "word": 19,
+   "gain_db": -6,
+   "word_text": "несут"
+  },
+  {
+   "name": "oof",
+   "why": "кот качает головой «домой»",
+   "word": 20,
+   "gain_db": -8,
+   "word_text": "домой."
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот поднимает лапу «Знаешь»",
+   "word": 21,
+   "word_text": "Знаешь,"
+  },
+  {
+   "name": "shock",
+   "why": "«!» над котом «всех»",
+   "word": 26,
+   "gain_db": -7,
+   "word_text": "всех?"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s07",
+   "t": 9.04
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "столбик на доске «Беркли»",
+   "word": 29,
+   "word_text": "Беркли"
+  },
+  {
+   "name": "typing",
+   "why": "кот-учёный пишет «изучили»",
+   "word": 30,
+   "gain_db": -8,
+   "word_text": "изучили,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s08",
+   "t": 10.64
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "турникет щёлкает «ходят»",
+   "word": 32,
+   "word_text": "ходят"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "карта прикладывается «абонементом»",
+   "word": 37,
+   "word_text": "абонементом."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s09",
+   "t": 13.04
+  },
+  {
+   "name": "oof",
+   "why": "пустой зал «редко»",
+   "word": 40,
+   "gain_db": -7,
+   "word_text": "редко,"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s10",
+   "t": 14.16
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "чаша абонемента падает «разовые»",
+   "word": 42,
+   "gain_db": -7,
+   "word_text": "разовые"
+  },
+  {
+   "name": "level_up",
+   "why": "чаша монет вверх «дешевле»",
+   "word": 47,
+   "gain_db": -8,
+   "word_text": "дешевле."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s11",
+   "t": 16.8
+  },
+  {
+   "name": "level_up",
+   "why": "карта в руке «абонемент»",
+   "word": 49,
+   "gain_db": -7,
+   "word_text": "абонемент"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 51,
+   "word_text": "началом,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s12",
+   "t": 18.56
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "следы появляются «приводит»",
+   "word": 55,
+   "word_text": "приводит"
+  },
+  {
+   "name": "level_up",
+   "why": "дорожка дошла до зала «привычка»",
+   "word": 57,
+   "gain_db": -7,
+   "word_text": "привычка."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 58,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "ноутбук закрыт «зал»",
+   "word": 63,
+   "word_text": "зал"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s14",
+   "t": 22.24
+  },
+  {
+   "name": "swoosh",
+   "why": "дверь зала открывается «домой»",
+   "word": 69,
+   "gain_db": -8,
+   "word_text": "домой,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s15",
+   "t": 24.213
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "отметка лапой «одни»",
+   "word": 71,
+   "word_text": "одни"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "отметка лапой «те»",
+   "word": 73,
+   "word_text": "те"
+  },
+  {
+   "name": "level_up",
+   "why": "столбцы светятся «дни»",
+   "word": 75,
+   "gain_db": -7,
+   "word_text": "дни."
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s16",
+   "t": 25.493
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "гантели вверх «месяц»",
+   "word": 77,
+   "word_text": "месяц"
+  },
+  {
+   "name": "level_up",
+   "why": "искры итога «пропусков»",
+   "word": 79,
+   "gain_db": -6,
+   "word_text": "пропусков,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 27.04
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "дверь открылась «встречает»",
+   "word": 82,
+   "word_text": "встречает"
+  },
+  {
+   "name": "shock",
+   "why": "meme",
+   "word": 85,
+   "word_text": "нюхает"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "кот морщится «кроссовки»",
+   "word": 86,
+   "gain_db": -7,
+   "word_text": "кроссовки."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 29.653
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 29.753,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 89,
+   "gain_db": -6,
+   "word_text": "если"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет «платишь»",
+   "word": 92,
+   "word_text": "платишь"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "карта вздрагивает «ходишь»",
+   "word": 97,
+   "word_text": "ходишь."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s20",
+   "t": 33.02
+  }
+ ]
+}
