@@ -726,7 +726,7 @@ def frame_s12(t):
     a, b = T0("s12"), T1("s12")
     o = [rect(-1400, -1400, 2600, FLR, "#f1e3c6"), rect(-1400, FLR, 2600, 2900, "#d9d2c4"), line([(-1400, FLR), (2600, FLR)], 5, seed=701)]
     o.append(PR.glow(540, 900, 700, .3, "#fff1c0"))
-    g1 = popu(t, W(49) - .1, .35)
+    g1 = 1.0 + .08 * bump(t, W(49), .05, .3)
     big, _ = jam_table(330, FLR, 600, 24, .78, t, seed=1)
     if g1 > 0:
         o.append(f'<g transform="translate(330 {FLR}) scale({g1:.3f}) translate(-330 {-FLR})">{big}</g>')
