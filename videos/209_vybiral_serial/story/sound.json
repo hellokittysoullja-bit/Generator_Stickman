@@ -1,0 +1,327 @@
+{
+ "_": "Звуки рилса 209 «ЧАС ВЫБИРАЛ, НИЧЕГО НЕ ВКЛЮЧИЛ» (plan.py, авто studio/engine/sfx.py). t — пик звука; word — индекс voice/words.json. Только assets/sfx/reels/library.json.",
+ "keys": [
+  91
+ ],
+ "sfx": [
+  {
+   "name": "keyboard_soft",
+   "why": "щелчок пульта в кадре 0",
+   "t": 0.08
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 0,
+   "word_text": "Дима"
+  },
+  {
+   "name": "riser",
+   "why": "нарастание хука",
+   "t": 0.2
+  },
+  {
+   "name": "fast_glitch",
+   "why": "обложки мелькают «час»",
+   "word": 1,
+   "gain_db": -7,
+   "word_text": "час"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 2,
+   "word_text": "выбирал"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец жмёт пульт «сериал»",
+   "word": 3,
+   "word_text": "сериал,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s03",
+   "t": 1.76
+  },
+  {
+   "name": "oof",
+   "why": "Дима уснул «уснул»",
+   "word": 6,
+   "gain_db": -5,
+   "word_text": "уснул,"
+  },
+  {
+   "name": "shock",
+   "why": "«ничего и не включив»",
+   "word": 11,
+   "gain_db": -7,
+   "word_text": "включив!"
+  },
+  {
+   "name": "swoosh",
+   "why": "сетка обложек едет «Пролистал»",
+   "word": 12,
+   "gain_db": -6,
+   "word_text": "Пролистал"
+  },
+  {
+   "name": "level_up",
+   "why": "«100» выскакивает",
+   "word": 13,
+   "gain_db": -8,
+   "word_text": "сто"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s05",
+   "t": 5.68
+  },
+  {
+   "name": "fast_glitch",
+   "why": "трейлер вспыхивает «трейлеры»",
+   "word": 16,
+   "gain_db": -7,
+   "word_text": "трейлеры,"
+  },
+  {
+   "name": "typing",
+   "why": "палец листает отзывы",
+   "word": 17,
+   "gain_db": -7,
+   "word_text": "читал"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 18,
+   "word_text": "отзывы."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s07",
+   "t": 8.0
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«?» над котом «устаёшь»",
+   "word": 25,
+   "word_text": "устаёшь?"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s08",
+   "t": 10.56
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "обложки вылетают из экрана «больше»",
+   "word": 27,
+   "gain_db": -6,
+   "word_text": "больше"
+  },
+  {
+   "name": "shock",
+   "why": "две огромные обложки «страшнее»",
+   "word": 30,
+   "gain_db": -6,
+   "word_text": "страшнее"
+  },
+  {
+   "name": "oof",
+   "why": "fail",
+   "word": 33,
+   "word_text": "тот,"
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s09",
+   "t": 13.36
+  },
+  {
+   "name": "oof",
+   "why": "Дима падает на диван «выбрать»",
+   "word": 37,
+   "gain_db": -4,
+   "word_text": "выбрать"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "обложки осыпаются «вообще»",
+   "word": 38,
+   "gain_db": -7,
+   "word_text": "вообще."
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s10",
+   "t": 15.173
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "fly",
+   "word": 40,
+   "word_text": "магазине"
+  },
+  {
+   "name": "level_up",
+   "why": "солнце Калифорнии «Калифорнии»",
+   "word": 42,
+   "gain_db": -8,
+   "word_text": "Калифорнии"
+  },
+  {
+   "name": "fast_whoosh",
+   "why": "хлёст к плану s11",
+   "t": 16.32
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "баночка на столик «ставили»",
+   "word": 44,
+   "word_text": "ставили"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "баночка на столик «джемами»",
+   "word": 47,
+   "word_text": "джемами:"
+  },
+  {
+   "name": "fast_glitch",
+   "why": "«24» выскакивает",
+   "word": 49,
+   "gain_db": -7,
+   "word_text": "двадцать"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "«6» выскакивает",
+   "word": 53,
+   "word_text": "шесть."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s13",
+   "t": 20.533
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "hit",
+   "word": 57,
+   "word_text": "останавливались"
+  },
+  {
+   "name": "oof",
+   "why": "пустые корзины «чаще»",
+   "word": 58,
+   "gain_db": -6,
+   "word_text": "чаще,"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s14",
+   "t": 22.64
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "джем в корзину «покупали»",
+   "word": 60,
+   "word_text": "покупали"
+  },
+  {
+   "name": "level_up",
+   "why": "покупки у маленького «маленького»",
+   "word": 64,
+   "gain_db": -6,
+   "word_text": "маленького."
+  },
+  {
+   "name": "level_up",
+   "why": "лампочка-идея «Поэтому»",
+   "word": 65,
+   "gain_db": -5,
+   "word_text": "Поэтому"
+  },
+  {
+   "name": "swoosh",
+   "why": "три обложки веером «трёх»",
+   "word": 70,
+   "gain_db": -6,
+   "word_text": "трёх"
+  },
+  {
+   "name": "typing",
+   "why": "секундомер «пять»",
+   "word": 77,
+   "gain_db": -6,
+   "word_text": "пять"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "палец жмёт «включает»",
+   "word": 79,
+   "word_text": "включает"
+  },
+  {
+   "name": "level_up",
+   "why": "первая обложка на весь экран «первый»",
+   "word": 80,
+   "gain_db": -6,
+   "word_text": "первый."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s17",
+   "t": 30.32
+  },
+  {
+   "name": "swoosh",
+   "why": "попкорн подлетает «идёт»",
+   "word": 82,
+   "gain_db": -7,
+   "word_text": "идёт,"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот поворачивается к экрану «смотрит»",
+   "word": 85,
+   "word_text": "смотрит"
+  },
+  {
+   "name": "swoosh_deep",
+   "why": "хлёст к плану s18",
+   "t": 33.253
+  },
+  {
+   "name": "typing",
+   "why": "печатается СТАРТ",
+   "t": 33.353,
+   "gain_db": -4
+  },
+  {
+   "name": "level_up",
+   "why": "«СТАРТ» напечатан",
+   "word": 92,
+   "gain_db": -6,
+   "word_text": "если"
+  },
+  {
+   "name": "keyboard_soft",
+   "why": "кот машет «теряешь»",
+   "word": 95,
+   "word_text": "теряешь"
+  },
+  {
+   "name": "level_up",
+   "why": "win",
+   "word": 98,
+   "word_text": "выбор."
+  },
+  {
+   "name": "swoosh",
+   "why": "хлёст к плану s20",
+   "t": 36.3
+  }
+ ]
+}
