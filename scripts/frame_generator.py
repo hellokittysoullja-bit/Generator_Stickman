@@ -108,7 +108,8 @@ def palette_without_hero(palette):
     sents = re.split(r"(?<=[.;])\s+", palette.strip())
     keep = [x for x in sents if not re.search(r"main character|hero|tail flame|cheek", x, re.I)]
     out = " ".join(keep).strip()
-    if out and not re.search(r"warm|orange", out, re.I):
+    # палитра, которая сама называет цвета предметов, серой не делается (26.12: кадр 47 L05 без кота вышел серым)
+    if out and not re.search(r"warm|orange|yellow|pink|\bred\b|green|blue|never grey", out, re.I):
         out += " No warm colours anywhere: every object is ink and grey."
     return out or "Colours: black ink and soft grey washes on cream paper; no warm colours anywhere."
 
@@ -116,6 +117,32 @@ def palette_without_hero(palette):
 PHONE_REF = ("is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the "
              "same model, colour, rounded shape and square three-lens camera block on the back; only the angle "
              "changes. There is only this one phone, never a push-button phone or any other model")
+
+
+PHONE_WORD = re.compile(r"\b(?:phones?|smartphones?|iphones?)\b", re.I)
+
+
+def wants_phone(frame):
+    """Кадру нужен референс телефона: поле плана "phone" (true/false) главнее; без поля — если телефон назван в
+    описании (26.12: флаг забыли, и кадры 24 и 44 вышли с чужим телефоном)."""
+    if frame.get("phone") is not None:
+        return bool(frame["phone"])
+    return bool(PHONE_WORD.search(frame.get("picture") or ""))
+
+
+def size_problem(data, size):
+    """Пропорции картинки против заказанных: None или причина (26.12: шлюз отдал 1254×1254 вместо 1536×1024)."""
+    m = re.fullmatch(r"(\d+)x(\d+)", size or "")
+    if not m:
+        return None
+    try:
+        from PIL import Image
+        with Image.open(io.BytesIO(data)) as im:
+            w, h = im.size
+    except Exception:  # noqa: BLE001 — не картинка: об этом скажет проверка кадра
+        return None
+    want = int(m[1]) / int(m[2])
+    return f"пришло {w}x{h} вместо {size}" if abs(w / h / want - 1) > 0.05 else None
 
 
 def build_prompt(frame, n_style, with_hero, hero_states=None, hero_marks=None, palette=None, phone_ref=None):
@@ -199,7 +226,8 @@ def build_prompt(frame, n_style, with_hero, hero_states=None, hero_marks=None, p
         parts.append(f"The whole background is plain {paper} paper, even and untinted, "
                      "even if the reference images use a darker or coloured paper")
     elif paper:                                        # фон — всегда бумага (владелец 04.11: «кремовая бумага… это нельзя
-        parts.append(NO_PLACE_BACKDROP.format(paper=paper))   # менять»): цвет — у предметов, а не у фона
+        # менять»): цвет — у предметов, а не у фона; с 26.12 палитра просит чисто белый — фон не спорит с ней
+        parts.append(NO_PLACE_BACKDROP.format(paper="pure clean white" if "pure clean white" in (palette or "") else paper))
     if palette and frame.get("kind") != "diagram":     # схемам цвет задаёт DIAGRAM_ARROW_COLOR и акварель
         parts.append(palette if with_hero else palette_without_hero(palette))
     parts.append(CLEAN_SURFACES)
@@ -287,7 +315,7 @@ class Generator:
         return self.look.signature(with_hero, True) if with_phone else self.look.signature(with_hero)
 
     def _with_phone(self, frame):
-        return bool(frame.get("phone")) and getattr(self.look, "phone", None) is not None
+        return wants_phone(frame) and getattr(self.look, "phone", None) is not None
 
     def plan_sig(self, frame):
         """Отпечаток ПЛАНА кадра — того, что решает, что нарисовано: фраза, описание, герой и его
@@ -303,7 +331,8 @@ class Generator:
                            "zoom": (frame.get("zoom") or {}).get("object"),
                            "key_near": frame.get("key_near") if frame.get("key_thought") else None,
                            "has_key": bool(frame.get("key_thought"))}, sort_keys=True, ensure_ascii=False)
-        with_phone = self._with_phone(frame)
+        # только явное поле: телефон, узнанный по описанию, не должен заказывать платную перерисовку готовых кадров
+        with_phone = bool(frame.get("phone")) and self._with_phone(frame)
         if with_phone:                                   # без телефона отпечаток прежний
             core += "|phone"
         return hashlib.sha256(f"{PLAN_SIG_VERSION}|{labels.COMPOSE_VERSION}|{b.model}|{b.size}|{b.quality}|"
@@ -453,6 +482,7 @@ class Generator:
 
     def frame(self, frame):
         prompt, with_hero, sig = self.task(frame)
+        bad_size = {}
         rec = {"index": frame["index"], "key": frame.get("key"), "sig": sig, "plan_sig": self.plan_sig(frame),
                "kind": frame["kind"],
                "labels": frame.get("labels"), "hero": with_hero, "prompt": prompt, "rounds": [], "path": None}
@@ -466,6 +496,8 @@ class Generator:
                                                pool[p]["grid"] or 0), reverse=True)
 
         def done(p, info, fallback=None):
+            with open(p, "rb") as f:                       # по нему кадр восстанавливается из библиотеки
+                rec["chosen_sha"] = hashlib.sha256(f.read()).hexdigest()
             rec.update(status=self._verdict(pool[p]), path=os.path.relpath(out, self.video_dir),
                        chosen=os.path.basename(p), labels_placed=info, label_tries=tries,
                        candidates={os.path.basename(q): i for q, i in pool.items()})
@@ -487,7 +519,14 @@ class Generator:
             new = []
             for v in range(rnd * self.variants, (rnd + 1) * self.variants):
                 try:
-                    new.append(self._variant(prompt, v, with_hero)[0])
+                    p = self._variant(prompt, v, with_hero)[0]
+                    with open(p, "rb") as f:
+                        why = size_problem(f.read(), getattr(self.backend, "size", None))
+                    if why:                                # не та форма: на экран не идёт, повторно не покупается сам
+                        bad_size[os.path.basename(p)] = why
+                        rec["rounds"].append({"round": rnd, "variant": v, "error": why})
+                        continue
+                    new.append(p)
                 except Exception as e:  # noqa: BLE001 — сбой одного варианта не сбой кадра
                     rec["rounds"].append({"round": rnd, "variant": v, "error": f"{type(e).__name__}: {e}"[:300]})
                     if type(e).__name__ in ("BudgetExhausted", "PaymentRequired"):
@@ -528,7 +567,9 @@ class Generator:
                 return done(good[0], info, fallback=info[0].get("fallback") if info else "unlabeled")
         rec["candidates"] = {os.path.basename(q): i for q, i in pool.items()}
         rec["label_tries"] = tries
-        if not pool:
+        if not pool and bad_size:
+            rec.update(status="rejected", reason="не те пропорции: " + "; ".join(bad_size.values()))
+        elif not pool:
             rec["status"] = "failed"
         else:
             rec.update(status="rejected", reason="ни один вариант не прошёл проверку (буквы на кадре или «не то»)")
@@ -544,6 +585,25 @@ def done_sigs(video_dir):
     except (OSError, ValueError, KeyError):
         return {}
     return {r["index"]: (r.get("key"), r.get("plan_sig")) for r in frames if r.get("status") not in ("rejected", "failed")}
+
+
+def protected(video_dir, plan):
+    """Номера кадров, которые генератор не перерисовывает никогда: картинка из библиотеки (в том числе владельца),
+    повтор другого кадра или кадр, принятый глазами. Нужен новый рисунок — фраза меняется в раскадровке на "new".
+    Без этого смена образца стиля или --force платно перерисовывала бы картинки владельца."""
+    try:
+        rep = json.load(open(os.path.join(video_dir, "media_plan", "frames_report.json"), encoding="utf-8"))["frames"]
+    except (OSError, ValueError, KeyError):
+        rep = []
+    by = {r["index"]: r for r in rep}
+    out = set()
+    for f in plan["frames"]:
+        r = by.get(f["index"], {})
+        if f.get("board") in ("lib", "same", "done"):
+            out.add(f["index"])
+        elif f.get("board") != "new" and r.get("check") == "eyes" and r.get("key") == f.get("key"):
+            out.add(f["index"])
+    return out
 
 
 def frame_is_done(done, frame, plan_sig):
@@ -602,7 +662,7 @@ def main():
     ap.add_argument("--force", action="store_true", help="перевыбрать даже готовые frames/NNN.png")
     a = ap.parse_args()
     try:
-        look = look_mod.load()
+        look = look_mod.load(video_dir=a.video_dir)
     except look_mod.LookError as e:
         sys.exit(str(e))
     plan = json.load(open(os.path.join(a.video_dir, "media_plan", "frame_plan.json"), encoding="utf-8"))
@@ -612,15 +672,33 @@ def main():
     img_gw = llm_gateway.Gateway(spend_cap=int(cap) if cap else None)
     backend = make_backend(img_gw)
     only = {int(x) - 1 for x in a.only.split(",") if x.strip()}
+    import cat_library
+    back, lost = cat_library.restore_frames(a.video_dir)
+    if back:
+        print(f"Восстановлено из библиотеки без оплаты: {len(back)} кадров")
+    if lost:
+        print("В библиотеке не нашлось кадров:", ", ".join(map(str, lost)))
     done = done_sigs(a.video_dir)
     probe = Generator(backend, a.video_dir, look)
     # Готовый кадр берётся, только если его ПЛАН совпал: фраза, описание, герой, подписи, модель и
     # облик те же. Правка сценария, плана или образцов — перерисовка; правка формулировки задания в
     # коде — нет (plan_sig).
     # «absorb»: своей картинки у фразы нет намеренно (раскадровка), её время отдаётся предыдущему кадру
-    todo = [f for f in plan["frames"] if not f.get("absorb") and (not only or f["index"] in only) and
+    safe = protected(a.video_dir, plan)
+    if only & safe:
+        print("Не перерисовываю (библиотека, повтор или принято глазами):", ", ".join(str(i + 1) for i in sorted(only & safe)))
+    todo = [f for f in plan["frames"] if not f.get("absorb") and f["index"] not in safe and (not only or f["index"] in only) and
             (a.force or not frame_is_done(done, f, probe.plan_sig(f))
              or not os.path.exists(os.path.join(a.video_dir, "frames", f"{f['index'] + 1:03d}.png")))]
+    # ролик с ручной раскадровкой: нарисованный кадр той же фразы сам на перерисовку не идёт, даже если сменился облик
+    # или описание (26.12: новые образцы стиля делали «устаревшими» все оплаченные кадры L01–L04)
+    if os.path.exists(os.path.join(a.video_dir, "storyboard.json")) and not a.force and not only:
+        stale = [f for f in todo if done.get(f["index"], (None,))[0] == f.get("key") and f.get("key") is not None
+                 and os.path.exists(os.path.join(a.video_dir, "frames", f"{f['index'] + 1:03d}.png"))]
+        if stale:
+            print("План или облик изменились, но кадры уже оплачены — оставляю как есть:",
+                  ", ".join(str(f["index"] + 1) for f in stale), "(перерисовать — --only N)")
+            todo = [f for f in todo if f not in stale]
     kept = {f["index"]: probe.plan_sig(f) for f in plan["frames"] if f not in todo}
     stamped = stamp_plan_sigs(a.video_dir, kept)
     if stamped:
@@ -666,7 +744,8 @@ def main():
     print(f"Готово: {by}. Потрачено: {gen.spent}. Отчёт: {path}")
     for r in recs:
         if r["status"] in ("rejected", "failed"):
-            print(f"  кадр {r['index'] + 1}: {r['status']} — на экран не пойдёт, время отдаётся соседу")
+            print(f"  кадр {r['index'] + 1}: {r['status']} — на экран не пойдёт, время отдаётся соседу"
+                  + (f" ({r['reason']})" if r.get("reason") else ""))
         elif r["status"] == "weak":
             print(f"  кадр {r['index'] + 1}: weak — судья ответил «нет» на {r.get('must_failed')}; идёт на экран, "
                   f"посмотреть глазами (второй раунд — только при IMAGE_ROUNDS>=2)")

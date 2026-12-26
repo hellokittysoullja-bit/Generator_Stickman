@@ -218,7 +218,7 @@ def main():
     rep = json.load(open(rp, encoding="utf-8"))
     gw = llm_gateway.Gateway(spend_cap=int(os.environ.get("OBJECTS_MAX_SPEND", "20000")))
     model = os.environ.get("OBJECTS_MODEL") or OBJECTS_MODEL
-    hero_text = look.load().hero_text
+    hero_text = look.load(video_dir=a.video_dir).hero_text
     n = 0
     for r in rep["frames"]:
         f = plan.get(r["index"])

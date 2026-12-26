@@ -82,7 +82,7 @@ def place():
     env.load_env()
     import frame_generator as fg
     import look
-    probe = fg.Generator(fg.make_backend(None), VD, look.load())
+    probe = fg.Generator(fg.make_backend(None), VD, look.load(video_dir=VD))
     for f in plan["frames"]:
         if f["index"] in by and by[f["index"]].get("status") not in ("rejected", "failed"):
             by[f["index"]]["plan_sig"] = probe.plan_sig(f)

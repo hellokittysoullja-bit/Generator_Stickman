@@ -546,7 +546,10 @@ Remotion; ждущие решения владельца).
 
 ## Библиотека оригиналов `library/cat/` (25.10: «всегда пополняется с новой генерацией»)
 Каждая сгенерированная картинка — в `library/cat/originals/` байт в байт (`llm_gateway.Gateway.image()`, `CAT_LIBRARY=0`
-выключает; прошлое — `python scripts/cat_library.py --scan`); оригинал не перезаписывается. **Каталог не теряет записи (26.12):** запись — только под блокировкой (`cat_library.locked`), `save` не стирает чужие записи, каталог сам сверяется с `originals/` (`heal`); убрать или заменить картинку — только `cat_library.remove` / `replace` (файл, превью, кэши кадров, `removed.json`); проверка — `python scripts/cat_library.py --check`, починка — `--repair`; тесты — `tests/test_cat_library_integrity.py`. → [дословно](docs/claude_history/28_library.md)
+выключает; прошлое — `python scripts/cat_library.py --scan`); оригинал не перезаписывается. **Каталог не теряет записи (26.12):** запись — только под блокировкой (`cat_library.locked`), `save` не стирает чужие записи, каталог сам сверяется с `originals/` (`heal`); убрать или заменить картинку — только `cat_library.remove` / `replace` (файл, превью, кэши кадров, `removed.json`); проверка — `python scripts/cat_library.py --check`, починка — `--repair`; тесты — `tests/test_cat_library_integrity.py`. **Оплаченное не покупается дважды (26.12):** `frames/` вне git — кадры новой сессии сами встают из библиотеки
+(`cat_library.restore_frames`); картинка из библиотеки, повтор и принятое глазами не перерисовываются даже с `--force` (`frame_generator.protected`), новый
+рисунок — только `"new"` в раскадровке. Облик ролика — `videos/NN/look/`, берётся сам; телефон в описании — сам зовёт референс `look/phone.*` (`"phone": false` — отказ); не те
+пропорции на экран не идут; у кота четыре лапы (`hero_marks.txt`). Тесты — `tests/test_l05_bugs_2612.py`. → [дословно](docs/claude_history/28_library.md)
 
 ## ОБЯЗАТЕЛЬНО В КАЖДОМ РИЛСЕ И СЦЕНАРИИ (владелец 24.10: «запиши как обязательное на будущее»)
 Не пожелания, а условия сдачи: что можно — проверяет `reel_rules` (рилс не рендерится), остальное — проверяю сам перед

@@ -770,7 +770,7 @@ def main():
         sys.exit("Нет LLM_GATEWAY_API_KEY в .env")
     import look
     try:
-        lk = look.load()
+        lk = look.load(video_dir=a.video_dir)
     except look.LookError as e:
         sys.exit(str(e))
     has_hero = lk.hero is not None

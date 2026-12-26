@@ -59,15 +59,15 @@ def test_stale_list_save_keeps_others_entries(lib):
     assert len(files) == 2 and any("_b_" in f for f in files)
 
 
-def test_file_without_entry_is_healed_and_entry_without_file_dropped(lib):
+def test_file_without_entry_is_healed_and_entry_without_file_is_kept_and_reported(lib):
     r = cl.add(_png(1), "a", "генерация")
     o, _, c = cl._paths()
     open(os.path.join(o, "2026-12-26_owner_lost_deadbeef.png"), "wb").write(_png(2))
     json.dump(cl._read() + [dict(file="ghost.png", sha256="0" * 64, bytes=1, kind="генерация", used_in=[])],
               open(c, "w", encoding="utf8"))
     names = {x["file"] for x in cl.load()}
-    assert names == {r["file"], "2026-12-26_owner_lost_deadbeef.png"}
-    assert cl.repair() == [] and len(cl._read()) == 2
+    assert names == {r["file"], "2026-12-26_owner_lost_deadbeef.png", "ghost.png"}
+    assert cl.repair() == ["запись без файла: ghost.png"] and len(cl._read()) == 3
 
 
 def test_remove_is_permanent_and_cleans_frame_caches(lib):
@@ -113,3 +113,14 @@ def test_duplicate_file_of_same_picture_is_reported_and_repaired(lib):
 
 def test_real_library_catalog_matches_files():
     assert cl.check() == []
+
+
+def test_replace_repoints_storyboards_and_broken_link_is_reported(lib):
+    old = cl.add(_png(1), "gen", "генерация")
+    sb = lib / "videos" / "L99" / "storyboard.json"
+    sb.parent.mkdir(parents=True)
+    sb.write_text(json.dumps({"frames": {"3": {"lib": old["file"]}}}), encoding="utf8")
+    new = cl.replace(old["file"], _png(2), "owner_fix")
+    assert json.loads(sb.read_text(encoding="utf8"))["frames"]["3"]["lib"] == new["file"] and cl.check() == []
+    cl.remove(new["file"], "снят")
+    assert any("битая ссылка" in b for b in cl.check())

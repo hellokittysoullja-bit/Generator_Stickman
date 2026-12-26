@@ -21,7 +21,7 @@ class FakeBackend:
         self.calls += 1
         self.refs.append(refs)
         b = io.BytesIO()
-        Image.new("RGB", (640, 360), (250, 250, 245 - self.calls)).save(b, "PNG")
+        Image.new("RGB", (540, 360), (250, 250, 245 - self.calls)).save(b, "PNG")
         return b.getvalue(), 0
 
 
@@ -234,7 +234,7 @@ class BusyBackend(FakeBackend):
     def generate(self, prompt, refs):
         from PIL import Image, ImageDraw
         self.calls += 1
-        im = Image.new("RGB", (640, 360), (245, 235, 215))
+        im = Image.new("RGB", (540, 360), (245, 235, 215))
         d = ImageDraw.Draw(im)
         for x in range(0, 640, 12):
             d.line((x, 0, x, 360), fill=(20, 20, 20), width=3)

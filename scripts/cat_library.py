@@ -95,14 +95,15 @@ def _record(fn, path):
 
 
 def heal(cat):
-    """Каталог всегда равен папке originals/: запись без файла убирается, файл без записи получает запись,
-    двойные записи одной картинки сливаются, снятые владельцем картинки (removed.json) в каталог не попадают."""
+    """Каталог следует за папкой originals/: файл без записи получает запись; запись без файла остаётся (неполная
+    выкачка репозитория не должна стирать промпты) и видна в check(); двойные записи одной картинки сливаются,
+    снятые владельцем картинки (removed.json) в каталог не попадают."""
     o, _, _ = _paths()
     files = {f for f in os.listdir(o) if not f.endswith(".tmp")}
     gone = removed()
     out, seen = [], {}
-    for r in cat:
-        if r.get("file") not in files or r.get("sha256") in gone:
+    for r in sorted(cat, key=lambda r: r.get("file") not in files):     # записи с файлом — первыми
+        if r.get("sha256") in gone:
             continue
         if r["sha256"] in seen:                        # одна картинка двумя записями — места использования вместе
             keep = seen[r["sha256"]]
@@ -246,8 +247,38 @@ def replace(old_file, data, name, kind="исправлена владельце�
         if rec is None:
             raise ValueError(f"{name}: эта картинка уже снята владельцем (removed.json)")
         if old_file != rec["file"]:
+            _repoint(old_file, rec["file"])
             remove(old_file, why, was=used_in or old_file)
+        gallery()
         return rec
+
+
+def _plans():
+    import glob
+    v = os.path.join(ROOT, "videos", "*")
+    return sorted(glob.glob(os.path.join(v, "storyboard.json")) + glob.glob(os.path.join(v, "edit.json")))
+
+
+def _repoint(old, new):
+    """Ссылки раскадровок и монтажа всех роликов — со старой картинки на новую: иначе сборка искала бы удалённый файл."""
+    for p in _plans():
+        with open(p, encoding="utf8") as f:
+            s = f.read()
+        if old in s:
+            with open(p + ".tmp", "w", encoding="utf8") as f:
+                f.write(s.replace(old, new))
+            os.replace(p + ".tmp", p)
+
+
+def broken_links():
+    """Ссылки раскадровок и монтажа на картинки, которых в библиотеке нет."""
+    o, _, _ = _paths()
+    files, bad = set(os.listdir(o)), []
+    for p in _plans():
+        with open(p, encoding="utf8") as f:
+            names = set(re.findall(r'"(?:lib:)?(\d{4}-\d\d-\d\d_[^"/]+\.(?:png|jpg|webp))"', f.read()))
+        bad += [f"битая ссылка: {os.path.relpath(p, ROOT)} → {n}" for n in sorted(names - files)]
+    return bad
 
 
 def check():
@@ -269,7 +300,7 @@ def check():
             bad.append(f"снятая владельцем картинка вернулась: {f}")
         if not os.path.exists(os.path.join(t, f.rsplit(".", 1)[0] + ".jpg")):
             bad.append(f"нет превью: {f}")
-    return bad
+    return bad + broken_links()
 
 
 def _referenced(file):
@@ -328,6 +359,51 @@ def capture(images, model, prompt, size=None, quality=None, price=None):
         except Exception as e:                       # библиотека — не повод потерять оплаченную картинку
             print(f"  библиотека: не сохранено ({e})", file=sys.stderr)
     gallery()
+
+
+def restore_frames(video_dir):
+    """Кадры ролика — из библиотеки, бесплатно. frames/ и image_cache/ вне git: в новой сессии их нет, и генератор
+    заказал бы оплаченные картинки заново (26.12: 87 кадров L01–L04). Источник кадра — запись отчёта: картинка
+    библиотеки (chosen «lib_<файл>»), sha256 оригинала (chosen_sha) или задание, по которому он нарисован.
+    Возвращает (восстановлено, не нашлось) — номера кадров с 1. Готовые файлы не трогает."""
+    import shutil
+    rp = os.path.join(video_dir, "media_plan", "frames_report.json")
+    if not os.path.exists(rp):
+        return [], []
+    with open(rp, encoding="utf8") as f:
+        recs = [r for r in json.load(f).get("frames", []) if r.get("chosen") and r.get("status") not in ("rejected", "failed")]
+    frames, cache = os.path.join(video_dir, "frames"), os.path.join(video_dir, "media_plan", "image_cache")
+    o, _, _ = _paths()
+    lost = [r for r in recs if not os.path.exists(os.path.join(frames, f"{r['index'] + 1:03d}.png"))]
+    if not lost:
+        return [], []
+    cat = load()
+    by_sha, by_prompt, by_chosen = {r["sha256"]: r["file"] for r in cat}, {}, {}
+    for r in sorted(cat, key=lambda r: r.get("date") or ""):       # одно задание рисовали дважды — берётся последняя
+        if r.get("prompt"):
+            by_prompt[r["prompt"]] = r["file"]
+    for r in recs:                                                  # у повтора (same) своего задания нет — chosen общий
+        fn = by_sha.get(r.get("chosen_sha")) or by_prompt.get(r.get("prompt"))
+        if fn:
+            by_chosen[r["chosen"]] = fn
+    os.makedirs(frames, exist_ok=True)
+    os.makedirs(cache, exist_ok=True)
+    done, missing = [], []
+    for r in lost:
+        name, n = r["chosen"], r["index"] + 1
+        src = os.path.join(cache, name)
+        if not os.path.exists(src):
+            fn = name[4:] if name.startswith("lib_") else by_chosen.get(name)
+            if not fn or not os.path.exists(os.path.join(o, fn)):
+                missing.append(n)
+                continue
+            shutil.copyfile(os.path.join(o, fn), src)
+        if r.get("labels"):                                         # подписи кладёт генератор — из кэша, без оплаты
+            missing.append(n)
+            continue
+        shutil.copyfile(src, os.path.join(frames, f"{n:03d}.png"))
+        done.append(n)
+    return done, missing
 
 
 def _git_date(path):

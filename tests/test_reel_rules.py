@@ -576,7 +576,10 @@ def test_variant_with_new_first_frame_keeps_loop(tmp_path):    # конец = н
 
 def test_reading_push_keeps_riser_cut(tmp_path):               # эп.01 v3: хук в две группы уводил склейку с пика riser
     import shutil
-    d = tmp_path / "reel"; shutil.copytree(os.path.join(ROOT, "videos", "01_sdvg_pismo", "reel", "src"), d / "src")
+    d = tmp_path / "reel"; (d / "src").mkdir(parents=True)
+    src = os.path.join(ROOT, "videos", "01_sdvg_pismo", "reel", "src")
+    if os.path.isdir(src):                    # кэш вне git: в свежей копии репозитория его нет, reel.build соберёт сам
+        shutil.copytree(src, d / "src", dirs_exist_ok=True)
     s = json.load(open(os.path.join(ROOT, "videos", "01_sdvg_pismo", "reel", "reel.json"), encoding="utf8"))
     s["sources"] = {k: {"frame": os.path.join(ROOT, "videos", "01_sdvg_pismo", "reel", v["frame"])} for k, v in s["sources"].items()}
     s["fill_ink"] = False

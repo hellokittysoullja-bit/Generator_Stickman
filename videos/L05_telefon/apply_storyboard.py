@@ -26,8 +26,8 @@ for f in plan["frames"]:
     if "new" in d:
         f.update(kind="scene", labels=[], picture=d["new"], hero=bool(d.get("hero")), hero_state=d.get("state"))
         f.pop("phone", None)
-        if d.get("phone"):                            # телефон кота — референс look/phone.* (владелец 26.12)
-            f["phone"] = True
+        if "phone" in d:                              # телефон кота — референс look/phone.* (владелец 26.12)
+            f["phone"] = bool(d["phone"])
         f["spec"] = {"focus": f["text"][:80], "subject": d["details"][0], "claims": [
             {"id": "core", "text": d["details"][0] + " is clearly drawn", "tier": "must"}]}
         f["preflight"] = {"issues": [], "rewritten": False, "note": "описание написано оркестратором 27.10"}
@@ -68,7 +68,7 @@ def place():
     env.load_env()
     import frame_generator as fg
     import look
-    probe = fg.Generator(fg.make_backend(None), VD, look.load())
+    probe = fg.Generator(fg.make_backend(None), VD, look.load(video_dir=VD))
     for f in plan["frames"]:
         if f["index"] in by and by[f["index"]].get("status") not in ("rejected", "failed"):
             by[f["index"]]["plan_sig"] = probe.plan_sig(f)

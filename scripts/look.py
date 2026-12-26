@@ -91,8 +91,12 @@ class Look:
         return h.hexdigest()[:16]
 
 
-def load(look_dir=None):
-    d = look_dir or os.environ.get("LOOK_DIR") or os.path.join(env.ROOT, "look")
+def load(look_dir=None, video_dir=None):
+    """Облик: явная папка → LOOK_DIR → своя папка ролика videos/NN/look → общая look/. Папка ролика берётся сама:
+    26.12 облик L05 включался только переменной, и забытая переменная рисовала кадр в чужой палитре."""
+    own = os.path.join(video_dir, "look") if video_dir else None
+    d = (look_dir or os.environ.get("LOOK_DIR") or (own if own and os.path.isdir(os.path.join(own, "style")) else None)
+         or os.path.join(env.ROOT, "look"))
     style = _images(os.path.join(d, "style", "*"))
     if not style:
         raise LookError(f"Нет образцов стиля в {os.path.join(d, 'style')}: положите 1-{MAX_STYLE_REFS} "

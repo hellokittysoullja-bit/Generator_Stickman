@@ -31,7 +31,8 @@
    "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/001.png",
    "objects": [],
-   "plan_sig": "a571ee94d629c7db3440"
+   "plan_sig": "a571ee94d629c7db3440",
+   "chosen_sha": "d7931da138e25ddbd78926cb539dbf57fb8322497dd52281e08d04ce0a78879e"
   },
   {
    "index": 1,
@@ -45,7 +46,8 @@
    "chosen": "lib_2026-11-04_videos_22_minutka_reel_gen_p6_up_de868051.png",
    "path": "frames/002.png",
    "objects": [],
-   "plan_sig": "9fdf4abfe2efcaf21f16"
+   "plan_sig": "9fdf4abfe2efcaf21f16",
+   "chosen_sha": "de868051703712f84227353dfc1ad89dc1351419fc08ef77ca4d2fcdcc30ec4d"
   },
   {
    "index": 2,
@@ -59,7 +61,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_9b5abe01.png",
    "path": "frames/003.png",
    "objects": [],
-   "plan_sig": "09e029ae7b87b79d4864"
+   "plan_sig": "09e029ae7b87b79d4864",
+   "chosen_sha": "9b5abe01b3fb0da26276da07c76fc235b0285f55ec94629b4b1ddecabd9bf4b5"
   },
   {
    "index": 3,
@@ -73,7 +76,8 @@
    "chosen": "lib_2026-11-03_owner_wait_phone_wide_2e1f3231.png",
    "path": "frames/004.png",
    "objects": [],
-   "plan_sig": "0ca8a7dea43a57300a09"
+   "plan_sig": "0ca8a7dea43a57300a09",
+   "chosen_sha": "2e1f323174d22a5408c18960a29697f126842afc697245c3d672718ffa7d0181"
   },
   {
    "index": 4,
@@ -87,7 +91,8 @@
    "chosen": "lib_2026-11-13_owner_IMG_4952_708b771e.png",
    "path": "frames/005.png",
    "objects": [],
-   "plan_sig": "f523c1fda83931b56e34"
+   "plan_sig": "f523c1fda83931b56e34",
+   "chosen_sha": "708b771ec302c479fc58be4985430f92f1b060282f2dbb9a9317db62ccc9a8ea"
   },
   {
    "index": 5,
@@ -101,7 +106,8 @@
    "chosen": "lib_2026-11-11_gen_cx_gpt-image-2_5_1bdb80dc.png",
    "path": "frames/006.png",
    "objects": [],
-   "plan_sig": "fc2c5e7162a7db3dbdaa"
+   "plan_sig": "fc2c5e7162a7db3dbdaa",
+   "chosen_sha": "1bdb80dc2066d3c67b66059a8a038b540048d0c73aad2b909a400071aa1d9361"
   },
   {
    "index": 6,
@@ -115,7 +121,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_90183e77.png",
    "path": "frames/007.png",
    "objects": [],
-   "plan_sig": "362ad4248af850268df0"
+   "plan_sig": "362ad4248af850268df0",
+   "chosen_sha": "90183e773784f7ef951bdfea3745e9f9fbf8bfc10f310996291e7bddf0e12265"
   },
   {
    "index": 7,
@@ -129,7 +136,8 @@
    "chosen": "lib_2026-12-03_gen_cx_gpt-image-2_5_78b7a1f3.png",
    "path": "frames/008.png",
    "objects": [],
-   "plan_sig": "29c1c61998bacbdfcc7d"
+   "plan_sig": "29c1c61998bacbdfcc7d",
+   "chosen_sha": "78b7a1f3bf3030901355f86386ef7a71a521d2e4ffbce344f67a96d7227dffea"
   },
   {
    "index": 8,
@@ -143,7 +151,8 @@
    "chosen": "lib_2026-11-05_videos_23_stirka_reel_gen_p3_call_07922b90.png",
    "path": "frames/009.png",
    "objects": [],
-   "plan_sig": "97228ee292826e30437c"
+   "plan_sig": "97228ee292826e30437c",
+   "chosen_sha": "07922b906230145b100c4b1992a169bbb0646b5467bd82aba0d5c9d847297e71"
   },
   {
    "index": 9,
@@ -157,7 +166,8 @@
    "chosen": "lib_2026-11-03_gen_cx_gpt-image-2_5_cef54cb4.png",
    "path": "frames/010.png",
    "objects": [],
-   "plan_sig": "f7e67f541fb3026aa4b9"
+   "plan_sig": "f7e67f541fb3026aa4b9",
+   "chosen_sha": "cef54cb45b2d70fc6e58ca07d4ae7cd845dda4607940f34772d277e3d991211b"
   },
   {
    "index": 10,
@@ -189,7 +199,8 @@
      "defects": null
     }
    },
-   "objects": []
+   "objects": [],
+   "chosen_sha": "d58cf3fcbc0ebebc3a9e911acbb5e722c0d201346d683036fbc0e359ec893dd2"
   },
   {
    "index": 11,
@@ -203,7 +214,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_70cf5dc4.png",
    "path": "frames/012.png",
    "objects": [],
-   "plan_sig": "5aec9232fd87af7c08ea"
+   "plan_sig": "5aec9232fd87af7c08ea",
+   "chosen_sha": "70cf5dc4e8e955f56f57cab7638ca2aeab26a8c0c49aa811ca5ad895fda14a82"
   },
   {
    "index": 12,
@@ -217,7 +229,8 @@
    "chosen": "lib_2026-10-25_videos_04_noch_reel_gen_n5_bed_side_bc498c2b.png",
    "path": "frames/013.png",
    "objects": [],
-   "plan_sig": "d9b7e2530978d55492ef"
+   "plan_sig": "d9b7e2530978d55492ef",
+   "chosen_sha": "bc498c2b2fe1c20a2ed8af9150a98595b5de22838e8cf4728d9cf45775d9d334"
   },
   {
    "index": 13,
@@ -231,7 +244,8 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_8319c7a6.png",
    "path": "frames/014.png",
    "objects": [],
-   "plan_sig": "7ae09500529a01498cd1"
+   "plan_sig": "7ae09500529a01498cd1",
+   "chosen_sha": "8319c7a660e9e6474184936506325d7dd117947535f8c2d0fe33e85958582189"
   },
   {
    "index": 14,
@@ -245,7 +259,8 @@
    "chosen": "lib_2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
    "path": "frames/015.png",
    "objects": [],
-   "plan_sig": "31d1de2615f4d73599ea"
+   "plan_sig": "31d1de2615f4d73599ea",
+   "chosen_sha": "d09bb6d1cd6616b9f1e691a08d15ae9b8e54f638f6b5f62fc8b8c304ac2e8c91"
   },
   {
    "index": 15,
@@ -259,7 +274,8 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
    "path": "frames/016.png",
    "objects": [],
-   "plan_sig": "521f44d465324b6c3dc0"
+   "plan_sig": "521f44d465324b6c3dc0",
+   "chosen_sha": "2c7bd8ffed48911962f9658b7075f93ae90a1b6061936c7def500dedbe58f903"
   },
   {
    "index": 16,
@@ -273,7 +289,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_0bfa1e66.png",
    "path": "frames/017.png",
    "objects": [],
-   "plan_sig": "e31a877bbd5206a0f828"
+   "plan_sig": "e31a877bbd5206a0f828",
+   "chosen_sha": "0bfa1e66823ff155e2e0884d0ce46b0d14213f71e91a1d4a162a36cbe6639047"
   },
   {
    "index": 17,
@@ -287,7 +304,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
    "path": "frames/018.png",
    "objects": [],
-   "plan_sig": "74ee01cbc88ba9e2acf9"
+   "plan_sig": "74ee01cbc88ba9e2acf9",
+   "chosen_sha": "c453a2b1ee2493a05dc90e71c0d5087ed555145ce86cf03f5fdca7eda151f306"
   },
   {
    "index": 18,
@@ -301,7 +319,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_8b82a630.png",
    "path": "frames/019.png",
    "objects": [],
-   "plan_sig": "276265c512c033e9cb15"
+   "plan_sig": "276265c512c033e9cb15",
+   "chosen_sha": "8b82a63040933afbc14882713c9e5a3734ace3a98ffae9f631916dcdfa88a961"
   },
   {
    "index": 19,
@@ -315,7 +334,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_cd1fc3c8.png",
    "path": "frames/020.png",
    "objects": [],
-   "plan_sig": "97e630e98f5298dd5b38"
+   "plan_sig": "97e630e98f5298dd5b38",
+   "chosen_sha": "cd1fc3c87d4fdfe130c24b1f094eed4113ad57b1495c9aad6346a336318388bc"
   },
   {
    "index": 20,
@@ -347,7 +367,8 @@
      "defects": null
     }
    },
-   "objects": []
+   "objects": [],
+   "chosen_sha": "b8e18b86901e0a847cf8324bdf80663e96d6bedc5c05f2d20ec62026e012356d"
   },
   {
    "index": 21,
@@ -361,7 +382,8 @@
    "chosen": "lib_2026-11-04_videos_22_minutka_reel_gen_p4_sink_92f9d24e.png",
    "path": "frames/022.png",
    "objects": [],
-   "plan_sig": "95ca91197c4d732eae7e"
+   "plan_sig": "95ca91197c4d732eae7e",
+   "chosen_sha": "92f9d24e30d6d8e49b365727d9e4b9919325231528bbf4ca2c3f1a14f1b5ecbb"
   },
   {
    "index": 22,
@@ -375,7 +397,8 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_faf01a7c.jpg",
    "path": "frames/023.png",
    "objects": [],
-   "plan_sig": "bf7718b2131912a7fb50"
+   "plan_sig": "bf7718b2131912a7fb50",
+   "chosen_sha": "faf01a7cee9ae1d1bf5c6d41057f66ee83f31c5bb38c3e237e3c76a5143525c8"
   },
   {
    "index": 23,
@@ -389,7 +412,8 @@
    "chosen": "lib_2026-12-26_owner_kot_boks_telefon_v2_d9b3e009.png",
    "path": "frames/024.png",
    "objects": [],
-   "plan_sig": "826dc840760ec07c8e2f"
+   "plan_sig": "826dc840760ec07c8e2f",
+   "chosen_sha": "d9b3e00975662739a33b5335357902d94ed43571d08c92a15c538a5d600b4b08"
   },
   {
    "index": 24,
@@ -403,7 +427,8 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
    "path": "frames/025.png",
    "objects": [],
-   "plan_sig": "4ffc6a9b68d6b5d69eb2"
+   "plan_sig": "4ffc6a9b68d6b5d69eb2",
+   "chosen_sha": "fa90b035f169205d8f96e7a8507b05912938c184025c7084e35f4745bf152dc7"
   },
   {
    "index": 25,
@@ -417,7 +442,8 @@
    "chosen": "lib_2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
    "path": "frames/026.png",
    "objects": [],
-   "plan_sig": "42cef1bfc1d9ba33e087"
+   "plan_sig": "42cef1bfc1d9ba33e087",
+   "chosen_sha": "db9f9f39349ff021020b70d88154fa474173adea0ba2a690bfe2d714780f479e"
   },
   {
    "index": 26,
@@ -431,7 +457,8 @@
    "chosen": "lib_2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
    "path": "frames/027.png",
    "objects": [],
-   "plan_sig": "0afb9de8cc8a92fc5600"
+   "plan_sig": "0afb9de8cc8a92fc5600",
+   "chosen_sha": "db9f9f39349ff021020b70d88154fa474173adea0ba2a690bfe2d714780f479e"
   },
   {
    "index": 27,
@@ -445,7 +472,8 @@
    "chosen": "lib_2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
    "path": "frames/028.png",
    "objects": [],
-   "plan_sig": "e7467e45c69e3b4aa625"
+   "plan_sig": "e7467e45c69e3b4aa625",
+   "chosen_sha": "4270276dab267d061b0e215fc35a061a45c4619b9d26ff1ee3e3008e454ea799"
   },
   {
    "index": 28,
@@ -459,7 +487,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
    "path": "frames/029.png",
    "objects": [],
-   "plan_sig": "30fdac90b00ae165a70b"
+   "plan_sig": "30fdac90b00ae165a70b",
+   "chosen_sha": "c453a2b1ee2493a05dc90e71c0d5087ed555145ce86cf03f5fdca7eda151f306"
   },
   {
    "index": 29,
@@ -473,7 +502,8 @@
    "chosen": "lib_2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
    "path": "frames/030.png",
    "objects": [],
-   "plan_sig": "da40373cd226988cd003"
+   "plan_sig": "da40373cd226988cd003",
+   "chosen_sha": "4270276dab267d061b0e215fc35a061a45c4619b9d26ff1ee3e3008e454ea799"
   },
   {
    "index": 30,
@@ -487,7 +517,8 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
    "path": "frames/031.png",
    "objects": [],
-   "plan_sig": "e4ec46d698587a9e57b6"
+   "plan_sig": "e4ec46d698587a9e57b6",
+   "chosen_sha": "d4be2cae6ff4bd018a6f3ae61a9f8631c133d55f7b346825125af9b6df9bc28e"
   },
   {
    "index": 31,
@@ -501,7 +532,8 @@
    "chosen": "lib_2026-11-05_videos_24_bloknot_reel_gen_p4_museum_1694370d.png",
    "path": "frames/032.png",
    "objects": [],
-   "plan_sig": "b983a2956bbd53ad6a24"
+   "plan_sig": "b983a2956bbd53ad6a24",
+   "chosen_sha": "1694370dc51a11aa412bb9dfd529b0ce21d639060933384885b061e45b48d10a"
   },
   {
    "index": 32,
@@ -515,7 +547,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_acb84422.png",
    "path": "frames/033.png",
    "objects": [],
-   "plan_sig": "b1b76021f0623cc0e26d"
+   "plan_sig": "b1b76021f0623cc0e26d",
+   "chosen_sha": "acb844224dd463a3661283bd9c80918a2c379d8e84ad9ad1c6aa8383a1ba4f79"
   },
   {
    "index": 33,
@@ -529,7 +562,8 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_391c1f59.png",
    "path": "frames/034.png",
    "objects": [],
-   "plan_sig": "5e504c7dd824aa1a0bab"
+   "plan_sig": "5e504c7dd824aa1a0bab",
+   "chosen_sha": "391c1f597937ecd7f63df45e05f5cdb7c3e0bb6ca52812727b90da595e03924b"
   },
   {
    "index": 34,
@@ -543,7 +577,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_8f201fd2.png",
    "path": "frames/035.png",
    "objects": [],
-   "plan_sig": "c14ea06b92795e99b9ea"
+   "plan_sig": "c14ea06b92795e99b9ea",
+   "chosen_sha": "8f201fd2f6cf48170ff82d7d5a71419c4b155bcca586ab0d323e82f74e3c6019"
   },
   {
    "index": 35,
@@ -557,7 +592,8 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_70857920.png",
    "path": "frames/036.png",
    "objects": [],
-   "plan_sig": "e2fa87b44e59ae9e4361"
+   "plan_sig": "e2fa87b44e59ae9e4361",
+   "chosen_sha": "7085792003b6b67a757bce2524b803984dc359ddf4dd819068fb7213abad0c4d"
   },
   {
    "index": 36,
@@ -571,7 +607,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_9de03a1b.png",
    "path": "frames/037.png",
    "objects": [],
-   "plan_sig": "e79e1f9dbaf0b5bd1976"
+   "plan_sig": "e79e1f9dbaf0b5bd1976",
+   "chosen_sha": "9de03a1bd2f73eef1f0c0fe5e589331a7a22dade8bf37fdb5aa029e094610d89"
   },
   {
    "index": 37,
@@ -585,7 +622,8 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_bb675af3.png",
    "path": "frames/038.png",
    "objects": [],
-   "plan_sig": "22f1c8ac67d00b66cfb9"
+   "plan_sig": "22f1c8ac67d00b66cfb9",
+   "chosen_sha": "bb675af370e0c1d2622441f1b9503ab4e0cd86221749ac18829e01cbbfdf6107"
   },
   {
    "index": 38,
@@ -599,7 +637,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_bc9df0e7.png",
    "path": "frames/039.png",
    "objects": [],
-   "plan_sig": "550ad1124fc656abf21e"
+   "plan_sig": "550ad1124fc656abf21e",
+   "chosen_sha": "bc9df0e727b23c8b9aaab82e84b146de13452cf2663af10fd02f1b5ab67984e0"
   },
   {
    "index": 40,
@@ -613,7 +652,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_8776e135.png",
    "path": "frames/041.png",
    "objects": [],
-   "plan_sig": "6ca96b1489d485064777"
+   "plan_sig": "6ca96b1489d485064777",
+   "chosen_sha": "8776e135cbce74a9c929987076becaed2cb5a86f3f2e4de09183fd443e801683"
   },
   {
    "index": 41,
@@ -627,7 +667,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_f08e8342.png",
    "path": "frames/042.png",
    "objects": [],
-   "plan_sig": "f3ee4b12215b5a3613a1"
+   "plan_sig": "f3ee4b12215b5a3613a1",
+   "chosen_sha": "f08e834245c086cbe6ae3c5ab5018ca924a73f87d725d5473ff9b5391e3f7fb9"
   },
   {
    "index": 42,
@@ -659,7 +700,8 @@
      "defects": null
     }
    },
-   "objects": []
+   "objects": [],
+   "chosen_sha": "4b90b3082c063e86317c232d9670d9ddbb3368a3526e40fa3836d739c7b9e1ec"
   },
   {
    "index": 43,
@@ -673,7 +715,8 @@
    "chosen": "lib_2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.png",
    "path": "frames/044.png",
    "objects": [],
-   "plan_sig": "4ddd22dff5b923602b01"
+   "plan_sig": "4ddd22dff5b923602b01",
+   "chosen_sha": "1bf43bd62be666dd4607513c68ff53a9065d8e458fc464a290afcb22f1a00338"
   },
   {
    "index": 44,
@@ -687,7 +730,8 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_25763146.png",
    "path": "frames/045.png",
    "objects": [],
-   "plan_sig": "cd418003603c61c16853"
+   "plan_sig": "cd418003603c61c16853",
+   "chosen_sha": "257631466f9fa0495a8e687ef7fa824f4ab6e1c4ad95622ee13abc487bdbaaf3"
   },
   {
    "index": 45,
@@ -701,7 +745,8 @@
    "chosen": "lib_2026-11-04_videos_19_opozdal_reel_gen_d5_timer_b3b8e9f6.png",
    "path": "frames/046.png",
    "objects": [],
-   "plan_sig": "c751163e75875a904a32"
+   "plan_sig": "c751163e75875a904a32",
+   "chosen_sha": "b3b8e9f6ff0618d2015d61547f8f2c0be93377a4baa10734a08fc72ae603de14"
   },
   {
    "index": 46,
@@ -715,7 +760,8 @@
    "chosen": "lib_2026-12-26_owner_uchenaya_telefon_grafik_a5207fa8.png",
    "path": "frames/047.png",
    "objects": [],
-   "plan_sig": "ac8c48547050b4146603"
+   "plan_sig": "ac8c48547050b4146603",
+   "chosen_sha": "a5207fa8631505d2af6b4c1e7b23f56e087036ddbccd199dcaf83c05d7647968"
   },
   {
    "index": 47,
@@ -729,7 +775,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_27572fe2.png",
    "path": "frames/048.png",
    "objects": [],
-   "plan_sig": "cbdb21d2c8a7d3292921"
+   "plan_sig": "cbdb21d2c8a7d3292921",
+   "chosen_sha": "27572fe2a6517dd9f22d83bbbab84183138f6bee9107ba8cf7caf7d3478118c5"
   },
   {
    "index": 49,
@@ -743,7 +790,8 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
    "path": "frames/050.png",
    "objects": [],
-   "plan_sig": "839969d9320f68768f7f"
+   "plan_sig": "839969d9320f68768f7f",
+   "chosen_sha": "081c879752566a5b4c3ab17775de98ad2b21e730b564333a02a785b33837657b"
   },
   {
    "index": 50,
@@ -757,7 +805,8 @@
    "chosen": "lib_2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png",
    "path": "frames/051.png",
    "objects": [],
-   "plan_sig": "2ab087f96f003062b30b"
+   "plan_sig": "2ab087f96f003062b30b",
+   "chosen_sha": "dd4f2f7e1d0f599623efc69315b30faa529b2fba16efc29c8cff56ba3bff3426"
   },
   {
    "index": 51,
@@ -771,7 +820,8 @@
    "chosen": "lib_2026-12-03_gen_cx_gpt-image-2_5_32f8150b.png",
    "path": "frames/052.png",
    "objects": [],
-   "plan_sig": "881d5f50fe18628ab5d8"
+   "plan_sig": "881d5f50fe18628ab5d8",
+   "chosen_sha": "32f8150b1b97bd08f1ce6a23a4601426f435d925995e08fd0e1657eb20b14352"
   },
   {
    "index": 52,
@@ -785,7 +835,8 @@
    "chosen": "lib_2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
    "path": "frames/053.png",
    "objects": [],
-   "plan_sig": "5aaa3c6415e5e183becf"
+   "plan_sig": "5aaa3c6415e5e183becf",
+   "chosen_sha": "ea22e3615e3815e20efb03b82bccd9d8f31bcadb567ee170503e9e2a1bf1c4b9"
   },
   {
    "index": 53,
@@ -799,7 +850,8 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_ea458ed6.png",
    "path": "frames/054.png",
    "objects": [],
-   "plan_sig": "bba3a3c25217f4ad21c9"
+   "plan_sig": "bba3a3c25217f4ad21c9",
+   "chosen_sha": "ea458ed6ec6f9e3d0d385a723dd523a0699c36435d0dd9baee7ce3fd1158edba"
   },
   {
    "index": 54,
@@ -813,7 +865,8 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
    "path": "frames/055.png",
    "objects": [],
-   "plan_sig": "c42c9bbe25e05f338d09"
+   "plan_sig": "c42c9bbe25e05f338d09",
+   "chosen_sha": "516c272d76c2a4dbd7ef38f7bf2601b9ed6206f4b51e94a24c223ad0c0779432"
   },
   {
    "index": 55,
@@ -827,7 +880,8 @@
    "chosen": "lib_2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",
    "path": "frames/056.png",
    "objects": [],
-   "plan_sig": "8a729b07b82a4c354ebf"
+   "plan_sig": "8a729b07b82a4c354ebf",
+   "chosen_sha": "a556a0193afc111cdb2435fb8cd74830fac13813f1732e4f567605c22adb678b"
   },
   {
    "index": 56,
@@ -841,7 +895,8 @@
    "chosen": "lib_2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
    "path": "frames/057.png",
    "objects": [],
-   "plan_sig": "c1f2e954e09bf69b76d7"
+   "plan_sig": "c1f2e954e09bf69b76d7",
+   "chosen_sha": "3210e6c7452cc2950d882ebca072e339e4585f7ad201b3fe250c42fb09cb18ff"
   },
   {
    "index": 57,
@@ -855,7 +910,8 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_22f91386.jpg",
    "path": "frames/058.png",
    "objects": [],
-   "plan_sig": "228460bfc685280e5050"
+   "plan_sig": "228460bfc685280e5050",
+   "chosen_sha": "22f91386f15528e8a71e2b92fc965365fd50021becdbb517fd642c50675051fb"
   },
   {
    "index": 58,
@@ -869,7 +925,8 @@
    "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/059.png",
    "objects": [],
-   "plan_sig": "672731ee3b8ae0d0b481"
+   "plan_sig": "672731ee3b8ae0d0b481",
+   "chosen_sha": "d7931da138e25ddbd78926cb539dbf57fb8322497dd52281e08d04ce0a78879e"
   },
   {
    "index": 59,
@@ -883,7 +940,8 @@
    "chosen": "lib_2026-11-04_videos_21_znayu_reel_gen_k1_tips_23890a3f.png",
    "path": "frames/060.png",
    "objects": [],
-   "plan_sig": "48d4e48dd033a838f35d"
+   "plan_sig": "48d4e48dd033a838f35d",
+   "chosen_sha": "23890a3f54210ed646cc1c4f3a29d35a2c4ef6758363d2e103ac226e94b7ab4a"
   }
  ]
 }

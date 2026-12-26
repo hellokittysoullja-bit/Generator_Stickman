@@ -377,6 +377,10 @@ def music_file(video_dir=None):
 
 def main(video_dir):
     env.load_env()
+    import cat_library                                  # frames/ вне git: в новой сессии кадры берутся из библиотеки
+    back, _lost = cat_library.restore_frames(video_dir)
+    if back:
+        print(f"Кадры восстановлены из библиотеки: {len(back)}")
     import audio_master as am
     import script_parser
     import shots
