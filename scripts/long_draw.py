@@ -276,6 +276,7 @@ class Draw:
         if s.get("presenter"):                     # 07.12: рисунок на листе в клетку справа, кот-ведущий слева
             self.presenter = Presenter(s, dur)
         self.headline = None
+        self.spec_fit = float(s.get("fit") or 0)
         hl = s.get("headline")
         if hl:                                     # 11.12, владелец по образцу конкурента: над рисунком — жирная
             import long_fx                         # строка-пояснение, зачем он; по словам, из расфокуса, на своём слове
@@ -292,6 +293,12 @@ class Draw:
             f = self.obj.frame(t)
         finally:
             M.HAND_DEADLINE = None
+        fit = self.spec_fit
+        if fit:                              # 26.12, поле "fit" (0.7–1): рисунок ниже и мельче — строка сверху его не режет
+            import cv2
+            import numpy as np
+            f = cv2.warpAffine(np.asarray(f, np.float32), np.float32([[fit, 0, M.W/2*(1 - fit)], [0, fit, 1020*(1 - fit)]]),
+                               (M.W, M.H), flags=cv2.INTER_AREA, borderValue=tuple(float(v) for v in M.PAPER))
         f = self.presenter.frame(f, t) if self.presenter else f
         return self.headline.composite(f, t, t_end=self.dur + 5) if self.headline else f
 

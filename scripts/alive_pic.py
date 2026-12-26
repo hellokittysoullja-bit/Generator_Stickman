@@ -206,6 +206,9 @@ class Alive:
         hsv = cv2.cvtColor(np.clip(reg, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(int)
         m = ((hsv[..., 0] <= 36) & (hsv[..., 1] > 90) & (hsv[..., 2] > 150)).astype(np.uint8)
         m = cv2.dilate(m, np.ones((5, 5), np.uint8))
+        _, lab = cv2.connectedComponents(m, connectivity=8)                 # 26.12: только само пламя — рядом бывают ухо,
+        own = np.setdiff1d(np.unique(lab[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]), [0])       # рука и дерево того же цвета
+        m = np.isin(lab, own).astype(np.uint8)
         if m.sum() < 250:
             self.why["flame"] = "огонёк слишком маленький"
             return

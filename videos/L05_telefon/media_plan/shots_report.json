@@ -1,0 +1,1780 @@
+{
+ "punch_gap_sec": 15.0,
+ "key_gap_sec": 10.0,
+ "clips": [
+  {
+   "index": 0,
+   "duration": 1.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     0.76,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 1,
+   "duration": 2.125,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     0.74,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 2,
+   "duration": 3.042,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     0.98,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 3,
+   "duration": 6.542,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.48,
+     "manual"
+    ],
+    [
+     2.81,
+     "manual"
+    ],
+    [
+     3.58,
+     "manual"
+    ],
+    [
+     4.97,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "план 0.0-6.5 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 4,
+   "duration": 5.667,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.24,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     2.24,
+     5.67
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 5,
+   "duration": 4.083,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.23,
+     "manual"
+    ],
+    [
+     2.33,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 6,
+   "duration": 4.417,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.18,
+     "manual"
+    ],
+    [
+     3.41,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     2.18
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 7,
+   "duration": 7.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.94,
+     "manual"
+    ],
+    [
+     3.23,
+     "manual"
+    ],
+    [
+     5.59,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "план 0.0-7.9 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 8,
+   "duration": 4.5,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.49,
+     "manual"
+    ],
+    [
+     3.32,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 9,
+   "duration": 2.208,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     0.76,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 10,
+   "duration": 8.167,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.32,
+     "manual"
+    ],
+    [
+     2.92,
+     "manual"
+    ],
+    [
+     3.8,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.8,
+     8.17
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 11,
+   "duration": 3.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     0.94,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 12,
+   "duration": 8.75,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.84,
+     "manual"
+    ],
+    [
+     5.28,
+     "manual"
+    ],
+    [
+     6.96,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     3.84
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 13,
+   "duration": 3.708,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.32,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 14,
+   "duration": 5.333,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.58,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     3.58
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 15,
+   "duration": 7.667,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.74,
+     "manual"
+    ],
+    [
+     3.9,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.9,
+     7.67
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 16,
+   "duration": 4.583,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.79,
+     "manual"
+    ],
+    [
+     3.43,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 17,
+   "duration": 6.042,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.74,
+     "manual"
+    ],
+    [
+     3.1,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.1,
+     6.04
+    ]
+   ],
+   "notes": [
+    "план 0.0-6.0 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 18,
+   "duration": 4.25,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.8,
+     "manual"
+    ],
+    [
+     2.88,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 19,
+   "duration": 6.75,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.2,
+     "manual"
+    ],
+    [
+     4.32,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 20,
+   "duration": 6.208,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.92,
+     "manual"
+    ],
+    [
+     3.8,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 21,
+   "duration": 4.375,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.08,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 22,
+   "duration": 6.625,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.56,
+     "manual"
+    ],
+    [
+     3.44,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 23,
+   "duration": 7.625,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.52,
+     "manual"
+    ],
+    [
+     4.2,
+     "manual"
+    ],
+    [
+     6.04,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 24,
+   "duration": 2.667,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 25,
+   "duration": 6.583,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.2,
+     "manual"
+    ],
+    [
+     4.36,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.36,
+     6.58
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 26,
+   "duration": 5.5,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.93,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 27,
+   "duration": 4.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.25,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "план 0.0-4.9 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 28,
+   "duration": 7.292,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.28,
+     "manual"
+    ],
+    [
+     4.44,
+     "manual"
+    ],
+    [
+     5.95,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 29,
+   "duration": 5.708,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.45,
+     "manual"
+    ],
+    [
+     3.89,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 30,
+   "duration": 8.125,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.36,
+     "manual"
+    ],
+    [
+     5.8,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 31,
+   "duration": 5.833,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.48,
+     "manual"
+    ],
+    [
+     3.4,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.4,
+     5.83
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 32,
+   "duration": 9.25,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.29,
+     "manual"
+    ],
+    [
+     4.97,
+     "manual"
+    ],
+    [
+     7.33,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 33,
+   "duration": 4.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.6,
+     "manual"
+    ],
+    [
+     2.52,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": [
+    "план 0.0-5.0 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 34,
+   "duration": 7.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.44,
+     "manual"
+    ],
+    [
+     5.72,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 35,
+   "duration": 8.417,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.05,
+     "manual"
+    ],
+    [
+     5.77,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 36,
+   "duration": 6.292,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.96,
+     "manual"
+    ],
+    [
+     4.68,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     2.96
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 37,
+   "duration": 7.625,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.43,
+     "manual"
+    ],
+    [
+     3.39,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     3.39,
+     7.62
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 38,
+   "duration": 7.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     5.29,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [
+    [
+     0.0,
+     5.41
+    ]
+   ],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 40,
+   "duration": 12.792,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.04,
+     "manual"
+    ],
+    [
+     6.8,
+     "manual"
+    ],
+    [
+     9.48,
+     "manual"
+    ],
+    [
+     10.8,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     3.04
+    ],
+    [
+     3.04,
+     6.8
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 41,
+   "duration": 9.167,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.92,
+     "manual"
+    ],
+    [
+     5.56,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     2.92,
+     5.56
+    ]
+   ],
+   "notes": [
+    "план 0.0-9.2 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 42,
+   "duration": 8.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.11,
+     "manual"
+    ],
+    [
+     5.03,
+     "manual"
+    ],
+    [
+     6.13,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 43,
+   "duration": 4.875,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.68,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 44,
+   "duration": 8.0,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.2,
+     "manual"
+    ],
+    [
+     6.68,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "15–40 секунд",
+     4.41,
+     "стрелка",
+     6.5
+    ]
+   ],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     3.2
+    ]
+   ],
+   "notes": [
+    "план 0.0-8.0 с без смены: другого плана без разреза рисунка нет",
+    "подпись «15–40 секунд»: слово в конце кадра — пишется с 4.41 с, раньше слова"
+   ]
+  },
+  {
+   "index": 45,
+   "duration": 3.792,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.68,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 46,
+   "duration": 14.208,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     1.32,
+     "manual"
+    ],
+    [
+     5.56,
+     "manual"
+    ],
+    [
+     10.03,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     1.32,
+     5.56
+    ],
+    [
+     5.56,
+     10.03
+    ],
+    [
+     10.03,
+     14.21
+    ]
+   ],
+   "notes": [
+    "план 0.0-14.2 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 47,
+   "duration": 16.708,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.35,
+     "manual"
+    ],
+    [
+     6.03,
+     "manual"
+    ],
+    [
+     8.55,
+     "manual"
+    ],
+    [
+     9.43,
+     "manual"
+    ],
+    [
+     11.35,
+     "manual"
+    ],
+    [
+     13.59,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 49,
+   "duration": 6.083,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.77,
+     "manual"
+    ],
+    [
+     4.45,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     0.0,
+     2.77
+    ]
+   ],
+   "notes": [
+    "план 0.0-6.1 с без смены: другого плана без разреза рисунка нет"
+   ]
+  },
+  {
+   "index": 50,
+   "duration": 8.958,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.28,
+     "manual"
+    ],
+    [
+     6.24,
+     "manual"
+    ],
+    [
+     7.56,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 51,
+   "duration": 4.333,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.2,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 52,
+   "duration": 10.292,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.62,
+     "manual"
+    ],
+    [
+     6.7,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     6.7,
+     10.29
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 53,
+   "duration": 5.5,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.54,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     2.54,
+     5.5
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 54,
+   "duration": 7.042,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.63,
+     "manual"
+    ],
+    [
+     5.39,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [
+    [
+     "+3 часа в день",
+     1.58,
+     "стрелка",
+     4.39
+    ]
+   ],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 55,
+   "duration": 6.792,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.32,
+     "manual"
+    ],
+    [
+     4.08,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     4.08,
+     6.79
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 56,
+   "duration": 11.917,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.22,
+     "manual"
+    ],
+    [
+     4.54,
+     "manual"
+    ],
+    [
+     7.58,
+     "manual"
+    ],
+    [
+     9.42,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [
+    [
+     9.42,
+     11.92
+    ]
+   ],
+   "notes": []
+  },
+  {
+   "index": 57,
+   "duration": 5.375,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     3.48,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 58,
+   "duration": 5.208,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.87,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  },
+  {
+   "index": 59,
+   "duration": 6.083,
+   "views": [
+    [
+     0.0,
+     "manual"
+    ],
+    [
+     2.3,
+     "manual"
+    ],
+    [
+     2.98,
+     "manual"
+    ],
+    [
+     4.94,
+     "manual"
+    ]
+   ],
+   "labels_at": [],
+   "punch": null,
+   "key": null,
+   "key_at": null,
+   "key_hold_until": null,
+   "accent": null,
+   "hand": [],
+   "narrator": [],
+   "stage": [],
+   "notes": []
+  }
+ ]
+}

@@ -5,6 +5,18 @@ import cv2
 import numpy as np
 
 
+TAIL_MIN = 0.35      # огонёк горит на хвосте: доля тёмной шерсти сразу под ним
+
+
+def on_tail(v, box):
+    """Под огоньком — тёмный хвост кота. 26.12 (L05): жёлтый песок в часах, деревянная рама и парта в крупном окне сходили
+    за огонь, и «пламя» разъезжалось прямоугольником поверх рисунка."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    under = v[y1 - h//10:min(v.shape[0], y1 + int(0.35*h)), max(0, x0 + w//6):x1 - w//6]
+    return under.size > 0 and float((under < 120).mean()) >= TAIL_MIN
+
+
 def find(img):
     """img RGB uint8 -> dict(eyes=[(x0,y0,x1,y1)], flame=(x0,y0,x1,y1)|None, cat=mask float)."""
     hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV)
@@ -34,7 +46,8 @@ def find(img):
     for i in range(1, n):
         x, y, w, hh, a = st[i]
         core = ((h[y:y + hh, x:x + w] >= 18) & (h[y:y + hh, x:x + w] <= 34) & (v[y:y + hh, x:x + w] > 225)).mean()
-        if 200 < a < img.shape[0]*img.shape[1]*0.02 and hh > w*0.8 and core > 0.03 and a > best:   # пламя: выше, чем
+        if 200 < a < img.shape[0]*img.shape[1]*0.02 and hh > w*0.8 and core > 0.03 and a > best \
+                and on_tail(v, (x, y, x + w, y + hh)):   # пламя: выше, чем
             # шире, с жёлтой серединой (подушечки лап — оранжевые, но без неё)
             best, flame = a, (x, y, x + w, y + hh)
     return dict(eyes=eyes, flame=flame)
