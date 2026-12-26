@@ -1,10 +1,10 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **478**, 1133 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **479**, 1135 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
-## генерация (187)
+## генерация (188)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -195,6 +195,7 @@
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_63703bfb.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_63703bfb.png](originals/2026-12-10_gen_cx_gpt-image-2_5_63703bfb.png)<br>941×1672, 2026-12-10 | videos/193_3d_otchet/gen_images.py | The young man sits at his desk in a small evening apartment room, facing the laptop webcam, a huge fake confident grin, giving a thumbs up, sweat drop on his temple; the cat sits on the desk beside the laptop looking at … |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_8469c157.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_8469c157.png](originals/2026-12-10_gen_cx_gpt-image-2_5_8469c157.png)<br>941×1672, 2026-12-10 | videos/193_3d_otchet/gen_images.py d_floor | The young man lies flat on his back on the carpet of his apartment room, arms spread, staring at the ceiling dreamily; the cat sits on his chest looking down at his face with a judging look. Top-down camera. The young ma… |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_dff822fc.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_dff822fc.png](originals/2026-12-10_gen_cx_gpt-image-2_5_dff822fc.png)<br>941×1672, 2026-12-10 | videos/193_3d_otchet/gen_images.py a_boss | Medium close-up of a strict woman of about 45 with a short dark bob haircut and glasses, in a grey business jacket, sitting in a modern office in front of a webcam, leaning toward the camera, one eyebrow raised, impatien… |
+| ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_160f19a7.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_160f19a7.png](originals/2026-12-26_gen_cx_gpt-image-2_5_160f19a7.png)<br>1254×1254, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the m… |
 
 ## герой: состояние (3)
 

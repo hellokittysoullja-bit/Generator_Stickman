@@ -1,0 +1,3010 @@
+{
+ "version": 15,
+ "model": "ds/deepseek-v4-flash",
+ "has_hero": true,
+ "frames": [
+  {
+   "index": 0,
+   "section": "HOOK",
+   "text": "Зависишь от телефона?",
+   "key": "265d934b3d545fa1",
+   "spec": {
+    "focus": "the viewer hooked on a glowing phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person hunched over a glowing phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character holds the phone close to the face",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the eyes are wide and tired",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the phone screen glows blank",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone user"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "close-up: the main character sits hunched on the floor, holding one phone with a blank glowing screen close to the face with both hands, eyes wide and tired, dark circles under the eyes; the glow lights the face; plain dark background.",
+   "details": [
+    "the phone with a blank glowing screen",
+    "the dark circles under the eyes"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 1,
+   "section": "HOOK",
+   "text": "Дай мне ровно шесть минут!",
+   "key": "a65852d334b4e7df",
+   "spec": {
+    "focus": "a request for exactly six minutes",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a clock face is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the clock face has a small shaded wedge",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character raises one open palm",
+      "tier": "should"
+     }
+    ],
+    "subject": "a clock face"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "close-up: the clock face is big and round, without numerals, standing on a plain table in the right half of the frame, a small wedge of about one tenth of the dial shaded dark; the main character stands to the left with a clear gap, one open palm raised toward the viewer, determined look; plain light background.",
+   "details": [
+    "the shaded wedge on the clock face"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 2,
+   "section": "HOOK",
+   "text": "Шесть минут, и ты перестанешь в нём залипать.",
+   "key": "d5fcfeee5daf8f27",
+   "spec": {
+    "focus": "six minutes end the phone trance",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone lying face down is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the phone lies face down on the table",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character stands stretching with relief",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the screen is dark",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character stands beside the chair, both arms stretched up high, a relieved smile on the face; behind, the phone lying face down on the table, its screen dark; a calm empty area of plain background in the upper left; the character in the right half of the frame.",
+   "details": [
+    "the phone lying face down on the table"
+   ],
+   "hero_state": "golden",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "medium shot: the main character stands up from a chair, stretching both arms with a relieved smile; behind, the phone lying face down on the table, its screen dark; a calm empty area of plain background in the upper left; the character in the right half of the frame."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 3,
+   "section": "HOOK",
+   "text": "Недавно я доделал большой проект. Но перед этим завалил две недели работы, и только из-за телефона.",
+   "key": "d4dbc988ba3a6483",
+   "spec": {
+    "focus": "two weeks of work ruined by the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a heap of crumpled paper sheets is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a phone with a blank glowing screen lies beside the heap",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character sits at the desk in shame",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "a thick finished folder lies at the edge of the desk",
+      "tier": "should"
+     }
+    ],
+    "subject": "a heap of paper"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair at a desk, head lowered in shame, one hand resting on a phone with a blank glowing screen, the other hand on a tall heap of crumpled paper sheets; a thick finished folder lies at the edge of the desk; plain room background.",
+   "details": [
+    "the phone with a blank glowing screen",
+    "the heap of crumpled paper sheets",
+    "the thick finished folder"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk, head lowered in shame, one hand resting on a phone with a blank glowing screen, the other hand on a tall heap of crumpled paper sheets; a thick finished folder lies at the edge of the desk; plain room background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 4,
+   "section": "HOOK",
+   "text": "При этом я работал: сидел за ноутбуком с девяти утра до часу ночи. Шестнадцать часов.",
+   "key": "a6d1e5e6eec27474",
+   "spec": {
+    "focus": "sixteen hours at the laptop from morning to night",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person hunched at a laptop is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character sits hunched in front of an open laptop",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a window shows a dark night sky",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "a row of empty coffee cups sits on the desk",
+      "tier": "should"
+     }
+    ],
+    "subject": "a laptop"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits hunched on a chair at a desk in front of an open laptop with a blank glowing screen, tired eyes; a window behind shows a dark night sky with a crescent moon; a row of empty coffee cups on the desk; a small desk lamp; plain room.",
+   "details": [
+    "the open laptop with a blank glowing screen",
+    "the dark window with a crescent moon",
+    "the row of empty coffee cups"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits hunched at a desk in front of an open laptop with a blank glowing screen, tired eyes; a window behind shows a dark night sky with a crescent moon; a row of empty coffee cups on the desk; a small desk lamp; plain room."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 5,
+   "section": "HOOK",
+   "text": "Но самое главное, сколько из этих шестнадцати часов было работой?",
+   "key": "2becfbad0f8ea8a7",
+   "spec": {
+    "focus": "how much of the sixteen hours was real work",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a bar of sixteen segments is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the bar has sixteen equal segments",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a magnifying glass hovers over the left end",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "two empty patches with arrows sit beside the bar",
+      "tier": "should"
+     }
+    ],
+    "subject": "a bar"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "ШЕСТНАДЦАТЬ ЧАСОВ",
+    "СКОЛЬКО РАБОТЫ?"
+   ],
+   "picture": "a long horizontal bar of sixteen equal segments across the middle of the frame, all empty, a magnifying glass hovering over the left end; above the bar an empty patch of plain background with a short arrow pointing at the whole bar, and below the left end another empty patch with a short arrow pointing at the magnified segments; plain light background.",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 6,
+   "section": "HOOK",
+   "text": "Три часа, иногда три с половиной. Всё остальное время я был в телефоне.",
+   "key": "304a9595f452f849",
+   "spec": {
+    "focus": "only three hours of work, the rest on the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person slumped with a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character holds the phone in both hands",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a small stack of papers sits on the desk",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the character's eyes are tired",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character slumps in a chair, holding one phone with a blank glowing screen in both hands, eyes tired; on the desk beside sits a small thin stack of papers; a big empty stretch of desk; plain room background.",
+   "details": [
+    "the phone with a blank glowing screen",
+    "the small stack of papers"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 7,
+   "section": "HOOK",
+   "text": "За шесть минут покажу, почему тебя тянет к телефону, как сделать, чтобы он не мешал работать, и что делать, когда он уже в руке.",
+   "key": "02e5d38391343a67",
+   "spec": {
+    "focus": "a six-minute plan with three answers",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a three-step path is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the path has three stepping stones",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the first stone has a magnet and a phone",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the second stone has a laptop",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "the third stone has a hand holding a phone",
+      "tier": "should"
+     }
+    ],
+    "subject": "a path"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "ПОЧЕМУ ТЯНЕТ",
+    "КАК НЕ МЕШАЛ",
+    "ЧТО ДЕЛАТЬ"
+   ],
+   "picture": "a path of three stepping stones across the middle of the frame: the first stone with a magnet and a small phone stuck to it, the second with a laptop and a phone lying aside, the third with a hand holding a phone; to the right of each stone an empty patch of plain background with a short arrow pointing at that stone; plain light background.",
+   "details": [
+    "the magnet and phone on the first stone",
+    "the laptop on the second stone"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "a hand-drawn path of three stepping stones across the middle of the frame: the first stone with a magnet pulling a small phone, the second with a laptop and a phone set aside, the third with a hand holding a phone; to the right of each stone an empty patch of plain background with a short arrow pointing at that stone; plain light background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 8,
+   "section": "HOOK",
+   "text": "И один из шагов покажется тебе глупым: для него понадобится полотенце.",
+   "key": "98383673664b02f0",
+   "spec": {
+    "focus": "one step needs a towel",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a folded striped towel is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the towel lies on a table",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character stands beside it with arms crossed",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the character looks skeptical",
+      "tier": "should"
+     }
+    ],
+    "subject": "a towel"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "close-up: the folded striped towel lies on a plain table in the right half of the frame, large and clear; the main character stands to the left with a clear gap, arms crossed, one eyebrow raised, skeptical look; plain light background.",
+   "details": [
+    "the folded edge of the towel"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 9,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "Я пробовал всё.",
+   "key": "ebc0f47337392f4f",
+   "spec": {
+    "focus": "trying every anti-phone method and failing",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a heap of abandoned phone gadgets is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a phone is encased in a brick",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a kitchen timer lies in the heap",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "a locked box lies in the heap",
+      "tier": "should"
+     },
+     {
+      "id": "c4",
+      "text": "the heap sits on the floor",
+      "tier": "should"
+     }
+    ],
+    "subject": "a pile of gadgets"
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "medium shot: a heap of abandoned anti-phone gadgets on the floor — the phone encased in a brick, a kitchen timer with a blank face, a small locked box, a tangled charger and a blank notebook; the heap sits in the left half of the frame, plain light background on the right; no person",
+   "details": [
+    "the phone encased in a brick",
+    "the kitchen timer"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     4
+    ],
+    "original": "medium shot: a heap of abandoned anti-phone gadgets on the floor — the phone encased in a brick, the kitchen timer, a small locked box, a tangled charger and a blank notebook; the heap sits in the left half of the frame, plain light background on the right; no person"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 10,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "Чёрно-белый режим, удалённые приложения, лимиты, телефон-кирпич без интернета, отдельный рабочий аккаунт.",
+   "key": "61b3d55bd7a40464",
+   "spec": {
+    "focus": "Чёрно-белый режим, удалённые приложения, лимиты, телефон-кирпич без интернета, о",
+    "subject": "the heap of methods",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the heap of methods is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character sits on the floor among a small heap of abandoned anti-phone methods: a phone with a grey black-and-white screen, an old chunky push-button phone like a brick, a phone with a small padlock on it, a phone with an almost empty home screen; the character shrugs with both paws, tired face",
+   "details": [
+    "the heap of methods",
+    "the shrug"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new",
+   "hero_state": "ember"
+  },
+  {
+   "index": 11,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "И каждый раз срыв через неделю или через две.",
+   "key": "25871b70c2e107ad",
+   "spec": {
+    "focus": "every attempt collapses after one or two weeks",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person on the floor with a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the person holds a glowing phone in both hands",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "torn calendar pages are scattered around the person",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the person's shoulders are slumped",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person with a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits slumped on the floor, holding one phone with a glowing blank screen in both hands, eyes tired; torn blank calendar pages are scattered around on the floor; a bare wall behind; the character sits in the left half of the frame, plain light background on the right",
+   "details": [
+    "the torn calendar pages",
+    "the phone with a glowing blank screen"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     4
+    ],
+    "original": "medium shot: the main character sits slumped on the floor, holding one phone with a glowing blank screen in both hands, eyes tired; the torn calendar pages are scattered around on the floor; a bare wall behind; the character sits in the left half of the frame, plain light background on the right"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 12,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "А самое страшное: каждый срыв сильнее предыдущего. Неделю держишься, а потом листаешь всю ночь. Тебе это знакомо?",
+   "key": "4badcd0d8184b4b4",
+   "spec": {
+    "focus": "each relapse worse, scrolling through the whole night",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person in bed with a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the room is dark",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the phone screen lights the person's face",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a window shows deep night with a crescent moon",
+      "tier": "should"
+     },
+     {
+      "id": "c4",
+      "text": "three torn calendar pages hang on the wall",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person with a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character lies on a bed in a dark room, holding one phone with a glowing blank screen above their face with both hands, eyes wide and tired; the screen lights their face; the dark window with a crescent moon is behind the bed; three torn blank calendar pages hang on the wall; the character in the left half of the frame",
+   "details": [
+    "the phone with a glowing blank screen",
+    "the dark window with a crescent moon",
+    "the three torn calendar pages"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     4
+    ],
+    "original": "medium shot: the main character lies on a bed in a dark room, holding one phone with a glowing blank screen above their face with both hands, eyes wide and tired; the screen lights their face; the dark window with a crescent moon is behind the bed; the three torn calendar pages hang on the wall; the character in the left half of the frame"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 13,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "Хуже ситуации, чем была у меня, почти не бывает.",
+   "key": "b0c0961b6ddf8bfa",
+   "spec": {
+    "focus": "a rock-bottom situation, nearly the worst possible",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person slumped in a messy room with a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the person sits on the floor",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "empty cans and crumpled paper are scattered around",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the person's face is exhausted",
+      "tier": "should"
+     },
+     {
+      "id": "c4",
+      "text": "a bare mattress lies on the floor",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person with a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "wide shot: the main character sits slumped on the floor of a bare messy room, knees up, holding one phone with a glowing blank screen, face exhausted; a pile of empty cans and crumpled paper are scattered around; a bare mattress lies on the floor; the character sits in the left half of the frame, plain wall behind",
+   "details": [
+    "the phone with a glowing blank screen",
+    "the pile of empty cans",
+    "the bare mattress"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 14,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "И даже так я за один вечер перестал залипать в телефоне благодаря одной схеме.",
+   "key": "0334018d55d48127",
+   "spec": {
+    "focus": "one evening and one simple scheme end the scrolling",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person with a phone and a scheme is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the phone lies face down on the table",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the scheme is a sheet with blank boxes and arrows",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the person sits at the table with a relieved face",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "the person's posture is relaxed",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person with a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside the table, shoulders loose, a small relieved smile, hands resting in their lap; the phone lies face down on the table; beside it lies the sheet with the scheme — three blank boxes joined by arrows; a clear gap of plain table between the sheet and the character; a calm empty area of plain background above the table; the character in the left half of the frame",
+   "details": [
+    "the phone lying face down",
+    "the sheet with the scheme"
+   ],
+   "hero_state": "golden",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2,
+     7
+    ],
+    "original": "medium shot: the main character sits at a table, relaxed and relieved, one hand resting on the table; the phone lying face down on the table; beside it lies the sheet with the scheme — three blank boxes joined by arrows; a calm empty area of plain background above the table; the character in the left half of the frame"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 15,
+   "section": "BLOCK 1: Я ПРОБОВАЛ ВСЁ",
+   "text": "Она простая и бесплатная, проверить её можно сегодня вечером. Только сделай все шаги из этого видео, а не один из них.",
+   "key": "22e6b2c8cee06ba6",
+   "spec": {
+    "focus": "the scheme is simple, free, testable tonight, do all steps",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a staircase with a person at its foot is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the staircase has four steps",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the person points at all four steps",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a single loose step lies apart on the floor",
+      "tier": "should"
+     },
+     {
+      "id": "c4",
+      "text": "a small evening lamp glows beside the staircase",
+      "tier": "should"
+     }
+    ],
+    "subject": "a staircase"
+   },
+   "kind": "diagram",
+   "hero": true,
+   "labels": [
+    "ПРОСТАЯ",
+    "БЕСПЛАТНАЯ",
+    "СЕГОДНЯ ВЕЧЕРОМ",
+    "НЕ ОДИН"
+   ],
+   "picture": "a simple hand-drawn diagram: a staircase with four steps; the main character stands on the floor beside the staircase, a clear gap between them, one arm extended toward the steps; the evening lamp glows beside the staircase; the loose single step lies apart on the floor; the small empty purse lies nearby; four wide empty patches of plain background with short arrows to the staircase, the purse, the lamp and the loose step; calm empty area above the staircase",
+   "details": [
+    "the evening lamp",
+    "the loose single step",
+    "the small empty purse"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     7
+    ],
+    "original": "a simple hand-drawn diagram in the middle: a staircase with four steps; the main character stands at the bottom on the floor, pointing at all four steps; the evening lamp glows beside the staircase; the loose single step lies apart on the floor; the small empty purse lies nearby; four wide empty patches of plain background with short arrows pointing to the staircase, the purse, the lamp and the loose step; calm empty area above the staircase"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 16,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Но сначала о главном: почему ты вообще залипаешь в телефоне?",
+   "key": "42ad974413958880",
+   "spec": {
+    "focus": "why one gets stuck in the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person staring at a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the person holds the phone close to the face",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the person sits hunched on a chair",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the phone screen glows blank",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person with a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits hunched on a wooden chair, holding one phone with a blank glowing screen close to the face with both paws, eyes glazed and wide, tail limp on the floor; the phone's glow lights the face; plain light background, the character in the left half of the frame",
+   "details": [
+    "the blank glowing screen",
+    "the thumb frozen on the screen"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 17,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Ты берёшь его по привычке. Нажал «сохранить», и файл грузится двадцать пять секунд.",
+   "key": "1570971579ef25e1",
+   "spec": {
+    "focus": "automatic phone grab while a file loads slowly",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone with a loading bar is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a paw holds the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a progress bar on the screen is barely filled",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the character's face looks bored",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "close-up: one phone lies on a desk, its blank glowing screen showing a small folder icon above a long progress bar with only a tiny sliver filled; plain light background, the phone large in the center of the frame",
+   "details": [
+    "the barely filled progress bar",
+    "the thumb hovering over the screen"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     8
+    ],
+    "original": "close-up: a black cartoon cat's paw holds one phone above a desk, thumb hovering over the blank glowing screen; on the screen a small folder icon sits above a long progress bar with only a tiny sliver filled; the character's bored face behind the phone, sitting at the desk; plain light background"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 18,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Какой смысл ждать, если можно взять телефон и открыть ролики?",
+   "key": "eb1717d0c870fa41",
+   "spec": {
+    "focus": "grabbing the phone instead of waiting",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone with a playing video is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a hand grabs the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the phone screen shows a bright video",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a half-filled progress bar is left on the desk",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "close-up: a human hand holds one phone lifted just above a desk, the phone's blank glowing screen showing a bright video image; behind on the desk a small card shows a half-filled progress bar and a folder icon; plain light background, the phone large in the right half of the frame",
+   "details": [
+    "the half-filled progress bar on the desk",
+    "the glowing video on the phone screen"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "close-up: a human hand snatches one phone from a desk, the phone screen glowing with a bright video image and small motion lines; behind on the desk a small card shows a half-filled progress bar and a folder icon; plain light background, the phone large in the right half of the frame"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 19,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Через тридцать минут ты ловишь себя на том, что всё ещё листаешь шортсы, а файл давно сохранился.",
+   "key": "a8ec9ce4eb0ab7af",
+   "spec": {
+    "focus": "still scrolling long after the file finished",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person scrolling a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the character lies scrolling the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a progress bar on the desk is completely full",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the clock hands are far apart",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person with a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character lies on their back on a sofa, holding one phone with a blank glowing screen above the face, thumb resting on the screen, eyes glazed; on a desk beside the sofa a small card shows a completely full progress bar; a cup of tea and a wall clock without numerals; plain light background",
+   "details": [
+    "the full progress bar on the desk",
+    "the cold cup of tea",
+    "the clock face without numerals"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "medium shot: the main character lies slumped on a sofa on their back, holding one phone with a blank glowing screen above the face, thumb mid-scroll, eyes glazed; on a desk beside the sofa a small card shows a completely full progress bar; a cold cup of tea and a wall clock without numerals; plain light background"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 20,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Или очередь за продуктами. Какой смысл стоять и скучать, если можно снова открыть ленту?",
+   "key": "38718f35cdfb8054",
+   "spec": {
+    "focus": "Или очередь за продуктами. Какой смысл стоять и скучать, если можно снова открыт",
+    "subject": "the phone in the paw",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the phone in the paw is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character stands in a short queue at a grocery checkout behind two people, a small shopping basket with a loaf of bread and an apple hanging on its arm, staring down at a phone in its paw with a bored face",
+   "details": [
+    "the phone in the paw",
+    "the shopping basket"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new"
+  },
+  {
+   "index": 21,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Это самые обычные моменты, но в каждом есть скука.",
+   "key": "4c1e966b3fd338d9",
+   "spec": {
+    "focus": "boredom hiding inside ordinary moments",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a bored person sitting idle is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the character sits slumped and bored",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a fly circles near the clock",
+      "tier": "should"
+     }
+    ],
+    "subject": "a bored person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits slumped on a wooden chair in a plain room, cheek squashed on one paw, eyes half-closed and dull, tail hanging limp; above, a wall clock without numerals, a faint dotted loop of a fly's path around it and the fly resting on the wall beside it; calm empty wall on the right third of the frame",
+   "details": [
+    "the clock face without numerals",
+    "the fly near the clock"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     3
+    ],
+    "original": "medium shot: the main character sits slumped on a wooden chair in a plain room, cheek squashed on one paw, eyes half-closed and dull, tail hanging limp; a wall clock without numerals hangs above, a single fly circles near it; calm empty wall on the right third of the frame"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 22,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "И самое главное, эту скуку хочется чем-то забить. Телефон забивает её быстрее всего.",
+   "key": "a88bcecff5c2c5d2",
+   "spec": {
+    "focus": "the phone fills boredom faster than anything",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone stuffed into a hollow is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the phone is pushed into the hollow",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the hollow is almost filled by the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a book and a ball lie unused on the floor",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "close-up: the main character's paws rest on one phone with a blank glowing screen, the phone seated deep in a phone-shaped hollow in a plain wall, the hollow almost completely filled; on the floor beside lie a closed book and a ball; the main character's face beside the phone, intent; plain light background",
+   "details": [
+    "the phone-shaped hollow in the wall",
+    "the closed book on the floor"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "close-up: the main character's paws push one phone with a blank glowing screen into a phone-shaped empty hollow in a plain wall, the hollow almost completely filled; on the floor beside lie a closed book and a ball; the character's face behind the phone, intent; plain light background"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 23,
+   "section": "BLOCK 2: ПОЧЕМУ ТЫ БЕРЁШЬ ТЕЛЕФОН",
+   "text": "Поэтому методы, которые советуют в интернете, просто-напросто не работают. Они воюют с телефоном, а дело в скуке.",
+   "key": "8ae29c52cca1477c",
+   "spec": {
+    "focus": "Поэтому методы, которые советуют в интернете, просто-напросто не работают. Они в",
+    "subject": "the boxing gloves and the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the boxing gloves and the phone is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character in big red boxing gloves punches a giant phone that stands upright on the floor; behind the character's back sits a small grey grumpy cloud with a bored face, and the character does not notice it",
+   "details": [
+    "the boxing gloves and the phone",
+    "the bored grey cloud"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new",
+   "hero_state": "ember"
+  },
+  {
+   "index": 24,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "А теперь представь такую ситуацию.",
+   "key": "3b299082a8e1d036",
+   "spec": {
+    "focus": "an invitation to picture a situation",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person sitting with eyes closed is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "one hand is on the chin",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the person sits on a chair",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "the person has a calm slight smile",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on the simple chair in the left half of the frame, eyes closed, the hand on the chin, calm slight smile; plain light background with a calm empty area on the right.",
+   "details": [
+    "the hand on the chin",
+    "the simple chair"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 25,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Ты в очереди, открываешь ролики, и кто-то забирает его у тебя. Всего на пятнадцать секунд.",
+   "key": "cab6d99708e73cac",
+   "spec": {
+    "focus": "Ты в очереди, открываешь ролики, и кто-то забирает его у тебя. Всего на пятнадца",
+    "subject": "the hand taking the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the hand taking the phone is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the same grocery queue: a calm person's hand reaches in from the right and lifts the phone out of the main character's paw; the main character looks up surprised, the paw still raised, a small shopping basket with bread hanging on its arm",
+   "details": [
+    "the hand taking the phone",
+    "the surprised face"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new",
+   "hero_state": "ember"
+  },
+  {
+   "index": 26,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "И с твоим телефоном в руках спрашивает только одно: тебе правда сейчас туда надо?",
+   "key": "95bf2a636b2e7414",
+   "spec": {
+    "focus": "the person holding your phone asks if you really need it",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person with a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the phone is held in both hands",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the person looks at the main character with a raised eyebrow",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the main character looks uncertain",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the second person stands on the right holding the phone with a blank glowing screen in both hands, the second person's raised eyebrow visible, looking at the main character; the main character stands on the left, looking at the phone, the main character's uncertain face visible; plain light background.",
+   "details": [
+    "the phone with a blank glowing screen",
+    "the second person's raised eyebrow",
+    "the main character's uncertain face"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 27,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Подумав, ты честно отвечаешь себе: нет, это я скуку забиваю.",
+   "key": "dc6abe672ee9493a",
+   "spec": {
+    "focus": "honest admission that it is just filling boredom",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person sitting ashamed is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the person's hand is on the chest",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the phone lies on the table",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "the person's shoulders are slumped",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair at a table, shoulders slumped, looking down, the hand on the chest, ashamed; the phone with a blank glowing screen lies on the table; plain light background.",
+   "details": [
+    "the phone with a blank glowing screen",
+    "the hand on the chest"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 28,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "За работой то же самое: файл грузится, ты тянешься к ленте, и тот же человек снова забирает телефон.",
+   "key": "a80e41687a8a9cda",
+   "spec": {
+    "focus": "at work, the same person takes the phone again",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone on a desk is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character reaches toward the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a second person's hand lifts the phone away",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a laptop shows a loading spinner",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside the desk on the left, one hand stretched out toward the empty spot on the desk, eyes on the laptop with a blank screen and a small circular loading spinner; on the right the second person's hand holds the phone with a blank glowing screen away from the desk; plain office background.",
+   "details": [
+    "the small circular loading spinner",
+    "the phone with a blank glowing screen",
+    "the second person's hand"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk on the left, one hand reaching toward the phone with a blank glowing screen on the desk, eyes on a laptop with a blank screen and a small circular loading spinner; the second person's hand lifts the phone away on the right; plain office background."
+   },
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 29,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Почти наверняка ты скажешь себе «нет», подождёшь двадцать секунд и вернёшься к делу.",
+   "key": "2ecb42828b6bb0ab",
+   "spec": {
+    "focus": "you say no, wait twenty seconds, and return to work",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person at a desk is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the person's hands are on the laptop keyboard",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a small round kitchen timer sits on the desk",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the person's face is calm and focused",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside the desk, the main character's hands on the laptop keyboard, calm focused face; a small round kitchen timer with a blank face sits on the desk beside the laptop; plain office background.",
+   "details": [
+    "the small round kitchen timer",
+    "the laptop keyboard",
+    "the main character's hands"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at the desk, the main character's hands on the laptop keyboard, calm focused face; a small round kitchen timer with a blank face sits on the desk beside the laptop; plain office background."
+   },
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 30,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "На этом держится вся схема. Нужно добавить совсем простое: пятнадцать секунд дыхания, один глубокий вдох и выдох.",
+   "key": "5f90a111549cc659",
+   "spec": {
+    "focus": "the scheme needs fifteen seconds of breathing",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a breathing diagram is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the diagram shows a round kitchen timer",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the diagram shows a pair of lungs with an inward arrow and an outward arrow",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "three empty patches of plain background sit next to the parts",
+      "tier": "should"
+     }
+    ],
+    "subject": "a diagram"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "ПЯТНАДЦАТЬ СЕКУНД",
+    "ВДОХ",
+    "ВЫДОХ"
+   ],
+   "picture": "a simple hand-drawn diagram in the middle of the frame: the round kitchen timer with a blank face on the left, a simple pair of lungs in the center, the inward arrow pointing into the lungs and the outward arrow pointing out; three empty patches of plain background with short arrows: one above the timer, one left of the inward arrow, one right of the outward arrow; plain light background.",
+   "details": [
+    "the round kitchen timer",
+    "the inward arrow",
+    "the outward arrow"
+   ],
+   "fallback": false,
+   "accent_by": "rule",
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 31,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Но есть одна вещь, без которой ни один шаг не сработает. Почти все её пропускают.",
+   "key": "07cead2b11bf660e",
+   "spec": {
+    "focus": "one crucial thing almost everyone overlooks",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a gap in a row of stepping stones is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "five stepping stones cross a narrow stream",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "one stone is missing in the middle",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "two empty patches of plain background point at the gap and the stones",
+      "tier": "should"
+     }
+    ],
+    "subject": "a gap"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "БЕЗ НЕЁ НИ ШАГ",
+    "ПОЧТИ ВСЕ ПРОПУСКАЮТ"
+   ],
+   "picture": "a simple hand-drawn diagram in the middle of the frame: a row of five flat stepping stones crossing the narrow stream, one stone missing in the middle leaving the gap between the stepping stones; two empty patches of plain background with short arrows, one pointing at the gap and one pointing at the row of stones; plain light background.",
+   "details": [
+    "the gap between the stepping stones",
+    "the narrow stream"
+   ],
+   "fallback": false,
+   "accent_by": "rule",
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 32,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Эта вещь называется посредник. Не твоя собственная голова, потому что с собой легко договориться: «конечно, я подышу», и вот ты уже листаешь.",
+   "key": "f2adac0a7ea9b156",
+   "spec": {
+    "focus": "the intermediary is outside you, not your own head",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person talking to a reflection while scrolling a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character faces a small hand mirror",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the reflection in the mirror nods",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the main character's hand holds the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "a second person stands with arms crossed",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside the table on the left, facing the small hand mirror in the center; the reflection in the mirror has a smug smiling face; the main character's hand holds the phone with a blank glowing screen, thumb resting on it; a second person stands on the floor on the right with arms crossed, looking at the main character; plain light background with a calm empty area in the upper right.",
+   "details": [
+    "the small hand mirror",
+    "the phone with a blank glowing screen",
+    "the second person's crossed arms"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     2
+    ],
+    "original": "medium shot: the main character sits at a table on the left, facing the small hand mirror in the center; the reflection in the mirror has a smug nodding face; the main character's hand holds the phone with a blank glowing screen, thumb on it; a second person stands on the right, the second person's crossed arms visible, waiting; plain light background with a calm empty area of plain background in the upper right."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 33,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Нужно что-то снаружи, что на пятнадцать секунд отрезает тебя от телефона.",
+   "key": "7d37c19497aa460a",
+   "spec": {
+    "focus": "something outside cuts you off from the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a reaching hand reaches for the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a second hand holds the phone away",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a small round kitchen timer sits on the table",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "close-up: the phone with a blank glowing screen is held out on the right by an unnamed person's hand; on the left an open hand is stretched toward it with a clear gap of plain background between the fingers and the phone; the small round kitchen timer with a blank face sits on the table between them; plain light background.",
+   "details": [
+    "the reaching hand",
+    "the small round kitchen timer",
+    "the phone with a blank glowing screen"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "close-up: the phone with a blank glowing screen is held at arm's length by a second hand on the right; the reaching hand on the left; the small round kitchen timer with a blank face sits on the table between them; plain light background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 34,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "И тут с мозгом происходит интересное. Он хочет быстро получить своё маленькое удовольствие, а его не пускают.",
+   "key": "bcdfeefc80290be1",
+   "spec": {
+    "focus": "the brain wants quick pleasure but is blocked",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person leaning forward is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "both hands reach toward the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a second person's hand holds the phone away",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the main character's face is eager and frustrated",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair on the left, leaning forward, both hands stretched out toward the phone with a blank glowing screen, fingers spread; the phone is held on the right by the second person's hand, with a clear gap of plain background between the fingers and the phone; the main character's face is eager and frustrated; plain light background.",
+   "details": [
+    "the reaching hands",
+    "the phone with a blank glowing screen",
+    "the second person's hand"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     2,
+     7
+    ],
+    "original": "medium shot: the main character leans forward from a chair on the left, the reaching hands reach eagerly toward the phone with a blank glowing screen held just out of reach by the second person's hand on the right; the main character's face is eager and frustrated; plain light background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 35,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Пятнадцать секунд он ищет, чем ещё себя порадовать, и находит то, что лежит прямо перед тобой: дело, которое ты тянул давно.",
+   "key": "dcf232fc6726de22",
+   "spec": {
+    "focus": "the brain finds a long-postponed task right in front",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a stack of papers on a desk is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the stack has dust on it",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a pen lies on top of the stack",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "the main character looks at the stack with wide eyes",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "a second person's hand holds the phone away in the background",
+      "tier": "should"
+     }
+    ],
+    "subject": "a stack of papers"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside the desk on the left, eyes wide, looking at a dusty stack of blank papers with a pen on top and a small cobweb, right in front of them on the desk; in the background on the right the second person's hand holds the phone with a blank glowing screen away; plain office background.",
+   "details": [
+    "the dust on the stack",
+    "the pen on top",
+    "the small cobweb"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk on the left, eyes wide, looking at a dusty stack of blank papers with the dust on the stack and the pen on top right in front of them; the small cobweb on the stack; in the background on the right, the second person's hand holds the phone with a blank glowing screen away; plain office background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 36,
+   "section": "BLOCK 3: ПЯТНАДЦАТЬ СЕКУНД",
+   "text": "Через неделю меня начало раздражать само желание открыть ленту, потому что сначала придётся ждать.",
+   "key": "6e9011c3d13a4c12",
+   "spec": {
+    "focus": "after a week, the urge itself becomes annoying",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person with a phone is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character's hand hovers above the phone",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character's face is annoyed",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a small round kitchen timer sits between the hand and the phone",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside the table on the left, face annoyed, one hand hovering above the phone with a blank glowing screen on the table; the small round kitchen timer with a blank face sits on the table between the hand and the phone; plain light background.",
+   "details": [
+    "the hovering hand",
+    "the small round kitchen timer",
+    "the phone with a blank glowing screen"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a table on the left, face annoyed, the hovering hand above the phone with a blank glowing screen on the table; the small round kitchen timer with a blank face sits between the hand and the phone; plain light background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 37,
+   "section": "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ",
+   "text": "Шаг первый, с него я начинаю каждый рабочий день. А в конце расскажу, как я теперь работаю по четыре часа подряд.",
+   "key": "e13fe9ba859810fa",
+   "spec": {
+    "focus": "the first step starts every workday; later four-hour work",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a worker at a desk is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the worker sits at a tidy desk in morning light",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a phone lies in an open drawer",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a wall clock has a shaded four-hour arc",
+      "tier": "must"
+     }
+    ],
+    "subject": "a worker"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside a tidy desk in morning light, one paw resting on the open drawer with a phone inside, focused expression; the cup of coffee and a blank notebook on the desk; a round wall clock without numerals with a shaded four-hour arc; the character in the left half, calm plain background.",
+   "details": [
+    "the open drawer with a phone inside",
+    "the shaded four-hour arc",
+    "the cup of coffee"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a tidy desk in morning light, one paw rests on the open drawer with a phone inside, focused expression; the cup of coffee and a blank notebook on the desk; a round wall clock without numerals with the shaded four-hour arc; the character in the left half, calm plain background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 38,
+   "section": "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ",
+   "text": "Ответь на один простой вопрос: что будет, если телефона просто нет рядом?",
+   "key": "64cd7faa7ff490eb",
+   "spec": {
+    "focus": "what happens when the phone is simply not nearby",
+    "claims": [
+     {
+      "id": "core",
+      "text": "an empty phone-shaped clean patch on a dusty desk is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character stares at the empty spot",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character's paw hovers above the empty spot",
+      "tier": "should"
+     }
+    ],
+    "subject": "an empty spot"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium close-up: the main character sits on a chair beside a dusty desk, leaning forward with chin on one paw, staring at a clean phone-shaped rectangle in the dust where a phone used to lie; the other paw hovers above the empty spot; calm empty background above the desk.",
+   "details": [
+    "the clean phone-shaped rectangle in the dust",
+    "the hovering paw"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium close-up: the main character leans over a dusty desk, chin on one paw, staring at a clean phone-shaped rectangle in the dust where a phone used to lie; the hovering paw above the empty spot; calm empty background above the desk."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 39,
+   "section": "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ",
+   "text": "Согласись, тогда и тянуться не к чему.",
+   "key": "4b5c05afd75e6424",
+   "spec": {
+    "focus": "with no phone nearby there is nothing to reach for",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a hovering paw is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the paw hovers above an empty desk",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "no phone is on the desk",
+      "tier": "must"
+     }
+    ],
+    "subject": "an empty desk"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "close-up: the main character sits on a chair behind a completely empty desk, one paw hovering above the empty desk surface, calm face behind it, no phone anywhere on the desk; a small lamp and a blank notebook at the edge; plain light background.",
+   "details": [
+    "the hovering paw",
+    "the empty desk surface"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "close-up: the hovering paw of the main character above a completely empty desk surface, the character's calm face in the background, no phone anywhere on the desk; a small lamp and a blank notebook at the edge; plain light background."
+   },
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 40,
+   "section": "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ",
+   "text": "Это проверяли в исследовании. В Техасском университете в две тысячи семнадцатом году взяли почти восемьсот человек. У одних телефон лежал на столе экраном вниз, у других в сумке, у третьих в другой комнате.",
+   "key": "fb904d2d2a3572c4",
+   "spec": {
+    "focus": "a study split nearly 800 people into three phone locations",
+    "claims": [
+     {
+      "id": "core",
+      "text": "three groups of people with phones in different places are visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "one group has a phone face down on a table",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "one group has a phone in an open bag",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "one group has a phone behind a closed door in another room",
+      "tier": "must"
+     }
+    ],
+    "subject": "a group of people"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "ПОЧТИ ВОСЕМЬСОТ ЧЕЛОВЕК",
+    "НА СТОЛЕ ЭКРАНОМ ВНИЗ",
+    "В СУМКЕ",
+    "В ДРУГОЙ КОМНАТЕ"
+   ],
+   "picture": "hand-drawn diagram: a dense crowd of many tiny people at top; below, three groups of small figures side by side. Left group: the phone face down on the table. Middle group: the phone inside the open bag. Right group: the closed door with the phone behind it in another room. Beside each group a wide empty patch of plain background with a short arrow; a fourth empty patch near the crowd with an arrow. Plain light background.",
+   "details": [
+    "the phone face down on the table",
+    "the phone inside the open bag",
+    "the closed door"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 41,
+   "section": "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ",
+   "text": "Лучше всех с заданиями на внимание и память справились те, у кого телефон был в другой комнате. Даже выключенный телефон на столе мешал.",
+   "key": "41986bed750d6fea",
+   "spec": {
+    "focus": "phone in another room wins; even off phone on desk hurts",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person at a table with a completed puzzle is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a second person sits at a table with scattered puzzle pieces",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a phone lies face down on the second table",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a phone sits in the next room through an open doorway",
+      "tier": "must"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "В ДРУГОЙ КОМНАТЕ",
+    "ВЫКЛЮЧЕННЫЙ НА СТОЛЕ"
+   ],
+   "picture": "hand-drawn diagram: two scenes side by side — left: a person sits on a chair beside a table with a neatly completed jigsaw puzzle, an open doorway behind them showing the phone in the next room on a table; right: a person sits on a chair beside a table with scattered puzzle pieces, the phone face down on the table; beside each scene a wide empty patch of plain background with a short arrow; plain light background.",
+   "details": [
+    "the phone in the next room",
+    "the phone face down on the table",
+    "the scattered puzzle pieces"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "hand-drawn diagram: two scenes side by side — on the left a person sits at a table with a neatly completed jigsaw puzzle, an open doorway behind them showing the phone in the next room on a table; on the right a person sits at a table with scattered puzzle pieces, the phone face down on the table; beside each scene a wide empty patch of plain background with a short arrow; plain light background."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 42,
+   "section": "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ",
+   "text": "Поэтому перед работой телефон заворачивается в полотенце и уходит подальше: работаешь в спальне, значит, телефон в коридоре, глубоко в шкафу.",
+   "key": "e526df6dfffdcead",
+   "spec": {
+    "focus": "Поэтому перед работой телефон заворачивается в полотенце и уходит подальше: рабо",
+    "subject": "the phone wrapped in the towel",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the phone wrapped in the towel is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "in a hallway the main character stands on tiptoe at an open closet, pushing a phone wrapped in a folded striped towel deep onto the top shelf; through a doorway in the background a desk with a laptop waits in the other room",
+   "details": [
+    "the phone wrapped in the towel",
+    "the closet shelf"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new"
+  },
+  {
+   "index": 43,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Шаг второй: барьер на те моменты, когда телефон всё-таки в руке.",
+   "key": "fad7caecb3f25030",
+   "spec": {
+    "focus": "Шаг второй: барьер на те моменты, когда телефон всё-таки в руке.",
+    "subject": "the striped barrier arm",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the striped barrier arm is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "a big phone stands upright in the center, a red-and-white striped barrier arm is lowered across its screen like a railway crossing gate; the main character stands in front of it, stopped, one paw lifted, calm face",
+   "details": [
+    "the striped barrier arm",
+    "the stopped character"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new"
+  },
+  {
+   "index": 44,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Для этого есть приложения, я выбрал «Ван сек». Перед открытием ленты оно просит подышать от пятнадцати до сорока секунд.",
+   "key": "ab3caa17d3b67b37",
+   "spec": {
+    "focus": "an app asks to breathe before opening the feed",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person breathes deeply while holding a phone",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character's eyes are closed and cheeks are puffed",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the phone screen shows the large soft breathing ring",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the phone is held in both hands",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium close-up: the main character sits on a chair beside a table, in the left half, eyes closed, cheeks puffed, calm face; in the right half the main character holds one phone in both hands, its blank glowing screen showing a large soft breathing ring; plain light background.",
+   "details": [
+    "the large soft breathing ring",
+    "puffed cheeks"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     2
+    ],
+    "original": "medium close-up: the main character sits at a table holding one phone in both hands, eyes closed, taking a deep breath with puffed cheeks; the phone's blank glowing screen shows the large soft breathing ring; plain light background; the character in the left half, the phone in the right half."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 45,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "А через пять минут в ленте можно включить ещё одну паузу.",
+   "key": "26fc59519f430fbc",
+   "spec": {
+    "focus": "a second pause after five minutes in the feed",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a phone in hands is blocked by a second barrier beside a timer",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character sits on a sofa",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the small red-and-white striped barrier gate arm is lowered across the phone screen",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the small round kitchen timer sits on the table beside the sofa",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a sofa holding one phone in both hands, the small red-and-white striped barrier gate arm is lowered across the phone's blank glowing screen, and the small round kitchen timer sits on the table beside the sofa; the character looks at the phone with a mild frown; plain light background; the character in the left half, the phone and timer in the right half.",
+   "details": [
+    "the small red-and-white striped barrier gate arm",
+    "the small round kitchen timer"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 46,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Это тоже проверяли. В две тысячи двадцать третьем году его проверили учёные из Гейдельберга. Примерно в каждом третьем случае после паузы человек закрывал ленту, а за шесть недель люди стали пытаться открыть её на треть реже.",
+   "key": "b5634c4907ffb032",
+   "spec": {
+    "focus": "Это тоже проверяли. В две тысячи двадцать третьем году его проверили учёные из Г",
+    "subject": "the phone with the breathing circle",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the phone with the breathing circle is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "a scientist in a white coat holds a clipboard next to a big phone whose screen shows only a simple circle of soft breathing waves; beside them a simple bar chart of three bars going down from tall to short",
+   "details": [
+    "the phone with the breathing circle",
+    "the bars going down"
+   ],
+   "fallback": false,
+   "accent_by": "rule",
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new",
+   "hero_state": null
+  },
+  {
+   "index": 47,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "А теперь ответь на один простой вопрос. Что легче: закончить работу, которая прямо перед тобой, или идти в коридор, откапывать телефон из полотенца, дышать пятнадцать секунд, а через пять минут ещё пятнадцать?",
+   "key": "da1ef7b231da2da3",
+   "spec": {
+    "focus": "a choice between finishing work and going for the phone",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a desk with work and a hallway with a towel-wrapped phone side by side",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a blank-screen laptop and a neat stack of papers sit on the desk",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "an open closet in a hallway holds a towel-wrapped phone",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a small breathing ring and a small kitchen timer are on the right",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "РАБОТА ПЕРЕД ТОБОЙ",
+    "КОРИДОР И ТЕЛЕФОН",
+    "ДЫШАТЬ ПЯТНАДЦАТЬ СЕКУНД",
+    "ЕЩЁ ПЯТНАДЦАТЬ ЧЕРЕЗ ПЯТЬ МИНУТ"
+   ],
+   "picture": "hand-drawn diagram on light background, two sides separated by a vertical dashed line: on the left a desk with a blank-screen laptop and a neat stack of papers, a chair in front; on the right a hallway with an open closet, the phone wrapped in a towel on the shelf, the small breathing ring and the small kitchen timer; four empty patches with short arrows pointing to the desk, the closet, the breathing ring, and the timer.",
+   "details": [
+    "the phone wrapped in a towel",
+    "the small breathing ring",
+    "the small kitchen timer"
+   ],
+   "fallback": false,
+   "accent_by": "rule",
+   "preflight": {
+    "issues": [],
+    "rewritten": false
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 48,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Согласись, легче доделать работу.",
+   "key": "0da5d507fcd5d28d",
+   "spec": {
+    "focus": "finishing the work right in front of you is easier",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person sits at a desk with a finished stack of papers",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character leans back with a relieved smile",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the neat stack of blank papers is on the desk",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the closed laptop is on the desk",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside a desk, leaning back with a relieved smile, hands behind the head; the neat stack of blank papers and the closed laptop on the desk; plain light background; the character in the left half, the desk in the right half.",
+   "details": [
+    "the neat stack of blank papers",
+    "the closed laptop"
+   ],
+   "hero_state": "golden",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk, leaning back with a relieved smile, hands behind head; the neat stack of blank papers and the closed laptop on the desk; plain light background; the character in the left half, the desk in the right half."
+   },
+   "absorb": true,
+   "board": "absorb"
+  },
+  {
+   "index": 49,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Только первые три дня будет хуже, чем без схемы. И это хороший знак, сейчас объясню почему.",
+   "key": "41fdeb8420334c74",
+   "spec": {
+    "focus": "the first three days feel worse, a good sign",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person sits tired at a desk beside three blank calendar pages",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character's head rests on one hand",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the three calendar pages stand on the desk",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the main character has a tired frown",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside a desk, slumped forward with the head resting on one hand, tired frown; the three blank calendar pages stand on the desk; a calm empty area of plain background above the calendar pages; the character in the left half, the calendar pages in the right half.",
+   "details": [
+    "the three blank calendar pages",
+    "the head resting on one hand"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk, slumped forward with the head resting on one hand, tired frown; the three blank calendar pages stand on the desk; a calm empty area of plain background above the calendar pages; the character in the left half, the calendar pages in the right half."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 50,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Мозг привык получать маленькое удовольствие за секунду, а теперь его заставляют ждать, и он злится: к телефону тянет ещё сильнее.",
+   "key": "146d12cf9c308601",
+   "spec": {
+    "focus": "the brain waits, gets angry, and the urge grows",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person reaches toward a towel-wrapped phone in a closet",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the phone is wrapped in a towel on a closet shelf",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the main character's face is frustrated and tense",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the main character's other hand is clenched at their side",
+      "tier": "should"
+     }
+    ],
+    "subject": "a phone"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character stands on the hallway floor in front of an open closet, one hand held out toward the phone wrapped in a towel on the shelf, the other hand clenched at their side, face frustrated and tense; plain light background; the character in the left half, the closet and phone in the right half.",
+   "details": [
+    "the phone wrapped in a towel",
+    "the clenched other hand"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "medium shot: the main character stands in a hallway in front of an open closet, one hand reaching toward the phone wrapped in a towel on the shelf, the clenched other hand at their side, face frustrated and tense; plain light background; the character in the left half, the closet and phone in the right half."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 51,
+   "section": "BLOCK 5: ШАГ ВТОРОЙ, БАРЬЕР",
+   "text": "Значит, схема работает. Через несколько дней он перестаёт спорить.",
+   "key": "40201aaf8ad1847a",
+   "spec": {
+    "focus": "the scheme works and the brain stops arguing",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person works calmly at a desk with a towel-wrapped phone on a shelf",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character holds a pen on a blank sheet",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the phone is wrapped in a towel on a closet shelf",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "the main character's shoulders are relaxed",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside a desk, holding the pen on the blank sheet, calm smile, relaxed shoulders; in the background an open closet shelf holds the phone wrapped in a towel; a calm empty area of plain background above the character; the character in the left half, the shelf in the right half.",
+   "details": [
+    "the phone wrapped in a towel",
+    "the pen on the blank sheet"
+   ],
+   "hero_state": "golden",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk, holding the pen on the blank sheet, calm smile, relaxed shoulders; in the background an open closet shelf holds the phone wrapped in a towel; a calm empty area of plain background above the character; the character in the left half, the shelf in the right half."
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 52,
+   "section": "FINAL",
+   "text": "Вот так за один вечер можно перестать залипать в телефоне. А если держать эту схему тридцать дней, поверь, ты увидишь самое большое «до и после» в своей жизни.",
+   "key": "0b085747d8708386",
+   "spec": {
+    "focus": "a before-and-after over thirty days",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a before-and-after pair of figures is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "a slouched figure stares at a phone on the left",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "an upright figure stands by a stack of finished books on the right",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a long arrow of thirty small dots connects the two halves",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "a small plant stands beside the upright figure",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "ДО",
+    "ПОСЛЕ",
+    "ОДИН ВЕЧЕР"
+   ],
+   "picture": "a before-and-after diagram in the middle of the frame: on the left a slouched figure sits on a sofa looking at a phone; on the right a figure stands on the floor beside a stack of finished books and a small plant; between them an arrow made of thirty small dots; three empty patches of plain background with short arrows point to the left figure, the right figure and the dotted arrow; plain light background",
+   "details": [
+    "the arrow of thirty small dots",
+    "the phone"
+   ],
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "a hand-drawn before-and-after diagram in the middle of the frame: on the left a slouched figure on a sofa stares at the phone; on the right the same figure stands upright beside a stack of finished books and a small plant; between them the arrow of thirty small dots; three empty patches of plain background with short arrows point to the left figure, the right figure and the arrow of thirty small dots; plain light background"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 53,
+   "section": "FINAL",
+   "text": "Так я теперь работаю по четыре часа подряд, а раньше не выдерживал и двадцати минут.",
+   "key": "b1c682e2a7a5ebc8",
+   "spec": {
+    "focus": "four hours of work now versus twenty minutes before",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a long time bar beside a tiny one is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the top bar is long and divided into four equal segments",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "the bottom bar is a tiny sliver",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a small figure works at a desk at the end of the long bar",
+      "tier": "should"
+     },
+     {
+      "id": "c4",
+      "text": "a slumped figure sits beside the tiny bar",
+      "tier": "should"
+     }
+    ],
+    "subject": "a time bar"
+   },
+   "kind": "diagram",
+   "hero": false,
+   "labels": [
+    "ЧЕТЫРЕ ЧАСА",
+    "ДВАДЦАТЬ МИНУТ",
+    "СЕЙЧАС",
+    "РАНЬШЕ"
+   ],
+   "picture": "a comparison diagram: a long horizontal bar divided into four equal segments, with a small figure sitting on a chair at a desk at its right end, hands on a sheet of paper; below it a tiny horizontal sliver with a slumped figure sitting on the floor beside it; four empty patches of plain background with short arrows point to the long bar, the sliver, the seated figure and the slumped figure; plain light background",
+   "details": [
+    "the tiny horizontal sliver",
+    "the four equal segments"
+   ],
+   "fallback": false,
+   "accent_by": "rule",
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     2
+    ],
+    "original": "a hand-drawn comparison diagram in the middle of the frame: a long horizontal bar divided into four equal segments with a small figure working at a desk at its right end; below it a tiny horizontal sliver with a slumped figure sitting beside it; four empty patches of plain background with short arrows point to the long bar, the tiny horizontal sliver, the working figure and the slumped figure; plain light background"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 54,
+   "section": "FINAL",
+   "text": "У меня освободилось около трёх часов в день, и дела, которые я откладывал неделями, наконец начали делаться.",
+   "key": "20d32dc92bb0dab6",
+   "spec": {
+    "focus": "three free hours and postponed tasks finally done",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a person holding a finished envelope is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character sits at a table holding a finished envelope",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a tall dusty stack of unopened envelopes stands on one side",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a round clock with a blank face shows a wide three-hour wedge",
+      "tier": "should"
+     },
+     {
+      "id": "c4",
+      "text": "the character smiles with relief",
+      "tier": "should"
+     }
+    ],
+    "subject": "a person"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair at a wooden table, smiling with relief, holding one finished envelope in both hands; on the left a tall dusty stack of unopened envelopes, on the right a tall stack of finished envelopes; on the wall behind a big round clock with a blank face and a wide highlighted wedge of three hours; the character sits in the left half of the frame, plain light background around",
+   "details": [
+    "the tall dusty stack of unopened envelopes",
+    "the wide highlighted wedge of three hours"
+   ],
+   "hero_state": "golden",
+   "fallback": false,
+   "accent_by": "rule",
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1
+    ],
+    "original": "medium shot: the main character sits on a chair at a wooden table, smiling with relief, holding one finished envelope in both hands; on the left a tall dusty stack of unopened envelopes, on the right a growing stack of finished envelopes; on the wall behind a big round clock with a blank face and a wide highlighted wedge of three hours; the character sits in the left half of the frame, plain light background around"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 55,
+   "section": "FINAL",
+   "text": "А пересмотрел я всё в тот вечер, когда пропустил день рождения друга, потому что смотрел «ещё одно видео».",
+   "key": "c80b2463036eeb48",
+   "spec": {
+    "focus": "А пересмотрел я всё в тот вечер, когда пропустил день рождения друга, потому что",
+    "subject": "the empty chair at the party",
+    "claims": [
+     {
+      "id": "core",
+      "text": "the empty chair at the party is clearly drawn",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "evening: the main character sits on a sofa staring at a glowing phone, lit only by its screen; through the window behind, friends sit at a table with a birthday cake with candles and balloons, and one chair at their table is empty",
+   "details": [
+    "the empty chair at the party",
+    "the glowing phone"
+   ],
+   "hero_state": "ember",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
+   },
+   "absorb": false,
+   "board": "new"
+  },
+  {
+   "index": 56,
+   "section": "FINAL",
+   "text": "А если хочется, чтобы посредником был кто-то живой рядом, есть «Напарник». Ставишь таймер, и я сижу рядом, пока ты делаешь дело. Это бесплатно, ссылка в описании. Там же карточка с двумя шагами.",
+   "key": "11b24f255d4a8eb8",
+   "spec": {
+    "focus": "a live companion sitting beside you while you work",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a companion sits beside a person working",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the companion sits next to the person at the desk",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "a kitchen timer stands on the desk",
+      "tier": "should"
+     },
+     {
+      "id": "c3",
+      "text": "the person is working on a task",
+      "tier": "should"
+     }
+    ],
+    "subject": "a companion"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character sits on a chair beside a desk, pen in hand over a sheet of paper, focused face; a second small cat sits calmly on a chair beside the desk, watching; a round kitchen timer with a blank face stands on the desk; the main character is in the left half of the frame, the companion in the right half, plain light background",
+   "details": [
+    "the kitchen timer on the desk",
+    "the companion's calm face"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     1,
+     2
+    ],
+    "original": "medium shot: the main character sits at a desk working on a sheet of paper, and a second small cat sits calmly beside the desk on a chair, watching; a round kitchen timer with a blank face stands on the desk; the main character is in the left half of the frame, the companion in the right half, plain light background"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 57,
+   "section": "FINAL",
+   "text": "На этом канале я разбираю, почему дела не начинаются и как начать без силы воли.",
+   "key": "86d0500594dc9bff",
+   "spec": {
+    "focus": "the channel explains why tasks stall and how to start",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a presenter pointing at a diagram is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character stands beside a board and points at it",
+      "tier": "must"
+     },
+     {
+      "id": "c2",
+      "text": "on the board a small figure faces a big boulder",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "on the other side a small figure is mid-step over a tiny threshold",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "the character has a confident face",
+      "tier": "should"
+     }
+    ],
+    "subject": "a presenter"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character stands on the floor beside a large board, one arm pointing at it, confident face; on the board, on the left a small figure stands before a small boulder, and on the right a small figure stands with one foot raised over a low threshold; plain light background, the character in the left third",
+   "details": [
+    "the big boulder",
+    "the tiny threshold"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     6
+    ],
+    "original": "medium shot: the main character stands on the floor beside a large hand-drawn board, one arm pointing at it, confident face; on the board a small figure faces a big boulder on the left, and on the right a small figure is mid-step over a tiny threshold; plain light background, the character in the left third"
+   },
+   "absorb": false,
+   "board": "lib"
+  },
+  {
+   "index": 58,
+   "section": "FINAL",
+   "text": "Шесть минут прошли. Ты всё ещё зависишь от своего телефона?",
+   "key": "7a062777b1cfcf39",
+   "spec": {
+    "focus": "Шесть минут прошли. Ты всё ещё зависишь от своего телефона?",
+    "claims": [
+     {
+      "id": "core",
+      "text": "Шесть минут прошли. Ты всё ещё зависишь от своего телефона?",
+      "tier": "must"
+     }
+    ]
+   },
+   "kind": "scene",
+   "hero": false,
+   "labels": [],
+   "picture": "a simple drawn scene illustrating: Шесть минут прошли. Ты всё ещё зависишь от своего телефона?",
+   "fallback": true,
+   "accent_by": "rule",
+   "absorb": false,
+   "board": "same"
+  },
+  {
+   "index": 59,
+   "section": "FINAL",
+   "text": "А в следующем ролике про то, почему мысли убегают, даже когда телефона рядом нет. Он уже здесь.",
+   "key": "03cfc186e811a54b",
+   "spec": {
+    "focus": "the next video about thoughts running away, already here",
+    "claims": [
+     {
+      "id": "core",
+      "text": "a screen showing a scene is visible",
+      "tier": "must"
+     },
+     {
+      "id": "c1",
+      "text": "the main character stands beside a large screen and points at it",
+      "tier": "must"
+     },
+     {
+      "id": "c3",
+      "text": "a small wispy thought figure is halfway out an open window on the screen",
+      "tier": "must"
+     },
+     {
+      "id": "c4",
+      "text": "a small film reel rests on the floor beside the screen",
+      "tier": "should"
+     }
+    ],
+    "subject": "a screen"
+   },
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "medium shot: the main character stands on the floor beside a large screen on a stand, one arm pointing at it; on the screen a small person sits on a chair beside a desk, a phone lying far away on a shelf, and a small pale wispy figure halfway through an open window; a small film reel rests on the floor beside the screen; plain light background, the character in the left third",
+   "details": [
+    "the phone on the shelf",
+    "the wispy thought figure",
+    "the film reel"
+   ],
+   "hero_state": "bright",
+   "fallback": false,
+   "preflight": {
+    "issues": [],
+    "rewritten": true,
+    "faults": [
+     2
+    ],
+    "original": "medium shot: the main character stands on the floor beside a large screen on a stand, one arm pointing at it; on the screen a small person sits at a desk with a phone lying far away on a shelf, and a small wispy thought figure is halfway out an open window; a small film reel rests on the floor beside the screen; plain light background, the character in the left third"
+   },
+   "absorb": false,
+   "board": "lib"
+  }
+ ],
+ "stats": {
+  "planned": 59,
+  "fallback": 1,
+  "cached_chapters": 0,
+  "hero_trimmed": 1,
+  "accent_by_rule": 7
+ },
+ "errors": {
+  "BLOCK 4: ШАГ ПЕРВЫЙ, ТЕЛЕФОН ПОДАЛЬШЕ": [
+   "5:label_too_long:В ДРУГОЙ КОМНАТЕ — ЛУЧШЕ ВСЕХ"
+  ],
+  "FINAL": [
+   "5:writing_in_picture:writing",
+   "7:writing_in_picture:words"
+  ]
+ },
+ "preflight": {
+  "checked": 59,
+  "rewritten": 42,
+  "rejected": 0,
+  "cached_chapters": 0,
+  "errors": {}
+ }
+}

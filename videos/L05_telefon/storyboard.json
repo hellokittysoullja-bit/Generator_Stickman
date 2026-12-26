@@ -1,0 +1,292 @@
+{
+ "frames": {
+  "1": {
+   "lib": "2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
+   "note": "хук: кот лежит в ворохе карточек ленты и листает — «Зависишь от телефона?»"
+  },
+  "2": {
+   "lib": "2026-11-04_videos_22_minutka_reel_gen_p6_up_de868051.png",
+   "note": "«Дай мне ровно шесть минут!» — кот поднимает будильник"
+  },
+  "3": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_9b5abe01.png",
+   "note": "«перестанешь залипать» — кот встаёт со стула и уходит от телефона"
+  },
+  "4": {
+   "lib": "2026-11-03_owner_wait_phone_wide_2e1f3231.png",
+   "note": "«завалил две недели работы из-за телефона» — листки календаря улетают, кот в телефоне"
+  },
+  "5": {
+   "lib": "2026-11-13_owner_IMG_4952_708b771e.png",
+   "note": "«с девяти утра до часу ночи» — кот за ноутбуком ночью"
+  },
+  "6": {
+   "lib": "2026-11-11_gen_cx_gpt-image-2_5_1bdb80dc.png",
+   "note": "«сколько из 16 часов было работой?» — двое часов: утро и ночь"
+  },
+  "7": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_90183e77.png",
+   "note": "«всё остальное время я был в телефоне» — ноутбук в стороне, кот в телефоне"
+  },
+  "8": {
+   "lib": "2026-12-03_gen_cx_gpt-image-2_5_78b7a1f3.png",
+   "note": "обещание: покажу почему тянет, как, что делать — кот шагает по ступени"
+  },
+  "9": {
+   "lib": "2026-11-05_videos_23_stirka_reel_gen_p3_call_07922b90.png",
+   "note": "загадка: «понадобится полотенце» — кот держит сложенное полотенце"
+  },
+  "10": {
+   "lib": "2026-11-03_gen_cx_gpt-image-2_5_cef54cb4.png",
+   "note": "«Я пробовал всё» — кот без сил среди скомканных листов"
+  },
+  "11": {
+   "new": "the main character sits on the floor among a small heap of abandoned anti-phone methods: a phone with a grey black-and-white screen, an old chunky push-button phone like a brick, a phone with a small padlock on it, a phone with an almost empty home screen; the character shrugs with both paws, tired face",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the heap of methods",
+    "the shrug"
+   ],
+   "note": "«чёрно-белый режим, удалённые приложения, лимиты, телефон-кирпич»"
+  },
+  "12": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_70cf5dc4.png",
+   "note": "«срыв через неделю или две» — бумеранг возвращается"
+  },
+  "13": {
+   "lib": "2026-10-25_videos_04_noch_reel_gen_n5_bed_side_bc498c2b.png",
+   "note": "«листаешь всю ночь. Тебе это знакомо?» — кот в постели, свет телефона"
+  },
+  "14": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_8319c7a6.png",
+   "note": "«хуже ситуации почти не бывает» — кот над горой бумаг"
+  },
+  "15": {
+   "lib": "2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
+   "note": "«за один вечер перестал залипать» — вечер, кот читает в кресле"
+  },
+  "16": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
+   "note": "«сделай все шаги, а не один» — лестница"
+  },
+  "17": {
+   "lib": "2026-11-04_gen_cx_gpt-image-2_0bfa1e66.png",
+   "note": "«почему ты вообще залипаешь?» — кот крупно с телефоном"
+  },
+  "18": {
+   "lib": "2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
+   "note": "«файл грузится двадцать пять секунд» — кот ждёт у ноутбука"
+  },
+  "19": {
+   "lib": "2026-11-04_gen_cx_gpt-image-2_5_8b82a630.png",
+   "note": "«взять телефон и открыть ролики» — ролики вылетают из телефона"
+  },
+  "20": {
+   "lib": "2026-11-04_gen_cx_gpt-image-2_cd1fc3c8.png",
+   "note": "«всё ещё листаешь шортсы» — кот на подушке листает, карточки летят"
+  },
+  "21": {
+   "new": "the main character stands in a short queue at a grocery checkout behind two people, a small shopping basket with a loaf of bread and an apple hanging on its arm, staring down at a phone in its paw with a bored face",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the phone in the paw",
+    "the shopping basket"
+   ],
+   "note": "«очередь за продуктами… снова открыть ленту»"
+  },
+  "22": {
+   "lib": "2026-11-04_videos_22_minutka_reel_gen_p4_sink_92f9d24e.png",
+   "note": "«в каждом есть скука» — кот утонул в кресле от скуки"
+  },
+  "23": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_faf01a7c.jpg",
+   "note": "«телефон забивает её быстрее всего» — кот счастлив с телефоном"
+  },
+  "24": {
+   "new": "the main character in big red boxing gloves punches a giant phone that stands upright on the floor; behind the character's back sits a small grey grumpy cloud with a bored face, and the character does not notice it",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the boxing gloves and the phone",
+    "the bored grey cloud"
+   ],
+   "note": "«воюют с телефоном, а дело в скуке»"
+  },
+  "25": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
+   "note": "«А теперь представь такую ситуацию» — кот представляет"
+  },
+  "26": {
+   "new": "the same grocery queue: a calm person's hand reaches in from the right and lifts the phone out of the main character's paw; the main character looks up surprised, the paw still raised, a small shopping basket with bread hanging on its arm",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the hand taking the phone",
+    "the surprised face"
+   ],
+   "note": "«кто-то забирает его у тебя на пятнадцать секунд»"
+  },
+  "27": {
+   "same": 26,
+   "note": "«тебе правда сейчас туда надо?» — крупно рука с телефоном и лицо кота"
+  },
+  "28": {
+   "lib": "2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
+   "note": "«нет, это я скуку забиваю» — левая половина: кот виновато смотрит на телефон"
+  },
+  "29": {
+   "same": 18,
+   "note": "«за работой то же самое: файл грузится» — та же сцена ожидания, другой план"
+  },
+  "30": {
+   "same": 28,
+   "note": "«вернёшься к делу» — правая половина: галочка, кот работает"
+  },
+  "31": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
+   "note": "«пятнадцать секунд дыхания» — кот дышит, глаза закрыты"
+  },
+  "32": {
+   "lib": "2026-11-05_videos_24_bloknot_reel_gen_p4_museum_1694370d.png",
+   "note": "ре-хук: «одна вещь, которую почти все пропускают» — сокровище за ограждением"
+  },
+  "33": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_acb84422.png",
+   "note": "«с собой легко договориться» — кот спорит сам с собой"
+  },
+  "34": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_391c1f59.png",
+   "note": "«что-то снаружи отрезает от телефона» — кот закрывает дверь"
+  },
+  "35": {
+   "lib": "2026-11-04_gen_cx_gpt-image-2_5_8f201fd2.png",
+   "note": "«мозг хочет быстро получить удовольствие» — игровой автомат"
+  },
+  "36": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_70857920.png",
+   "note": "«находит дело, которое ты тянул» — кот пишет, огонёк горит"
+  },
+  "37": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_9de03a1b.png",
+   "note": "«раздражать само желание открыть ленту» — кот хмуро смотрит на телефон"
+  },
+  "38": {
+   "lib": "2026-10-27_gen_cx_gpt-image-2_bb675af3.png",
+   "note": "«шаг первый, каждый рабочий день» — утро, рабочий стол"
+  },
+  "39": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_bc9df0e7.png",
+   "note": "«что будет, если телефона просто нет рядом?» — стол без телефона"
+  },
+  "40": {
+   "absorb": true,
+   "note": "«тогда и тянуться не к чему» — держится кадр 39"
+  },
+  "41": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_8776e135.png",
+   "note": "исследование: телефон на столе, в сумке, в другой комнате — три панели"
+  },
+  "42": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_f08e8342.png",
+   "note": "«лучше всех справились, у кого телефон в другой комнате»"
+  },
+  "43": {
+   "new": "in a hallway the main character stands on tiptoe at an open closet, pushing a phone wrapped in a folded striped towel deep onto the top shelf; through a doorway in the background a desk with a laptop waits in the other room",
+   "hero": true,
+   "state": "bright",
+   "details": [
+    "the phone wrapped in the towel",
+    "the closet shelf"
+   ],
+   "note": "выплата загадки: «телефон заворачивается в полотенце… глубоко в шкафу»"
+  },
+  "44": {
+   "new": "a big phone stands upright in the center, a red-and-white striped barrier arm is lowered across its screen like a railway crossing gate; the main character stands in front of it, stopped, one paw lifted, calm face",
+   "hero": true,
+   "state": "bright",
+   "details": [
+    "the striped barrier arm",
+    "the stopped character"
+   ],
+   "note": "«шаг второй: барьер»"
+  },
+  "45": {
+   "lib": "2026-11-04_gen_cx_gpt-image-2_5_25763146.png",
+   "note": "«просит подышать 15–40 секунд» — кот дышит с закрытыми глазами"
+  },
+  "46": {
+   "lib": "2026-11-04_videos_19_opozdal_reel_gen_d5_timer_b3b8e9f6.png",
+   "note": "«через пять минут ещё одна пауза» — часы над котом"
+  },
+  "47": {
+   "new": "a scientist in a white coat holds a clipboard next to a big phone whose screen shows only a simple circle of soft breathing waves; beside them a simple bar chart of three bars going down from tall to short",
+   "hero": false,
+   "state": null,
+   "details": [
+    "the phone with the breathing circle",
+    "the bars going down"
+   ],
+   "note": "исследование Гейдельберга 2023"
+  },
+  "48": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_27572fe2.png",
+   "note": "«что легче: закончить работу или откапывать телефон?» — весы"
+  },
+  "49": {
+   "absorb": true,
+   "note": "«легче доделать работу» — держатся весы"
+  },
+  "50": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
+   "note": "«первые три дня будет хуже» — кот хмуро у календаря"
+  },
+  "51": {
+   "lib": "2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png",
+   "note": "«злится: к телефону тянет ещё сильнее» — кот жмёт красную кнопку"
+  },
+  "52": {
+   "lib": "2026-12-03_gen_cx_gpt-image-2_5_32f8150b.png",
+   "note": "«схема работает» — кот уверенно показывает путь"
+  },
+  "53": {
+   "lib": "2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
+   "note": "«держать схему тридцать дней» — кот отмечает календарь"
+  },
+  "54": {
+   "lib": "2026-10-28_gen_cx_gpt-image-2_ea458ed6.png",
+   "note": "«работаю по четыре часа подряд» — кот за ноутбуком"
+  },
+  "55": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
+   "note": "«дела начали делаться» — галочки"
+  },
+  "56": {
+   "new": "evening: the main character sits on a sofa staring at a glowing phone, lit only by its screen; through the window behind, friends sit at a table with a birthday cake with candles and balloons, and one chair at their table is empty",
+   "hero": true,
+   "state": "ember",
+   "details": [
+    "the empty chair at the party",
+    "the glowing phone"
+   ],
+   "note": "поворотная история: пропустил день рождения друга"
+  },
+  "57": {
+   "lib": "2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
+   "note": "«Напарник: я сижу рядом, пока ты делаешь дело»"
+  },
+  "58": {
+   "lib": "2026-11-13_gen_anymedia_gpt-image-2_5_22f91386.jpg",
+   "note": "«на этом канале разбираю, почему дела не начинаются»"
+  },
+  "59": {
+   "same": 1,
+   "note": "кольцо: «Шесть минут прошли. Ты всё ещё зависишь?» — кадр хука"
+  },
+  "60": {
+   "lib": "2026-11-04_videos_21_znayu_reel_gen_k1_tips_23890a3f.png",
+   "note": "«мысли убегают, даже когда телефона рядом нет»"
+  }
+ }
+}
