@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "measured_at": "2026-12-26T15:01:06",
+  "measured_at": "2026-12-26T15:32:34",
   "video": "final.mp4",
   "peak_ratio": 4.0,
   "match_window_sec": 0.6,
@@ -15,10 +15,11 @@
   "silence_spans": 108,
   "silence_source": "voice_stem",
   "cuts_in_silence_share": 0.7872,
-  "cuts_inside_words_share": 0.0204,
+  "cuts_inside_words_share": 0.0306,
   "cuts_inside_words_sec": [
     21.58,
-    46.17
+    46.17,
+    344.46
   ],
   "expected_cuts": 57,
   "matched": 47,
@@ -79,10 +80,10 @@
   ],
   "drift": {
     "median_ms": 17.1,
-    "p90_ms": 61.1,
+    "p90_ms": 59.0,
     "max_ms": 108.1,
-    "signed_mean_ms": -0.7,
-    "trend_ms_per_min": -2.9
+    "signed_mean_ms": 0.2,
+    "trend_ms_per_min": -2.2
   },
   "verdict": "ok"
 }

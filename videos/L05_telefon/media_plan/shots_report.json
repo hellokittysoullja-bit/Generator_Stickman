@@ -1610,14 +1610,7 @@
    "key_at": null,
    "key_hold_until": null,
    "accent": null,
-   "hand": [
-    [
-     "+3 часа в день",
-     1.58,
-     "стрелка",
-     4.39
-    ]
-   ],
+   "hand": [],
    "narrator": [],
    "stage": [],
    "notes": []
