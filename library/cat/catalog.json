@@ -7969,6 +7969,90 @@
   "scene": "кот на полу кухни встал на задние лапы у шкафчика и нетерпеливо тянется к чайнику на плитке, пар из носика, голубое пламя; белая стена, цвет у прихватки, кружек, чайника, полотенца, растения, занавески"
  },
  {
+  "file": "2026-12-09_gen_anymedia_fibo-2_35b5f2e3.png",
+  "sha256": "35b5f2e3541739ac3e45df0805a12974150c50edcbcdcc9ba30446167cf68dd2",
+  "bytes": 743963,
+  "size": [
+   1248,
+   832
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "nymedia_fibo-2"
+ },
+ {
+  "file": "2026-12-09_gen_anymedia_fibo-2_aa92016b.png",
+  "sha256": "aa92016bc0a015ee95dc76abfe39839f99a829054fdedbe9a2daf255dea665f3",
+  "bytes": 697853,
+  "size": [
+   1248,
+   832
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "nymedia_fibo-2"
+ },
+ {
+  "file": "2026-12-09_gen_cx_gpt-image-2_5_4a9188aa.png",
+  "sha256": "4a9188aa16ffde60a58e2b6129ef602d3de6c62fc3980e05629c78d27410c44a",
+  "bytes": 1775508,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-09_gen_cx_gpt-image-2_5_85034e0c.png",
+  "sha256": "85034e0c934620b8327b19530277a02b513c91ce885d0ffa89e9fad3b1f3c531",
+  "bytes": 1638214,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-09_gen_cx_gpt-image-2_5_c7e665e9.png",
+  "sha256": "c7e665e94e0b8b6edb4b66ff76ecb514c8196362218e83e94156fa73e1894498",
+  "bytes": 1834666,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-09_gen_cx_gpt-image-2_5_e090ca1b.png",
+  "sha256": "e090ca1b0a91de36dd61bf738601ef1c07dd80671a99f06a06f27641b8738be4",
+  "bytes": 1622394,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-09",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
   "file": "2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.png",
   "sha256": "f7c15e41ba4e906f37c1e434f3c55e25fbab51e633b0bc3215ec477285c8fb09",
   "bytes": 2270337,
@@ -8029,6 +8113,34 @@
   "source": "videos/193_3d_otchet/gen_images.py"
  },
  {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_05ec1839.png",
+  "sha256": "05ec183938c850133763bc255c1308eb93c05a11e60b2d1b5c566ef3cdb0de15",
+  "bytes": 2592385,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_0a6672de.png",
+  "sha256": "0a6672ded1bddc20afd1fedb219625888b20cc6ecb3cca75d0ccdab831044291",
+  "bytes": 2664214,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_0e12328e.png",
   "sha256": "0e12328e5d1dac7d0804093564944331a9dba1bd1ab2fe4f49ee8bbaf325f06e",
   "bytes": 1825087,
@@ -8045,6 +8157,90 @@
   "quality": "medium",
   "price": 197550,
   "source": "../../../tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/gen.py /tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/t1.png A young man about 22 years old with messy dark brown hair, wearing a mustard-yellow hoodie and dark blue jeans, sits at a desk in a small evening apartment room, staring in shock at an open laptop; next to the laptop on the desk sits a black cat looking at him. Medium shot, both clearly visible, faces visible. Render it exactly in the visual style of the first two reference images: a 3D video game cutscene from the 2000s-2010s era, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. The black cat must look exactly like the cat in the third reference image (black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of the tail), but rendered as a 3D game model in the same style. Vertical 9:16 frame, no text, no letters, no logos anywhere, every surface clean."
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_13bf8ac5.png",
+  "sha256": "13bf8ac55dc596babf2ba335de7d148e348e1303c3a66f83e48547783fdbbd41",
+  "bytes": 2709614,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_1e0ea4f9.png",
+  "sha256": "1e0ea4f9e8ea538fea556bf7c73673051a6f6f882fb4f073ea78d839a96229c2",
+  "bytes": 2525380,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_2617398c.png",
+  "sha256": "2617398ca07ce3ffa9fd195831a67823402e16f190abe0753723915d37074d82",
+  "bytes": 2768544,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_2d1a693a.png",
+  "sha256": "2d1a693a924490d90121039590f802aafaefe4f90c4fdb171cb5903667214c04",
+  "bytes": 2550195,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_31171e86.png",
+  "sha256": "31171e869b6d211307df837bfe2916f1f222912402b1142acdb38a5b1da52831",
+  "bytes": 2696344,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_35f8f2b4.png",
+  "sha256": "35f8f2b499e65ea7c61df8cf14c18f7d6d95c9dc23eaaff6c1888ea9f5419853",
+  "bytes": 2477600,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
  },
  {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_3a43f3c2.png",
@@ -8065,6 +8261,48 @@
   "source": "../../../tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/gen.py /tmp/claude-0/-home-user/7605bd81-268a-5536-b1b7-f9696ca784cb/scratchpad/g3d/t2.png Close-up of a young man about 22 years old with messy dark brown hair in a mustard-yellow hoodie, standing in a university corridor, mouth open in panic, holding an exam ticket; a black cat sits on his shoulder looking at the camera. Render it exactly in the visual style of the first two reference images: a 3D video game cutscene from the 2000s-2010s era, realistic but slightly uncanny game characters with photo-textured faces, simple low-detail hands and clothes, soft game-engine lighting, slightly plastic skin, like an old open-world game. The black cat must look exactly like the cat in the third reference image (black fluffy cat, big green eyes, small orange stripes on the cheeks, a small flame on the tip of the tail), but rendered as a 3D game model in the same style. Vertical 9:16 frame, no text, no letters, no logos anywhere, every surface clean."
  },
  {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_54121a03.png",
+  "sha256": "54121a03a8bfa816c0a217804cf93695e7bc315792e40c3ab1b8191d602d93de",
+  "bytes": 2667261,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_5b0c4cf8.png",
+  "sha256": "5b0c4cf836815f5f21f2cb879df78c2486528f8445ac59da47c20f297bee7ab0",
+  "bytes": 2341126,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_5f042ad0.png",
+  "sha256": "5f042ad0f0c73377593c5a4455b1818040a250a80646df7b1877691f9ab99602",
+  "bytes": 2509642,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_63703bfb.png",
   "sha256": "63703bfb9468f80575a1e3fe0b79cc6411977d06be266b3ebe5000b96ef7635d",
   "bytes": 1596620,
@@ -8081,6 +8319,20 @@
   "quality": "medium",
   "price": 197550,
   "source": "videos/193_3d_otchet/gen_images.py"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_6606b416.png",
+  "sha256": "6606b416cb54611b0b8fca34059ec9cd37692ff0057f98c359926d2859f1fa78",
+  "bytes": 2717344,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
  },
  {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_8469c157.png",
@@ -8101,6 +8353,118 @@
   "source": "videos/193_3d_otchet/gen_images.py d_floor"
  },
  {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_9592b9b1.png",
+  "sha256": "9592b9b1bf9862012e4f1ee988ac60540c59900f7372473e5d12218e3fce6ffa",
+  "bytes": 2729511,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_a0d46ac3.png",
+  "sha256": "a0d46ac31439ade6af605a89055bbe88012befb45c8154c198e6fd36c1f3e841",
+  "bytes": 2801371,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_a67d9b61.png",
+  "sha256": "a67d9b613c60b1af9a84d2d284aace5017a3efcce86df6470158725b9bcfb6ec",
+  "bytes": 2746199,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_b21b67bf.png",
+  "sha256": "b21b67bf5e732552969b808bb70786e021b0a65ed010baf45b807e4024206f9f",
+  "bytes": 2550876,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_bdd409f1.png",
+  "sha256": "bdd409f1b67ea4a86ced18cd10fe49eb7635f7043c7636b444c980d348e00463",
+  "bytes": 2655752,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_cee80ef7.png",
+  "sha256": "cee80ef7d5323bd40f061c4517d0e8c07011ceea049f6b59e4f027825dbec2af",
+  "bytes": 2823851,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_d118cfb1.png",
+  "sha256": "d118cfb1e2ad9d8f6b5be3113a22134e99db0bc600cd8553ec37993cfcbc45d3",
+  "bytes": 2753574,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_d27d4302.png",
+  "sha256": "d27d43028a45df0662b5403058ee9b21d2690ed4fda5be5a7958ca24a121717a",
+  "bytes": 2673614,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
   "file": "2026-12-10_gen_cx_gpt-image-2_5_dff822fc.png",
   "sha256": "dff822fc197d440be8795704a884c894bcd15c7e362c6d371e8f40ddbcac036e",
   "bytes": 1761471,
@@ -8117,6 +8481,192 @@
   "quality": "medium",
   "price": 197550,
   "source": "videos/193_3d_otchet/gen_images.py a_boss"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_e86822e0.png",
+  "sha256": "e86822e02f38e3c8da40ce9d67c55653386fbd1913c47dc25e063d9934c214a1",
+  "bytes": 2742532,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_e9b6fbd1.png",
+  "sha256": "e9b6fbd1b08285e3fd154863c8268d17248d1cb169e4a700ada83b9b915b40e2",
+  "bytes": 2571027,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_f3ee3da8.png",
+  "sha256": "f3ee3da849c935c8430f47b3b96a9f0a2588a234a9706ab5a5bb244bc47bd346",
+  "bytes": 2617180,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_gen_cx_gpt-image-2_5_f4e48748.png",
+  "sha256": "f4e48748f5ffe10ee785d9e5e54f0c81390e9c1680b152651b3b2d550391182f",
+  "bytes": 2543408,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "генерация",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)",
+  "model": "x_gpt-image-2_5"
+ },
+ {
+  "file": "2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.png",
+  "sha256": "fb928b4f306d915cdbb9a3131cabfc7700a15b9607dd74dd23c45fe1cca911bc",
+  "bytes": 2313680,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_konsol_igra_4948f518.png",
+  "sha256": "4948f5186e132e5c33d2ef5e982a0aa9f7b82ad6329f7188278b7368d64614d6",
+  "bytes": 2209963,
+  "size": [
+   1672,
+   941
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_krovat_telefon_den_066d90c6.png",
+  "sha256": "066d90c6c25380ddcf001f5c965acd4800fbdb46b7da6dba6350b49eb8886540",
+  "bytes": 2952293,
+  "size": [
+   1672,
+   941
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.png",
+  "sha256": "c2e93a5b6edc626d76e2b8d8a4e6f965a1a7a1a00696c9587e7a85ff55638607",
+  "bytes": 2945998,
+  "size": [
+   1672,
+   941
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_noutbuk_stol_okno_3c3b4781.png",
+  "sha256": "3c3b47812a1995e0c88f189265189e31d30871c2ae314a768ca30ecd7cbdf782",
+  "bytes": 2903276,
+  "size": [
+   1672,
+   941
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_noutbuk_telefon_3b886d30.png",
+  "sha256": "3b886d30b7ee010b68a275cd78842b14e6120c49102088c1b35005c1cb1fde34",
+  "bytes": 2328821,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_pled_telefon_multik_736220be.png",
+  "sha256": "736220bef2cf746d59bdb55faa3a9aa1d4740f6b3b85313e7fb8b61731f0430d",
+  "bytes": 2659472,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_pled_telefon_multik_916_7954b5ea.png",
+  "sha256": "7954b5ea90509bd879b6a35f992ae59e3054da614e78a2aebef093058d962193",
+  "bytes": 2580452,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_posuda_rakovina_916_cc20099b.png",
+  "sha256": "cc20099be3e0ce88ac778d9609a2361e96cd2342b1126d8e732adbd396a55ff0",
+  "bytes": 2823485,
+  "size": [
+   1024,
+   1536
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
+  "file": "2026-12-10_owner_kot_shvabra_uborka_eab12b05.png",
+  "sha256": "eab12b0584b574edd694b17f3c58a85fa0c65e44ff579312b21951bcc321bbef",
+  "bytes": 2639565,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-10",
+  "kind": "от владельца",
+  "used_in": [],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
  },
  {
   "file": "2026-12-26_gen_cx_gpt-image-2_5_160f19a7.png",
@@ -8209,6 +8759,21 @@
   "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
  },
  {
+  "file": "2026-12-26_owner_kot_boks_telefon_db4ebcf8.png",
+  "sha256": "db4ebcf8b1982ff07f8d962ffddc539cfd48ca8768d21efc77a2204bbc10ea47",
+  "bytes": 2776912,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "от владельца",
+  "used_in": [
+   "videos/L05_telefon (фраза 24)"
+  ],
+  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+ },
+ {
   "file": "2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",
   "sha256": "a556a0193afc111cdb2435fb8cd74830fac13813f1732e4f567605c22adb678b",
   "bytes": 2535432,
@@ -8234,6 +8799,20 @@
   "kind": "исправлена владельцем",
   "used_in": [
    "videos/L05_telefon (фраза 26)"
+  ]
+ },
+ {
+  "file": "2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.png",
+  "sha256": "1bf43bd62be666dd4607513c68ff53a9065d8e458fc464a290afcb22f1a00338",
+  "bytes": 2135396,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "исправлена владельцем",
+  "used_in": [
+   "videos/L05_telefon (фраза 44)"
   ]
  },
  {
