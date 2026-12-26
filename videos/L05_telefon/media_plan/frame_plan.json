@@ -1195,7 +1195,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "new",
+   "board": "lib",
    "hero_state": "ember"
   },
   {
@@ -2184,7 +2184,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "new"
+   "board": "lib"
   },
   {
    "index": 44,
@@ -2319,7 +2319,7 @@
     "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "new",
+   "board": "lib",
    "hero_state": null
   },
   {

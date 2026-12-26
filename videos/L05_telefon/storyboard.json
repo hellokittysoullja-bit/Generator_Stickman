@@ -107,14 +107,8 @@
    "note": "«телефон забивает её быстрее всего» — кот счастлив с телефоном"
   },
   "24": {
-   "new": "the main character in big red boxing gloves punches a giant phone that stands upright on the floor; behind the character's back sits a small grey grumpy cloud with a bored face, and the character does not notice it",
-   "hero": true,
-   "state": "ember",
-   "details": [
-    "the boxing gloves and the phone",
-    "the bored grey cloud"
-   ],
-   "note": "«воюют с телефоном, а дело в скуке»"
+   "lib": "2026-12-26_owner_kot_boks_telefon_db4ebcf8.png",
+   "note": "«воюют с телефоном, а дело в скуке» — вариант владельца 26.12"
   },
   "25": {
    "lib": "2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
@@ -206,14 +200,8 @@
    "note": "выплата загадки: «телефон заворачивается в полотенце… глубоко в шкафу»"
   },
   "44": {
-   "new": "a big phone stands upright in the center, a red-and-white striped barrier arm is lowered across its screen like a railway crossing gate; the main character stands in front of it, stopped, one paw lifted, calm face",
-   "hero": true,
-   "state": "bright",
-   "details": [
-    "the striped barrier arm",
-    "the stopped character"
-   ],
-   "note": "«шаг второй: барьер»"
+   "lib": "2026-12-26_owner_kot_shlagbaum_telefon_3e4cb4fe.png",
+   "note": "«шаг второй: барьер» — вариант владельца 26.12"
   },
   "45": {
    "lib": "2026-11-04_gen_cx_gpt-image-2_5_25763146.png",
@@ -224,14 +212,8 @@
    "note": "«через пять минут ещё одна пауза» — часы над котом"
   },
   "47": {
-   "new": "a scientist in a white coat holds a clipboard next to a big phone whose screen shows only a simple circle of soft breathing waves; beside them a simple bar chart of three bars going down from tall to short",
-   "hero": false,
-   "state": null,
-   "details": [
-    "the phone with the breathing circle",
-    "the bars going down"
-   ],
-   "note": "исследование Гейдельберга 2023"
+   "lib": "2026-12-26_owner_uchenaya_telefon_grafik_a5207fa8.png",
+   "note": "исследование Гейдельберга 2023 — вариант владельца 26.12"
   },
   "48": {
    "lib": "2026-10-28_gen_cx_gpt-image-2_27572fe2.png",
