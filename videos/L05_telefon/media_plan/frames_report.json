@@ -2,7 +2,7 @@
  "model": "cx/gpt-image-2.5",
  "size": "1536x1024",
  "quality": "medium",
- "look": "a7ec0108b356ce2c",
+ "look": "d896114aba6316e1",
  "judge_model": null,
  "spent_this_run": 197550,
  "gateway": {
@@ -162,26 +162,26 @@
   {
    "index": 10,
    "key": "61b3d55bd7a40464",
-   "sig": "68c41f97e8dbaedad871",
-   "plan_sig": "e78f7948ebf93cabe27e",
+   "sig": "ccbb8d3f648579e36f23",
+   "plan_sig": "f0f03cb380e1f50e9d89",
    "kind": "scene",
    "labels": [],
    "hero": true,
-   "prompt": "Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 4 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character sits on the floor and shrugs with both paws, a puzzled tired face; in front of it lies its one phone, the screen turned grey black-and-white, with a small yellow padlock and a short chain wrapped around the phone; around the phone lie a small sand timer with pink sand and a little blue trash bin with a few blank app tiles tossed into it. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Colours: exactly like the style references: clean black ink lines with soft watercolour colour on light cream paper. The picture is colourful and warm: the objects and the place each get their own soft natural colour (sage green plants, dusty blue, warm pink, honey yellow, light wood, sky blue), several coloured things in every picture, never grey and dull. Soft and warm, never neon, never acid, never oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on light cream paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is jet black and fluffy, with big bright green eyes, orange cheek marks, orange paw pads and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character sits on the floor and shrugs with both paws, a puzzled tired face; in front of it lies its one phone, the screen turned grey black-and-white, with a small yellow padlock and a short chain wrapped around the phone; around the phone lie a small sand timer with pink sand and a little blue trash bin with a few blank app tiles tossed into it. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, never a digital cartoon or vector art: thin uneven black ink lines drawn by hand, the character's fur made of many fine sketchy ink strokes, soft transparent watercolour washes with visible paper grain, soft edges, gentle hand-shaded shadows. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never bold flat fills, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is black and fluffy, with big bright green eyes, orange cheek marks, orange paw pads and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
    "rounds": [],
    "path": "frames/011.png",
    "status": "unchecked",
-   "chosen": "62d45fab768bc7c0c6e9.png",
+   "chosen": "93d9c4bd617072415e4b.png",
    "labels_placed": [],
    "label_tries": [
     {
-     "variant": "62d45fab768bc7c0c6e9.png",
+     "variant": "93d9c4bd617072415e4b.png",
      "ok": true,
      "info": []
     }
    ],
    "candidates": {
-    "62d45fab768bc7c0c6e9.png": {
+    "93d9c4bd617072415e4b.png": {
      "text_ok": null,
      "grid": null,
      "answers": null,
