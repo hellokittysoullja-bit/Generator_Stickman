@@ -15,6 +15,8 @@
 import numpy as np
 from scipy import ndimage
 
+import paper as paper_look
+
 SAFE = (0.05, 0.06, 0.95, 0.86)
 ARROW_MAX_BUSY = 0.12      # поля кадра: снизу больше — там полоса плеера YouTube
 FREE_THR_MAX = 0.15        # порог «пусто» не выше: на крупном плане, где рисунок занимает больше 60 % окна, 40-й
@@ -24,6 +26,8 @@ FREE_THR_MAX = 0.15        # порог «пусто» не выше: на кр�
 def busy_map(rgb, margin=26):
     f = rgb.astype(np.float32)
     lum = f.mean(2); sat = f.max(2) - f.min(2)
+    tone = paper_look.color()                                 # старая бумага (paper.py) сама тёплая: её тон — не рисунок
+    sat = sat - max(0, max(tone) - min(tone) - 10)            # кремовая и белая — без поправки, числа прежние
     paper = np.median(lum[lum >= np.percentile(lum, 90)])     # >=: на ровной бумаге > даёт пустой срез и NaN;
     # 90-й, не 60-й: на крупном плане кот — больше 40 % окна, и «бумагой» считалась его шерсть (L02 05.11)
     ink = np.clip((paper - lum)/60, 0, 1) + np.clip((sat - 18)/50, 0, 1)
