@@ -1,7 +1,8 @@
 """Цвет и фактура бумаги сборки длинного ролика. По умолчанию — кремовая, как была. Поле ролика edit.json
-"look": {"paper": "old" | "white"}:
+"look": {"paper": "cream" | "old" | "white"}:
+  cream  тёплая кремовая с лёгкой фактурой старого листа — выбор владельца 26.12 («2», между прежней и старой книгой);
   old    лист старой книги (владелец 26.12: «более кремовую, будто листы какой-то старой книги»): тёплый жёлтый тон,
-         пятна пожелтения, волокна, края чуть темнее; "paper_age" — сила фактуры (1.0 по умолчанию);
+         пятна пожелтения, волокна, края чуть темнее; "paper_age" — своя сила фактуры;
   white  чисто белая (опыт на потом, владелец 26.12: «потом, может быть, сделаем эксперимент с белой»).
 
 Модули берут цвет при импорте (canvas, long_fx, long_motion, long_transitions), поэтому сборщик зовёт from_video() до
@@ -11,7 +12,8 @@ import json
 import os
 
 ENV, ENV_AGE = "LONG_PAPER", "LONG_PAPER_AGE"
-COLORS = {"": (250, 247, 240), "white": (254, 254, 254), "old": (243, 230, 201)}
+COLORS = {"": (250, 247, 240), "white": (254, 254, 254), "cream": (247, 239, 220), "old": (243, 230, 201)}
+AGE = {"cream": 0.6, "old": 1.0}      # сила фактуры; у остальных её нет
 
 
 def from_video(video_dir):
@@ -22,9 +24,9 @@ def from_video(video_dir):
         look = {}
     kind = look.get("paper") or ""
     if kind not in COLORS:
-        raise ValueError(f"look.paper «{kind}» — одно из: old, white (без поля — кремовая)")
+        raise ValueError(f"look.paper «{kind}» — одно из: cream, old, white (без поля — кремовая)")
     os.environ[ENV] = kind
-    os.environ[ENV_AGE] = str(float(look.get("paper_age", 1.0)))
+    os.environ[ENV_AGE] = str(float(look.get("paper_age", AGE.get(kind, 0.0))))
 
 
 def color():
@@ -54,9 +56,9 @@ def _texture(h, w, k):
 
 
 def age(f):
-    """Фактура старой бумаги поверх готового кадра; без поля "old" кадр возвращается тем же объектом."""
-    if os.environ.get(ENV) != "old":
+    """Фактура старой бумаги поверх готового кадра; без поля "cream" или "old" кадр возвращается тем же объектом."""
+    if os.environ.get(ENV) not in AGE:
         return f
     import numpy as np
     f = np.asarray(f, np.float32)
-    return np.clip(f*_texture(f.shape[0], f.shape[1], float(os.environ.get(ENV_AGE) or 1.0)), 0, 255)
+    return np.clip(f*_texture(f.shape[0], f.shape[1], float(os.environ.get(ENV_AGE) or AGE[os.environ[ENV]])), 0, 255)

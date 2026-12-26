@@ -20,6 +20,8 @@ def test_paper_is_cream_by_default_and_white_by_field(tmp_path):
     assert _color(tmp_path) == "{(254, 254, 254)}"
     (tmp_path / "edit.json").write_text(json.dumps({"look": {"paper": "old"}}), encoding="utf-8")
     assert _color(tmp_path) == "{(243, 230, 201)}"
+    (tmp_path / "edit.json").write_text(json.dumps({"look": {"paper": "cream"}}), encoding="utf-8")
+    assert _color(tmp_path) == "{(247, 239, 220)}"    # выбор владельца 26.12
 
 
 def test_old_paper_texture_only_with_field(monkeypatch):
