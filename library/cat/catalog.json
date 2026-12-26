@@ -8209,27 +8209,9 @@
   "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
  },
  {
-  "file": "2026-12-26_gen_cx_gpt-image-2_5_de347311.png",
-  "sha256": "de3473112fb973826bcce07fb48c2e383a6823d5e5da2baef0529e8c38d9f9d4",
-  "bytes": 2675556,
-  "size": [
-   1535,
-   1024
-  ],
-  "date": "2026-12-26",
-  "kind": "генерация",
-  "used_in": [],
-  "model": "cx/gpt-image-2.5",
-  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the same grocery queue: a calm person's hand reaches in from the right and lifts the phone out of the main character's paw; the main character looks up surprised, the paw still raised, a small shopping basket with bread hanging on its arm. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
-  "gen_size": "1536x1024",
-  "quality": "medium",
-  "price": 197550,
-  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
- },
- {
-  "file": "2026-12-26_owner_kot_kreslo_telefon_den_rozhdeniya_391dda23.png",
-  "sha256": "391dda23035c7abcca1297628536edd71e91dea0ff4f27a0ddb9140f3fe91357",
-  "bytes": 2996667,
+  "file": "2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",
+  "sha256": "a556a0193afc111cdb2435fb8cd74830fac13813f1732e4f567605c22adb678b",
+  "bytes": 2535432,
   "size": [
    1536,
    1024
@@ -8238,6 +8220,20 @@
   "kind": "исправлена владельцем",
   "used_in": [
    "videos/L05_telefon (фраза 56)"
+  ]
+ },
+ {
+  "file": "2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
+  "sha256": "db9f9f39349ff021020b70d88154fa474173adea0ba2a690bfe2d714780f479e",
+  "bytes": 2526480,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "исправлена владельцем",
+  "used_in": [
+   "videos/L05_telefon (фраза 26)"
   ]
  },
  {

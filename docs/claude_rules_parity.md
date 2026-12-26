@@ -20,7 +20,7 @@
 | Живая кукла героя в кадре (07.10, `scripts/mascot_live.py`, `MASCOT_LI | `docs/claude_history/14_live_doll.md` | 41 | 3 | 38 |
 | Ритм гарантирован кодом, а не желанием модели (08.10, разбор «как неза | `docs/claude_history/15_rhythm.md` | 23 | 2 | 21 |
 | Сравнение со старым роликом эпизода 01: откаты найдены тремя рецензент | `docs/claude_history/16_ep01_compare.md` | 65 | 2 | 63 |
-| Цвет картинок (владелец 04.11: «почему картинки блеклые… хотел цветные | `docs/claude_history/17_colour.md` | 8 | 5 | 3 |
+| Цвет картинок (владелец 04.11: «почему картинки блеклые… хотел цветные | `docs/claude_history/17_colour.md` | 8 | 4 | 4 |
 | Модель картинок (замеры 30.09-01.10) | `docs/claude_history/18_image_model.md` | 7 | 0 | 7 |
 | Сценарий: стиль (из исходного CLAUDE.md) | `docs/claude_history/19_script_style.md` | 5 | 3 | 2 |
 | Честные пределы | `docs/claude_history/20_limits.md` | 13 | 2 | 11 |

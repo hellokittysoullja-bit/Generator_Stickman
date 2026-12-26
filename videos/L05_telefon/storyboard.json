@@ -115,15 +115,8 @@
    "note": "«А теперь представь такую ситуацию» — кот представляет"
   },
   "26": {
-   "new": "the same grocery queue: a calm person's hand reaches in from the right and lifts the phone out of the main character's paw; the main character looks up surprised, the paw still raised, a small shopping basket with bread hanging on its arm",
-   "hero": true,
-   "state": "ember",
-   "details": [
-    "the hand taking the phone",
-    "the surprised face"
-   ],
-   "note": "«кто-то забирает его у тебя на пятнадцать секунд»",
-   "phone": true
+   "lib": "2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
+   "note": "«кто-то забирает его у тебя на пятнадцать секунд» — вариант владельца 26.12"
   },
   "27": {
    "same": 26,
@@ -248,7 +241,7 @@
    "note": "«дела начали делаться» — галочки"
   },
   "56": {
-   "lib": "2026-12-26_owner_kot_kreslo_telefon_den_rozhdeniya_391dda23.png",
+   "lib": "2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",
    "note": "поворотная история: пропустил день рождения друга — вариант владельца 26.12"
   },
   "57": {
