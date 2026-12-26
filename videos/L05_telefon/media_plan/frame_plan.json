@@ -350,59 +350,33 @@
    "text": "За шесть минут покажу, почему тебя тянет к телефону, как сделать, чтобы он не мешал работать, и что делать, когда он уже в руке.",
    "key": "02e5d38391343a67",
    "spec": {
-    "focus": "a six-minute plan with three answers",
+    "focus": "За шесть минут покажу, почему тебя тянет к телефону, как сделать, чтобы он не ме",
+    "subject": "the row of three things",
     "claims": [
      {
       "id": "core",
-      "text": "a three-step path is visible",
+      "text": "the row of three things is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the path has three stepping stones",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "the first stone has a magnet and a phone",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "the second stone has a laptop",
-      "tier": "must"
-     },
-     {
-      "id": "c4",
-      "text": "the third stone has a hand holding a phone",
-      "tier": "should"
      }
-    ],
-    "subject": "a path"
+    ]
    },
-   "kind": "diagram",
-   "hero": false,
-   "labels": [
-    "ПОЧЕМУ ТЯНЕТ",
-    "КАК НЕ МЕШАЛ",
-    "ЧТО ДЕЛАТЬ"
-   ],
-   "picture": "a path of three stepping stones across the middle of the frame: the first stone with a magnet and a small phone stuck to it, the second with a laptop and a phone lying aside, the third with a hand holding a phone; to the right of each stone an empty patch of plain background with a short arrow pointing at that stone; plain light background.",
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character sits facing the viewer like a friendly host and points with one paw at three things standing in a row beside it: its phone, a neatly folded striped towel and a small sand timer with yellow sand. Pure white empty background, no room. ",
    "details": [
-    "the magnet and phone on the first stone",
-    "the laptop on the second stone"
+    "the row of three things",
+    "the pointing paw"
    ],
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     1
-    ],
-    "original": "a hand-drawn path of three stepping stones across the middle of the frame: the first stone with a magnet pulling a small phone, the second with a laptop and a phone set aside, the third with a hand holding a phone; to the right of each stone an empty patch of plain background with a short arrow pointing at that stone; plain light background."
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new",
+   "hero_state": "bright"
   },
   {
    "index": 8,
@@ -769,63 +743,34 @@
    "text": "Она простая и бесплатная, проверить её можно сегодня вечером. Только сделай все шаги из этого видео, а не один из них.",
    "key": "22e6b2c8cee06ba6",
    "spec": {
-    "focus": "the scheme is simple, free, testable tonight, do all steps",
+    "focus": "Она простая и бесплатная, проверить её можно сегодня вечером. Только сделай все ",
+    "subject": "the three low steps",
     "claims": [
      {
       "id": "core",
-      "text": "a staircase with a person at its foot is visible",
+      "text": "the three low steps is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the staircase has four steps",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "the person points at all four steps",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "a single loose step lies apart on the floor",
-      "tier": "should"
-     },
-     {
-      "id": "c4",
-      "text": "a small evening lamp glows beside the staircase",
-      "tier": "should"
      }
-    ],
-    "subject": "a staircase"
+    ]
    },
-   "kind": "diagram",
+   "kind": "scene",
    "hero": true,
-   "labels": [
-    "ПРОСТАЯ",
-    "БЕСПЛАТНАЯ",
-    "СЕГОДНЯ ВЕЧЕРОМ",
-    "НЕ ОДИН"
-   ],
-   "picture": "a simple hand-drawn diagram: a staircase with four steps; the main character stands on the floor beside the staircase, a clear gap between them, one arm extended toward the steps; the evening lamp glows beside the staircase; the loose single step lies apart on the floor; the small empty purse lies nearby; four wide empty patches of plain background with short arrows to the staircase, the purse, the lamp and the loose step; calm empty area above the staircase",
+   "labels": [],
+   "picture": "the main character happily steps onto the first of only three low wide wooden steps, looking up at a small red flag standing on the third step; the whole little staircase is lower than the character is tall. Pure white empty background, no room. ",
    "details": [
-    "the evening lamp",
-    "the loose single step",
-    "the small empty purse"
+    "the three low steps",
+    "the small red flag"
    ],
    "hero_state": "bright",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     1,
-     7
-    ],
-    "original": "a simple hand-drawn diagram in the middle: a staircase with four steps; the main character stands at the bottom on the floor, pointing at all four steps; the evening lamp glows beside the staircase; the loose single step lies apart on the floor; the small empty purse lies nearby; four wide empty patches of plain background with short arrows pointing to the staircase, the purse, the lamp and the loose step; calm empty area above the staircase"
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new",
+   "phone": false
   },
   {
    "index": 16,
@@ -833,47 +778,33 @@
    "text": "Но сначала о главном: почему ты вообще залипаешь в телефоне?",
    "key": "42ad974413958880",
    "spec": {
-    "focus": "why one gets stuck in the phone",
+    "focus": "Но сначала о главном: почему ты вообще залипаешь в телефоне?",
+    "subject": "the phone with the magnet",
     "claims": [
      {
       "id": "core",
-      "text": "a person staring at a phone is visible",
+      "text": "the phone with the magnet is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the person holds the phone close to the face",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "the person sits hunched on a chair",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "the phone screen glows blank",
-      "tier": "should"
      }
-    ],
-    "subject": "a person with a phone"
+    ]
    },
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "medium shot: the main character sits hunched on a wooden chair, holding one phone with a blank glowing screen close to the face with both paws, eyes glazed and wide, tail limp on the floor; the phone's glow lights the face; plain light background, the character in the left half of the frame",
+   "picture": "the main character leans forward with its nose and whiskers pulled toward the glowing screen of its big phone standing upright, a big red horseshoe magnet stuck on top of the phone, a few short curved lines of pulling between them, the character's hind paws dig into the ground and its eyes are wide. Pure white empty background, no room. ",
    "details": [
-    "the blank glowing screen",
-    "the thumb frozen on the screen"
+    "the phone with the magnet",
+    "the wide eyes"
    ],
    "hero_state": "ember",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": false
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new"
   },
   {
    "index": 17,
@@ -1243,7 +1174,7 @@
     "rewritten": false
    },
    "absorb": false,
-   "board": "lib"
+   "board": "same"
   },
   {
    "index": 25,
@@ -1335,47 +1266,33 @@
    "text": "Подумав, ты честно отвечаешь себе: нет, это я скуку забиваю.",
    "key": "dc6abe672ee9493a",
    "spec": {
-    "focus": "honest admission that it is just filling boredom",
+    "focus": "Подумав, ты честно отвечаешь себе: нет, это я скуку забиваю.",
+    "subject": "the paw on the chest",
     "claims": [
      {
       "id": "core",
-      "text": "a person sitting ashamed is visible",
+      "text": "the paw on the chest is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the person's hand is on the chest",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "the phone lies on the table",
-      "tier": "should"
-     },
-     {
-      "id": "c3",
-      "text": "the person's shoulders are slumped",
-      "tier": "should"
      }
-    ],
-    "subject": "a person"
+    ]
    },
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "medium shot: the main character sits on a chair at a table, shoulders slumped, looking down, the hand on the chest, ashamed; the phone with a blank glowing screen lies on the table; plain light background.",
+   "picture": "the main character stands still with one paw on its chest and eyes lowered in an honest calm thoughtful look, its other paw lowers its phone down away from its face; an empty round soft grey thought cloud floats above its head. Pure white empty background, no room. ",
    "details": [
-    "the phone with a blank glowing screen",
-    "the hand on the chest"
+    "the paw on the chest",
+    "the lowered phone"
    ],
    "hero_state": "ember",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": false
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new"
   },
   {
    "index": 28,
@@ -1383,53 +1300,33 @@
    "text": "За работой то же самое: файл грузится, ты тянешься к ленте, и тот же человек снова забирает телефон.",
    "key": "a80e41687a8a9cda",
    "spec": {
-    "focus": "at work, the same person takes the phone again",
+    "focus": "За работой то же самое: файл грузится, ты тянешься к ленте, и тот же человек сно",
+    "subject": "the hand taking the phone",
     "claims": [
      {
       "id": "core",
-      "text": "a phone on a desk is visible",
+      "text": "the hand taking the phone is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the main character reaches toward the phone",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "a second person's hand lifts the phone away",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "a laptop shows a loading spinner",
-      "tier": "should"
      }
-    ],
-    "subject": "a phone"
+    ]
    },
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "medium shot: the main character sits on a chair beside the desk on the left, one hand stretched out toward the empty spot on the desk, eyes on the laptop with a blank screen and a small circular loading spinner; on the right the second person's hand holds the phone with a blank glowing screen away from the desk; plain office background.",
+   "picture": "the main character sits at a light wooden desk behind an open laptop, looking up surprised with an open mouth; from the right edge a human hand in a green knitted sleeve lifts the phone away from the character's stretched-out front paw. White wall, nothing else in the room",
    "details": [
-    "the small circular loading spinner",
-    "the phone with a blank glowing screen",
-    "the second person's hand"
+    "the hand taking the phone",
+    "the open laptop"
    ],
    "hero_state": "ember",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     1,
-     2
-    ],
-    "original": "medium shot: the main character sits at a desk on the left, one hand reaching toward the phone with a blank glowing screen on the desk, eyes on a laptop with a blank screen and a small circular loading spinner; the second person's hand lifts the phone away on the right; plain office background."
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "same"
+   "board": "new"
   },
   {
    "index": 29,
@@ -1543,50 +1440,35 @@
    "text": "Но есть одна вещь, без которой ни один шаг не сработает. Почти все её пропускают.",
    "key": "07cead2b11bf660e",
    "spec": {
-    "focus": "one crucial thing almost everyone overlooks",
+    "focus": "Но есть одна вещь, без которой ни один шаг не сработает. Почти все её пропускают",
+    "subject": "the gap in the bridge",
     "claims": [
      {
       "id": "core",
-      "text": "a gap in a row of stepping stones is visible",
+      "text": "the gap in the bridge is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "five stepping stones cross a narrow stream",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "one stone is missing in the middle",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "two empty patches of plain background point at the gap and the stones",
-      "tier": "should"
      }
-    ],
-    "subject": "a gap"
+    ]
    },
-   "kind": "diagram",
-   "hero": false,
-   "labels": [
-    "БЕЗ НЕЁ НИ ШАГ",
-    "ПОЧТИ ВСЕ ПРОПУСКАЮТ"
-   ],
-   "picture": "a simple hand-drawn diagram in the middle of the frame: a row of five flat stepping stones crossing the narrow stream, one stone missing in the middle leaving the gap between the stepping stones; two empty patches of plain background with short arrows, one pointing at the gap and one pointing at the row of stones; plain light background.",
+   "kind": "scene",
+   "hero": true,
+   "labels": [],
+   "picture": "the main character stands at the edge of a small wooden footbridge and looks down at a gap in the middle where exactly one plank is missing; the missing plank lies on the ground next to the character. Pure white empty background, no room. ",
    "details": [
-    "the gap between the stepping stones",
-    "the narrow stream"
+    "the gap in the bridge",
+    "the missing plank"
    ],
    "fallback": false,
    "accent_by": "rule",
    "preflight": {
     "issues": [],
-    "rewritten": false
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new",
+   "hero_state": "bright",
+   "phone": false
   },
   {
    "index": 32,
@@ -1594,58 +1476,33 @@
    "text": "Эта вещь называется посредник. Не твоя собственная голова, потому что с собой легко договориться: «конечно, я подышу», и вот ты уже листаешь.",
    "key": "f2adac0a7ea9b156",
    "spec": {
-    "focus": "the intermediary is outside you, not your own head",
+    "focus": "Эта вещь называется посредник. Не твоя собственная голова, потому что с собой ле",
+    "subject": "the reflection in the mirror",
     "claims": [
      {
       "id": "core",
-      "text": "a person talking to a reflection while scrolling a phone is visible",
+      "text": "the reflection in the mirror is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the main character faces a small hand mirror",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "the reflection in the mirror nods",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "the main character's hand holds the phone",
-      "tier": "must"
-     },
-     {
-      "id": "c4",
-      "text": "a second person stands with arms crossed",
-      "tier": "should"
      }
-    ],
-    "subject": "a person"
+    ]
    },
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "medium shot: the main character sits on a chair beside the table on the left, facing the small hand mirror in the center; the reflection in the mirror has a smug smiling face; the main character's hand holds the phone with a blank glowing screen, thumb resting on it; a second person stands on the floor on the right with arms crossed, looking at the main character; plain light background with a calm empty area in the upper right.",
+   "picture": "the main character stands in front of a tall standing mirror with a light wooden frame and shakes paws with its own reflection, both with a sly little smile, while its other paw hides its phone behind its back. Pure white empty background, no room. ",
    "details": [
-    "the small hand mirror",
-    "the phone with a blank glowing screen",
-    "the second person's crossed arms"
+    "the reflection in the mirror",
+    "the phone behind the back"
    ],
-   "hero_state": "ember",
+   "hero_state": "bright",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     1,
-     2
-    ],
-    "original": "medium shot: the main character sits at a table on the left, facing the small hand mirror in the center; the reflection in the mirror has a smug nodding face; the main character's hand holds the phone with a blank glowing screen, thumb on it; a second person stands on the right, the second person's crossed arms visible, waiting; plain light background with a calm empty area of plain background in the upper right."
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new"
   },
   {
    "index": 33,
@@ -1653,51 +1510,33 @@
    "text": "Нужно что-то снаружи, что на пятнадцать секунд отрезает тебя от телефона.",
    "key": "7d37c19497aa460a",
    "spec": {
-    "focus": "something outside cuts you off from the phone",
+    "focus": "Нужно что-то снаружи, что на пятнадцать секунд отрезает тебя от телефона.",
+    "subject": "the sand timer in the hand",
     "claims": [
      {
       "id": "core",
-      "text": "a phone is visible",
+      "text": "the sand timer in the hand is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "a reaching hand reaches for the phone",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "a second hand holds the phone away",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "a small round kitchen timer sits on the table",
-      "tier": "should"
      }
-    ],
-    "subject": "a phone"
+    ]
    },
    "kind": "scene",
-   "hero": false,
+   "hero": true,
    "labels": [],
-   "picture": "close-up: the phone with a blank glowing screen is held out on the right by an unnamed person's hand; on the left an open hand is stretched toward it with a clear gap of plain background between the fingers and the phone; the small round kitchen timer with a blank face sits on the table between them; plain light background.",
+   "picture": "a human hand in a green knitted sleeve holds a sand timer with yellow sand upright in the air exactly between the main character on the left and its phone standing on the right; the character sits and looks at the sand timer. Pure white empty background, no room. ",
    "details": [
-    "the reaching hand",
-    "the small round kitchen timer",
-    "the phone with a blank glowing screen"
+    "the sand timer in the hand",
+    "the phone on the right"
    ],
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     1
-    ],
-    "original": "close-up: the phone with a blank glowing screen is held at arm's length by a second hand on the right; the reaching hand on the left; the small round kitchen timer with a blank face sits on the table between them; plain light background."
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new",
+   "hero_state": "ember"
   },
   {
    "index": 34,
@@ -1705,54 +1544,33 @@
    "text": "И тут с мозгом происходит интересное. Он хочет быстро получить своё маленькое удовольствие, а его не пускают.",
    "key": "bcdfeefc80290be1",
    "spec": {
-    "focus": "the brain wants quick pleasure but is blocked",
+    "focus": "И тут с мозгом происходит интересное. Он хочет быстро получить своё маленькое уд",
+    "subject": "the phone under the glass dome",
     "claims": [
      {
       "id": "core",
-      "text": "a person leaning forward is visible",
+      "text": "the phone under the glass dome is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "both hands reach toward the phone",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "a second person's hand holds the phone away",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "the main character's face is eager and frustrated",
-      "tier": "should"
      }
-    ],
-    "subject": "a person"
+    ]
    },
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "medium shot: the main character sits on a chair on the left, leaning forward, both hands stretched out toward the phone with a blank glowing screen, fingers spread; the phone is held on the right by the second person's hand, with a clear gap of plain background between the fingers and the phone; the main character's face is eager and frustrated; plain light background.",
+   "picture": "the phone lies on a small round light wooden table under a big clear glass dome with a round knob; the main character presses its nose and one front paw against the glass and stares at the phone with longing. Pure white empty background, no room. ",
    "details": [
-    "the reaching hands",
-    "the phone with a blank glowing screen",
-    "the second person's hand"
+    "the phone under the glass dome",
+    "the nose on the glass"
    ],
    "hero_state": "ember",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     1,
-     2,
-     7
-    ],
-    "original": "medium shot: the main character leans forward from a chair on the left, the reaching hands reach eagerly toward the phone with a blank glowing screen held just out of reach by the second person's hand on the right; the main character's face is eager and frustrated; plain light background."
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new"
   },
   {
    "index": 35,
@@ -2016,52 +1834,35 @@
    "text": "Это проверяли в исследовании. В Техасском университете в две тысячи семнадцатом году взяли почти восемьсот человек. У одних телефон лежал на столе экраном вниз, у других в сумке, у третьих в другой комнате.",
    "key": "fb904d2d2a3572c4",
    "spec": {
-    "focus": "a study split nearly 800 people into three phone locations",
+    "focus": "Это проверяли в исследовании. В Техасском университете в две тысячи семнадцатом ",
+    "subject": "the phone on the left desk",
     "claims": [
      {
       "id": "core",
-      "text": "three groups of people with phones in different places are visible",
-      "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "one group has a phone face down on a table",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "one group has a phone in an open bag",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "one group has a phone behind a closed door in another room",
+      "text": "the phone on the left desk is clearly drawn",
       "tier": "must"
      }
-    ],
-    "subject": "a group of people"
+    ]
    },
-   "kind": "diagram",
+   "kind": "scene",
    "hero": false,
-   "labels": [
-    "ПОЧТИ ВОСЕМЬСОТ ЧЕЛОВЕК",
-    "НА СТОЛЕ ЭКРАНОМ ВНИЗ",
-    "В СУМКЕ",
-    "В ДРУГОЙ КОМНАТЕ"
-   ],
-   "picture": "hand-drawn diagram: a dense crowd of many tiny people at top; below, three groups of small figures side by side. Left group: the phone face down on the table. Middle group: the phone inside the open bag. Right group: the closed door with the phone behind it in another room. Beside each group a wide empty patch of plain background with a short arrow; a fourth empty patch near the crowd with an arrow. Plain light background.",
+   "labels": [],
+   "picture": "three separate small scenes side by side with wide white gaps between them, in each one the same kind of light wooden desk with a student writing on a sheet of paper. LEFT: a boy in a blue sweater, a phone lies face down on his desk. MIDDLE: a girl in a pink sweater, her desk has only the paper, a phone sticks out of the open yellow bag standing on the floor. RIGHT: a boy in a green sweater, his desk has only the paper, a phone lies on a small stool far behind an open door. Exactly three students and three phones. White background",
    "details": [
-    "the phone face down on the table",
-    "the phone inside the open bag",
-    "the closed door"
+    "the phone on the left desk",
+    "the phone in the bag",
+    "the phone behind the door"
    ],
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": false
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new",
+   "hero_state": null,
+   "phone": false
   },
   {
    "index": 41,
@@ -2538,51 +2339,33 @@
    "text": "Значит, схема работает. Через несколько дней он перестаёт спорить.",
    "key": "40201aaf8ad1847a",
    "spec": {
-    "focus": "the scheme works and the brain stops arguing",
+    "focus": "Значит, схема работает. Через несколько дней он перестаёт спорить.",
+    "subject": "the calm working character",
     "claims": [
      {
       "id": "core",
-      "text": "a person works calmly at a desk with a towel-wrapped phone on a shelf",
+      "text": "the calm working character is clearly drawn",
       "tier": "must"
-     },
-     {
-      "id": "c1",
-      "text": "the main character holds a pen on a blank sheet",
-      "tier": "must"
-     },
-     {
-      "id": "c2",
-      "text": "the phone is wrapped in a towel on a closet shelf",
-      "tier": "must"
-     },
-     {
-      "id": "c3",
-      "text": "the main character's shoulders are relaxed",
-      "tier": "should"
      }
-    ],
-    "subject": "a person"
+    ]
    },
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "medium shot: the main character sits on a chair beside a desk, holding the pen on the blank sheet, calm smile, relaxed shoulders; in the background an open closet shelf holds the phone wrapped in a towel; a calm empty area of plain background above the character; the character in the left half, the shelf in the right half.",
+   "picture": "the main character sits calm and content at a light wooden desk and writes with a pencil on a sheet of paper, not looking at its phone; the phone lies forgotten on a small stool in the foreground with a small cobweb on its corner. White wall, nothing else",
    "details": [
-    "the phone wrapped in a towel",
-    "the pen on the blank sheet"
+    "the calm working character",
+    "the phone with the cobweb"
    ],
-   "hero_state": "golden",
+   "hero_state": "bright",
    "fallback": false,
    "preflight": {
     "issues": [],
-    "rewritten": true,
-    "faults": [
-     2
-    ],
-    "original": "medium shot: the main character sits at a desk, holding the pen on the blank sheet, calm smile, relaxed shoulders; in the background an open closet shelf holds the phone wrapped in a towel; a calm empty area of plain background above the character; the character in the left half, the shelf in the right half."
+    "rewritten": false,
+    "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "lib"
+   "board": "new"
   },
   {
    "index": 52,

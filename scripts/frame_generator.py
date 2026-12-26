@@ -587,6 +587,28 @@ def done_sigs(video_dir):
     return {r["index"]: (r.get("key"), r.get("plan_sig")) for r in frames if r.get("status") not in ("rejected", "failed")}
 
 
+def drop_superseded(video_dir, plan):
+    """Раскадровка сменила библиотечную картинку или повтор на "new": прежняя запись и файл кадра уходят, иначе
+    восстановление вернуло бы старую картинку, а новая так и не нарисовалась бы. Возвращает номера кадров с 1."""
+    rp = os.path.join(video_dir, "media_plan", "frames_report.json")
+    if not os.path.exists(rp):
+        return []
+    with open(rp, encoding="utf-8") as fh:
+        rep = json.load(fh)
+    new = {f["index"] for f in plan["frames"] if f.get("board") == "new"}
+    gone = [r["index"] for r in rep["frames"] if r["index"] in new and re.match(r"library$|same:", r.get("source") or "")]
+    if gone:
+        rep["frames"] = [r for r in rep["frames"] if r["index"] not in gone]
+        with open(rp + ".tmp", "w", encoding="utf-8") as fh:
+            json.dump(rep, fh, ensure_ascii=False, indent=1)
+        os.replace(rp + ".tmp", rp)
+        for i in gone:                                 # оригинал остаётся в library/cat
+            png = os.path.join(video_dir, "frames", f"{i + 1:03d}.png")
+            if os.path.exists(png):
+                os.remove(png)
+    return [i + 1 for i in gone]
+
+
 def protected(video_dir, plan):
     """Номера кадров, которые генератор не перерисовывает никогда: картинка из библиотеки (в том числе владельца),
     повтор другого кадра или кадр, принятый глазами. Нужен новый рисунок — фраза меняется в раскадровке на "new".
@@ -673,6 +695,9 @@ def main():
     backend = make_backend(img_gw)
     only = {int(x) - 1 for x in a.only.split(",") if x.strip()}
     import cat_library
+    changed = drop_superseded(a.video_dir, plan)
+    if changed:
+        print("Вместо библиотечной картинки — новый рисунок:", ", ".join(map(str, changed)))
     back, lost = cat_library.restore_frames(a.video_dir)
     if back:
         print(f"Восстановлено из библиотеки без оплаты: {len(back)} кадров")

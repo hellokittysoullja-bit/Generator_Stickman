@@ -2,9 +2,9 @@
  "model": "cx/gpt-image-2.5",
  "size": "1536x1024",
  "quality": "medium",
- "look": "d896114aba6316e1",
+ "look": "4702207afdd58460",
  "judge_model": null,
- "spent_this_run": 1382850,
+ "spent_this_run": 197550,
  "gateway": {
   "base_url": "https://anymodel.org/v1",
   "calls": 0,
@@ -31,8 +31,7 @@
    "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/001.png",
    "objects": [],
-   "plan_sig": "a571ee94d629c7db3440",
-   "chosen_sha": "d7931da138e25ddbd78926cb539dbf57fb8322497dd52281e08d04ce0a78879e"
+   "plan_sig": "5813ea050473db6b4275"
   },
   {
    "index": 1,
@@ -46,8 +45,7 @@
    "chosen": "lib_2026-11-04_videos_22_minutka_reel_gen_p6_up_de868051.png",
    "path": "frames/002.png",
    "objects": [],
-   "plan_sig": "9fdf4abfe2efcaf21f16",
-   "chosen_sha": "de868051703712f84227353dfc1ad89dc1351419fc08ef77ca4d2fcdcc30ec4d"
+   "plan_sig": "966fcad3f1afbf2aa3d8"
   },
   {
    "index": 2,
@@ -61,8 +59,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_9b5abe01.png",
    "path": "frames/003.png",
    "objects": [],
-   "plan_sig": "09e029ae7b87b79d4864",
-   "chosen_sha": "9b5abe01b3fb0da26276da07c76fc235b0285f55ec94629b4b1ddecabd9bf4b5"
+   "plan_sig": "cbb344ead41f716e393a"
   },
   {
    "index": 3,
@@ -76,8 +73,7 @@
    "chosen": "lib_2026-11-03_owner_wait_phone_wide_2e1f3231.png",
    "path": "frames/004.png",
    "objects": [],
-   "plan_sig": "0ca8a7dea43a57300a09",
-   "chosen_sha": "2e1f323174d22a5408c18960a29697f126842afc697245c3d672718ffa7d0181"
+   "plan_sig": "b6d462f42bbec7ed8611"
   },
   {
    "index": 4,
@@ -91,8 +87,7 @@
    "chosen": "lib_2026-11-13_owner_IMG_4952_708b771e.png",
    "path": "frames/005.png",
    "objects": [],
-   "plan_sig": "f523c1fda83931b56e34",
-   "chosen_sha": "708b771ec302c479fc58be4985430f92f1b060282f2dbb9a9317db62ccc9a8ea"
+   "plan_sig": "a8d3870dd850954545f9"
   },
   {
    "index": 5,
@@ -106,8 +101,7 @@
    "chosen": "lib_2026-11-11_gen_cx_gpt-image-2_5_1bdb80dc.png",
    "path": "frames/006.png",
    "objects": [],
-   "plan_sig": "fc2c5e7162a7db3dbdaa",
-   "chosen_sha": "1bdb80dc2066d3c67b66059a8a038b540048d0c73aad2b909a400071aa1d9361"
+   "plan_sig": "fb274fcbe148590043a0"
   },
   {
    "index": 6,
@@ -121,23 +115,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_90183e77.png",
    "path": "frames/007.png",
    "objects": [],
-   "plan_sig": "362ad4248af850268df0",
-   "chosen_sha": "90183e773784f7ef951bdfea3745e9f9fbf8bfc10f310996291e7bddf0e12265"
-  },
-  {
-   "index": 7,
-   "key": "02e5d38391343a67",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-12-03_gen_cx_gpt-image-2_5_78b7a1f3.png",
-   "path": "frames/008.png",
-   "objects": [],
-   "plan_sig": "29c1c61998bacbdfcc7d",
-   "chosen_sha": "78b7a1f3bf3030901355f86386ef7a71a521d2e4ffbce344f67a96d7227dffea"
+   "plan_sig": "9e0e9e6cd6bbc56b0f1d"
   },
   {
    "index": 8,
@@ -151,8 +129,7 @@
    "chosen": "lib_2026-11-05_videos_23_stirka_reel_gen_p3_call_07922b90.png",
    "path": "frames/009.png",
    "objects": [],
-   "plan_sig": "97228ee292826e30437c",
-   "chosen_sha": "07922b906230145b100c4b1992a169bbb0646b5467bd82aba0d5c9d847297e71"
+   "plan_sig": "1f7de86b1e34c5b79fca"
   },
   {
    "index": 9,
@@ -166,14 +143,13 @@
    "chosen": "lib_2026-11-03_gen_cx_gpt-image-2_5_cef54cb4.png",
    "path": "frames/010.png",
    "objects": [],
-   "plan_sig": "f7e67f541fb3026aa4b9",
-   "chosen_sha": "cef54cb45b2d70fc6e58ca07d4ae7cd845dda4607940f34772d277e3d991211b"
+   "plan_sig": "1d42c1f4d997fe52cfb1"
   },
   {
    "index": 10,
    "key": "61b3d55bd7a40464",
    "sig": "ccbb8d3f648579e36f23",
-   "plan_sig": "f0f03cb380e1f50e9d89",
+   "plan_sig": "ee139069cf90bcb0cf11",
    "kind": "scene",
    "labels": [],
    "hero": true,
@@ -214,8 +190,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_70cf5dc4.png",
    "path": "frames/012.png",
    "objects": [],
-   "plan_sig": "5aec9232fd87af7c08ea",
-   "chosen_sha": "70cf5dc4e8e955f56f57cab7638ca2aeab26a8c0c49aa811ca5ad895fda14a82"
+   "plan_sig": "95f12ce1fb49ea097689"
   },
   {
    "index": 12,
@@ -229,8 +204,7 @@
    "chosen": "lib_2026-10-25_videos_04_noch_reel_gen_n5_bed_side_bc498c2b.png",
    "path": "frames/013.png",
    "objects": [],
-   "plan_sig": "d9b7e2530978d55492ef",
-   "chosen_sha": "bc498c2b2fe1c20a2ed8af9150a98595b5de22838e8cf4728d9cf45775d9d334"
+   "plan_sig": "1ac2122a8bf9a86190d4"
   },
   {
    "index": 13,
@@ -244,8 +218,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_8319c7a6.png",
    "path": "frames/014.png",
    "objects": [],
-   "plan_sig": "7ae09500529a01498cd1",
-   "chosen_sha": "8319c7a660e9e6474184936506325d7dd117947535f8c2d0fe33e85958582189"
+   "plan_sig": "04923d65901fb93419ea"
   },
   {
    "index": 14,
@@ -259,38 +232,40 @@
    "chosen": "lib_2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
    "path": "frames/015.png",
    "objects": [],
-   "plan_sig": "31d1de2615f4d73599ea",
-   "chosen_sha": "d09bb6d1cd6616b9f1e691a08d15ae9b8e54f638f6b5f62fc8b8c304ac2e8c91"
-  },
-  {
-   "index": 15,
-   "key": "22e6b2c8cee06ba6",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
-   "path": "frames/016.png",
-   "objects": [],
-   "plan_sig": "521f44d465324b6c3dc0",
-   "chosen_sha": "2c7bd8ffed48911962f9658b7075f93ae90a1b6061936c7def500dedbe58f903"
+   "plan_sig": "5557bb202c5df418ec30"
   },
   {
    "index": 16,
    "key": "42ad974413958880",
+   "sig": "ac011c2a067a3f4bb765",
+   "plan_sig": "de65dc35ee57c2d13104",
    "kind": "scene",
    "labels": [],
    "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_0bfa1e66.png",
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character leans forward with its nose and whiskers pulled toward the glowing screen of its big phone standing upright, a big red horseshoe magnet stuck on top of the phone, a few short curved lines of pulling between them, the character's hind paws dig into the ground and its eyes are wide. Pure white empty background, no room. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
    "path": "frames/017.png",
-   "objects": [],
-   "plan_sig": "e31a877bbd5206a0f828",
-   "chosen_sha": "0bfa1e66823ff155e2e0884d0ce46b0d14213f71e91a1d4a162a36cbe6639047"
+   "chosen_sha": "94a9407f0973e915408b37c1387ab904d16165b3482c0da1b194f142f79c5d34",
+   "status": "unchecked",
+   "chosen": "8512972ba8e0c8537ab5.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "8512972ba8e0c8537ab5.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "8512972ba8e0c8537ab5.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
   },
   {
    "index": 17,
@@ -304,8 +279,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
    "path": "frames/018.png",
    "objects": [],
-   "plan_sig": "74ee01cbc88ba9e2acf9",
-   "chosen_sha": "c453a2b1ee2493a05dc90e71c0d5087ed555145ce86cf03f5fdca7eda151f306"
+   "plan_sig": "7708887a65037081dc39"
   },
   {
    "index": 18,
@@ -319,8 +293,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_8b82a630.png",
    "path": "frames/019.png",
    "objects": [],
-   "plan_sig": "276265c512c033e9cb15",
-   "chosen_sha": "8b82a63040933afbc14882713c9e5a3734ace3a98ffae9f631916dcdfa88a961"
+   "plan_sig": "8eb1a56c962d1d4a3b3b"
   },
   {
    "index": 19,
@@ -334,14 +307,13 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_cd1fc3c8.png",
    "path": "frames/020.png",
    "objects": [],
-   "plan_sig": "97e630e98f5298dd5b38",
-   "chosen_sha": "cd1fc3c87d4fdfe130c24b1f094eed4113ad57b1495c9aad6346a336318388bc"
+   "plan_sig": "91949f968762d4ca00ea"
   },
   {
    "index": 20,
    "key": "38718f35cdfb8054",
    "sig": "b2e39c0242bcd6465310",
-   "plan_sig": "1edcec8190c380bfd7ed",
+   "plan_sig": "4701258ad417c8c5e4fb",
    "kind": "scene",
    "labels": [],
    "hero": true,
@@ -382,8 +354,7 @@
    "chosen": "lib_2026-11-04_videos_22_minutka_reel_gen_p4_sink_92f9d24e.png",
    "path": "frames/022.png",
    "objects": [],
-   "plan_sig": "95ca91197c4d732eae7e",
-   "chosen_sha": "92f9d24e30d6d8e49b365727d9e4b9919325231528bbf4ca2c3f1a14f1b5ecbb"
+   "plan_sig": "50d2d9c77a4b102e7429"
   },
   {
    "index": 22,
@@ -397,8 +368,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_faf01a7c.jpg",
    "path": "frames/023.png",
    "objects": [],
-   "plan_sig": "bf7718b2131912a7fb50",
-   "chosen_sha": "faf01a7cee9ae1d1bf5c6d41057f66ee83f31c5bb38c3e237e3c76a5143525c8"
+   "plan_sig": "9b550b488e9a97d6fd68"
   },
   {
    "index": 23,
@@ -412,8 +382,7 @@
    "chosen": "lib_2026-12-26_owner_kot_boks_telefon_v2_d9b3e009.png",
    "path": "frames/024.png",
    "objects": [],
-   "plan_sig": "826dc840760ec07c8e2f",
-   "chosen_sha": "d9b3e00975662739a33b5335357902d94ed43571d08c92a15c538a5d600b4b08"
+   "plan_sig": "d157c98d4d99cb134002"
   },
   {
    "index": 24,
@@ -423,12 +392,11 @@
    "hero": true,
    "status": "ok",
    "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
+   "source": "same:21",
+   "chosen": "cea3c80ebb561123f393.png",
    "path": "frames/025.png",
    "objects": [],
-   "plan_sig": "4ffc6a9b68d6b5d69eb2",
-   "chosen_sha": "fa90b035f169205d8f96e7a8507b05912938c184025c7084e35f4745bf152dc7"
+   "plan_sig": "e495f9d1f08a74cffbf0"
   },
   {
    "index": 25,
@@ -442,8 +410,7 @@
    "chosen": "lib_2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
    "path": "frames/026.png",
    "objects": [],
-   "plan_sig": "42cef1bfc1d9ba33e087",
-   "chosen_sha": "db9f9f39349ff021020b70d88154fa474173adea0ba2a690bfe2d714780f479e"
+   "plan_sig": "c2c37046b49c26e1fd55"
   },
   {
    "index": 26,
@@ -457,38 +424,7 @@
    "chosen": "lib_2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
    "path": "frames/027.png",
    "objects": [],
-   "plan_sig": "0afb9de8cc8a92fc5600",
-   "chosen_sha": "db9f9f39349ff021020b70d88154fa474173adea0ba2a690bfe2d714780f479e"
-  },
-  {
-   "index": 27,
-   "key": "dc6abe672ee9493a",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
-   "path": "frames/028.png",
-   "objects": [],
-   "plan_sig": "e7467e45c69e3b4aa625",
-   "chosen_sha": "4270276dab267d061b0e215fc35a061a45c4619b9d26ff1ee3e3008e454ea799"
-  },
-  {
-   "index": 28,
-   "key": "a80e41687a8a9cda",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "same:18",
-   "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
-   "path": "frames/029.png",
-   "objects": [],
-   "plan_sig": "30fdac90b00ae165a70b",
-   "chosen_sha": "c453a2b1ee2493a05dc90e71c0d5087ed555145ce86cf03f5fdca7eda151f306"
+   "plan_sig": "b501bb4926904705451e"
   },
   {
    "index": 29,
@@ -502,8 +438,7 @@
    "chosen": "lib_2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
    "path": "frames/030.png",
    "objects": [],
-   "plan_sig": "da40373cd226988cd003",
-   "chosen_sha": "4270276dab267d061b0e215fc35a061a45c4619b9d26ff1ee3e3008e454ea799"
+   "plan_sig": "aa6d70f29663d0a7ce55"
   },
   {
    "index": 30,
@@ -517,68 +452,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
    "path": "frames/031.png",
    "objects": [],
-   "plan_sig": "e4ec46d698587a9e57b6",
-   "chosen_sha": "d4be2cae6ff4bd018a6f3ae61a9f8631c133d55f7b346825125af9b6df9bc28e"
-  },
-  {
-   "index": 31,
-   "key": "07cead2b11bf660e",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-11-05_videos_24_bloknot_reel_gen_p4_museum_1694370d.png",
-   "path": "frames/032.png",
-   "objects": [],
-   "plan_sig": "b983a2956bbd53ad6a24",
-   "chosen_sha": "1694370dc51a11aa412bb9dfd529b0ce21d639060933384885b061e45b48d10a"
-  },
-  {
-   "index": 32,
-   "key": "f2adac0a7ea9b156",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_acb84422.png",
-   "path": "frames/033.png",
-   "objects": [],
-   "plan_sig": "b1b76021f0623cc0e26d",
-   "chosen_sha": "acb844224dd463a3661283bd9c80918a2c379d8e84ad9ad1c6aa8383a1ba4f79"
-  },
-  {
-   "index": 33,
-   "key": "7d37c19497aa460a",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_391c1f59.png",
-   "path": "frames/034.png",
-   "objects": [],
-   "plan_sig": "5e504c7dd824aa1a0bab",
-   "chosen_sha": "391c1f597937ecd7f63df45e05f5cdb7c3e0bb6ca52812727b90da595e03924b"
-  },
-  {
-   "index": 34,
-   "key": "bcdfeefc80290be1",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_8f201fd2.png",
-   "path": "frames/035.png",
-   "objects": [],
-   "plan_sig": "c14ea06b92795e99b9ea",
-   "chosen_sha": "8f201fd2f6cf48170ff82d7d5a71419c4b155bcca586ab0d323e82f74e3c6019"
+   "plan_sig": "ab271a7bd7179cc9b687"
   },
   {
    "index": 35,
@@ -592,8 +466,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_70857920.png",
    "path": "frames/036.png",
    "objects": [],
-   "plan_sig": "e2fa87b44e59ae9e4361",
-   "chosen_sha": "7085792003b6b67a757bce2524b803984dc359ddf4dd819068fb7213abad0c4d"
+   "plan_sig": "9ea190242eaf64005d96"
   },
   {
    "index": 36,
@@ -607,8 +480,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_9de03a1b.png",
    "path": "frames/037.png",
    "objects": [],
-   "plan_sig": "e79e1f9dbaf0b5bd1976",
-   "chosen_sha": "9de03a1bd2f73eef1f0c0fe5e589331a7a22dade8bf37fdb5aa029e094610d89"
+   "plan_sig": "73e5839efc58253d162e"
   },
   {
    "index": 37,
@@ -622,8 +494,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_bb675af3.png",
    "path": "frames/038.png",
    "objects": [],
-   "plan_sig": "22f1c8ac67d00b66cfb9",
-   "chosen_sha": "bb675af370e0c1d2622441f1b9503ab4e0cd86221749ac18829e01cbbfdf6107"
+   "plan_sig": "898f35d3915e2d21da96"
   },
   {
    "index": 38,
@@ -637,23 +508,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_bc9df0e7.png",
    "path": "frames/039.png",
    "objects": [],
-   "plan_sig": "550ad1124fc656abf21e",
-   "chosen_sha": "bc9df0e727b23c8b9aaab82e84b146de13452cf2663af10fd02f1b5ab67984e0"
-  },
-  {
-   "index": 40,
-   "key": "fb904d2d2a3572c4",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_8776e135.png",
-   "path": "frames/041.png",
-   "objects": [],
-   "plan_sig": "6ca96b1489d485064777",
-   "chosen_sha": "8776e135cbce74a9c929987076becaed2cb5a86f3f2e4de09183fd443e801683"
+   "plan_sig": "3a74f536d3a4f0c28d8b"
   },
   {
    "index": 41,
@@ -667,14 +522,13 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_f08e8342.png",
    "path": "frames/042.png",
    "objects": [],
-   "plan_sig": "f3ee4b12215b5a3613a1",
-   "chosen_sha": "f08e834245c086cbe6ae3c5ab5018ca924a73f87d725d5473ff9b5391e3f7fb9"
+   "plan_sig": "9a14f7d7e19865f74984"
   },
   {
    "index": 42,
    "key": "e526df6dfffdcead",
    "sig": "6ec07c5b9f386e265b8e",
-   "plan_sig": "ca28cb4232bfba1f4583",
+   "plan_sig": "f1e1bb86202c26b841d2",
    "kind": "scene",
    "labels": [],
    "hero": true,
@@ -715,8 +569,7 @@
    "chosen": "lib_2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.png",
    "path": "frames/044.png",
    "objects": [],
-   "plan_sig": "4ddd22dff5b923602b01",
-   "chosen_sha": "1bf43bd62be666dd4607513c68ff53a9065d8e458fc464a290afcb22f1a00338"
+   "plan_sig": "4f73bbeab6a8f1acbb58"
   },
   {
    "index": 44,
@@ -730,8 +583,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_25763146.png",
    "path": "frames/045.png",
    "objects": [],
-   "plan_sig": "cd418003603c61c16853",
-   "chosen_sha": "257631466f9fa0495a8e687ef7fa824f4ab6e1c4ad95622ee13abc487bdbaaf3"
+   "plan_sig": "5a6fb728c7eda4308704"
   },
   {
    "index": 45,
@@ -745,8 +597,7 @@
    "chosen": "lib_2026-11-04_videos_19_opozdal_reel_gen_d5_timer_b3b8e9f6.png",
    "path": "frames/046.png",
    "objects": [],
-   "plan_sig": "c751163e75875a904a32",
-   "chosen_sha": "b3b8e9f6ff0618d2015d61547f8f2c0be93377a4baa10734a08fc72ae603de14"
+   "plan_sig": "76a4ca7944eded45478e"
   },
   {
    "index": 46,
@@ -760,8 +611,7 @@
    "chosen": "lib_2026-12-26_owner_uchenaya_telefon_grafik_a5207fa8.png",
    "path": "frames/047.png",
    "objects": [],
-   "plan_sig": "ac8c48547050b4146603",
-   "chosen_sha": "a5207fa8631505d2af6b4c1e7b23f56e087036ddbccd199dcaf83c05d7647968"
+   "plan_sig": "9bb97717a03324280e13"
   },
   {
    "index": 47,
@@ -775,8 +625,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_27572fe2.png",
    "path": "frames/048.png",
    "objects": [],
-   "plan_sig": "cbdb21d2c8a7d3292921",
-   "chosen_sha": "27572fe2a6517dd9f22d83bbbab84183138f6bee9107ba8cf7caf7d3478118c5"
+   "plan_sig": "64a19821d6b093dea25e"
   },
   {
    "index": 49,
@@ -790,8 +639,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
    "path": "frames/050.png",
    "objects": [],
-   "plan_sig": "839969d9320f68768f7f",
-   "chosen_sha": "081c879752566a5b4c3ab17775de98ad2b21e730b564333a02a785b33837657b"
+   "plan_sig": "fb5df2808df72cefcd3f"
   },
   {
    "index": 50,
@@ -805,23 +653,7 @@
    "chosen": "lib_2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png",
    "path": "frames/051.png",
    "objects": [],
-   "plan_sig": "2ab087f96f003062b30b",
-   "chosen_sha": "dd4f2f7e1d0f599623efc69315b30faa529b2fba16efc29c8cff56ba3bff3426"
-  },
-  {
-   "index": 51,
-   "key": "40201aaf8ad1847a",
-   "kind": "scene",
-   "labels": [],
-   "hero": true,
-   "status": "ok",
-   "check": "eyes",
-   "source": "library",
-   "chosen": "lib_2026-12-03_gen_cx_gpt-image-2_5_32f8150b.png",
-   "path": "frames/052.png",
-   "objects": [],
-   "plan_sig": "881d5f50fe18628ab5d8",
-   "chosen_sha": "32f8150b1b97bd08f1ce6a23a4601426f435d925995e08fd0e1657eb20b14352"
+   "plan_sig": "1e1d6225f4abb5b69e9a"
   },
   {
    "index": 52,
@@ -835,8 +667,7 @@
    "chosen": "lib_2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
    "path": "frames/053.png",
    "objects": [],
-   "plan_sig": "5aaa3c6415e5e183becf",
-   "chosen_sha": "ea22e3615e3815e20efb03b82bccd9d8f31bcadb567ee170503e9e2a1bf1c4b9"
+   "plan_sig": "09310ea0f61d1dec81ba"
   },
   {
    "index": 53,
@@ -850,8 +681,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_ea458ed6.png",
    "path": "frames/054.png",
    "objects": [],
-   "plan_sig": "bba3a3c25217f4ad21c9",
-   "chosen_sha": "ea458ed6ec6f9e3d0d385a723dd523a0699c36435d0dd9baee7ce3fd1158edba"
+   "plan_sig": "f695cb981c442827a415"
   },
   {
    "index": 54,
@@ -865,8 +695,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
    "path": "frames/055.png",
    "objects": [],
-   "plan_sig": "c42c9bbe25e05f338d09",
-   "chosen_sha": "516c272d76c2a4dbd7ef38f7bf2601b9ed6206f4b51e94a24c223ad0c0779432"
+   "plan_sig": "7ee145b14b5cac6ab69b"
   },
   {
    "index": 55,
@@ -880,8 +709,7 @@
    "chosen": "lib_2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",
    "path": "frames/056.png",
    "objects": [],
-   "plan_sig": "8a729b07b82a4c354ebf",
-   "chosen_sha": "a556a0193afc111cdb2435fb8cd74830fac13813f1732e4f567605c22adb678b"
+   "plan_sig": "c73234c07da0c40a99b6"
   },
   {
    "index": 56,
@@ -895,8 +723,7 @@
    "chosen": "lib_2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
    "path": "frames/057.png",
    "objects": [],
-   "plan_sig": "c1f2e954e09bf69b76d7",
-   "chosen_sha": "3210e6c7452cc2950d882ebca072e339e4585f7ad201b3fe250c42fb09cb18ff"
+   "plan_sig": "7a80b41955fe8ffc60c7"
   },
   {
    "index": 57,
@@ -910,8 +737,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_22f91386.jpg",
    "path": "frames/058.png",
    "objects": [],
-   "plan_sig": "228460bfc685280e5050",
-   "chosen_sha": "22f91386f15528e8a71e2b92fc965365fd50021becdbb517fd642c50675051fb"
+   "plan_sig": "4bda8176287274eaf51e"
   },
   {
    "index": 58,
@@ -925,8 +751,7 @@
    "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/059.png",
    "objects": [],
-   "plan_sig": "672731ee3b8ae0d0b481",
-   "chosen_sha": "d7931da138e25ddbd78926cb539dbf57fb8322497dd52281e08d04ce0a78879e"
+   "plan_sig": "0b2bc1ba3503f6be601e"
   },
   {
    "index": 59,
@@ -940,8 +765,7 @@
    "chosen": "lib_2026-11-04_videos_21_znayu_reel_gen_k1_tips_23890a3f.png",
    "path": "frames/060.png",
    "objects": [],
-   "plan_sig": "48d4e48dd033a838f35d",
-   "chosen_sha": "23890a3f54210ed646cc1c4f3a29d35a2c4ef6758363d2e103ac226e94b7ab4a"
+   "plan_sig": "9d6c15c1ebcf9aa1a055"
   }
  ]
 }

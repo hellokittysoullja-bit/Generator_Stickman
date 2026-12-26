@@ -149,3 +149,16 @@ def test_style_samples_are_owner_pictures(video):
     assert len(look.style) == 3 and all(h(p) in owner for p in look.style)
     assert "no thick clean outlines" not in look.palette and "small, never taller than its ear" in look.palette
     assert "big and bright" not in json.dumps(look.hero_states)
+
+
+def test_library_frame_switched_to_new_is_really_drawn(tmp_path):
+    """Раскадровка меняет картинку библиотеки на «new»: старая не возвращается восстановлением (26.12)."""
+    import cat_library
+    d = _fresh_clone("L05_telefon", tmp_path)
+    with open(os.path.join(d, "media_plan", "frame_plan.json"), encoding="utf8") as f:
+        plan = json.load(f)
+    fr = next(f for f in plan["frames"] if f["board"] == "lib")
+    fr["board"], n = "new", fr["index"] + 1
+    assert n in fg.drop_superseded(d, plan) and fg.drop_superseded(d, plan) == []
+    cat_library.restore_frames(d)
+    assert not os.path.exists(os.path.join(d, "frames", f"{n:03d}.png"))

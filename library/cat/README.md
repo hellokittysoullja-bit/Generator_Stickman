@@ -1,10 +1,10 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **527**, 1255 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **531**, 1264 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
-## генерация (222)
+## генерация (226)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -226,10 +226,14 @@
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_f3ee3da8.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_f3ee3da8.png](originals/2026-12-10_gen_cx_gpt-image-2_5_f3ee3da8.png)<br>1536×1024, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-10_gen_cx_gpt-image-2_5_f4e48748.jpg) | [2026-12-10_gen_cx_gpt-image-2_5_f4e48748.png](originals/2026-12-10_gen_cx_gpt-image-2_5_f4e48748.png)<br>1536×1024, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_160f19a7.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_160f19a7.png](originals/2026-12-26_gen_cx_gpt-image-2_5_160f19a7.png)<br>1254×1254, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference image 1 shows only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 2 is the m… |
+| ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_2e53b1f6.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_2e53b1f6.png](originals/2026-12-26_gen_cx_gpt-image-2_5_2e53b1f6.png)<br>1199×1312, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
 | ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_4b90b308.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_4b90b308.png](originals/2026-12-26_gen_cx_gpt-image-2_5_4b90b308.png)<br>1535×1024, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
+| ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_5ef29271.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_5ef29271.png](originals/2026-12-26_gen_cx_gpt-image-2_5_5ef29271.png)<br>1535×1024, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
 | ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_8feecd7a.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_8feecd7a.png](originals/2026-12-26_gen_cx_gpt-image-2_5_8feecd7a.png)<br>1536×1024, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-2 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 3 is the… |
+| ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_94a9407f.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_94a9407f.png](originals/2026-12-26_gen_cx_gpt-image-2_5_94a9407f.png)<br>1535×1024, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
 | ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_b8e18b86.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_b8e18b86.png](originals/2026-12-26_gen_cx_gpt-image-2_5_b8e18b86.png)<br>1535×1024, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
 | ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_d58cf3fc.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_d58cf3fc.png](originals/2026-12-26_gen_cx_gpt-image-2_5_d58cf3fc.png)<br>1535×1024, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
+| ![](thumbs/2026-12-26_gen_cx_gpt-image-2_5_ff1f1210.jpg) | [2026-12-26_gen_cx_gpt-image-2_5_ff1f1210.png](originals/2026-12-26_gen_cx_gpt-image-2_5_ff1f1210.png)<br>1752×897, 2026-12-26 | scripts/frame_generator.py videos/L05_telefon --confirm-spend | Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the… |
 
 ## герой: состояние (3)
 

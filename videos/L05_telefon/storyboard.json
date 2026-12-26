@@ -29,8 +29,14 @@
    "note": "«всё остальное время я был в телефоне» — ноутбук в стороне, кот в телефоне"
   },
   "8": {
-   "lib": "2026-12-03_gen_cx_gpt-image-2_5_78b7a1f3.png",
-   "note": "обещание: покажу почему тянет, как, что делать — кот шагает по ступени"
+   "new": "the main character sits facing the viewer like a friendly host and points with one paw at three things standing in a row beside it: its phone, a neatly folded striped towel and a small sand timer with yellow sand. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the row of three things",
+    "the pointing paw"
+   ],
+   "note": "«покажу, почему тянет, как сделать, что делать»",
+   "state": "bright"
   },
   "9": {
    "lib": "2026-11-05_videos_23_stirka_reel_gen_p3_call_07922b90.png",
@@ -68,12 +74,25 @@
    "note": "«за один вечер перестал залипать» — вечер, кот читает в кресле"
   },
   "16": {
-   "lib": "2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
-   "note": "«сделай все шаги, а не один» — лестница"
+   "new": "the main character happily steps onto the first of only three low wide wooden steps, looking up at a small red flag standing on the third step; the whole little staircase is lower than the character is tall. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the three low steps",
+    "the small red flag"
+   ],
+   "note": "«простая и бесплатная… сделай все шаги»: три низкие ступеньки",
+   "state": "bright",
+   "phone": false
   },
   "17": {
-   "lib": "2026-11-04_gen_cx_gpt-image-2_0bfa1e66.png",
-   "note": "«почему ты вообще залипаешь?» — кот крупно с телефоном"
+   "new": "the main character leans forward with its nose and whiskers pulled toward the glowing screen of its big phone standing upright, a big red horseshoe magnet stuck on top of the phone, a few short curved lines of pulling between them, the character's hind paws dig into the ground and its eyes are wide. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the phone with the magnet",
+    "the wide eyes"
+   ],
+   "note": "«почему ты вообще залипаешь»: телефон-магнит",
+   "state": "ember"
   },
   "18": {
    "lib": "2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
@@ -111,8 +130,8 @@
    "note": "«воюют с телефоном, а дело в скуке» — вариант владельца 26.12"
   },
   "25": {
-   "lib": "2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
-   "note": "«А теперь представь такую ситуацию» — кот представляет"
+   "same": 21,
+   "note": "«представь ситуацию» — та самая очередь, дальше у кота забирают телефон"
   },
   "26": {
    "lib": "2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png",
@@ -123,12 +142,24 @@
    "note": "«тебе правда сейчас туда надо?» — крупно рука с телефоном и лицо кота"
   },
   "28": {
-   "lib": "2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
-   "note": "«нет, это я скуку забиваю» — левая половина: кот виновато смотрит на телефон"
+   "new": "the main character stands still with one paw on its chest and eyes lowered in an honest calm thoughtful look, its other paw lowers its phone down away from its face; an empty round soft grey thought cloud floats above its head. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the paw on the chest",
+    "the lowered phone"
+   ],
+   "note": "«честно отвечаешь себе: нет, это я скуку забиваю»",
+   "state": "ember"
   },
   "29": {
-   "same": 18,
-   "note": "«за работой то же самое: файл грузится» — та же сцена ожидания, другой план"
+   "new": "the main character sits at a light wooden desk behind an open laptop, looking up surprised with an open mouth; from the right edge a human hand in a green knitted sleeve lifts the phone away from the character's stretched-out front paw. White wall, nothing else in the room",
+   "hero": true,
+   "details": [
+    "the hand taking the phone",
+    "the open laptop"
+   ],
+   "note": "«за работой то же самое… тот же человек снова забирает телефон»",
+   "state": "ember"
   },
   "30": {
    "same": 28,
@@ -139,20 +170,45 @@
    "note": "«пятнадцать секунд дыхания» — кот дышит, глаза закрыты"
   },
   "32": {
-   "lib": "2026-11-05_videos_24_bloknot_reel_gen_p4_museum_1694370d.png",
-   "note": "ре-хук: «одна вещь, которую почти все пропускают» — сокровище за ограждением"
+   "new": "the main character stands at the edge of a small wooden footbridge and looks down at a gap in the middle where exactly one plank is missing; the missing plank lies on the ground next to the character. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the gap in the bridge",
+    "the missing plank"
+   ],
+   "note": "«одна вещь, без которой ни один шаг не сработает»: недостающая доска",
+   "state": "bright",
+   "phone": false
   },
   "33": {
-   "lib": "2026-10-28_gen_cx_gpt-image-2_acb84422.png",
-   "note": "«с собой легко договориться» — кот спорит сам с собой"
+   "new": "the main character stands in front of a tall standing mirror with a light wooden frame and shakes paws with its own reflection, both with a sly little smile, while its other paw hides its phone behind its back. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the reflection in the mirror",
+    "the phone behind the back"
+   ],
+   "note": "«не твоя голова: с собой легко договориться»",
+   "state": "bright"
   },
   "34": {
-   "lib": "2026-10-27_gen_cx_gpt-image-2_391c1f59.png",
-   "note": "«что-то снаружи отрезает от телефона» — кот закрывает дверь"
+   "new": "a human hand in a green knitted sleeve holds a sand timer with yellow sand upright in the air exactly between the main character on the left and its phone standing on the right; the character sits and looks at the sand timer. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the sand timer in the hand",
+    "the phone on the right"
+   ],
+   "note": "«что-то снаружи на пятнадцать секунд отрезает от телефона»",
+   "state": "ember"
   },
   "35": {
-   "lib": "2026-11-04_gen_cx_gpt-image-2_5_8f201fd2.png",
-   "note": "«мозг хочет быстро получить удовольствие» — игровой автомат"
+   "new": "the phone lies on a small round light wooden table under a big clear glass dome with a round knob; the main character presses its nose and one front paw against the glass and stares at the phone with longing. Pure white empty background, no room. ",
+   "hero": true,
+   "details": [
+    "the phone under the glass dome",
+    "the nose on the glass"
+   ],
+   "note": "«хочет удовольствие, а его не пускают»",
+   "state": "ember"
   },
   "36": {
    "lib": "2026-10-27_gen_cx_gpt-image-2_70857920.png",
@@ -175,8 +231,15 @@
    "note": "«тогда и тянуться не к чему» — держится кадр 39"
   },
   "41": {
-   "lib": "2026-10-28_gen_cx_gpt-image-2_8776e135.png",
-   "note": "исследование: телефон на столе, в сумке, в другой комнате — три панели"
+   "new": "three separate small scenes side by side with wide white gaps between them, in each one the same kind of light wooden desk with a student writing on a sheet of paper. LEFT: a boy in a blue sweater, a phone lies face down on his desk. MIDDLE: a girl in a pink sweater, her desk has only the paper, a phone sticks out of the open yellow bag standing on the floor. RIGHT: a boy in a green sweater, his desk has only the paper, a phone lies on a small stool far behind an open door. Exactly three students and three phones. White background",
+   "hero": false,
+   "details": [
+    "the phone on the left desk",
+    "the phone in the bag",
+    "the phone behind the door"
+   ],
+   "note": "«на столе, в сумке, в другой комнате»",
+   "phone": false
   },
   "42": {
    "lib": "2026-10-28_gen_cx_gpt-image-2_f08e8342.png",
@@ -225,8 +288,14 @@
    "note": "«злится: к телефону тянет ещё сильнее» — кот жмёт красную кнопку"
   },
   "52": {
-   "lib": "2026-12-03_gen_cx_gpt-image-2_5_32f8150b.png",
-   "note": "«схема работает» — кот уверенно показывает путь"
+   "new": "the main character sits calm and content at a light wooden desk and writes with a pencil on a sheet of paper, not looking at its phone; the phone lies forgotten on a small stool in the foreground with a small cobweb on its corner. White wall, nothing else",
+   "hero": true,
+   "details": [
+    "the calm working character",
+    "the phone with the cobweb"
+   ],
+   "note": "«через несколько дней он перестаёт спорить»",
+   "state": "bright"
   },
   "53": {
    "lib": "2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
