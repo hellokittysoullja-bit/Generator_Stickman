@@ -25,6 +25,9 @@ for f in plan["frames"]:
     f["board"] = next(k for k in ("new", "lib", "same", "absorb", "done") if k in d)
     if "new" in d:
         f.update(kind="scene", labels=[], picture=d["new"], hero=bool(d.get("hero")), hero_state=d.get("state"))
+        f.pop("phone", None)
+        if d.get("phone"):                            # телефон кота — референс look/phone.* (владелец 26.12)
+            f["phone"] = True
         f["spec"] = {"focus": f["text"][:80], "subject": d["details"][0], "claims": [
             {"id": "core", "text": d["details"][0] + " is clearly drawn", "tier": "must"}]}
         f["preflight"] = {"issues": [], "rewritten": False, "note": "описание написано оркестратором 27.10"}

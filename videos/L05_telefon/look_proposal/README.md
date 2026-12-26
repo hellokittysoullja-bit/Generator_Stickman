@@ -1,1 +1,3 @@
-Образцы стиля для пробы: library/cat/originals/2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png и 2026-12-07_owner_kot_zhdet_chainik_27aed65d.png (картинки владельца). Герой — look/hero.png. Запуск: LOOK_DIR=<папка с style/, hero.*, palette.txt>.
+Облик L05 (проба 26.12 по слову владельца): образцы стиля — две картинки владельца из библиотеки (кот в кресле, кот у чайника),
+палитра — цветная, место действия по фразе, телефон кота — look/phone.png (iPhone из картинок владельца, кадры с полем "phone": true).
+Запуск генерации: LOOK_DIR=videos/L05_telefon/look_proposal SHOT_JUDGE=0 FRAME_PREFLIGHT=0 python scripts/frame_generator.py videos/L05_telefon --confirm-spend --only N

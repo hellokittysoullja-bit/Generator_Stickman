@@ -41,14 +41,15 @@
    "note": "«Я пробовал всё» — кот без сил среди скомканных листов"
   },
   "11": {
-   "new": "the main character sits on the floor among a small heap of abandoned anti-phone methods: a phone with a grey black-and-white screen, an old chunky green push-button phone like a brick, a phone in a blue case with a small yellow padlock on it, a phone with an almost empty home screen; the character shrugs with both paws, a puzzled tired face",
+   "new": "the main character sits on the floor and shrugs with both paws, a puzzled tired face; in front of it lies its one phone, the screen turned grey black-and-white, with a small yellow padlock and a short chain wrapped around the phone; around the phone lie a small sand timer with pink sand and a little blue trash bin with a few blank app tiles tossed into it",
    "hero": true,
    "state": "bright",
    "details": [
-    "the heap of methods",
+    "the locked phone",
     "the shrug"
    ],
-   "note": "«чёрно-белый режим, удалённые приложения, лимиты, телефон-кирпич»"
+   "note": "«чёрно-белый режим, удалённые приложения, лимиты, телефон-кирпич»",
+   "phone": true
   },
   "12": {
    "lib": "2026-10-28_gen_cx_gpt-image-2_70cf5dc4.png",
@@ -94,7 +95,8 @@
     "the phone in the paw",
     "the shopping basket"
    ],
-   "note": "«очередь за продуктами… снова открыть ленту»"
+   "note": "«очередь за продуктами… снова открыть ленту»",
+   "phone": true
   },
   "22": {
    "lib": "2026-11-04_videos_22_minutka_reel_gen_p4_sink_92f9d24e.png",
@@ -126,7 +128,8 @@
     "the hand taking the phone",
     "the surprised face"
    ],
-   "note": "«кто-то забирает его у тебя на пятнадцать секунд»"
+   "note": "«кто-то забирает его у тебя на пятнадцать секунд»",
+   "phone": true
   },
   "27": {
    "same": 26,
@@ -270,7 +273,8 @@
     "the empty chair at the party",
     "the glowing phone"
    ],
-   "note": "поворотная история: пропустил день рождения друга"
+   "note": "поворотная история: пропустил день рождения друга",
+   "phone": true
   },
   "57": {
    "lib": "2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",

@@ -48,8 +48,11 @@ def data_url(path, side=REF_SIDE):
 
 
 class Look:
-    def __init__(self, style, hero, hero_text=None, hero_states=None, hero_marks=None, palette=None):
+    def __init__(self, style, hero, hero_text=None, hero_states=None, hero_marks=None, palette=None, phone=None):
         self.style, self.hero = style, hero
+        # look/phone.* — телефон кота (владелец 26.12: «iPhone один в один, как на картинках, никаких кнопочных»).
+        # Уходит референсом только в кадры с полем плана "phone": true; без поля задание байт в байт прежнее.
+        self.phone = phone
         # look/palette.txt — палитра бренда в задании каждого кадра (критик 05.10: крафт-конверт и
         # деревянная комната спорили с правилом брендбука «тёплое — только кот и огонёк»)
         self.palette = palette
@@ -67,17 +70,21 @@ class Look:
         # иначе отклоняется как «не человек».
         self.hero_text = hero_text
 
-    def refs(self, with_hero):
-        """Референсы кадра по порядку: сначала образцы стиля, герой последним
+    def _paths(self, with_hero, with_phone=False):
+        return (list(self.style) + ([self.hero] if with_hero and self.hero else [])
+                + ([self.phone] if with_phone and self.phone else []))
+
+    def refs(self, with_hero, with_phone=False):
+        """Референсы кадра по порядку: сначала образцы стиля, затем герой, телефон кота последним
         (промпт ссылается на них в этом порядке)."""
-        paths = list(self.style) + ([self.hero] if with_hero and self.hero else [])
+        paths = self._paths(with_hero, with_phone)
         return [data_url(p) for p in paths]
 
-    def signature(self, with_hero):
+    def signature(self, with_hero, with_phone=False):
         """Отпечаток того, что уходит в модель: образцы стиля, герой — только
         для кадров с героем (смена героя не перерисовывает кадры без него)."""
         h = hashlib.sha256()
-        for p in list(self.style) + ([self.hero] if with_hero and self.hero else []):
+        for p in self._paths(with_hero, with_phone):
             h.update(os.path.basename(p).encode())
             with open(p, "rb") as f:
                 h.update(f.read())
@@ -120,4 +127,5 @@ def load(look_dir=None):
     pp = os.path.join(d, "palette.txt")
     if os.path.exists(pp):
         palette = " ".join(open(pp, encoding="utf-8").read().split()) or None
-    return Look(style, hero, hero_text, states, marks, palette)
+    phones = _images(os.path.join(d, "phone.*"))
+    return Look(style, hero, hero_text, states, marks, palette, phones[0] if phones else None)

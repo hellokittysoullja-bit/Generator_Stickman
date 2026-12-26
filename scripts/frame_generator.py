@@ -113,7 +113,12 @@ def palette_without_hero(palette):
     return out or "Colours: black ink and soft grey washes on cream paper; no warm colours anywhere."
 
 
-def build_prompt(frame, n_style, with_hero, hero_states=None, hero_marks=None, palette=None):
+PHONE_REF = ("is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the "
+             "same model, colour, rounded shape and square three-lens camera block on the back; only the angle "
+             "changes. There is only this one phone, never a push-button phone or any other model")
+
+
+def build_prompt(frame, n_style, with_hero, hero_states=None, hero_marks=None, palette=None, phone_ref=None):
     """Задание модели картинок: кто есть кто среди референсов (n_style образцов
     стиля, герой последним — look.refs), сцена от планировщика, ОДНО требование
     размера и раскладка, места под код, фон, чистые поверхности, стиль."""
@@ -129,6 +134,8 @@ def build_prompt(frame, n_style, with_hero, hero_states=None, hero_marks=None, p
                      "markings, body proportions and clothing if any; change only pose, action and expression")
         if hero_marks:
             parts.append(hero_marks)
+    if phone_ref:
+        parts.append(f"Reference image {phone_ref} {PHONE_REF}")
     parts.append("SCENE: " + _tidy(frame["picture"]))
     if frame.get("hero_live"):
         # кадр живой куклы (mascot_live): персонажа ставит сборщик. Живой кадр 07.10: по описанию «только конверт»
@@ -267,12 +274,20 @@ class Generator:
         модель, размер, качество и ТОТ облик, что реально уходит в модель
         (герой — только на кадрах с героем): совпал — готовый кадр годен."""
         with_hero = bool(frame.get("hero")) and self.look.hero is not None
+        with_phone = self._with_phone(frame)
+        phone_ref = len(self.look.style) + int(with_hero) + 1 if with_phone else None
         prompt = build_prompt(frame, len(self.look.style), with_hero, getattr(self.look, "hero_states", None),
-                              getattr(self.look, "hero_marks", None), getattr(self.look, "palette", None))
+                              getattr(self.look, "hero_marks", None), getattr(self.look, "palette", None), phone_ref)
         b = self.backend
         sig = hashlib.sha256(f"{GEN_VERSION}|{labels.COMPOSE_VERSION}|{frame.get('key')}|{b.model}|{b.size}|{b.quality}|"
-                             f"{self.look.signature(with_hero)}|{prompt}".encode("utf-8")).hexdigest()[:20]
+                             f"{self._look_sig(with_hero, with_phone)}|{prompt}".encode("utf-8")).hexdigest()[:20]
         return prompt, with_hero, sig
+
+    def _look_sig(self, with_hero, with_phone):
+        return self.look.signature(with_hero, True) if with_phone else self.look.signature(with_hero)
+
+    def _with_phone(self, frame):
+        return bool(frame.get("phone")) and getattr(self.look, "phone", None) is not None
 
     def plan_sig(self, frame):
         """Отпечаток ПЛАНА кадра — того, что решает, что нарисовано: фраза, описание, герой и его
@@ -288,18 +303,22 @@ class Generator:
                            "zoom": (frame.get("zoom") or {}).get("object"),
                            "key_near": frame.get("key_near") if frame.get("key_thought") else None,
                            "has_key": bool(frame.get("key_thought"))}, sort_keys=True, ensure_ascii=False)
+        with_phone = self._with_phone(frame)
+        if with_phone:                                   # без телефона отпечаток прежний
+            core += "|phone"
         return hashlib.sha256(f"{PLAN_SIG_VERSION}|{labels.COMPOSE_VERSION}|{b.model}|{b.size}|{b.quality}|"
-                              f"{self.look.signature(with_hero)}|{core}".encode("utf-8")).hexdigest()[:20]
+                              f"{self._look_sig(with_hero, with_phone)}|{core}".encode("utf-8")).hexdigest()[:20]
 
     # --- рисование с кэшем по (модель, размер, качество, облик, промпт, вариант)
     def _variant(self, prompt, v, with_hero):
         b = self.backend
-        key = hashlib.sha256(f"{GEN_VERSION}|{b.model}|{b.size}|{b.quality}|{self.look.signature(with_hero)}|{prompt}|{v}"
-                             .encode("utf-8")).hexdigest()[:20]
+        with_phone = PHONE_REF in prompt                 # телефон кота назван в задании — значит, и в референсах
+        key = hashlib.sha256(f"{GEN_VERSION}|{b.model}|{b.size}|{b.quality}|{self._look_sig(with_hero, with_phone)}|"
+                             f"{prompt}|{v}".encode("utf-8")).hexdigest()[:20]
         path = os.path.join(self.cache_dir, key + ".png")
         if os.path.exists(path) and os.path.getsize(path) > 0:
             return path, True
-        img, price = b.generate(prompt, self.look.refs(with_hero))
+        img, price = b.generate(prompt, (self.look.refs(with_hero, True) if with_phone else self.look.refs(with_hero)))
         with self.lock:
             self.spent += price
         tmp = path + ".tmp"

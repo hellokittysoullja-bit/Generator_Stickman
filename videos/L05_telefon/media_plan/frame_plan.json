@@ -513,11 +513,11 @@
    "key": "61b3d55bd7a40464",
    "spec": {
     "focus": "Чёрно-белый режим, удалённые приложения, лимиты, телефон-кирпич без интернета, о",
-    "subject": "the heap of methods",
+    "subject": "the locked phone",
     "claims": [
      {
       "id": "core",
-      "text": "the heap of methods is clearly drawn",
+      "text": "the locked phone is clearly drawn",
       "tier": "must"
      }
     ]
@@ -525,9 +525,9 @@
    "kind": "scene",
    "hero": true,
    "labels": [],
-   "picture": "the main character sits on the floor among a small heap of abandoned anti-phone methods: a phone with a grey black-and-white screen, an old chunky green push-button phone like a brick, a phone in a blue case with a small yellow padlock on it, a phone with an almost empty home screen; the character shrugs with both paws, a puzzled tired face",
+   "picture": "the main character sits on the floor and shrugs with both paws, a puzzled tired face; in front of it lies its one phone, the screen turned grey black-and-white, with a small yellow padlock and a short chain wrapped around the phone; around the phone lie a small sand timer with pink sand and a little blue trash bin with a few blank app tiles tossed into it",
    "details": [
-    "the heap of methods",
+    "the locked phone",
     "the shrug"
    ],
    "fallback": false,
@@ -538,7 +538,8 @@
    },
    "absorb": false,
    "board": "new",
-   "hero_state": "bright"
+   "hero_state": "bright",
+   "phone": true
   },
   {
    "index": 11,
@@ -1061,7 +1062,8 @@
     "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "new"
+   "board": "new",
+   "phone": true
   },
   {
    "index": 21,
@@ -1275,7 +1277,8 @@
    },
    "absorb": false,
    "board": "new",
-   "hero_state": "ember"
+   "hero_state": "ember",
+   "phone": true
   },
   {
    "index": 26,
@@ -2794,7 +2797,8 @@
     "note": "описание написано оркестратором 27.10"
    },
    "absorb": false,
-   "board": "new"
+   "board": "new",
+   "phone": true
   },
   {
    "index": 56,
