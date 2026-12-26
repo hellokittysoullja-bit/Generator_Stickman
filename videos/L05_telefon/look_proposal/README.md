@@ -1,0 +1,1 @@
+Образцы стиля для пробы: library/cat/originals/2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png и 2026-12-07_owner_kot_zhdet_chainik_27aed65d.png (картинки владельца). Герой — look/hero.png. Запуск: LOOK_DIR=<папка с style/, hero.*, palette.txt>.
