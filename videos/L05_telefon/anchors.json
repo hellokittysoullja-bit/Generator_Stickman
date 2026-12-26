@@ -408,5 +408,6 @@
     }
    ]
   }
- ]
+ ],
+ "skip_transition": true
 }

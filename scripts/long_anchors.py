@@ -248,7 +248,10 @@ def plan(video_dir, src):
         end = next((c for c in cs if c > last + 0.05), cs[-1])
         if i + 1 < len(groups):
             end = min(end, groups[i + 1]["words"][0]["t"] - LEAD - 0.05)
-        busy = busy_map(src, t0 - 0.02, end)
+        # 26.12, поле ролика "skip_transition": занятость — по самому плану, без хвоста перехода в начале и конце (слэш,
+        # хлёст, шторка на 0,3 с проходят по всему кадру, и чистая полоса считалась занятой: L05 — 8 якорей из 37)
+        a, b = (t0 + 0.36, max(t0 + 0.42, end - 0.2)) if spec.get("skip_transition") else (t0 - 0.02, end)
+        busy = busy_map(src, a, b)
         res = place(g["words"], busy)
         if end - last < READ_MIN:
             nxt = next((c for c in cs if c > end + 0.01), None)

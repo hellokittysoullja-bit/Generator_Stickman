@@ -8,6 +8,7 @@ __pycache__/
 videos/*/temp_render/
 videos/*/media_plan/image_cache/
 videos/*/final.mp4
+videos/*/final_anchors*.mp4
 videos/*/audio*.mp3
 videos/*/audio*.flac
 *.gguf
