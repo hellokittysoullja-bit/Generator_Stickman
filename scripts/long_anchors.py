@@ -286,6 +286,7 @@ def main():
     ap.add_argument("--crf", default="12")
     a = ap.parse_args()
     vd = os.path.abspath(a.video_dir)
+    paper.from_video(vd)                       # тон бумаги ролика — в карте занятости
     src = os.path.join(vd, "final.mp4")
     built, report, total = plan(vd, src)
     json.dump({"groups": report}, open(os.path.join(vd, "media_plan/anchors_report.json"), "w", encoding="utf-8"),
