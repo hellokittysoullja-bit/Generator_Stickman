@@ -23,6 +23,7 @@ onnxruntime — чистый Lanczos с громким предупрежден�
 (целиком 2528x1696 съедало всю память контейнера)."""
 import hashlib
 import os
+import shutil
 import sys
 import urllib.request
 
@@ -66,7 +67,9 @@ def ensure_model(path=MODEL_PATH, url=MODEL_URL, sha=MODEL_SHA):
         return path
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".part"
-    urllib.request.urlretrieve(url, tmp)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})   # 26.12: на Python-urllib сайт отвечал 403,
+    with urllib.request.urlopen(req) as r, open(tmp, "wb") as f:              # и кадры увеличивались без нейросети
+        shutil.copyfileobj(r, f)
     if _sha(tmp) != sha:
         os.remove(tmp)
         raise RuntimeError(f"{os.path.basename(path)}: скачанный файл не совпал по sha256 — не используем")

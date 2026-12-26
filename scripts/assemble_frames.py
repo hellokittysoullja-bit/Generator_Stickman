@@ -49,6 +49,7 @@ from concurrent.futures.process import BrokenProcessPool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import easing  # noqa: E402
 import env  # noqa: E402
+import paper  # noqa: E402
 
 EXIT_OK, EXIT_FAILED, EXIT_WARN = 0, 1, 2
 FPS, W, H = 24, 1920, 1080
@@ -387,6 +388,7 @@ def music_file(video_dir=None):
 
 def main(video_dir):
     env.load_env()
+    paper.from_video(video_dir)                          # до импорта модулей, которые берут цвет бумаги
     import cat_library                                  # frames/ вне git: в новой сессии кадры берутся из библиотеки
     back, _lost = cat_library.restore_frames(video_dir)
     if back:

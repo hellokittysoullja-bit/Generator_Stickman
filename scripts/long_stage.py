@@ -251,12 +251,19 @@ def _sam_object(path, img, box, point=None, solid=False):
     return refine(img, m, solid=solid)
 
 
+def _paper_key():
+    """Бумага ролика — в ключе кэша вырезок и карточек; кремовая — прежний ключ."""
+    import paper
+    k = os.environ.get(paper.ENV, "")
+    return [k] if k else []
+
+
 def cutout(path, box=None, poly=None, cache_dir=None, point=None, solid=False):
     """RGBA-вырезка предмета (uint8). poly — многоугольник по сетке рисунка; иначе box (+ по желанию point — точка на
     предмете): SAM по рамке и край по туши (refine), запасной путь — BiRefNet по рамке и самый большой кусок.
     Кэш — по файлу, рамке, точке и версии."""
     key = hashlib.sha256(json.dumps([os.path.basename(path), os.path.getsize(path), box, poly, point, solid,
-                                     VERSION]).encode()).hexdigest()[:16]
+                                     VERSION] + _paper_key()).encode()).hexdigest()[:16]
     cp = os.path.join(cache_dir, f"cut_{key}.png") if cache_dir else None
     if cp and os.path.exists(cp):
         return np.asarray(Image.open(cp).convert("RGBA"))
@@ -294,7 +301,7 @@ def cutout(path, box=None, poly=None, cache_dir=None, point=None, solid=False):
 
 def card(path, cache_dir=None):
     """Картинка карточкой: скруглённые углы, тонкий край; бумага рисунка — крем."""
-    key = hashlib.sha256(json.dumps([os.path.basename(path), os.path.getsize(path), "card", VERSION]).encode()).hexdigest()[:16]
+    key = hashlib.sha256(json.dumps([os.path.basename(path), os.path.getsize(path), "card", VERSION] + _paper_key()).encode()).hexdigest()[:16]
     cp = os.path.join(cache_dir, f"card_{key}.png") if cache_dir else None
     if cp and os.path.exists(cp):
         return np.asarray(Image.open(cp).convert("RGBA"))

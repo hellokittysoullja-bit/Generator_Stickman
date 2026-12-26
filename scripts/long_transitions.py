@@ -21,6 +21,8 @@
 (long_montage.transition_checks)."""
 import numpy as np
 
+import paper
+
 VERSION = 1
 KINDS = ("move", "through", "light")
 # 04.12: переходы, которым нужны оба кадра (long_joints: push, slash, iris, split, defocus, paper) — кладутся вторым
@@ -90,7 +92,7 @@ def needs_light(seg):
     return any((x or {}).get("kind") == "light" for x in (seg.get("trans"), seg.get("trans_out")))
 
 
-PAPER = (250.0, 247.0, 240.0)     # canvas.CREAM: за краем холста — та же бумага
+PAPER = tuple(map(float, paper.color()))     # canvas.CREAM: за краем холста — та же бумага
 
 
 def camera_window(seg, t, fps, win, off):

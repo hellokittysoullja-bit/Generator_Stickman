@@ -469,7 +469,8 @@ F(60, S(None, "«в следующем ролике» — мысли разле�
 edit = {"_": "Ручной монтаж L05 (build_edit.py): каждый план — на своём слове.",
         "look": {"hand_speed": 1.12, "grade": {"lift": 10, "warm": 0.0}, "pause_targets": {"pause": 0.6, "short": 0.38},
                  "music": False, "alive": True,
-                 "why": "как эталон L03 v9; warm 0 — картинки владельца на чисто белом, желтить их нельзя"},
+                 "paper": "old",             # владелец 26.12: «как листы старой книги»
+                 "why": "как эталон L03 v9; warm 0 — тепло даёт сама бумага"},
         "frames": {k: {"shots": v} for k, v in E.items()}}
 FX = {"39": {"narrator": {"why": "котик задаёт зрителю прямой вопрос"},
              "bold": [{"text": "а если телефона нет?", "word": "телефона", "why": "вопрос зрителю"}]},
@@ -477,6 +478,8 @@ FX = {"39": {"narrator": {"why": "котик задаёт зрителю пря�
                        "why": "сколько длится пауза: число у дышащего котика"}]},
       "55": {"hand": [{"text": "+3 часа в день", "word": "часов", "to": [560, 640],
                        "why": "итог в числах у котика с книгой"}]}}
+edit["frames"]["5"]["dark_why"] = "ночь за ноутбуком до часу: темнота — часть истории"
+edit["frames"]["13"]["dark_why"] = "листает всю ночь в темноте: темнота — часть истории"
 json.dump(edit, open(os.path.join(VD, "edit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump({"_": "Надписи L05: только число или вопрос, которых нет в картинке.", "phrases": FX},
           open(os.path.join(VD, "fx.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -18,7 +18,9 @@
 import numpy as np
 from PIL import Image, ImageFilter
 
-CREAM = np.array([250, 247, 240], np.float32)   # #FAF7F0
+import paper
+
+CREAM = np.array(paper.color(), np.float32)   # #FAF7F0; чисто белая — поле ролика (paper.py)
 ASPECT = 16 / 9
 PAPER_TOL = 18          # отличие от цвета бумаги (макс. по каналу), до которого пиксель — бумага
 PAPER_MIN_SHARE = 0.15  # меньше бумаги по краю — кадр не на бумаге, цвет не трогаем

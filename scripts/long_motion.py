@@ -31,9 +31,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import long_fx
+import paper as paper_color
 
 W, H = 1920, 1080
-PAPER = np.float32((250, 247, 240))
+PAPER = np.float32(paper_color.color())
 INK = np.float32((36, 34, 38))
 BOIL_FPS = 12                       # линии перерисовываются на двойках: живая рука, а не вектор
 # мягкие тона палитры (look/palette.txt): не неон, у каждого предмета свой

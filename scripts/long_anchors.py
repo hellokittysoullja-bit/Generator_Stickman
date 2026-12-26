@@ -39,6 +39,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import long_fx  # noqa: E402
 import long_polish as P  # noqa: E402
+import paper  # noqa: E402
 import words as wordmatch  # noqa: E402
 
 W, H, FPS = 1920, 1080, 24
@@ -120,13 +121,15 @@ def grab(src, t):
 def busy_map(src, t0, t1):
     """Где рисунок за всё время группы: линии туши, тёмное, цветное (ровный фон — свободен), с запасом 13 px."""
     acc = np.zeros((H, W), bool)
+    c = paper.color()                          # старая бумага сама тёплая: цветное — то, что ярче её тона (кремовая — 40)
+    colour = 40 if max(c) - min(c) <= 12 else 40 + max(c) - min(c)
     for t in np.arange(t0, max(t0 + 0.05, t1 - 0.04), 0.2):
         f = grab(src, t).astype(np.int16)
         lum = f.mean(2).astype(np.float32)
         chroma = f.max(2) - f.min(2)
         g = cv2.GaussianBlur(lum, (0, 0), 2)
         edge = np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1))
-        acc |= (edge > 40) | (lum < 175) | (chroma > 40)
+        acc |= (edge > 40) | (lum < 175) | (chroma > colour)
     return cv2.dilate(acc.astype(np.uint8), np.ones((27, 27), np.uint8)).astype(bool)
 
 

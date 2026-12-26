@@ -24,6 +24,7 @@ from PIL import Image
 
 import camera
 import canvas
+import paper as paper_look
 import labels as labels_mod
 import long_edit
 import paper_tear
@@ -924,6 +925,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
                     f = track.apply(np.asarray(f, np.float32), t)
                 if look and look.get("grade"):
                     f = long_edit.grade(f, look["grade"])
+                f = paper_look.age(f)
                 if end_fade and t > D - END_FADE_SEC:
                     a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                     f = f*(1 - a) + canvas.CREAM*a
@@ -937,6 +939,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
                     f = track.apply(np.asarray(f, np.float32), t)
                 if look and look.get("grade"):          # 04.12: тот же вид, что у рисунков (иначе сцена «другого тона»)
                     f = long_edit.grade(f, look["grade"])
+                f = paper_look.age(f)
                 if end_fade and t > D - END_FADE_SEC:
                     a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                     f = f*(1 - a) + canvas.CREAM*a
@@ -1008,6 +1011,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, 
                 f = track.apply(np.asarray(f, np.float32), t)
             if look and look.get("grade"):              # 04.12: цветокоррекция всего ролика (opt-in, edit.json look)
                 f = long_edit.grade(f, look["grade"])
+            f = paper_look.age(f)
             if end_fade and t > D - END_FADE_SEC:
                 a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                 f = f*(1 - a) + canvas.CREAM*a

@@ -17,6 +17,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw
 
+import paper
 import words as wordmatch
 from easing import ease_out
 
@@ -43,7 +44,7 @@ def back_out(u, s=1.7):
 
 # --------------------------------------------------------------------------- размытие под ведущим
 
-PAPER = np.float32((250, 247, 240))
+PAPER = np.float32(paper.color())
 VEIL = 0.38                # сцена под ведущим уходит к бумаге: критик L02 — размытый чёрный кот сцены читался вторым котом
 
 
