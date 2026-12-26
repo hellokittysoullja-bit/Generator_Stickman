@@ -467,8 +467,8 @@ def test_palette_is_coloured_and_keeps_colour_without_hero():
     import look as lk
     import frame_generator as fg
     pal = lk.load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "look")).palette
-    # 04.11: цветные — некоторые, мягко
-    assert "black ink" in pal and "watercolour" in pal and "Some of the things" in pal
+    # 26.12: «нужен стиль как у новых строго» — чёткий контур, у каждого важного предмета свой мягкий цвет
+    assert "clear dark ink outlines" in pal and "watercolour" in pal and "every important object has its own" in pal
     # 26.12: «в будущем всё такое, задний фон чисто белый» — вместо кремовой бумаги
     assert "Never neon" in pal and "stay ink and grey" not in pal and "background always stays pure clean white" in pal
     assert "cream paper" not in pal

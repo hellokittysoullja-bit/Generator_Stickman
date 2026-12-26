@@ -133,3 +133,19 @@ def test_l05_screen_frames_equal_library_originals(tmp_path):
             assert h(d, "frames", f"{int(n):03d}.png") == h(ROOT, "library", "cat", "originals", e["lib"]), n
         elif "same" in e:
             assert h(d, "frames", f"{int(n):03d}.png") == h(d, "frames", f"{e['same']:03d}.png"), n
+
+
+@pytest.mark.parametrize("video", [None, L05])
+def test_style_samples_are_owner_pictures(video):
+    """Владелец 26.12: «нужен стиль как у новых строго, а не как то, что ты сам сгенерировал» — образцы стиля байт в
+    байт картинки владельца из библиотеки; описание не спорит с ними (раньше просило рваный контур)."""
+    o = os.path.join(ROOT, "library", "cat", "originals")
+
+    def h(p):
+        with open(p, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    owner = {h(os.path.join(o, f)) for f in os.listdir(o) if f.startswith("2026-12-26_owner_")}
+    look = lk.load(video_dir=video)
+    assert len(look.style) == 3 and all(h(p) in owner for p in look.style)
+    assert "no thick clean outlines" not in look.palette and "small, never taller than its ear" in look.palette
+    assert "big and bright" not in json.dumps(look.hero_states)
