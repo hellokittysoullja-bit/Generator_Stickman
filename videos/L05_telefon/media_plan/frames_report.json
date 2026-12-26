@@ -4,7 +4,7 @@
  "quality": "medium",
  "look": "d896114aba6316e1",
  "judge_model": null,
- "spent_this_run": 197550,
+ "spent_this_run": 1382850,
  "gateway": {
   "base_url": "https://anymodel.org/v1",
   "calls": 0,
@@ -31,7 +31,7 @@
    "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/001.png",
    "objects": [],
-   "plan_sig": "f0207b0d71bc9ae0d1aa"
+   "plan_sig": "a571ee94d629c7db3440"
   },
   {
    "index": 1,
@@ -45,7 +45,7 @@
    "chosen": "lib_2026-11-04_videos_22_minutka_reel_gen_p6_up_de868051.png",
    "path": "frames/002.png",
    "objects": [],
-   "plan_sig": "3b444f13173271bf68c0"
+   "plan_sig": "9fdf4abfe2efcaf21f16"
   },
   {
    "index": 2,
@@ -59,7 +59,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_9b5abe01.png",
    "path": "frames/003.png",
    "objects": [],
-   "plan_sig": "97b44f21bca9ea9ecc39"
+   "plan_sig": "09e029ae7b87b79d4864"
   },
   {
    "index": 3,
@@ -73,7 +73,7 @@
    "chosen": "lib_2026-11-03_owner_wait_phone_wide_2e1f3231.png",
    "path": "frames/004.png",
    "objects": [],
-   "plan_sig": "d30e05fcadab68ab3e80"
+   "plan_sig": "0ca8a7dea43a57300a09"
   },
   {
    "index": 4,
@@ -87,7 +87,7 @@
    "chosen": "lib_2026-11-13_owner_IMG_4952_708b771e.png",
    "path": "frames/005.png",
    "objects": [],
-   "plan_sig": "2526a6dfbe0006fd4d81"
+   "plan_sig": "f523c1fda83931b56e34"
   },
   {
    "index": 5,
@@ -101,7 +101,7 @@
    "chosen": "lib_2026-11-11_gen_cx_gpt-image-2_5_1bdb80dc.png",
    "path": "frames/006.png",
    "objects": [],
-   "plan_sig": "d4db84648d70a743f811"
+   "plan_sig": "fc2c5e7162a7db3dbdaa"
   },
   {
    "index": 6,
@@ -115,7 +115,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_90183e77.png",
    "path": "frames/007.png",
    "objects": [],
-   "plan_sig": "c4f2ced9a2127c13d761"
+   "plan_sig": "362ad4248af850268df0"
   },
   {
    "index": 7,
@@ -129,7 +129,7 @@
    "chosen": "lib_2026-12-03_gen_cx_gpt-image-2_5_78b7a1f3.png",
    "path": "frames/008.png",
    "objects": [],
-   "plan_sig": "787f84d897dc144a6bb6"
+   "plan_sig": "29c1c61998bacbdfcc7d"
   },
   {
    "index": 8,
@@ -143,7 +143,7 @@
    "chosen": "lib_2026-11-05_videos_23_stirka_reel_gen_p3_call_07922b90.png",
    "path": "frames/009.png",
    "objects": [],
-   "plan_sig": "155ef1b8a02848712b51"
+   "plan_sig": "97228ee292826e30437c"
   },
   {
    "index": 9,
@@ -157,7 +157,7 @@
    "chosen": "lib_2026-11-03_gen_cx_gpt-image-2_5_cef54cb4.png",
    "path": "frames/010.png",
    "objects": [],
-   "plan_sig": "17fd88944294d1bcab4b"
+   "plan_sig": "f7e67f541fb3026aa4b9"
   },
   {
    "index": 10,
@@ -203,7 +203,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_70cf5dc4.png",
    "path": "frames/012.png",
    "objects": [],
-   "plan_sig": "334036b84829d5dea06b"
+   "plan_sig": "5aec9232fd87af7c08ea"
   },
   {
    "index": 12,
@@ -217,7 +217,7 @@
    "chosen": "lib_2026-10-25_videos_04_noch_reel_gen_n5_bed_side_bc498c2b.png",
    "path": "frames/013.png",
    "objects": [],
-   "plan_sig": "6bd0726f52619a3aa6c0"
+   "plan_sig": "d9b7e2530978d55492ef"
   },
   {
    "index": 13,
@@ -231,7 +231,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_8319c7a6.png",
    "path": "frames/014.png",
    "objects": [],
-   "plan_sig": "64c1a0839ab6d46f7ca5"
+   "plan_sig": "7ae09500529a01498cd1"
   },
   {
    "index": 14,
@@ -245,7 +245,7 @@
    "chosen": "lib_2026-12-07_owner_kot_chitaet_kreslo_d09bb6d1.png",
    "path": "frames/015.png",
    "objects": [],
-   "plan_sig": "56fe49d5268f927fadc3"
+   "plan_sig": "31d1de2615f4d73599ea"
   },
   {
    "index": 15,
@@ -259,7 +259,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_2c7bd8ff.png",
    "path": "frames/016.png",
    "objects": [],
-   "plan_sig": "20fb6e59d48efc8dc233"
+   "plan_sig": "521f44d465324b6c3dc0"
   },
   {
    "index": 16,
@@ -273,7 +273,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_0bfa1e66.png",
    "path": "frames/017.png",
    "objects": [],
-   "plan_sig": "49024f28be4ced045beb"
+   "plan_sig": "e31a877bbd5206a0f828"
   },
   {
    "index": 17,
@@ -287,7 +287,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
    "path": "frames/018.png",
    "objects": [],
-   "plan_sig": "434243e5b095a455ec71"
+   "plan_sig": "74ee01cbc88ba9e2acf9"
   },
   {
    "index": 18,
@@ -301,7 +301,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_8b82a630.png",
    "path": "frames/019.png",
    "objects": [],
-   "plan_sig": "3e6887310ecd7d99f49d"
+   "plan_sig": "276265c512c033e9cb15"
   },
   {
    "index": 19,
@@ -315,7 +315,39 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_cd1fc3c8.png",
    "path": "frames/020.png",
    "objects": [],
-   "plan_sig": "7977a192a1a345305297"
+   "plan_sig": "97e630e98f5298dd5b38"
+  },
+  {
+   "index": 20,
+   "key": "38718f35cdfb8054",
+   "sig": "b2e39c0242bcd6465310",
+   "plan_sig": "1edcec8190c380bfd7ed",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character stands in a short queue at a grocery checkout behind two people, a small shopping basket with a loaf of bread and an apple hanging on its arm, staring down at a phone in its paw with a bored face. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/021.png",
+   "status": "unchecked",
+   "chosen": "cea3c80ebb561123f393.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "cea3c80ebb561123f393.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "cea3c80ebb561123f393.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
   },
   {
    "index": 21,
@@ -329,7 +361,7 @@
    "chosen": "lib_2026-11-04_videos_22_minutka_reel_gen_p4_sink_92f9d24e.png",
    "path": "frames/022.png",
    "objects": [],
-   "plan_sig": "7eb53369a515abe3033a"
+   "plan_sig": "95ca91197c4d732eae7e"
   },
   {
    "index": 22,
@@ -343,7 +375,39 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_faf01a7c.jpg",
    "path": "frames/023.png",
    "objects": [],
-   "plan_sig": "0e3db00a4cfc310092db"
+   "plan_sig": "bf7718b2131912a7fb50"
+  },
+  {
+   "index": 23,
+   "key": "8ae29c52cca1477c",
+   "sig": "f19b099ec5dc48cf3731",
+   "plan_sig": "826dc840760ec07c8e2f",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: the main character in big red boxing gloves punches a giant phone that stands upright on the floor; behind the character's back sits a small grey grumpy cloud with a bored face, and the character does not notice it. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/024.png",
+   "status": "unchecked",
+   "chosen": "0c44f38d004faf6a9f93.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "0c44f38d004faf6a9f93.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "0c44f38d004faf6a9f93.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
   },
   {
    "index": 24,
@@ -357,7 +421,53 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_fa90b035.png",
    "path": "frames/025.png",
    "objects": [],
-   "plan_sig": "f1004c3edb1534d10a24"
+   "plan_sig": "4ffc6a9b68d6b5d69eb2"
+  },
+  {
+   "index": 25,
+   "key": "cab6d99708e73cac",
+   "sig": "ea1bf82d8ee734b5a466",
+   "plan_sig": "42cef1bfc1d9ba33e087",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the same grocery queue: a calm person's hand reaches in from the right and lifts the phone out of the main character's paw; the main character looks up surprised, the paw still raised, a small shopping basket with bread hanging on its arm. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/026.png",
+   "status": "unchecked",
+   "chosen": "c92a7c67116def1ea6dd.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "c92a7c67116def1ea6dd.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "c92a7c67116def1ea6dd.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
+  },
+  {
+   "index": 26,
+   "key": "95bf2a636b2e7414",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "status": "ok",
+   "check": "eyes",
+   "source": "same:26",
+   "chosen": "c92a7c67116def1ea6dd.png",
+   "path": "frames/027.png",
+   "objects": [],
+   "plan_sig": "0afb9de8cc8a92fc5600"
   },
   {
    "index": 27,
@@ -371,7 +481,7 @@
    "chosen": "lib_2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
    "path": "frames/028.png",
    "objects": [],
-   "plan_sig": "0c56e9740f1531ddb866"
+   "plan_sig": "e7467e45c69e3b4aa625"
   },
   {
    "index": 28,
@@ -385,7 +495,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_c453a2b1.png",
    "path": "frames/029.png",
    "objects": [],
-   "plan_sig": "714e72a7319ff937d239"
+   "plan_sig": "30fdac90b00ae165a70b"
   },
   {
    "index": 29,
@@ -399,7 +509,7 @@
    "chosen": "lib_2026-11-12_gen_anymedia_gpt-image-2_5_4270276d.jpg",
    "path": "frames/030.png",
    "objects": [],
-   "plan_sig": "7e0f1a5fe93357d3c6ac"
+   "plan_sig": "da40373cd226988cd003"
   },
   {
    "index": 30,
@@ -413,7 +523,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_d4be2cae.jpg",
    "path": "frames/031.png",
    "objects": [],
-   "plan_sig": "532a0f651add0cbfd96b"
+   "plan_sig": "e4ec46d698587a9e57b6"
   },
   {
    "index": 31,
@@ -427,7 +537,7 @@
    "chosen": "lib_2026-11-05_videos_24_bloknot_reel_gen_p4_museum_1694370d.png",
    "path": "frames/032.png",
    "objects": [],
-   "plan_sig": "ebe078770cf72cd86c93"
+   "plan_sig": "b983a2956bbd53ad6a24"
   },
   {
    "index": 32,
@@ -441,7 +551,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_acb84422.png",
    "path": "frames/033.png",
    "objects": [],
-   "plan_sig": "d03f7d2e44318837c24a"
+   "plan_sig": "b1b76021f0623cc0e26d"
   },
   {
    "index": 33,
@@ -455,7 +565,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_391c1f59.png",
    "path": "frames/034.png",
    "objects": [],
-   "plan_sig": "a6e480e558c9e733b8c7"
+   "plan_sig": "5e504c7dd824aa1a0bab"
   },
   {
    "index": 34,
@@ -469,7 +579,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_8f201fd2.png",
    "path": "frames/035.png",
    "objects": [],
-   "plan_sig": "123d8feb3437160c95a2"
+   "plan_sig": "c14ea06b92795e99b9ea"
   },
   {
    "index": 35,
@@ -483,7 +593,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_70857920.png",
    "path": "frames/036.png",
    "objects": [],
-   "plan_sig": "22f3299b92b9990a6328"
+   "plan_sig": "e2fa87b44e59ae9e4361"
   },
   {
    "index": 36,
@@ -497,7 +607,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_9de03a1b.png",
    "path": "frames/037.png",
    "objects": [],
-   "plan_sig": "9ddb5d0a72d606738e1b"
+   "plan_sig": "e79e1f9dbaf0b5bd1976"
   },
   {
    "index": 37,
@@ -511,7 +621,7 @@
    "chosen": "lib_2026-10-27_gen_cx_gpt-image-2_bb675af3.png",
    "path": "frames/038.png",
    "objects": [],
-   "plan_sig": "7d95375c638fb4605c7d"
+   "plan_sig": "22f1c8ac67d00b66cfb9"
   },
   {
    "index": 38,
@@ -525,7 +635,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_bc9df0e7.png",
    "path": "frames/039.png",
    "objects": [],
-   "plan_sig": "223f728a4a96a3457930"
+   "plan_sig": "550ad1124fc656abf21e"
   },
   {
    "index": 40,
@@ -539,7 +649,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_8776e135.png",
    "path": "frames/041.png",
    "objects": [],
-   "plan_sig": "aeb1923bfef51a52bcaf"
+   "plan_sig": "6ca96b1489d485064777"
   },
   {
    "index": 41,
@@ -553,7 +663,71 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_f08e8342.png",
    "path": "frames/042.png",
    "objects": [],
-   "plan_sig": "8e5f336d9010bbc7be37"
+   "plan_sig": "f3ee4b12215b5a3613a1"
+  },
+  {
+   "index": 42,
+   "key": "e526df6dfffdcead",
+   "sig": "6ec07c5b9f386e265b8e",
+   "plan_sig": "ca28cb4232bfba1f4583",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: in a hallway the main character stands on tiptoe at an open closet, pushing a phone wrapped in a folded striped towel deep onto the top shelf; through a doorway in the background a desk with a laptop waits in the other room. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/043.png",
+   "status": "unchecked",
+   "chosen": "27b7cd945cbf99c33a97.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "27b7cd945cbf99c33a97.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "27b7cd945cbf99c33a97.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
+  },
+  {
+   "index": 43,
+   "key": "fad7caecb3f25030",
+   "sig": "5994124cf8b4d7abeeaa",
+   "plan_sig": "4ddd22dff5b923602b01",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. SCENE: a big phone stands upright in the center, a red-and-white striped barrier arm is lowered across its screen like a railway crossing gate; the main character stands in front of it, stopped, one paw lifted, calm face. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/044.png",
+   "status": "unchecked",
+   "chosen": "ce76ee323eb82aa5a1ff.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "ce76ee323eb82aa5a1ff.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "ce76ee323eb82aa5a1ff.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
   },
   {
    "index": 44,
@@ -567,7 +741,7 @@
    "chosen": "lib_2026-11-04_gen_cx_gpt-image-2_5_25763146.png",
    "path": "frames/045.png",
    "objects": [],
-   "plan_sig": "7e86183b8ea941d0cb4e"
+   "plan_sig": "cd418003603c61c16853"
   },
   {
    "index": 45,
@@ -581,7 +755,39 @@
    "chosen": "lib_2026-11-04_videos_19_opozdal_reel_gen_d5_timer_b3b8e9f6.png",
    "path": "frames/046.png",
    "objects": [],
-   "plan_sig": "99e5487a71dd992de3b1"
+   "plan_sig": "c751163e75875a904a32"
+  },
+  {
+   "index": 46,
+   "key": "b5634c4907ffb032",
+   "sig": "2cbed8de363fd93df041",
+   "plan_sig": "ac8c48547050b4146603",
+   "kind": "scene",
+   "labels": [],
+   "hero": false,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). SCENE: a scientist in a white coat holds a clipboard next to a big phone whose screen shows only a simple circle of soft breathing waves; beside them a simple bar chart of three bars going down from tall to short. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. never lighter, never grey, never another colour or shape. No warm colours anywhere: every object is ink and grey. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/047.png",
+   "status": "unchecked",
+   "chosen": "bc92390b944eda1b4ab0.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "bc92390b944eda1b4ab0.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "bc92390b944eda1b4ab0.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
   },
   {
    "index": 47,
@@ -595,7 +801,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_27572fe2.png",
    "path": "frames/048.png",
    "objects": [],
-   "plan_sig": "40d55654da79c3053ace"
+   "plan_sig": "cbdb21d2c8a7d3292921"
   },
   {
    "index": 49,
@@ -609,7 +815,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_081c8797.jpg",
    "path": "frames/050.png",
    "objects": [],
-   "plan_sig": "e3bd1745acc02b481593"
+   "plan_sig": "839969d9320f68768f7f"
   },
   {
    "index": 50,
@@ -623,7 +829,7 @@
    "chosen": "lib_2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png",
    "path": "frames/051.png",
    "objects": [],
-   "plan_sig": "1ea3fbbc3b5f857a4a78"
+   "plan_sig": "2ab087f96f003062b30b"
   },
   {
    "index": 51,
@@ -637,7 +843,7 @@
    "chosen": "lib_2026-12-03_gen_cx_gpt-image-2_5_32f8150b.png",
    "path": "frames/052.png",
    "objects": [],
-   "plan_sig": "b05c12b0ca5d1fd10446"
+   "plan_sig": "881d5f50fe18628ab5d8"
   },
   {
    "index": 52,
@@ -651,7 +857,7 @@
    "chosen": "lib_2026-11-02_gen_cx_gpt-image-2_ea22e361.png",
    "path": "frames/053.png",
    "objects": [],
-   "plan_sig": "19ec1b284f25fd21d2a0"
+   "plan_sig": "5aaa3c6415e5e183becf"
   },
   {
    "index": 53,
@@ -665,7 +871,7 @@
    "chosen": "lib_2026-10-28_gen_cx_gpt-image-2_ea458ed6.png",
    "path": "frames/054.png",
    "objects": [],
-   "plan_sig": "1a24c6e2308663378f68"
+   "plan_sig": "bba3a3c25217f4ad21c9"
   },
   {
    "index": 54,
@@ -679,7 +885,39 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_516c272d.jpg",
    "path": "frames/055.png",
    "objects": [],
-   "plan_sig": "08ddde13ff4a8dd93b77"
+   "plan_sig": "c42c9bbe25e05f338d09"
+  },
+  {
+   "index": 55,
+   "key": "c80b2463036eeb48",
+   "sig": "cd7c12d4ef3f36aad592",
+   "plan_sig": "8a729b07b82a4c354ebf",
+   "kind": "scene",
+   "labels": [],
+   "hero": true,
+   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: evening: the main character sits on a sofa staring at a glowing phone, lit only by its screen; through the window behind, friends sit at a table with a birthday cake with candles and balloons, and one chair at their table is empty. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, clearly drawn by hand and never a digital cartoon or vector art: thin uneven sketchy black ink lines with small breaks and overlaps, the character's fur made of many fine loose ink strokes, soft transparent watercolour washes that leave visible paper grain, uneven edges and light blooms, gentle hand-shaded shadows, no thick clean outlines, no smooth gradients, no flat fills. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is copied strictly from its reference image: the same dark charcoal-black fur colour and fluffy texture, the same round head and body proportions, the same big round lime-green eyes with one white highlight each, the same orange cheek stripes, the same orange paw pads and the same orange tail flame; never lighter, never grey, never another colour or shape. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+   "rounds": [],
+   "path": "frames/056.png",
+   "status": "unchecked",
+   "chosen": "8252280510689ba0bb44.png",
+   "labels_placed": [],
+   "label_tries": [
+    {
+     "variant": "8252280510689ba0bb44.png",
+     "ok": true,
+     "info": []
+    }
+   ],
+   "candidates": {
+    "8252280510689ba0bb44.png": {
+     "text_ok": null,
+     "grid": null,
+     "answers": null,
+     "vector": null,
+     "defects": null
+    }
+   },
+   "objects": []
   },
   {
    "index": 56,
@@ -693,7 +931,7 @@
    "chosen": "lib_2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
    "path": "frames/057.png",
    "objects": [],
-   "plan_sig": "9a78778e9803eeed56fb"
+   "plan_sig": "c1f2e954e09bf69b76d7"
   },
   {
    "index": 57,
@@ -707,7 +945,7 @@
    "chosen": "lib_2026-11-13_gen_anymedia_gpt-image-2_5_22f91386.jpg",
    "path": "frames/058.png",
    "objects": [],
-   "plan_sig": "f8d74a2bb87de96fb91b"
+   "plan_sig": "228460bfc685280e5050"
   },
   {
    "index": 58,
@@ -721,7 +959,7 @@
    "chosen": "lib_2026-12-04_owner_kot_lenta_telefon_d7931da1.png",
    "path": "frames/059.png",
    "objects": [],
-   "plan_sig": "4457ee6d5f3f5adc7276"
+   "plan_sig": "672731ee3b8ae0d0b481"
   },
   {
    "index": 59,
@@ -735,7 +973,7 @@
    "chosen": "lib_2026-11-04_videos_21_znayu_reel_gen_k1_tips_23890a3f.png",
    "path": "frames/060.png",
    "objects": [],
-   "plan_sig": "6ae1d495c9bbc34d8830"
+   "plan_sig": "48d4e48dd033a838f35d"
   }
  ]
 }
