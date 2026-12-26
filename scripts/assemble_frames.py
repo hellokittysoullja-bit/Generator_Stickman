@@ -113,7 +113,7 @@ def prepare_stages(video_dir, edits, report):
     for v in edits.values():
         for sh in v.get("shots") or []:
             sp = sh.get("stage")
-            if not sp:
+            if not sp or sp.get("type") == "draw":         # рисунок-объяснялка тушью (long_draw): вырезок нет, рисует код
                 continue
             sp["_code"] = code
             items = sp["items"] if sp["type"] == "items" else sp["cards"]
@@ -193,8 +193,16 @@ def _prepare(job):
                               tex=_tex(job["tex"]))
 
 
+def _prepare_pics(job):
+    """Картинки планов "pic" этого клипа (edit.json, 04.12): {spec: кадр frame_clip.prepare}; нет — {}."""
+    import frame_clip
+    return {spec: frame_clip.prepare(path, [], [], job["work"], seed=job["seed"], tex=_tex(job["tex"]))
+            for spec, path in (job.get("pics") or {}).items()}
+
+
 def _warm(job):
     _prepare(job)
+    _prepare_pics(job)
     return True
 
 
@@ -296,9 +304,11 @@ def _render(job):
     import contextlib
     import anim as anim_mod                              # «мягче влёт» длинного (edit.json hook_soft, владелец 03.12)
     soft = anim_mod.hook_soft(job["hook_soft"]) if job.get("hook_soft") is not None else contextlib.nullcontext()
+    import writeon                                       # 04.12: рукописный чуть быстрее (edit.json look.hand_speed)
+    writeon.SPEED_BOOST = float((job.get("look") or {}).get("hand_speed", 1.0))
     with soft:
         cues = frame_clip.render(fr, job["plan"], job["dur"], tmp, fps=FPS, end_fade=job["end_fade"], crf=CRF,
-                                 anim=scene, fx=job.get("fx"))
+                                 anim=scene, fx=job.get("fx"), look=job.get("look"), pics=_prepare_pics(job) or None)
     d = probe_duration(tmp)
     if d is None or abs(d - round(job["dur"]*FPS)/FPS) > CLIP_TOLERANCE + 1e-6:
         os.remove(tmp)
@@ -460,6 +470,10 @@ def main(video_dir):
     jobs = []
     import long_edit
     soft_k = long_edit.hook_soft(video_dir)             # «мягче влёт» хука длинного (владелец 03.12), без поля — None
+    film_look = long_edit.look(video_dir)               # вид ролика (владелец 04.12): скорость пера, цветокоррекция
+    if film_look and film_look.get("hand_speed"):       # и в главном процессе: время письма считают и для звука
+        import writeon
+        writeon.SPEED_BOOST = float(film_look["hand_speed"])
     for k, i in enumerate(kept):
         rec = report.get(i) or {}
         src, recs = frame_source(video_dir, i, rec)
@@ -493,7 +507,17 @@ def main(video_dir):
                          anim=os.path.join(video_dir, "anim", pf["anim"] + ".py") if pf.get("anim") else None))
         if soft_k is not None and pf.get("anim") and k == 0:     # только сцена хука на 0 с
             jobs[-1]["hook_soft"] = soft_k
+        if film_look:                                           # 04.12: вид ролика (opt-in), без поля — ключа нет
+            jobs[-1]["look"] = film_look
 
+    import long_edit as _le                             # 04.12: картинки планов "pic" — до прогрева (увеличение с кэшем)
+    _edits0 = _le.load(video_dir)
+    for k, i in enumerate(kept):
+        specs = sorted({sh["pic"] for sh in (_edits0.get(i) or {}).get("shots") or [] if sh.get("pic")})
+        if specs:
+            import long_stage
+            jobs[k]["pics"] = {sp: long_stage.resolve_src(
+                sp, video_dir, lambda n: frame_source(video_dir, n - 1, report.get(n - 1) or {})[0]) for sp in specs}
     workers = int(os.environ.get("RENDER_WORKERS", str(max(1, min(4, (os.cpu_count() or 2) - 1)))))
     with ProcessPoolExecutor(workers) as ex:              # увеличение рисунков — дорого, параллельно и с кэшем
         list(ex.map(_warm, jobs))
@@ -514,15 +538,37 @@ def main(video_dir):
                                                                         + open(easing.__file__, "rb").read()).hexdigest()[:12]]
         if job.get("hook_soft") is not None:                  # без поля hook_soft — прежний ключ кэша
             head += [["hook_soft", job["hook_soft"]]]
+        if job.get("pics"):                                   # 04.12: картинки планов "pic" — по содержимому файла
+            head += [["pics", {sp: hashlib.sha256(open(pp, "rb").read()).hexdigest()[:12]
+                               for sp, pp in sorted(job["pics"].items())}]]
+        if job.get("look"):                                   # без поля look — прежний ключ кэша
+            head += [["look", {k: v for k, v in job["look"].items() if k != "why"}]]
+            if job["look"].get("alive"):                      # 09.12: живой кот — по коду оживления
+                import alive_find
+                import alive_pic
+                head += [["alive", hashlib.sha256(b"".join(open(m.__file__, "rb").read()
+                                                           for m in (alive_pic, alive_find))).hexdigest()[:12]],
+                         ["blink", [frame_clip.BLINK_SETTLE, frame_clip.BLINK_LEN, frame_clip.BLINK_TAIL,
+                                    frame_clip.BLINK_MIN_PLAN, frame_clip.BLINK_MIN_EYE_PX, frame_clip.BLINK_MAX_EYE_PX,
+                                    frame_clip.BLINK_EVERY_RUN, list(frame_clip.BLINK_BUSY)]]]
         if trans_used:                                        # клипы ролика без переходов — прежний ключ кэша
             import long_transitions
             head += [hashlib.sha256(open(long_transitions.__file__, "rb").read()).hexdigest()[:12]]
+        if any(s_.get("fx") for s_ in p["segments"]):  # 05.12: приёмы на кадре — по коду long_polish (без них ключ прежний)
+            import long_polish
+            head += [["fx", hashlib.sha256(open(long_polish.__file__, "rb").read()).hexdigest()[:12]]]
+        if any((s_.get("stage") or {}).get("type") == "draw" or s_.get("overlay") for s_ in p["segments"]):
+            import long_draw                                  # 04.12: рисунки тушью — по коду рисования (без них ключ прежний)
+            import long_motion
+            head += [["draw", hashlib.sha256(b"".join(open(m.__file__, "rb").read()
+                                                      for m in (long_draw, long_motion))).hexdigest()[:12]]]
         sig = hashlib.sha256(json.dumps(head + [job["recs"], job["objects"], frame_clip.plan_record(p), job["dur"],
                                          job["end_fade"], job["seed"], FPS, CRF, frame_clip.RENDER_VERSION,
                                          canvas.TEXTURE, frame_clip.UPSCALE, frame_clip.upscale_sig()],
                                         sort_keys=True, default=str).encode()).hexdigest()[:16]
         return os.path.join(work, f"clip_{k:04d}_{sig}.mp4")
     last_punch, last_key, shot_log, written = -1e9, -1e9, [], []
+    alive_runs = 0                                         # 09.12: показов картинок до клипа (моргание через один)
     for k, job in enumerate(jobs):                         # план — по порядку: наезды и мысли не чаще порога
         fr = _prepare(job)
         reserved = sum(len(j["key"].split()) for j in jobs[k + 1:]
@@ -543,7 +589,8 @@ def main(video_dir):
             written.append((job["T0"] + p["accent_time"], len(p["accent"]["text"].split())))
         if kept[k] in edits:                               # ручной монтаж оркестратора (edit.json)
             import long_edit
-            p["segments"] = long_edit.segments(fr, edits[kept[k]]["shots"], job["words"], job["dur"])
+            p["segments"] = long_edit.segments(fr, edits[kept[k]]["shots"], job["words"], job["dur"],
+                                               pics=_prepare_pics(job))
             p["punch_at"] = None
             long_edit.relayout_text(fr, p, frame_clip)
         if job.get("hand"):                                # рукописные подписи со стрелкой (fx.json hand, 04.11)
@@ -560,6 +607,9 @@ def main(video_dir):
                     last["light_to"] = job["edge_rgb"][0]
                     first["light_from"] = prev["edge_rgb"][1]
                 prev["out"] = _clip_out(prev, k - 1)
+        if (job.get("look") or {}).get("alive"):         # 09.12: моргает каждый второй показ картинки — счёт через весь ролик
+            job["look"] = dict(job["look"], alive_run0=alive_runs)
+            alive_runs += len(frame_clip.picture_runs(p["segments"]))
         job["out"] = _clip_out(job, k)
         shot_log.append({"index": kept[k], "duration": round(job["dur"], 3),
                          "views": [[round(s_["t0"], 2), "lean" if s_.get("lean") else ("assemble" if s_.get("pushes")
@@ -654,16 +704,71 @@ def main(video_dir):
             fh.writelines(f"file '{c}'\n" for c in clips)
         video = os.path.join(work, "video.mp4")
         run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video])
+        joints, at = [], 0.0                               # 04.12: переходы на оба кадра (long_joints) — вторым проходом
+        for k, job in enumerate(jobs):
+            for sg in job["plan"]["segments"]:
+                if (sg.get("trans") or {}).get("joint"):
+                    joints.append((round(at + math.ceil(sg["t0"]*FPS - 1e-6)/FPS, 4), sg["trans"]))
+            at += durs[k]
+        if joints:
+            import long_joints
+            import long_motion
+            # кэш прохода (оптимизация 05.12): тот же склеенный видеоряд, те же переходы и тот же код — тот же файл
+            # байт в байт; правка только звука или надписей вне клипов больше не стоит 8 минут перекодирования
+            h = hashlib.sha256()
+            with open(video, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 22), b""):
+                    h.update(chunk)
+            h.update(json.dumps([joints, FPS, W, H], sort_keys=True, default=str).encode())
+            mods = [long_joints, long_motion]
+            if any(j[1]["kind"] in long_joints.POLISH_KINDS for j in joints):   # 05.12: клякса, лист, комок — свой код
+                import long_polish
+                mods.append(long_polish)
+            for m in mods:
+                h.update(open(m.__file__, "rb").read())
+            jv = os.path.join(work, f"video_joints_{h.hexdigest()[:16]}.mp4")
+            if os.path.exists(jv):
+                print("  Переходы на оба кадра: из кэша (видеоряд и переходы не менялись)")
+            else:
+                long_joints.apply(video, jv + ".tmp.mp4", joints, FPS, W, H)
+                os.replace(jv + ".tmp.mp4", jv)
+                old_j = sorted(glob.glob(os.path.join(work, "video_joints_*.mp4")), key=os.path.getmtime)[:-2]
+                for f in old_j:                            # кэш держит два последних прохода (~0,3 ГБ каждый): место на
+                    os.remove(f)                           # диске сессии ограничено, а старые варианты не нужны
+            video = jv
+            print(f"  Переходы на оба кадра: {len(joints)} ({', '.join(sorted({j[1]['kind'] for j in joints}))})")
 
     # --- звук: цепочка старого генератора
     voice = am.process_voice(audio, os.path.join(work, "voice_processed.wav"))
     music = music_file(video_dir)
+    if (film_look or {}).get("music") is False:
+        # 06.12, владелец по L02: «пока что без музыки… потом отдельно вшить» — edit.json look "music": false
+        # выключает и свою, и общую дорожку assets/music; без поля — как раньше
+        music = None
+        print("  Музыка: выключена (edit.json look.music = false)")
     premix = voice
     if music:
         gain, why = am.music_bed_gain_db(voice, music)
         premix = os.path.join(work, "premix.wav")
+        mus = f"[1:a]atrim=0:{total:.3f},{am.MUSIC_COMPRESS},volume={gain:.2f}dB[m];"
+        if (film_look or {}).get("narrator_lowpass"):
+            # 05.12, пачка 3 владельца: пока сцена размыта под котом-ведущим, музыка глуше («из-за стены»), потом звук
+            # открывается; переход 0,15 с — плавно, без щелчка. Без поля look — цепочка прежняя.
+            import long_fx
+            nar = []
+            for k, j in enumerate(jobs):
+                for e in (frame_clip.final_fx(j["plan"], j["fx"], FPS) if j.get("fx") else []):
+                    if e["kind"] == "narrator":
+                        a0 = sum(durs[:k]) + e["t0"] + long_fx.ENTER_SEC
+                        nar.append((a0, sum(durs[:k]) + e["t1"]))
+            if nar:
+                lp = "+".join(f"clip(min((t-{a:.3f})/0.15,({b:.3f}-t)/0.15),0,1)" for a, b in nar)
+                mus = (f"[1:a]atrim=0:{total:.3f},{am.MUSIC_COMPRESS},volume={gain:.2f}dB,asplit=2[dry][wet];"
+                       f"[wet]lowpass=f=650,lowpass=f=650,volume='min(1,{lp})':eval=frame[w];"
+                       f"[dry]volume='1-min(1,{lp})':eval=frame[d];[d][w]amix=inputs=2:normalize=0[m];")
+                print(f"  Музыка глуше под котом-ведущим: {len(nar)} раз")
         run(["ffmpeg", "-y", "-v", "error", "-i", voice, "-stream_loop", "-1", "-i", music, "-filter_complex",
-             f"[1:a]atrim=0:{total:.3f},{am.MUSIC_COMPRESS},volume={gain:.2f}dB[m];[0:a]asplit=2[v][sc];"
+             mus + "[0:a]asplit=2[v][sc];"
              f"[m][sc]sidechaincompress=threshold={am.MUSIC_DUCK_THRESHOLD}:ratio={am.MUSIC_DUCK_RATIO}:"
              f"attack={am.MUSIC_DUCK_ATTACK_MS}:release={am.MUSIC_DUCK_RELEASE_MS}[md];"
              f"[v][md]amix=inputs=2:duration=first:normalize=0[a]", "-map", "[a]", "-ar", "48000", premix])
@@ -680,7 +785,12 @@ def main(video_dir):
             screen_cuts.append(t)
             if sg.get("sound"):
                 cut_sounds.append(dict(name=sg["sound"], t=t, gain_db=sg.get("sound_gain", 0.0),
-                                       why=f"склейка: {sg.get('sound_why') or sg.get('why', '')}"))
+                                       why=f"склейка: {sg.get('sound_why') or sg.get('why', '')}",
+                                       **long_sfx.pan_for(sg.get("trans"))))
+            for e in sg.get("fx") or []:                   # 05.12: звук приёма на кадре (fx "sound") — на его слове
+                if e.get("sound"):
+                    tt = round(clip_at[k] + math.ceil((sg["t0"] + e["t"])*FPS - 1e-6)/FPS, 4)
+                    cut_sounds.append(dict(name=e["sound"], t=tt, why=f"приём {e['kind']}: {e.get('why', '')}"))
             if sg.get("stage"):                            # появления и сдвиги сцены на бумаге — на своём кадре
                 import long_stage
 

@@ -8656,6 +8656,24 @@
   "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
  },
  {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_0e7490e0.png",
+  "sha256": "0e7490e04297b0ada6e98f13c54a09876c22897a4333340bec5e3208cb1251b5",
+  "bytes": 1874519,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character sits calm and content at a light wooden desk and writes with a pencil on a sheet of paper, not looking at its phone; the phone lies forgotten on a small stool in the foreground with a small cobweb on its corner. White wall, nothing else. the flame on the tip of the main character's tail burns bright orange, a small neat flame about as tall as the ear. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
   "file": "2026-12-26_gen_cx_gpt-image-2_5_160f19a7.png",
   "sha256": "160f19a75425a33d57f7e3f9f629f1679f47227f0eb0146cf8bea459fa473f1d",
   "bytes": 2420740,
@@ -8710,6 +8728,24 @@
   "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
  },
  {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_5aab9751.png",
+  "sha256": "5aab9751e040a637115b38e21fd8f7b11afd07914c09c818c3b829a0d023da0f",
+  "bytes": 2643599,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character sits at a light wooden desk behind an open laptop, looking up surprised with an open mouth; from the right edge a human hand in a green knitted sleeve lifts the phone away from the character's stretched-out front paw. White wall, nothing else in the room. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
   "file": "2026-12-26_gen_cx_gpt-image-2_5_5ef29271.png",
   "sha256": "5ef29271c7d6763026d9d3091283af41bf8e9d4de00ae70e081eeaa61761dd14",
   "bytes": 1984774,
@@ -8722,6 +8758,42 @@
   "used_in": [],
   "model": "cx/gpt-image-2.5",
   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. SCENE: the main character happily steps onto the first of only three low wide wooden steps, looking up at a small red flag standing on the third step; the whole little staircase is lower than the character is tall. Pure white empty background, no room. the flame on the tip of the main character's tail burns bright orange, a small neat flame about as tall as the ear. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_749e1f1a.png",
+  "sha256": "749e1f1a452762de2dac66683f39e3113a3841422031329cfdce8435b8b7fb94",
+  "bytes": 2074724,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the phone lies on a small round light wooden table under a big clear glass dome with a round knob; the main character presses its nose and one front paw against the glass and stares at the phone with longing. Pure white empty background, no room. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_81d8eac8.png",
+  "sha256": "81d8eac87a21c84682577591a6ecc91e1fbb3ed6668e40cb5341363ffcf14efa",
+  "bytes": 2102749,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: a human hand in a green knitted sleeve holds a sand timer with yellow sand upright in the air exactly between the main character on the left and its phone standing on the right; the character sits and looks at the sand timer. Pure white empty background, no room. the small flame on the tip of the main character's tail has shrunk to a dim glowing ember with a thin wisp of grey smoke. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1536x1024",
   "quality": "medium",
   "price": 197550,
@@ -8764,6 +8836,24 @@
   "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
  },
  {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_9a4857c3.png",
+  "sha256": "9a4857c364c38df01ec376a240c43d2958ddbc85ef765137ef11c1094d7dfa4e",
+  "bytes": 1912884,
+  "size": [
+   2172,
+   724
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). SCENE: three separate small scenes side by side with wide white gaps between them, in each one the same kind of light wooden desk with a student writing on a sheet of paper. LEFT: a boy in a blue sweater, a phone lies face down on his desk. MIDDLE: a girl in a pink sweater, her desk has only the paper, a phone sticks out of the open yellow bag standing on the floor. RIGHT: a boy in a green sweater, his desk has only the paper, a phone lies on a small stool far behind an open door. Exactly three students and three phones. White background. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
   "file": "2026-12-26_gen_cx_gpt-image-2_5_b8e18b86.png",
   "sha256": "b8e18b86901e0a847cf8324bdf80663e96d6bedc5c05f2d20ec62026e012356d",
   "bytes": 2968510,
@@ -8782,6 +8872,24 @@
   "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
  },
  {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_b9844f6b.png",
+  "sha256": "b9844f6b99630729f69339774f3c1415e7430f3930273aedb3a622becd558461",
+  "bytes": 2180778,
+  "size": [
+   1536,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character stands in front of a tall standing mirror with a light wooden frame and shakes paws with its own reflection, both with a sly little smile, while its other paw hides its phone behind its back. Pure white empty background, no room. the flame on the tip of the main character's tail burns bright orange, a small neat flame about as tall as the ear. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
   "file": "2026-12-26_gen_cx_gpt-image-2_5_d58cf3fc.png",
   "sha256": "d58cf3fcbc0ebebc3a9e911acbb5e722c0d201346d683036fbc0e359ec893dd2",
   "bytes": 2674036,
@@ -8794,6 +8902,24 @@
   "used_in": [],
   "model": "cx/gpt-image-2.5",
   "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right. Reference image 5 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. SCENE: the main character sits on the floor and shrugs with both paws, a puzzled tired face; in front of it lies its one phone, the screen turned grey black-and-white, with a small yellow padlock and a short chain wrapped around the phone; around the phone lie a small sand timer with pink sand and a little blue trash bin with a few blank app tiles tossed into it. the flame on the tip of the main character's tail burns big and bright orange. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain near-white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: a hand-drawn storybook illustration exactly like the style references, never a digital cartoon or vector art: thin uneven black ink lines drawn by hand, the character's fur made of many fine sketchy ink strokes, soft transparent watercolour washes with visible paper grain, soft edges, gentle hand-shaded shadows. The paper is light, almost white cream, like the style references. Colours: light soft watercolour, the objects and the place each get their own gentle natural colour (sage green, dusty blue, soft pink, honey yellow, light wood, sky blue), several lightly coloured things in every picture, never grey and dull, never bold flat fills, never neon or oversaturated. Where the scene happens depends only on the phrase: just the character with a few objects on the light paper, a room, a street, a park, space or anywhere else the phrase needs. The main character is black and fluffy, with big bright green eyes, orange cheek marks, orange paw pads and an orange tail flame. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
+  "gen_size": "1536x1024",
+  "quality": "medium",
+  "price": 197550,
+  "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
+ },
+ {
+  "file": "2026-12-26_gen_cx_gpt-image-2_5_fcb76481.png",
+  "sha256": "fcb76481e7a8a30a47c092d3865559ab84a2c7f8bbc61894765c36673fe5e45c",
+  "bytes": 2374743,
+  "size": [
+   1535,
+   1024
+  ],
+  "date": "2026-12-26",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference images 1-3 show only the drawing style: take from them the line work, shading and simplicity, never their content, characters or colour scheme (the colours come from the palette below). Reference image 4 is the main character: keep exactly its head, face, colors, markings, body proportions and clothing if any; change only pose, action and expression. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. SCENE: the main character stands at the edge of a small wooden footbridge and looks down at a gap in the middle where exactly one plank is missing; the missing plank lies on the ground next to the character. Pure white empty background, no room. the flame on the tip of the main character's tail burns bright orange, a small neat flame about as tall as the ear. LAYOUT: the main character is drawn big, at least a third of the image height. If the picture has no specific place, its background is plain pure clean white paper, even and untinted, even if the reference images use a darker or coloured paper; a specific place is drawn as that place, with the paper showing around it. Drawing: exactly the look of the style references, a hand-drawn storybook illustration: clear dark ink outlines of one even medium weight around every object and the character, slightly rough like a real pen, fur drawn with fine short ink strokes, soft watercolour washes inside the lines with fine visible paper grain, gentle simple shading and a soft pale shadow on the ground under things. The composition is simple and airy: the main subject is big and readable at once, only the few objects the scene needs, plenty of empty white around them, never crowded. The background always stays pure clean white: walls and empty space are white paper, never cream, beige, pink, grey or tinted, and no beige or pink haze over the whole picture. Colours: soft watercolour but clear and fresh, every important object has its own gentle natural colour (dusty blue, sage green, coral red, soft pink, honey yellow, light wood), whites stay white. Never neon, never harsh, never dull, faded or all in one brown-beige tone. The main character is copied strictly from its reference image: the same dark charcoal-black fluffy fur, round head, big round lime-green eyes with one white highlight each, orange cheek stripes and paw pads; the orange tail flame is small, never taller than its ear. Every surface is clean and unmarked: blank paper, blank screens, plain envelopes, plain walls, unprinted floor and unprinted clothes. Keep the main subject well inside the frame, away from the edges. Draw everything in exactly the drawing style of the style references.",
   "gen_size": "1536x1024",
   "quality": "medium",
   "price": 197550,

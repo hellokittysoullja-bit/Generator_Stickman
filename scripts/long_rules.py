@@ -259,7 +259,15 @@ def check(video_dir, final=False, items=None):
 # имеются ли все sfx… субтитры не надо, но не забывай про все надписи поясняющие»). Действует с раскадровки
 # (storyboard.json) для всех длинных роликов, кроме двух уже собранных (LEGACY): у L01/L02 влёт без удара и 5 звуков за
 # первые 10 с — ниже эталона рилс 17. Пороги — те же, что у рилсов (reel_rules, правила 28–29), без своих чисел.
-LEGACY = {"L01_potom"}       # L02 переделан по правилам 05.11 (владелец: «улучши видео 2») и проверяется как новый
+LEGACY = set()              # L01 перемонтируется по правилам 04.12 (владелец: «работай плотно с L01»), L02 — по 05.11
+# Звук длинного ролика 04.12 (владелец по L01: «звуки ещё уменьшить, 1–2 на каждые 10 секунд… если звук вообще не
+# подходит, лучше его не делать ради какого-то правила… свуши должны быть разными, никогда два одинаковых подряд»):
+# в среднем не больше SFX_0412_MEAN_MAX на 10 с (и в хуке, и после), нижней планки и лимита тишины нет; два одинаковых
+# звука подряд — ошибка. Кот-ведущий — только по смыслу: «не реже раза в 3 мин» снято. Ролики, собранные до 04.12,
+# проверяются прежними порогами (OLD_SFX_0412) — владелец: «L02, L03 и L04 не трогай».
+OLD_SFX_0412 = {"L04_ambicii"}   # L02, L03 переделываются по стандартам эталона L01 (владелец 05.12, 06.12)
+SFX_0412_MEAN_MAX = 2.0
+HOOK_PICTURE_EVERY_0412 = 5.0   # владелец 04.12: «в хуке… хотя бы 5 секунд уже должна точно другая картинка быть»
 EST_WPS = 2.4               # темп L02 до озвучки (слов в секунду); после озвучки — время слов из alignment
 LONG_SFX_PER_10S = 2.0      # звуков в длинном ролике — не меньше 2 в каждом куске 10 с (владелец 05.11 по L02: «звуков
 LONG_SFX_WINDOW = 10.0      # 2–3 на каждые 10 с по смыслу», для всех длинных; 04.11 вечером было 3–4, утром — 4)
@@ -339,6 +347,7 @@ def _video_hook_montage(video_dir, blocks, frames, starts, ends, hook_n, fx_path
     ep = os.path.join(video_dir, "edit.json")
     edit = (json.load(open(ep, encoding="utf-8")).get("frames") or {}) if os.path.exists(ep) else {}
     cuts, acc, missing = [], [], False
+    srcs = []                                  # (время, что на экране) — смена картинки (04.12: «раз в 5 с другая»)
     for n, i in enumerate(pic):
         nxt = pic[n + 1] if n + 1 < len(pic) else zn[-1] + 1
         sh = (edit.get(str(i + 1)) or {}).get("shots") or []
@@ -356,12 +365,19 @@ def _video_hook_montage(video_dir, blocks, frames, starts, ends, hook_n, fx_path
                 err.append(f"VIDEO-HOOK: фраза {i + 1}, план {k + 1}: слова «{p.get('at')}» нет во фразе")
                 continue
             cuts.append(t)
+            srcs.append((t, p.get("pic") or ("stage", i, k) if p.get("stage") else p.get("pic") or ("phrase", i)))
             cuts += _stage_beats(p, blocks, starts, ends, list(range(i, nxt)), video_dir)
             if p.get("stage"):
                 acc.append(("stage", t))
             for kind in ("punch", "shake", "spot", "whip", "parallax"):
                 if p.get(kind):
                     acc.append((kind, t))
+    if os.path.basename(os.path.normpath(video_dir)) not in OLD_SFX_0412 and srcs:
+        ch = [t for k, (t, src) in enumerate(srcs) if k == 0 or src != srcs[k - 1][1]] + [zone]
+        long_ = [(a, b) for a, b in zip(ch, ch[1:]) if b - a > HOOK_PICTURE_EVERY_0412 + 0.25]
+        for a, b in long_:
+            err.append(f"VIDEO-HOOK: с {a:.1f} с одна картинка {b - a:.1f} с > {HOOK_PICTURE_EVERY_0412:.0f} — владелец "
+                       f"04.12: в хуке не реже раза в 5 с другая картинка (план \"pic\", сцена или новая фраза)")
     if (frames.get("1") or {}).get("anim"):
         acc.append(("anim", 0.0))
     for i in zn:
@@ -443,8 +459,14 @@ def _stage_beats(p, blocks, starts, ends, idx, video_dir):
     if not sp:
         return []
     els = sp.get("items") or sp.get("cards") or []
+    extra = []
+    if sp.get("type") == "draw":                     # рисунок тушью: элементы и события на своих словах (long_draw)
+        import long_draw
+        els = long_draw._elements(sp)
+        extra = [sp.get("fill_at"), sp.get("tip_at"), sp.get("loop_at"), sp.get("at")] + \
+                [e.get("check_at") for e in els]
     out = []
-    for at in [e.get("at") for e in els] + [sp.get("focus_at"), sp.get("overview_at")]:
+    for at in [e.get("at") for e in els] + [sp.get("focus_at"), sp.get("overview_at")] + extra:
         if at:
             t = _shot_t(video_dir, blocks, starts, ends, idx, at)     # тем же поиском слова, что у сборщика
             if t is not None:
@@ -459,6 +481,11 @@ GENERIC_WHY_RE = re.compile(r"\W*(общий|средний|крупный|ещ�
 
 
 def edit_sounds(video_dir, blocks, frames, starts, ends):
+    _TRANSITION_SOUND_T[os.path.abspath(video_dir)] = []     # заново на каждый проход (аудит 05.12: копилось в процессе)
+    return _edit_sounds(video_dir, blocks, frames, starts, ends)
+
+
+def _edit_sounds(video_dir, blocks, frames, starts, ends):
     """[(время, фраза, звук)] звуков склеек: план монтажа с "sound" — на начале своего плана (первый — на начале
     картинки), тем же поиском слова, что у сборщика."""
     ep = os.path.join(video_dir, "edit.json")
@@ -477,13 +504,25 @@ def edit_sounds(video_dir, blocks, frames, starts, ends):
             if sp and ws is not None:                     # появления и сдвиги сцены на бумаге — на своих словах
                 els = sp.get("items") or sp.get("cards") or []
                 marks = [(e.get("at"), e.get("sound")) for e in els] + [(sp.get("focus_at"), sp.get("focus_sound"))]
+                if sp.get("type") == "draw":          # рисунок тушью: звуки элементов и событий (long_draw.sounds)
+                    import long_draw
+                    marks = [(e.get("at"), e.get("sound")) for e in long_draw._elements(sp)] + \
+                            [(q.get("at"), q.get("sound")) for c in sp.get("curves") or [] for q in c.get("points") or []] + \
+                            [(sp.get(f"{x}_at"), sp.get(f"{x}_sound")) for x in ("fill", "tip", "loop")] + \
+                            ([(sp.get("at"), sp.get("sound"))] if sp.get("kind") in ("pie", "timer") else [])
                 if sp.get("type") == "board":         # доска: звук на каждом переезде камеры (long_board.sounds)
                     marks = [(c.get("at"), c.get("sound", "fast_whoosh")) for c in els[1:]] + \
                             [(sp.get("overview_at"), sp.get("overview_sound", "swoosh_deep"))]
+                # 09.12, владелец: «звуки на каждом событии инфографики» — тихие щелчки и удары инфографики с котом
+                # и карточек исследования в лимит «≤ 2 на 10 с» не идут, как звуки переходов
+                infx = sp.get("type") == "draw" and (sp.get("presenter") or sp.get("pop") or sp.get("kind") == "study")
                 for at, snd in marks:
                     if at and snd:
                         try:
-                            out.append((starts[i] + long_edit.word_time(at, ws), i, snd))
+                            tt = starts[i] + long_edit.word_time(at, ws)
+                            out.append((tt, i, snd))
+                            if infx:
+                                _TRANSITION_SOUND_T.setdefault(os.path.abspath(video_dir), []).append(round(tt, 3))
                         except ValueError:
                             pass
             if not p.get("sound"):
@@ -499,7 +538,106 @@ def edit_sounds(video_dir, blocks, frames, starts, ends):
                 t = _word_t(blocks, starts, ends, list(range(i, nxt)), p.get("at", 0.0))
             if t is not None:
                 out.append((t, i, p["sound"]))
+                if p.get("transition") or p.get("whip") or p.get("tear"):   # звук перехода — всегда (владелец 04.12)
+                    _TRANSITION_SOUND_T.setdefault(os.path.abspath(video_dir), []).append(round(t, 3))
     return out
+
+
+_TRANSITION_SOUND_T = {}
+# 04.12, владелец по L01: приёмы (рисунок тушью, сцена на бумаге, переход на оба кадра, рваная бумага, шкала) — «не по
+# количеству… равномерно по всему ролику… в хуке вообще не было никаких переходов… первая минута слишком скучно».
+# Не планка числа, а предел пустоты: дольше этого без приёма — дыра (в хуке строже, там решают секунды).
+TECH_GAP_HOOK = 12.0
+TECH_GAP_BODY = 30.0
+
+
+def technique_gaps(video_dir, blocks, frames, starts, ends, hook_end):
+    """TECH-GAP: участки без единого приёма монтажа длиннее TECH_GAP_HOOK в хуке и TECH_GAP_BODY после него."""
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    import long_edit
+    edit = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    wt = _WORD_TIMES.get(os.path.abspath(video_dir))
+    pic = [i for i in range(len(blocks)) if {"new", "lib", "same", "plan", "anim"} & set(frames.get(str(i + 1)) or {})]
+    marks = []
+    for n, i in enumerate(pic):
+        nxt = pic[n + 1] if n + 1 < len(pic) else len(blocks)
+        ws = [dict(word=w["word"], start=w["start"] - starts[i]) for k in range(i, nxt) for w in wt[k]] if wt else None
+        for k, p in enumerate((edit.get(str(i + 1)) or {}).get("shots") or []):
+            if not (p.get("stage") or p.get("transition") or p.get("tear") or p.get("overlay")):
+                continue
+            if k == 0:
+                marks.append(starts[i])
+            elif ws is not None:
+                try:
+                    marks.append(starts[i] + long_edit.word_time(p.get("at", 0.0), ws))
+                except ValueError:
+                    pass
+    total = ends[-1] if ends else 0.0
+    pts = sorted([0.0] + marks + [total])
+    err = []
+    for a, b in zip(pts, pts[1:]):
+        lim = TECH_GAP_HOOK if a < hook_end else TECH_GAP_BODY
+        if b - a > lim + 1e-6:
+            err.append(f"TECH-GAP: с {int(a // 60)}:{a % 60:04.1f} {b - a:.0f} с без единого приёма (рисунок тушью, сцена, "
+                       f"переход, рваная бумага, шкала) > {lim:.0f} с — владелец 04.12: равномерно по всему ролику, по "
+                       f"смыслу; найти здесь то, что текст просит показать (long_draw_plan) или поворот мысли для перехода")
+    return err
+
+
+# 07.12, владелец: «картинка должна меняться… сама картинка… не позже чем 4 секунды», потом: «после хука максимум 6 с
+# на новую картинку… если эта новая картинка — таблица или что-то нарисованное кодом, то считается за новую картинку».
+# Новая картинка — другая картинка фразы, план "pic", сцена на бумаге (stage: рисунок тушью, стикеры, карточки, доска)
+# и возврат с неё. Ракурс той же картинки — не новая. L01 и L02 сданы до правила и не меняются.
+PICTURE_HOOK_0712 = 4.0
+PICTURE_BODY_0712 = 6.0
+PICTURE_0712_SKIP = {"L01_potom", "L02_otvlechenie"}
+
+
+def picture_gap_errors(changes, hook_end, total):
+    """Ошибки PICTURE-GAP по моментам смены картинки (секунды): в хуке дольше PICTURE_HOOK_0712, после —
+    PICTURE_BODY_0712. Отдельно от разметки, чтобы проверять тестом."""
+    pts = sorted(set([0.0] + [t for t in changes if 0.0 < t < total] + [total]))
+    err = []
+    for a, b in zip(pts, pts[1:]):
+        lim = PICTURE_HOOK_0712 if a < hook_end else PICTURE_BODY_0712
+        if b - a > lim + 0.05:
+            err.append(f"PICTURE-GAP: с {int(a // 60)}:{a % 60:04.1f} одна картинка {b - a:.1f} с > {lim:.0f} с — владелец "
+                       f"07.12: в хуке новая картинка не позже {PICTURE_HOOK_0712:.0f} с, после — не позже "
+                       f"{PICTURE_BODY_0712:.0f} с (другая картинка, план \"pic\", рисунок тушью или сцена)")
+    return err
+
+
+def picture_gaps(video_dir, blocks, frames, starts, ends, hook_end):
+    """PICTURE-GAP по ручному монтажу (edit.json): где одна и та же картинка стоит дольше предела."""
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    import long_edit
+    edit = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    wt = _WORD_TIMES.get(os.path.abspath(video_dir))
+    pic = [i for i in range(len(blocks)) if {"new", "lib", "same", "plan", "anim"} & set(frames.get(str(i + 1)) or {})]
+    seq = []
+    for n, i in enumerate(pic):
+        nxt = pic[n + 1] if n + 1 < len(pic) else len(blocks)
+        ws = [dict(word=w["word"], start=w["start"] - starts[i]) for k in range(i, nxt) for w in wt[k]] if wt else None
+        shots = (edit.get(str(i + 1)) or {}).get("shots") or [{}]
+        for k, p in enumerate(shots):
+            if k == 0:
+                t = starts[i]
+            elif ws is None:
+                continue
+            else:
+                try:
+                    t = starts[i] + long_edit.word_time(p.get("at", 0.0), ws)
+                except ValueError:
+                    continue
+            src = p.get("pic") or (("stage", i, k) if p.get("stage") else ("phrase", i))
+            seq.append((t, src))
+    seq.sort(key=lambda x: x[0])
+    changes = [t for k, (t, src) in enumerate(seq) if k == 0 or src != seq[k - 1][1]]
+    return picture_gap_errors(changes, hook_end, ends[-1] if ends else 0.0)
 
 
 def motion_events(video_dir, blocks, frames, starts, ends):
@@ -605,6 +743,8 @@ def stage_checks(video_dir):
                 continue
             where = f"STAGE: фраза {n}, план {k}"
             kind = sp.get("type")
+            if kind == "draw":                        # рисунок-объяснялка тушью — draw_checks (нужен текст фраз)
+                continue
             if kind == "board":                       # доска расследования (long_board)
                 cards = sp.get("cards") or []
                 if not 2 <= len(cards) <= 5:
@@ -639,6 +779,169 @@ def stage_checks(video_dir):
     return err
 
 
+def _has_word(text, at):
+    """Слово at (или ["слово", k] — k-е вхождение) есть в тексте — тем же сравнением слов, что у сборщика."""
+    import words as wordmatch
+    w, k = (at[0], int(at[1])) if isinstance(at, list) else (at, 1)
+    toks = [{"word": t} for t in text.split()]
+    return len(list(wordmatch.occurrences(w, toks))) >= k
+
+
+def draw_checks(video_dir, blocks):
+    """04.12, владелец: рисованные приёмы (long_draw, long_joints) — только по смыслу, «не использовать просто так где
+    угодно батарейку, если ничего не сказано о том, что именно этим надо показать». Кодом:
+      DRAW      — форма сцены (long_draw.check) и смысл: в тексте фраз картинки звучит то, что рисунок показывает
+                  (long_draw.MEANING); один и тот же вид рисунка не идёт двумя сценами подряд;
+      OVERLAY   — шкала поверх рисунка: why, рамка, удары на словах, «убывает/растёт» звучит в тексте;
+      JOINT     — переходы на оба кадра: why по смыслу, со своим звуком, два одинаковых подряд — нельзя."""
+    import long_draw
+    import long_joints
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    frames = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    keys = sorted(int(n) for n in frames)
+    err, draws, joints = [], [], []
+    # монтаж нового набора (переходы на оба кадра): у любого перехода, и у хлёста, свой звук (владелец 04.12)
+    new_kit = any((p.get("transition") or {}).get("kind") in long_joints.KINDS
+                  for v in frames.values() for p in v.get("shots") or [])
+    for j, n in enumerate(keys):
+        nxt = keys[j + 1] if j + 1 < len(keys) else len(blocks) + 1
+        text = " ".join(blocks[i - 1]["text"] for i in range(n, nxt) if 0 < i <= len(blocks))
+        for k, p in enumerate(frames[str(n)].get("shots") or [], 1):
+            where = f"фраза {n}, план {k}"
+            sp = p.get("stage") or {}
+            if sp.get("type") == "draw":
+                for e in long_draw.check(sp):
+                    err.append(f"DRAW: {where}: {e}")
+                for w in long_draw.words_of(sp):           # слово не нашлось — сборка упала бы трейсбэком (аудит 05.12)
+                    if not _has_word(text, w):
+                        err.append(f"DRAW: {where}: слова «{w}» нет в тексте картинки — элемент встаёт на слове")
+                kd = sp.get("kind")
+                if kd in long_draw.MEANING and not long_draw.meaning_ok(kd, text):
+                    err.append(f"DRAW: {where}: рисунок «{kd}» не по смыслу — в тексте картинки не звучит "
+                               f"{long_draw.MEANING[kd][1]}; без этого рисунок ставить нельзя (владелец 04.12)")
+                if sp.get("enter") is not False:           # 07.12: продолжение того же листа в следующем плане — не повтор
+                    # 10.12: титул статьи и её строки крупно — одна цепочка исследования, а не тот же рисунок дважды
+                    draws.append((n, k, kd + (":" + sp.get("view", "card") if kd == "quote" else "")))
+            ov = p.get("overlay")
+            if ov:
+                if ov.get("kind") != "meter":
+                    err.append(f"OVERLAY: {where}: вид слоя «{ov.get('kind')}» — пока только meter")
+                if len((ov.get("why") or "").split()) < 3:
+                    err.append(f"OVERLAY: {where}: нет why по смыслу")
+                if not (isinstance(ov.get("box"), list) and len(ov["box"]) == 4):
+                    err.append(f"OVERLAY: {where}: нужна рамка box [x0, y0, x1, y1] на экране 1920×1080")
+                if not ov.get("hits"):
+                    err.append(f"OVERLAY: {where}: у шкалы нет ударов hits — слов, на которых она меняется")
+                for w in list(ov.get("hits") or []) + ([ov["at"]] if ov.get("at") else []):
+                    if not _has_word(text, w):
+                        err.append(f"OVERLAY: {where}: слова «{w}» нет в тексте картинки")
+                st = ov.get("steps")
+                if st is not None and (len(st) != len(ov.get("hits") or []) or any(b > a for a, b in zip(st, st[1:]))):
+                    err.append(f"OVERLAY: {where}: steps — по одному на удар и по убыванию (иначе шкала прыгает назад)")
+                if not re.search(r"меньше|слабе|уход|тает|убыва|сниж|пропа|растёт|растет|сильнее|больше|кажд", text.lower()):
+                    err.append(f"OVERLAY: {where}: шкала не по смыслу — в тексте не звучит, что что-то убывает или растёт")
+            for e in p.get("fx") or []:                    # 05.12: приёмы пачек владельца на кадре (long_polish)
+                import long_polish
+                err += [f"FX: {where}: {x}" for x in long_polish.fx_check(e)]
+                if e.get("at") is not None and isinstance(e.get("at"), str) and not _has_word(text, e["at"]):
+                    err.append(f"FX: {where}: слова «{e['at']}» нет в тексте картинки — приём встаёт на слове")
+                kd = e.get("kind")
+                if kd in long_polish.FX_MEANING and not re.search(long_polish.FX_MEANING[kd][0], text.lower()):
+                    err.append(f"FX: {where}: приём «{kd}» не по смыслу — в тексте не звучит {long_polish.FX_MEANING[kd][1]}")
+            if new_kit and (p.get("whip") or (p.get("transition") or {}).get("kind") in ("move", "through")) \
+                    and not p.get("sound"):
+                err.append(f"JOINT: {where}: переход без звука — на переходе звук есть всегда (владелец 04.12)")
+            tr = p.get("transition") or {}
+            if tr.get("kind") in long_joints.KINDS:
+                joints.append((n, k, tr["kind"] + (":" + tr.get("dir", "left") if tr["kind"] == "push" else "")))
+                fast = float(tr.get("sec") or 9) <= FAST_JOINT_SEC   # 10.12: быстрый переход — звук по смыслу, не всегда
+                if not p.get("sound") and not fast:
+                    err.append(f"JOINT: {where}: переход «{tr['kind']}» — движение, ему нужен свой \"sound\" у плана")
+                if p.get("whip") or p.get("tear"):
+                    err.append(f"JOINT: {where}: переход «{tr['kind']}» вместе с whip/tear — один переход на стык")
+    for a, b in zip(draws, draws[1:]):
+        if a[2] == b[2] and (a[0], a[1] + 1) == (b[0], b[1]):
+            err.append(f"DRAW: фраза {b[0]}, план {b[1]}: тот же рисунок «{b[2]}» второй сценой подряд")
+    for i in long_joints.same_in_a_row([j[2] for j in joints]):
+        err.append(f"JOINT: фраза {joints[i][0]}, план {joints[i][1]}: переход «{joints[i][2]}» второй раз подряд — "
+                   f"переходы разные (владелец 04.12)")
+    return err
+
+
+# 11.12, владелец: «всегда по смыслу… ничего автоматически, всё вручную… ничего нельзя терять: если L01 объективно в
+# чём-то силён, всё следующее должно быть не слабее». Код ловит следы автоматики и потери против эталона L01 (05.12:
+# 34 рисунка тушью 20 видов на 6,8 мин, 24 перехода 11 видов, у каждого свой смысл).
+MANUAL_SKIP = {"L01_potom", "L02_otvlechenie", "L04_ambicii"}     # сданы до правила
+TEMPLATE_WHY_MAX = 5          # одно и то же начало why (3 слова) у переходов — не больше 5 раз: дальше это шаблон
+JOINT_KIND_SHARE_MAX = 0.4    # один вид перехода (толчок в любую сторону — один вид) — не больше 40 % переходов
+ETALON_DRAW_KINDS, ETALON_MIN = 20, 6.8
+DRAW_KINDS_SHARE = 0.75       # видов рисунков тушью не меньше 75 % эталона на ту же длину
+
+
+def manual_strength(video_dir, total):
+    """MANUAL / STRENGTH (владелец 11.12): следы автоматики (одинаковые why переходов), один вид перехода на большей
+    части стыков, видов рисунков тушью меньше эталона L01 на ту же длину."""
+    if os.path.basename(os.path.normpath(video_dir)) in MANUAL_SKIP:
+        return []
+    import collections
+    import long_joints
+    ep = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(ep):
+        return []
+    edit = json.load(open(ep, encoding="utf-8")).get("frames") or {}
+    shots = [p for v in edit.values() for p in (v.get("shots") or [])]
+    joints = [p["transition"] for p in shots if (p.get("transition") or {}).get("kind") in long_joints.KINDS]
+    err = []
+    pref = collections.Counter(" ".join((t.get("why") or "").lower().split()[:3]) for t in joints)
+    for w, n in pref.items():
+        if w and n > TEMPLATE_WHY_MAX:
+            err.append(f"MANUAL: у {n} переходов why начинается одинаково («{w}…») — это шаблон, а не смысл стыка; "
+                       f"владелец 11.12: «ничего не должно быть автоматически, всё вручную» — каждый переход и его вид "
+                       f"выбрать по тому, что продолжается через склейку")
+    kinds = collections.Counter(t["kind"] for t in joints)
+    if len(joints) >= 10:
+        k, n = kinds.most_common(1)[0]
+        if n/len(joints) > JOINT_KIND_SHARE_MAX:
+            err.append(f"STRENGTH: переход «{k}» — {n} из {len(joints)} ({n/len(joints):.0%}) > {JOINT_KIND_SHARE_MAX:.0%}; "
+                       f"у эталона L01 11 видов, каждый по смыслу — владелец 11.12: «ничего нельзя терять»")
+    import long_draw
+    for v_ in edit.values():
+        for p in v_.get("shots") or []:
+            sp = p.get("stage") or {}
+            if sp.get("type") == "draw" and long_draw.needs_headline(sp) and not sp.get("headline"):
+                err.append(f"STRENGTH: рисунок «{sp.get('kind')}» на «{p.get('at')}» без строки-пояснения сверху "
+                           f"(\"headline\": {{\"text\", \"at\"}}) — владелец 11.12: «не просто бессмысленный рисунок», "
+                           f"как у конкурента: над рисунком жирная надпись, зачем он")
+    dk = {(p["stage"].get("kind") or p["stage"].get("type")) for p in shots if p.get("stage")}
+    need = int(round(DRAW_KINDS_SHARE*ETALON_DRAW_KINDS*total/60/ETALON_MIN))
+    if total > 120 and len(dk) < need:
+        err.append(f"STRENGTH: видов рисунков и сцен {len(dk)} ({', '.join(sorted(dk))}) < {need} — у эталона L01 "
+                   f"{ETALON_DRAW_KINDS} видов на {ETALON_MIN} мин; подобрать по смыслу фраз (long_draw_plan, long_polish), "
+                   f"красиво и с деталями, как у конкурента (владелец 11.12)")
+    return err
+
+
+def riser_from_zero(peaks_named):
+    """RISER (владелец 04.12 и 11.12: «райзер… ни в коем случае не должен быть обрезан… поставлен прям на 0 секунду,
+    сразу, а не на 5 секунде»): первый райзер ролика начинается с 0 с и звучит целиком — его пик (время в отчёте) не
+    позже собственной длины до пика, иначе начало звука уехало от нуля."""
+    import reel
+    rs = sorted(t for t, n in peaks_named if n == "riser")
+    if not rs:
+        return ["RISER: в ролике нет райзера на 0 с — интрига хука с первого кадра (владелец 11.12)"]
+    peak = reel.SFX["riser"][1]
+    if rs[0] - peak > 0.05:
+        return [f"RISER: первый райзер начинается на {rs[0] - peak:.2f} с, а не с 0 с — владелец 11.12: «прям на 0 секунду, "
+                f"сразу… и не обрезан»; ставить на план или слово раньше {peak:.2f} с (long_sfx.track кладёт его целиком с 0 с)"]
+    return []
+
+
+FAST_JOINT_SEC = 0.35     # 10.12, владелец по образцу: почти каждая смена картинки — быстрый переход 0,2–0,33 с; звук
+#                           на каждом был бы шумом — у быстрого перехода звук по смыслу (поворот мысли), не обязателен
+
+
 def head_cuts(video_dir):
     """Ручной план (edit.json) не режет голову героя: она в окне целиком или вне его, как у автоматических планов
     (shots.make_view_ok: краешек до HEAD_SLIVER); макро морды — если голова занимает пол-окна и больше. L02 05.11:
@@ -651,7 +954,9 @@ def head_cuts(video_dir):
     heads = {r["index"] + 1: [o["box"] for o in (r.get("objects") or []) if o.get("role") == "hero_head" and o.get("box")]
              for r in json.load(open(rp, encoding="utf-8")).get("frames", [])}
     err = []
-    for n, v in (json.load(open(ep, encoding="utf-8")).get("frames") or {}).items():
+    ed = json.load(open(ep, encoding="utf-8"))
+    pic_heads = ed.get("pic_heads") or {}          # 04.12: рамки головы на картинках планов "pic" (её пиксели)
+    for n, v in (ed.get("frames") or {}).items():
         for k, p in enumerate(v.get("shots") or []):
             for key in ("win", "to"):
                 w = p.get(key)
@@ -659,7 +964,7 @@ def head_cuts(video_dir):
                     continue
                 cx, cy, ww = w; hh = ww*9/16
                 x0, y0, x1, y1 = cx - ww/2, cy - hh/2, cx + ww/2, cy + hh/2
-                for b in heads.get(int(n), []):
+                for b in (pic_heads.get(p["pic"], []) if p.get("pic") else heads.get(int(n), [])):
                     inter = max(0, min(x1, b[2]) - max(x0, b[0]))*max(0, min(y1, b[3]) - max(y0, b[1]))
                     area = max(1.0, (b[2] - b[0])*(b[3] - b[1]))
                     share = inter/area
@@ -734,7 +1039,31 @@ def hook_soft_checks(video_dir):
     return err
 
 
-def hook_build(video_dir):
+# 10.12, владелец по образцу (видео, где «залипательно смотреть»): «вместо всех этих тупых правил лучше всегда
+# ориентироваться на то, чтобы реально сцена жила… где-то 2 секунды, где-то 3, где-то 4… смотреть, где, как, что
+# сделать по уму». Длина плана, средний план, частота новой картинки, первая склейка, число акцентов и участки без
+# приёма — не ошибки, а советы: печатаются, сборку не останавливают; решение — глазами по смыслу сцены.
+ADVICE_PREFIXES = ("VIDEO-HOOK: план с", "VIDEO-HOOK: средний план", "VIDEO-HOOK: первая склейка",
+                   "VIDEO-HOOK: картинок в видеохуке", "VIDEO-HOOK: акцентов", "VIDEO-HOOK: видов акцентов",
+                   "MANUAL: план с", "PICTURE-GAP", "TECH-GAP")
+
+
+def is_advice(e):
+    return e.startswith(ADVICE_PREFIXES) or (e.startswith("VIDEO-HOOK: с ") and "одна картинка" in e)
+
+
+def hook_build(video_dir, strict=False):
+    """Дыры хука и надписей (без советов — они печатаются, ADVICE_PREFIXES); strict — вместе с советами (тесты)."""
+    err = _hook_build_all(video_dir)
+    if strict:
+        return err
+    for e in err:
+        if is_advice(e):
+            print("· СОВЕТ:", e)
+    return [e for e in err if not is_advice(e)]
+
+
+def _hook_build_all(video_dir):
     """Дыры хука и надписей по раскадровке, сцене и звукам (пусто — как у нынешних рилсов). Без storyboard.json — []."""
     sb_path = os.path.join(video_dir, "storyboard.json")
     if os.path.basename(os.path.normpath(video_dir)) in LEGACY or not os.path.exists(sb_path):
@@ -763,6 +1092,7 @@ def hook_build(video_dir):
     sp = os.path.join(video_dir, "sfx.json")
     ev = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else []
     peaks, hook_kinds, motion = [], set(), []
+    peaks_named = []               # (время, звук) — для правила 04.12 «два одинаковых подряд»
     for e in ev:
         i = int(e.get("phrase", 0)) - 1
         if not 0 <= i < len(blocks):
@@ -784,12 +1114,14 @@ def hook_build(video_dir):
             err.append(f"SFX: «{e.get('name')}»: слова «{e['word']}» нет во фразе {i + 1}")
             continue
         peaks.append(t + e.get("offset", 0.0))
+        peaks_named.append((t + e.get("offset", 0.0), e.get("name")))
         if e.get("name") in MOTION_SOUNDS:
             motion.append((t + e.get("offset", 0.0), i, e))
         if i < hook_n:
             hook_kinds.add(e.get("name"))
     for t, i, name in edit_sounds(video_dir, blocks, frames, starts, ends):   # звуки склеек из монтажа
         peaks.append(t)
+        peaks_named.append((t, name))
         if i < hook_n:
             hook_kinds.add(name)
     for t, i, name in text_sounds(video_dir, blocks, starts, ends):          # звуки надписей (fx.json "sound")
@@ -800,19 +1132,28 @@ def hook_build(video_dir):
                            f"(его звук уже есть), а не влетает — свист без движения; звук смысла — можно")
                 continue
         peaks.append(t)
+        peaks_named.append((t, name))
         if i < hook_n:
             hook_kinds.add(name)
     err += motion_sounds(video_dir, blocks, frames, starts, ends, motion)
     total = ends[-1] if ends else 0.0
+    std0412 = os.path.basename(os.path.normpath(video_dir)) not in OLD_SFX_0412
+    if std0412:
+        err += sfx_0412(peaks_named, hook_end, total, _TRANSITION_SOUND_T.get(os.path.abspath(video_dir), ()))
+        err += riser_from_zero(peaks_named)
+        err += technique_gaps(video_dir, blocks, frames, starts, ends, hook_end)
+        if os.path.basename(os.path.normpath(video_dir)) not in PICTURE_0712_SKIP:
+            err += picture_gaps(video_dir, blocks, frames, starts, ends, hook_end)
     thin = []
-    for a in range(0, int(math.ceil(total / LONG_SFX_WINDOW))):
+    chunks = 0 if std0412 else int(math.ceil(total / LONG_SFX_WINDOW))   # 04.12: нижней планки на кусок нет
+    for a in range(chunks):
         lo, hi = a * LONG_SFX_WINDOW, min(total, (a + 1) * LONG_SFX_WINDOW)
         need = LONG_SFX_PER_10S * (hi - lo) / LONG_SFX_WINDOW
         got = sum(lo <= p < hi for p in peaks)
         if hi - lo >= 3 and got < math.floor(need):
             thin.append(f"{int(lo // 60)}:{int(lo % 60):02d}–{int(hi // 60)}:{int(hi % 60):02d} ({got})")
     body = sorted(p for p in peaks if hook_end <= p < total)
-    if total - hook_end >= LONG_SFX_WINDOW:
+    if total - hook_end >= LONG_SFX_WINDOW and not std0412:
         mean = len(body)/(total - hook_end)*LONG_SFX_WINDOW
         cap = SFX_MEAN_0411.get(os.path.basename(os.path.normpath(video_dir)), LONG_SFX_MEAN_MAX)
         if mean > cap + 1e-9:
@@ -826,7 +1167,7 @@ def hook_build(video_dir):
         err.append(f"SFX: звуков меньше {LONG_SFX_PER_10S:.0f} на 10 с в {len(thin)} кусках из "
                    f"{int(math.ceil(total / LONG_SFX_WINDOW))}: {', '.join(thin[:8])}{' …' if len(thin) > 8 else ''} — "
                    "свист на смене картинки и плана, удар на событии рисунка, звук на смысловом слове (sfx.json, why)")
-    if hook_end:
+    if hook_end and not std0412:
         if len(hook_kinds) < SOUND_KINDS_MIN:
             err.append(f"HOOK-SFX: разных звуков в хуке {len(hook_kinds)} < {SOUND_KINDS_MIN}")
         pts = [0.0] + sorted(p for p in peaks if p < hook_end) + [hook_end]
@@ -843,6 +1184,10 @@ def hook_build(video_dir):
     err += generic_whys(video_dir)
     err += head_cuts(video_dir)
     err += stage_checks(video_dir)
+    err += draw_checks(video_dir, blocks)
+    err += manual_strength(video_dir, ends[-1] if ends else 0.0)
+    import long_draw_plan               # 04.12: рисунок вместо платной картинки — решение в раскадровке до заказа
+    err += long_draw_plan.check(video_dir, blocks)
     import long_montage                 # переходы по смыслу (edit.json "transition") — форма, why, звук; без поля — ничего
     err += long_montage.transition_checks(video_dir)
     err += hook_soft_checks(video_dir)
@@ -851,8 +1196,37 @@ def hook_build(video_dir):
     fp = os.path.join(video_dir, "fx.json")
     fx = (json.load(open(fp, encoding="utf-8")).get("phrases") or {}) if os.path.exists(fp) else {}
     err += label_density(video_dir, blocks, frames, fx, starts, ends, hook_end)
-    err += narrator_rhythm(fx, starts, ends)
+    err += narrator_rhythm(fx, starts, ends, max_gap=os.path.basename(os.path.normpath(video_dir)) in OLD_SFX_0412)
     err += text_share(frames, fx)
+    return err
+
+
+def sfx_0412(peaks_named, hook_end, total, exempt=()):
+    """Звук длинного ролика по правилу 04.12: в среднем не больше SFX_0412_MEAN_MAX на 10 с — отдельно в хуке и после
+    него (где звук не подходит, его нет: нижней планки и лимита тишины нет); два одинаковых звука подряд — ошибка
+    (свисты переходов разные, владелец 04.12). Звуки ближе 0,05 с друг к другу — один составной звук события.
+    exempt — времена звуков переходов: они есть всегда и в лимит не входят (владелец 04.12: «все равно… на переходах
+    всегда делай звук»)."""
+    err = []
+    pts = sorted(peaks_named)
+    from collections import Counter
+    for name, lo, hi in (("в хуке", 0.0, hook_end), ("после хука", hook_end, total)):
+        ex = Counter(round(t, 3) for t in exempt)          # одно освобождение на один звук перехода, не на всех в ту же
+        n = 0                                              # секунду (аудит 05.12)
+        for t, _ in pts:
+            if not lo <= t < hi:
+                continue
+            if ex[round(t, 3)] > 0:
+                ex[round(t, 3)] -= 1
+            else:
+                n += 1
+        if hi - lo >= LONG_SFX_WINDOW and n / (hi - lo) * LONG_SFX_WINDOW > SFX_0412_MEAN_MAX + 1e-9:
+            err.append(f"SFX: {name} в среднем {n / (hi - lo) * LONG_SFX_WINDOW:.1f} звука на 10 с > "
+                       f"{SFX_0412_MEAN_MAX:.0f} (владелец 04.12: 1–2 на 10 с, лишний звук не ставить)")
+    for (a, na), (b, nb) in zip(pts, pts[1:]):
+        if na == nb and b - a >= 0.05:
+            err.append(f"SFX: «{na}» дважды подряд ({int(a // 60)}:{a % 60:04.1f} и {int(b // 60)}:{b % 60:04.1f}) — "
+                       f"владелец 04.12: два одинаковых звука подряд никогда, свисты переходов разные")
     return err
 
 
@@ -912,7 +1286,7 @@ NARRATOR_NOT_BEFORE = 10.0                 # кот-ведущий (размыт
 NARRATOR_MIN_GAP, NARRATOR_MAX_GAP = 90.0, 180.0   # не чаще раза в 1,5 мин и не реже раза в 3 мин (владелец 04.11)
 
 
-def narrator_rhythm(fx, starts, ends):
+def narrator_rhythm(fx, starts, ends, max_gap=True):
     """Кот-ведущий перед размытой сценой (fx.json narrator): не раньше 10-й секунды, между выходами не меньше 1,5 мин и
     не больше 3 мин (и от начала ролика до первого, и от последнего до конца). Где именно — по смыслу: прямое
     обращение к зрителю (why обязателен, long_fx.load)."""
@@ -932,7 +1306,7 @@ def narrator_rhythm(fx, starts, ends):
         if b - a < NARRATOR_MIN_GAP:
             err.append(f"NARRATOR: выходы на {mmss(a)} и {mmss(b)} — через {b - a:.0f} с, чаще раза в "
                        f"{NARRATOR_MIN_GAP / 60:.1f} мин")
-    if total > NARRATOR_MAX_GAP:
+    if max_gap and total > NARRATOR_MAX_GAP:   # 04.12: у новых роликов кот-ведущий только по смыслу, без «не реже»
         for a, b in zip([0.0] + ts, ts + [total]):
             if b - a > NARRATOR_MAX_GAP:
                 err.append(f"NARRATOR: с {mmss(a)} до {mmss(b)} нет кота-ведущего {b - a:.0f} с — реже раза в "
@@ -977,6 +1351,15 @@ def main():
     err = check(vd, final=a.final)
     for e in err:
         print("✗", e)
+    try:                                # советы: где текст просит рисунок тушью, а заказана картинка (не останавливают)
+        import long_draw_plan
+        for n, paid, c in long_draw_plan.hints(vd):
+            if paid:
+                kinds = ", ".join(f"{k} («{w}»)" for k, w in c)
+                print(f"· DRAW-HINT: фраза {n} — текст просит рисунок {kinds}, а заказана картинка и рисунка в монтаже нет: "
+                      f"может, тут рисунок понятнее и бесплатно (storyboard \"draw\")")
+    except Exception as e:              # совет не должен ломать проверку
+        print(f"· DRAW-HINT: не посчитан ({e})")
     print(f"Структура длинного ролика: {'соблюдена' if not err else f'{len(err)} дыр'}")
     sys.exit(1 if err else 0)
 

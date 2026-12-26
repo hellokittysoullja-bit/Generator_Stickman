@@ -206,7 +206,7 @@ def hooked(tmp_path, scene=HOOK_SCENE_HIT, sfx=None, labels=True, name="L09_test
 
 
 def test_long_hook_like_reels_passes_when_dense_and_hit(tmp_path):
-    errs = long_rules.hook_build(hooked(tmp_path))
+    errs = long_rules.hook_build(hooked(tmp_path, name="L04_ambicii"))   # прежние пороги звука (до 04.12)
     assert [e for e in errs if not e.startswith("MANUAL")] == []      # минуты после хука — test_first_three_minutes_*
 
 
@@ -222,13 +222,14 @@ def test_long_hook_needs_scene_with_hit_fly_in(tmp_path, scene, part):
 
 def test_long_hook_with_few_sounds_like_l02_is_caught(tmp_path):
     sparse = [{"name": "fast_whoosh", "phrase": 1, "at": 0.0, "why": "т"}, {"name": "riser", "phrase": 2, "at": 0, "why": "т"}]
-    errs = long_rules.hook_build(hooked(tmp_path, sfx=sparse))
+    errs = long_rules.hook_build(hooked(tmp_path, sfx=sparse, name="L04_ambicii"))   # прежние пороги (до 04.12)
     assert any("на 10 с" in e for e in errs) and any("разных звуков" in e for e in errs) and any("тишина" in e for e in errs)
 
 
 def test_built_long_videos_are_legacy_and_not_rechecked(tmp_path):
     (tmp_path / "a").mkdir(); (tmp_path / "b").mkdir()
-    assert long_rules.hook_build(hooked(tmp_path / "a", scene=HOOK_SCENE_OLD, sfx=[], labels=False, name="L01_potom")) == []
+    # 04.12: L01 перемонтируется по нынешним правилам (владелец) — больше не LEGACY, старый хук без удара не проходит
+    assert long_rules.hook_build(hooked(tmp_path / "a", scene=HOOK_SCENE_OLD, sfx=[], labels=False, name="L01_potom"))
     # L02 переделан по правилам 05.11 — проверяется как новый ролик, старый хук без удара его не проходит
     assert long_rules.hook_build(hooked(tmp_path / "b", scene=HOOK_SCENE_OLD, sfx=[], labels=False, name="L02_otvlechenie"))
 
@@ -260,7 +261,7 @@ def test_video_hook_slideshow_without_manual_montage_is_caught(tmp_path):
     ([{"win": [1, 1, 900]}, {"at": "это", "win": [1, 1, 800], "punch": True, "why": "б"}], "нет why"),
 ])
 def test_video_hook_montage_like_reel(tmp_path, shots, part):
-    errs = long_rules.hook_build(hooked(tmp_path, shots=shots))
+    errs = long_rules.hook_build(hooked(tmp_path, shots=shots), strict=True)
     assert any(e.startswith("VIDEO-HOOK") and part in e for e in errs), errs
 
 
@@ -269,7 +270,7 @@ def test_video_hook_needs_new_pictures_often(tmp_path):
     sb = json.load(open(os.path.join(vd, "storyboard.json"), encoding="utf-8"))
     sb["frames"] = [sb["frames"][0]] + [[k, {"absorb": True}] for k, _ in sb["frames"][1:]]
     json.dump(sb, open(os.path.join(vd, "storyboard.json"), "w", encoding="utf-8"))
-    errs = long_rules.hook_build(vd)
+    errs = long_rules.hook_build(vd, strict=True)
     assert any("картинок в видеохуке" in e for e in errs), errs
 
 
@@ -307,8 +308,8 @@ def test_orchestrated_pencil_labels_are_never_dropped_by_timer():
 
 
 def test_long_video_sounds_at_least_two_per_every_ten_seconds(tmp_path):
-    """Владелец 05.11: «звуков 2–3 на каждые 10 с по смыслу» во всех длинных — по всему ролику, каждый кусок."""
-    vd = hooked(tmp_path)
+    """Владелец 05.11: «звуков 2–3 на каждые 10 с по смыслу» — ролики до 04.12 (L02–L04), каждый кусок."""
+    vd = hooked(tmp_path, name="L04_ambicii")
     assert not [e for e in long_rules.hook_build(vd) if e.startswith("SFX")]
     sfx = json.load(open(os.path.join(vd, "sfx.json"), encoding="utf-8"))
     json.dump(_on_word([e for e in sfx if e["phrase"] <= 9]), open(os.path.join(vd, "sfx.json"), "w", encoding="utf-8"))
@@ -317,8 +318,8 @@ def test_long_video_sounds_at_least_two_per_every_ten_seconds(tmp_path):
 
 
 def test_long_video_sounds_float_two_to_three_not_more(tmp_path):
-    """Владелец 05.11: «звуков 2–3 на каждые 10 с по смыслу» (04.11 вечером было 3–4: «слишком много звуков»)."""
-    vd = hooked(tmp_path)
+    """Владелец 05.11: «звуков 2–3 на каждые 10 с по смыслу» — ролики до 04.12 (04.11 вечером было 3–4)."""
+    vd = hooked(tmp_path, name="L04_ambicii")
     sfx = json.load(open(os.path.join(vd, "sfx.json"), encoding="utf-8"))
     dense = [e for e in sfx if e["phrase"] <= 9] + [{"name": "swoosh", "phrase": 10, "at": 1.3 * k, "why": "т"}
                                                     for k in range(260)]
@@ -338,8 +339,9 @@ def test_first_three_minutes_are_hand_edited(tmp_path):
     ed = json.load(open(os.path.join(vd, "edit.json"), encoding="utf-8"))
     ed["frames"]["11"] = {"shots": [{"win": [1, 1, 900], "why": "один план на весь блок"}]}
     json.dump(ed, open(os.path.join(vd, "edit.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    errs = [e for e in long_rules.hook_build(vd) if e.startswith("MANUAL")]
+    errs = [e for e in long_rules.hook_build(vd, strict=True) if e.startswith("MANUAL")]
     assert any("вторым планом" in e for e in errs), errs
+    assert not any(long_rules.is_advice(e) for e in long_rules.hook_build(vd))   # 10.12: длина плана — совет
 
 
 def test_manual_shots_never_cut_a_written_thought():
@@ -597,3 +599,97 @@ def test_hand_label_hold_never_cuts_the_heros_head():
     assert p["hand"], p["notes"]
     s = p["segments"][0]
     assert camera.inside(head, s["win"]) and camera.inside(head, s["win_to"])
+
+
+# ── Звук по правилу 04.12 (владелец по L01: «1–2 на каждые 10 секунд… лучше не делать ради правила… никогда два
+# одинаковых подряд»); L02–L04 — прежними порогами ──────────────────────────────────────────────────────────────────
+def test_sfx_0412_sparse_sound_passes_without_floor_or_silence_limit(tmp_path):
+    sparse = [{"name": "riser", "phrase": 1, "at": 0.0, "why": "т"}, {"name": "shock", "phrase": 3, "at": 0.0, "why": "т"}]
+    errs = long_rules.hook_build(hooked(tmp_path, sfx=sparse, name="L09_test"))
+    assert not [e for e in errs if e.startswith(("SFX", "HOOK-SFX"))], errs
+
+
+def test_sfx_0412_dense_sound_is_caught(tmp_path):
+    errs = long_rules.hook_build(hooked(tmp_path, name="L09_test"))
+    assert any("в среднем" in e and "1–2 на 10 с" in e for e in errs), errs
+
+
+def test_sfx_0412_same_sound_twice_in_a_row_is_caught():
+    pts = [(1.0, "swoosh"), (3.0, "swoosh"), (6.0, "fast_whoosh")]
+    errs = long_rules.sfx_0412(pts, 10.0, 60.0)
+    assert any("дважды подряд" in e for e in errs)
+    assert not any("дважды подряд" in e for e in long_rules.sfx_0412([(1.0, "swoosh"), (3.0, "swoosh_deep")], 10.0, 60.0))
+
+
+def test_sfx_0412_does_not_touch_built_videos(tmp_path):
+    errs = long_rules.hook_build(hooked(tmp_path, name="L04_ambicii"))
+    assert not any("1–2 на 10 с" in e or "дважды подряд" in e for e in errs)
+
+
+def test_narrator_0412_only_by_meaning_no_max_gap():
+    starts, ends = [0.0, 40.0, 500.0], [40.0, 500.0, 560.0]
+    fx = {"2": {"narrator": {"why": "т"}, "bold": [{"text": "т", "word": "т", "why": "т"}]}}
+    assert any("реже раза" in e for e in long_rules.narrator_rhythm(fx, starts, ends))
+    assert not any("реже раза" in e for e in long_rules.narrator_rhythm(fx, starts, ends, max_gap=False))
+
+
+def test_picture_gap_0712_hook_4s_body_6s():
+    """Владелец 07.12: новая картинка в хуке не позже 4 с, после хука — не позже 6 с; рисунок тушью — тоже новая."""
+    import long_rules as R
+    assert R.PICTURE_HOOK_0712 == 4.0 and R.PICTURE_BODY_0712 == 6.0
+    assert R.picture_gap_errors([3.9, 7.8, 10.0, 15.9, 21.8], hook_end=10.0, total=24.0) == []
+    err = R.picture_gap_errors([4.6], hook_end=10.0, total=8.0)          # в хуке 4,6 с
+    assert len(err) == 1 and "PICTURE-GAP" in err[0]
+    err = R.picture_gap_errors([4.0, 8.0, 15.0], hook_end=8.0, total=20.0)   # после хука 7 с
+    assert len(err) == 1 and "7.0 с > 6 с" in err[0]
+    assert {"L01_potom", "L02_otvlechenie"} <= R.PICTURE_0712_SKIP
+
+
+def test_manual_strength_1112_catches_template_and_losses(tmp_path):
+    """Владелец 11.12: «всё по смыслу… ничего автоматически… ничего нельзя терять» — шаблонные why переходов, один вид
+    перехода на большей части стыков и бедные рисунки против эталона L01 ловятся кодом."""
+    import long_rules as R
+    vd = tmp_path / "L99_test"
+    vd.mkdir()
+    shots = [{"at": f"w{i}", "why": "т", "transition": {"kind": "push", "why": "рассказ идёт дальше: т", "dir": "left"}}
+             for i in range(12)]
+    shots.append({"at": "x", "why": "т", "stage": {"type": "draw", "kind": "graph"}})
+    json.dump({"frames": {"1": {"shots": shots}}}, open(vd / "edit.json", "w", encoding="utf-8"), ensure_ascii=False)
+    err = R.manual_strength(str(vd), 400.0)
+    assert any(e.startswith("MANUAL") and "шаблон" in e for e in err)
+    assert any(e.startswith("STRENGTH") and "push" in e for e in err)
+    assert any(e.startswith("STRENGTH") and "видов рисунков" in e for e in err)
+    assert not any(R.is_advice(e) for e in err)                       # это ошибки, а не советы
+    assert "L01_potom" in R.MANUAL_SKIP
+
+
+def test_battery_charge_colour_1112():
+    """Владелец 11.12: батарейка оранжевая, когда заряда мало, и зелёная, когда наполнилась."""
+    import long_motion as M
+    lo, hi = M.charge_tone(0.1), M.charge_tone(1.0)
+    assert lo[0] > lo[1] and hi[1] > hi[0]                            # мало — оранжевый (R > G), полно — зелёный
+
+
+def test_draw_headline_1112_required_and_drawn():
+    """Владелец 11.12: у отдельного рисунка сверху жирная строка-пояснение, «не просто бессмысленный рисунок»."""
+    import numpy as np
+    import long_draw
+    assert long_draw.needs_headline({"kind": "battery"})
+    assert not long_draw.needs_headline({"kind": "quote"})
+    assert not long_draw.needs_headline({"kind": "battery", "enter": False})
+    sp = {"type": "draw", "kind": "battery", "why": "т", "fills": [{"n": 6, "tone": "green", "at": "a"}],
+          "headline": {"text": "60% ЕЩЁ ВНУТРИ", "at": "a"}}
+    long_draw.times(sp, lambda at: 0.3 if at == "a" else 0.0, 0.0)
+    with_h = long_draw.Draw(sp, 3.0).frame(2.5)
+    sp2 = dict(sp)
+    sp2.pop("headline")
+    plain = long_draw.Draw(sp2, 3.0).frame(2.5)
+    assert np.abs(with_h[60:170] - plain[60:170]).mean() > 1.0          # строка стоит сверху
+
+
+def test_riser_from_zero_1112():
+    """Владелец 11.12: райзер «ни в коем случае не обрезан… прям на 0 секунду, сразу, а не на 5-й»."""
+    import long_rules as R
+    assert R.riser_from_zero([(1.65, "riser"), (132.0, "riser")]) == []          # целиком с 0 с, пик 1,65
+    assert any("начинается" in e for e in R.riser_from_zero([(3.83, "riser")]))  # как было в L03 v8: с 2,2 с
+    assert R.riser_from_zero([(2.0, "swoosh")])                                  # райзера нет совсем

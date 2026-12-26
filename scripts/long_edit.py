@@ -14,6 +14,9 @@
           чистая бумага или стол (владелец 02.11: «на очень малом количестве кадров, где реально подходит»);
   "transition" {"kind": "move"|"through"|"light", "why", …} — переход по смыслу на склейке к этому плану
           (long_transitions.py; только по желанию — без поля сборка прежняя);
+  "pic"   "lib:<файл>" | "phrase:N" — план показывает другую картинку целиком (окна — в её пикселях; 04.12, владелец по
+          L01: «в хуке хотя бы раз в 5 секунд другая картинка»); без надписей карандашом и без перехода move/through;
+  "vignette" 0,03–0,10 — слабая виньетка только на этом плане (04.12, «только там, где выделить»);
   "why"   зачем этот план — обязательно (монтаж со смыслом, а не ради склейки).
 Поле ролика (рядом с "frames"): "hook_soft" {"k": 0.10–0.20, "why"} — влёт камеры на 0 с на долю k медленнее и слабее
 (только длинный ролик, владелец 03.12; anim.hook_soft, проверка — long_rules.hook_soft_checks); нет поля — влёт рилсов.
@@ -92,44 +95,62 @@ def _stage(spec, words, t0):
     return long_stage.times(copy.deepcopy(spec), lambda at: word_time(at, words), t0)
 
 
-def segments(fr, shots, words, D):
-    """Ручные планы -> сегменты камеры (kind="manual") в координатах холста."""
+def segments(fr, shots, words, D, pics=None):
+    """Ручные планы -> сегменты камеры (kind="manual") в координатах холста. План с "pic" (04.12) — другая картинка
+    (lib:<файл> | phrase:N) целиком, окно — в её пикселях; pics — {spec: подготовленный кадр frame_clip.prepare}."""
     if not shots:
         return []
     for s in shots:
         if not s.get("why"):
             raise ValueError(f"план {s.get('at')}: нет why — зачем он")
-    ts = [0.0] + [word_time(s["at"], words) for s in shots[1:]]
+    # 10.12, владелец по образцу: картинка встаёт на своём слове или чуть раньше — "lead" (с) сдвигает склейку до слова
+    ts = [0.0] + [word_time(s["at"], words) - float(s.get("lead", 0.0)) for s in shots[1:]]
     if any(b <= a for a, b in zip(ts, ts[1:])) or ts[-1] >= D:
         raise ValueError(f"планы не по порядку или за концом клипа: {[round(t, 2) for t in ts]} при длине {D:.2f}")
-    ox, oy = fr["off"]
-    segs, prev = [], None
+    segs, prev, prev_pic = [], None, None
     for i, (s, t0) in enumerate(zip(shots, ts)):
         t1 = ts[i + 1] if i + 1 < len(ts) else D
+        fs = (pics or {}).get(s["pic"]) if s.get("pic") else fr   # 04.12: окна плана — в пикселях его картинки
+        if fs is None:
+            raise ValueError(f"план {s.get('at')}: картинка {s['pic']} не подготовлена")
+        ox, oy = fs["off"]
         if s.get("stage") and not s.get("win"):            # сцена на бумаге рисуется сама, камера рисунка ей не нужна
             win = win_to = camera.full_window(fr["SW"], fr["SH"])
         else:
-            win = _win(fr, s["win"])
+            win = _win(fs, s["win"])
         if s.get("stage") and not s.get("win"):
             pass
         elif s.get("to"):
-            win_to = _win(fr, s["to"])
+            win_to = _win(fs, s["to"])
         else:
             cx, cy = camera.center(win)
-            win_to = camera.window(cx, cy, (win[2] - win[0])/(1 + PUSH), fr["SW"], fr["SH"])
+            win_to = camera.window(cx, cy, (win[2] - win[0])/(1 + PUSH), fs["SW"], fs["SH"])
         sp = s.get("spot")
+        same_pic = s.get("pic") == prev_pic                  # удар-наезд — только внутри одной картинки
         seg = dict(t0=t0, t1=t1, kind="manual", win=win, win_to=win_to, why=s["why"],
-                   punch_from=prev if s.get("punch") and prev is not None else None,
+                   punch_from=prev if s.get("punch") and prev is not None and same_pic else None,
                    shake=float(s.get("shake", 0)), whip=s.get("whip"),
                    spot=(sp[0] + ox, sp[1] + oy, sp[2]) if sp else None,
                    parallax=_parallax(s.get("parallax")),
                    sound=s.get("sound"), sound_gain=float(s.get("sound_gain", 0.0)), sound_why=s.get("sound_why"),
                    stage=_stage(s.get("stage"), words, t0), tear=_tear(s.get("tear")))
+        if s.get("pic"):                               # 04.12: другая картинка в плане (без поля — ключа нет)
+            seg["pic"] = s["pic"]
+        if s.get("vignette"):                          # 04.12: слабая виньетка только там, где выделяет (владелец по L01);
+            seg["vignette"] = min(VIGNETTE_MAX, float(s["vignette"]))   # без поля — ключа нет, подпись клипа прежняя
+        if s.get("overlay"):                           # 04.12: слой поверх рисунка (long_draw, шкала meter) — по словам
+            ov = dict(s["overlay"])
+            ov["hits_t"] = [word_time(w, words) - t0 for w in ov.get("hits") or []]
+            ov["in_t"] = word_time(ov["at"], words) - t0 if ov.get("at") else 0.0
+            seg["overlay"] = ov
+        if s.get("fx"):                                # 05.12: приёмы пачек владельца на кадре (long_polish.FrameFx) —
+            seg["fx"] = [dict(e, t=(word_time(e["at"], words) - t0) if e.get("at") is not None else 0.0)
+                         for e in s["fx"]]                 # без поля ключа нет, подпись клипа прежняя
         if s.get("transition"):                        # переход по смыслу (long_transitions); без поля — ключа нет,
             import long_transitions                    # и подпись клипа прежняя
             seg["trans"] = long_transitions.spec(s)
         segs.append(seg)
-        prev = win_to
+        prev, prev_pic = win_to, s.get("pic")
     for a, b in zip(segs, segs[1:]):          # хлёст смазывает и уходящий план
         if b.get("whip"):
             a["whip_out"] = b["whip"]
@@ -169,6 +190,49 @@ def spot(f, s, t, win, W, H):
     d = np.sqrt((X - sx)**2 + (Y - sy)**2)
     m = np.clip((d - rr)/(rr*1.2), 0, 1).astype(np.float32)[..., None]*SPOT_DARK*u
     return f*(1 - m)
+
+
+VIGNETTE_MAX = 0.10      # 04.12, владелец: «слабенькую виньетку, только в каких-то местах»: края темнее не больше 10 %
+VIGNETTE_IN = 0.35       # проявляется за 0,35 с, чтобы склейка не «мигала» темнотой
+
+
+def vignette(f, s, t, W, H):
+    """Слабая виньетка плана (edit.json "vignette": доля 0,03–0,10): края кадра темнее к углам, центр не трогается."""
+    k = min(VIGNETTE_MAX, float(s.get("vignette") or 0.0))
+    if not k:
+        return f
+    u = camera.ease_out(min(1.0, (t - s["t0"])/VIGNETTE_IN))
+    Y, X = np.ogrid[:H, :W]
+    r = np.sqrt(((X - W/2)/(W/2))**2 + ((Y - H/2)/(H/2))**2)/np.sqrt(2)
+    m = (np.clip((r - 0.35)/0.65, 0, 1)**1.6).astype(np.float32)[..., None]*k*u
+    return f*(1 - m)
+
+
+def grade(f, g):
+    """Минималистичная цветокоррекция всего ролика (edit.json look.grade, владелец 04.12): lift — насколько поднять
+    самый чёрный (0–255: тушь и чёрный кот мягче, склейка «чёрный кот → бумага» бьёт меньше), warm — лёгкое тепло
+    (доля: красный чуть вверх, синий чуть вниз). Бумага (белое) остаётся бумагой: подъём идёт только снизу."""
+    lift, warm = float(g.get("lift", 0.0)), float(g.get("warm", 0.0))
+    f = np.asarray(f, np.float32)
+    # 05.12: те же операции в том же порядке и типе, но в одном новом буфере (входной кадр не трогаем) — без
+    # трёх промежуточных копий кадра; байты те же
+    out = None
+    if lift:
+        out = np.multiply(f, np.float32(1 - lift/255.0))
+        np.add(out, np.float32(lift), out=out)
+    if warm:
+        out = np.multiply(f if out is None else out, np.array([1 + warm, 1.0, 1 - warm], np.float32),
+                          out=None if out is None else out)
+    return np.clip(f, 0, 255) if out is None else np.clip(out, 0, 255, out=out)
+
+
+def look(video_dir):
+    """Вид ролика (edit.json "look": {"hand_speed", "grade": {"lift", "warm"}, "why"}, владелец 04.12) или None."""
+    path = os.path.join(video_dir, "edit.json")
+    if not os.path.exists(path):
+        return None
+    spec = json.load(open(path, encoding="utf-8")).get("look")
+    return spec if isinstance(spec, dict) else None
 
 
 def whip(f, s, t):
@@ -267,7 +331,7 @@ def show_text(win, box, SW, SH):
 def hold_text(segs, t0, t1, box, SW, SH):
     """Планы, идущие в [t0, t1), показывают надпись box целиком (и начало, и конец проводки)."""
     for s in segs:
-        if s["t1"] <= t0 or s["t0"] >= t1:
+        if s["t1"] <= t0 or s["t0"] >= t1 or s.get("pic"):   # 09.12: на другой картинке этой надписи нет
             continue
         s["win"] = show_text(s["win"], box, SW, SH)
         s["win_to"] = show_text(s["win_to"], box, SW, SH)
@@ -280,6 +344,9 @@ def keep_text(segs, t, box, SW, SH):
     for s in segs:
         if s["t1"] <= t:
             prev_to = s["win_to"]
+            continue
+        if s.get("pic"):          # 09.12: окно другой картинки — в её пикселях, надписи основной там нет (окно уезжало в пустоту)
+            prev_to = None
             continue
         if s["t0"] > t or not camera.inside(box, s["win"]):
             s["win"] = fit_text(s["win"], box, SW, SH)

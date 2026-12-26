@@ -7,7 +7,7 @@
 эффектами). Как выглядит — на согласование владельцу до встраивания в ролик.
 
 Встройка в сборку (28.10, L02): videos/NN/fx.json — {"phrases": {"<номер фразы с 1>": {"narrator": {"why": …},
-"bold": [{"text": "строка", "word": "слово фразы", "style": "letters|slam|rise", "why": …}]}}}. Кот-ведущий стоит всю
+"bold": [{"text": "строка", "word": "слово фразы", "style": "letters|slam|rise|focus|pop|drop", "why": …}]}}}. Кот-ведущий стоит всю
 фразу (выходит через ENTER_SEC после её начала, уходит склейкой или, если склейки нет, обратным ростом); жирная строка
 встаёт на слове и стоит до следующей строки той же фразы или до конца фразы (без кота — не дольше BOLD_HOLD_SEC);
 место строки — по самому кадру (free_spot), мимо кота. Без why событие не ставится: эффект со смыслом, а не украшение."""
@@ -25,6 +25,8 @@ FONT_AXES = {"Weight": 900}
 STROKE = 6                 # владелец 04.11 по образцу канала Дани: «чуть сильнее обводку, на постоянке»: 3 → 6 px
 STROKE_ALPHA = 1.0         # и чёрная, не полупрозрачная (28.10: 0.55 → 0.72 → 0.84; 04.11: 1.0)
 SHADOW = (0, 7, 8, 0.65)   # dx, dy, blur, alpha: мягкая тень под буквами
+WORD_STYLES = ("focus", "pop", "drop", "fly")   # 05.12 fly: влёт со смазом; 04.12: жирная строка по словам (образцы владельца), цвет один — белый
+WORD_STEP = 0.2            # с, между словами строки, если своих времён слов нет
 GLOW = (14, 0.38)          # размытие и сила тёмного ореола: белое на кремовой бумаге без него не читается (пробник 28.10)
 
 
@@ -105,7 +107,7 @@ class Narrator:
     """Кукла кота перед сценой: вырастает от ног снизу, живёт (хвост, уши, голова, взгляд, моргание), смотрит на
     зрителя; уходит склейкой. words — слова от момента выхода кота (t=0 — начало роста)."""
 
-    def __init__(self, dur, cx=0.66, height=0.70, seed=3, words=None, text="", glance=None):
+    def __init__(self, dur, cx=0.66, height=0.70, seed=3, words=None, text="", glance=None, scale_fn=None):
         import mascot_live as M
         self.M, self.R = M, M.rig()
         words = words or []
@@ -119,6 +121,7 @@ class Narrator:
         self.state0 = M._mod().plan(dur, acts, seed=seed)
         self.nods = [(w["start"], 1 if k % 2 else -1) for k, w in enumerate(words) if len(w["word"]) > 3]
         self.dur, self.cx, self.height = dur, cx, height
+        self.scale_fn = scale_fn or narrator_scale      # 07.12: у кота на инфографике свой, быстрый выход
 
     def screen_box(self):
         """Где кот на экране с перелётом роста (до OVER): [x0, y0, x1, y1] — чтобы текст его не накрыл даже на росте
@@ -149,7 +152,7 @@ class Narrator:
         rgba = self.R.frame_rgba(st, t)
         x0, y0, x1, y1 = self.R.bb_for(st)
         sub = np.ascontiguousarray(rgba[y0:y1, x0:x1])
-        sc = narrator_scale(t)
+        sc = self.scale_fn(t)
         fade = 1.0
         if exit_at is not None and t > exit_at - EXIT_SEC:
             # уход без склейки — растворением в свой размер: обратный рост оставлял крошечного второго кота поверх
@@ -273,20 +276,116 @@ def free_spot(f, text, size, prefer=None, margin=0.05, bottom=0.12, sizes=(1.0, 
     return cx, cy, sz, share
 
 
+def _stem4(x):
+    return "".join(ch for ch in x.lower() if ch.isalnum())[:4]
+
+
 class BoldText:
     """Жирная строка, вылетающая под голос. style: letters — по буквам с отскоком (как в образце); slam — слово
     целиком влетает крупным и встаёт с тряской; rise — слова поднимаются снизу по очереди."""
 
-    def __init__(self, text, cx, cy, size=120, style="letters", t0=0.0, per=0.05, word_times=None):
+    def __init__(self, text, cx, cy, size=120, style="letters", t0=0.0, per=0.05, word_times=None, opts=None):
         self.f, self.xs, self.width, self.h = _glyphs(text, size)
         self.text, self.cx, self.cy, self.size, self.style, self.t0, self.per = text, cx, cy, size, style, t0, per
         self.cache = {}
         self.word_times = word_times
+        self.opts = opts or {}
+        self.brush = None
+        if style == "brush":                         # 05.12: строку закрашивают кистью слева направо (пачка 2, владелец)
+            import long_polish
+            self.brush = long_polish.FillWord(text, cx, cy, t0, size=size, colors=self.opts.get("colors"))
 
     def _g(self, ch):
         if ch not in self.cache:
-            self.cache[ch] = _glyph_rgba(ch, self.f, self.size)
+            g = _glyph_rgba(ch, self.f, self.size)
+            if self.opts.get("colors") == "milk":    # 05.12: ~каждая пятая строка — молочный с графитом (владелец)
+                import long_polish
+                g = (long_polish.recolor(g[0], long_polish.MILK, long_polish.GRAPHITE), g[1])
+            self.cache[ch] = g
         return self.cache[ch]
+
+    def _word_span(self, i):
+        w, x = self._wl[i]
+        lw = self.f.getlength(w)
+        return x - lw/2, x + lw/2
+
+    def _extras(self, f, u0, sk, fade):
+        """Подчёркивание карандашом под словом на его времени и иконка в конце строки (05.12, пачки 1–2)."""
+        import long_polish
+        if not hasattr(self, "_wl"):
+            return f
+        stems = [_stem4(w) for w, _ in self._wl]
+        if self.opts.get("underline"):
+            want = _stem4(self.opts["underline"])
+            if want in stems:
+                i = stems.index(want)
+                at = (self.word_times[i] - self.t0) if self.word_times and i < len(self.word_times) else i*WORD_STEP
+                a, b = self._word_span(i)
+                a, b = self.cx + (a - self.cx)*sk, self.cx + (b - self.cx)*sk
+                g = long_polish.pencil_underline(f, u0, a - 6, b + 10, self.cy + self.size*0.62, at + 0.12)
+                f = f*(1 - fade) + g*fade
+        if self.opts.get("icon") == "clock":
+            last = len(self._wl) - 1
+            at = (self.word_times[last] - self.t0) if self.word_times and last < len(self.word_times) else last*WORD_STEP
+            d = u0 - at - 0.15
+            if d > 0:
+                _, b = self._word_span(last)
+                sc = max(0.05, back_out(min(1.0, d/0.25), 2.2))*sk
+                f = _paste(f, long_polish.clock_icon(int(self.size*0.95), u0), self.cx + (b - self.cx)*sk + self.size*0.7,
+                           self.cy, scale=sc, alpha=fade)
+        return f
+
+    def _words(self, f, u0, sk, fade):
+        """Строка по словам: слово i встаёт через i*WORD_STEP с начала строки (или на своём времени word_times).
+        focus — проступает из расфокуса и чуть крупнее; pop — выпрыгивает с отскоком; drop — падает и встаёт с тряской."""
+        if not hasattr(self, "_wl"):
+            words, x, pos = self.text.split(" "), self.cx - self.width/2, []
+            sp = self.f.getlength(" ")
+            for w in words:
+                lw = self.f.getlength(w)
+                pos.append(x + lw/2)
+                x += lw + sp
+            self._wl = [(w, p) for w, p in zip(words, pos) if w]
+            self._wb = {}
+        for i, (w, x) in enumerate(self._wl):
+            d = u0 - (self.word_times[i] - self.t0 if self.word_times and i < len(self.word_times) else i*WORD_STEP)
+            if d <= 0:
+                continue
+            g, _ = self._g(w)
+            gx = self.cx + (x - self.cx)*sk
+            keys = self.opts.get("key")
+            if keys and _stem4(w) in {_stem4(k) for k in ([keys] if isinstance(keys, str) else keys)}:
+                kb = 0.2*math.exp(-d/0.2)                  # 05.12: слово-акцент крупнее и дрожит, потом садится
+                f = _paste(f, g, gx, self.cy, scale=(1.0 + kb)*sk*min(1.0, 0.55 + d/0.12),
+                           rot=3.5*math.exp(-d/0.25)*math.sin(d*40), alpha=min(1.0, d/0.06)*fade)
+                continue
+            if self.style == "fly":                        # 05.12: влетает с бока со смазом по скорости
+                v = min(1.0, d/0.2)
+                side = -1 if i % 2 == 0 else 1
+                dx = side*W*0.55*(1 - (1 - (1 - v)**5))
+                spd = W*0.55*5*(1 - v)**4/0.2/30 if v < 1 else 0.0
+                jit = 0.0 if d < 0.2 else 5*math.exp(-(d - 0.2)/0.08)*math.sin(2*math.pi*16*(d - 0.2))
+                f = _paste(f, g, gx + dx + jit, self.cy, scale=sk, alpha=min(1.0, v*2)*fade, blur_x=min(120.0, spd*0.9))
+                continue
+            if self.style == "focus":
+                v = min(1.0, d/0.18)
+                v = 1 - (1 - v)**3
+                s = int(9*(1 - v))
+                if s > 0:
+                    key = (i, s)
+                    if key not in self._wb:
+                        self._wb[key] = cv2.GaussianBlur(g, (0, 0), s)
+                    g = self._wb[key]
+                f = _paste(f, g, gx, self.cy, scale=(1.14 - 0.14*v)*sk, alpha=min(1.0, v*1.6)*fade)
+            elif self.style == "pop":
+                v = min(1.0, d/0.2)
+                f = _paste(f, g, gx, self.cy + 10*(1 - v), scale=max(0.05, back_out(v, 2.0))*sk,
+                           rot=(6 if i % 2 else -6)*(1 - v), alpha=fade)
+            else:
+                v = min(1.0, d/0.16)
+                jit = 0.0 if d < 0.16 else 6*math.exp(-(d - 0.16)/0.07)*math.sin(2*math.pi*18*(d - 0.16))
+                f = _paste(f, g, gx, self.cy - 120*(1 - (1 - (1 - v)**2)) + jit, scale=sk, alpha=min(1.0, v*2)*fade)
+        return f
 
     def composite(self, f, t, t_end=None):
         if t < self.t0:
@@ -326,6 +425,11 @@ class BoldText:
                 f = _paste(f, g, self.cx + (left + x + w/2 - self.cx)*sk, self.cy + 70*(1 - ease_out(u)), scale=sk,
                            alpha=ease_out(u)*fade)
             return f
+        if self.brush is not None:                   # 05.12: кисть — вся строка разом, уход тем же затуханием
+            return self.brush.composite(f, t, alpha=fade, scale=sk)
+        if self.style in WORD_STYLES:                # 04.12: по словам (образцы владельца): focus | pop | drop | fly
+            f = self._words(f, u0, sk, fade)
+            return self._extras(f, u0, sk, fade) if self.opts else f
         # letters: каждая буква выпрыгивает из маленькой с отскоком и лёгким поворотом (как в образце)
         for i, (ch, x, w) in enumerate(self.xs):
             if ch == " ":
@@ -392,6 +496,24 @@ def _sound(d):
     return dict(sound=d["sound"], sound_gain=float(d.get("sound_gain", 0.0)), sound_why=d.get("sound_why") or d.get("why"))
 
 
+def _spoken_times(text, words, anchor, at):
+    """Время каждого слова жирной строки: на его звучании после якоря, иначе через WORD_STEP за прошлым."""
+    def stem(x):
+        return "".join(ch for ch in x.lower() if ch.isalnum())[:4]
+    i0 = next((k for k, x in enumerate(words) if x is anchor), 0)
+    out, j, prev = [], i0, at - WORD_STEP
+    for tw in text.split():
+        hit = next((k for k in range(j, min(len(words), j + 6)) if stem(words[k]["word"]) == stem(tw) and stem(tw)), None)
+        if hit is not None:
+            t = max(prev + 0.08, words[hit]["start"] - 0.05)
+            j = hit + 1
+        else:
+            t = prev + WORD_STEP
+        out.append(t)
+        prev = t
+    return out
+
+
 def events(spec, t0, t1, words, text, seed=0):
     """События одной фразы в секундах клипа. words — слова фразы (start/end от начала клипа)."""
     ev = []
@@ -405,7 +527,14 @@ def events(spec, t0, t1, words, text, seed=0):
         if b.get("word"):
             w = next(iter(wordmatch.occurrences(b["word"], words)), None)
         at = w["start"] - 0.05 if w else t0 + 0.3          # немое превью без alignment: в начале фразы
-        bold.append(dict(kind="bold", text=b["text"], t0=max(t0, at), style=b.get("style", "letters"), **_sound(b)))
+        extra = {"center": True} if b.get("center") else {}   # 04.12: строка ровно по центру сверху
+        for key in ("underline", "key", "icon", "colors"):    # 05.12, пачки владельца: подчёркивание карандашом, слово-
+            if b.get(key):                                    # акцент, иконка в строке, молочный цвет (без полей — прежнее)
+                extra[key] = b[key]
+        if b.get("style") in WORD_STYLES and w:            # 04.12: слова строки встают, когда их говорит голос
+            extra["word_times"] = _spoken_times(b["text"], words, w, at)
+        bold.append(dict(kind="bold", text=b["text"], t0=max(t0, at), style=b.get("style", "letters"), **_sound(b),
+                         **extra))
     bold.sort(key=lambda e: e["t0"])
     for i in range(1, len(bold)):                          # строка не сменяется недопечатанной (критик L02, финал:
         bold[i]["t0"] = max(bold[i]["t0"], bold[i - 1]["t0"] + BOLD_MIN_SEC)   # «маленький ш» 0,7 с)
@@ -468,6 +597,40 @@ def after_writing(evs, write_ends, hold):
     return bold_after_narrator(out)
 
 
+TEXT_READ_SEC = 0.7          # 10.12, владелец: «не даёшь тексту даже отобразиться, уже меняешь кадр» — строка
+TEXT_POP_SEC = 0.12          # дописана и стоит хотя бы столько до склейки; иначе печатается быстрее или сразу целиком
+
+
+def fit_per(text, t0, t_end, per=0.05):
+    """Скорость печати по буквам, чтобы строка с t0 дописалась и простояла TEXT_READ_SEC до t_end."""
+    n = max(1, len(text))
+    avail = t_end - TEXT_READ_SEC - t0 - TEXT_POP_SEC
+    if avail >= n*per:
+        return per
+    return max(0.0, avail/n) if avail >= n*0.012 else 0.0
+
+
+BOLD_COVER_MAX = 0.06       # доля чернил под строкой на следующем плане, выше — строка уходит до этого плана
+BOLD_COVER_STEP = 0.2
+
+
+def bold_clear_until(peek, e, cx, cy, sz, D):
+    """До какого момента строка e может стоять: первый кадр после BOLD_MIN_SEC, где под её местом рисунок (камера
+    сменила план на крупный — строка легла бы на морду), — там она и уходит (выход анимацией к t1)."""
+    _, _, tw, th = _glyphs(e["text"], sz)
+    bw, bh = int(tw + 0.12*sz), int(th*0.9 + 0.12*sz)
+    x0, y0 = max(0, int(cx - bw/2)), max(0, int(cy - bh/2))
+    x1, y1 = min(W, x0 + bw), min(H, y0 + bh)
+    tt = e["t0"] + BOLD_MIN_SEC
+    while tt < e["t1"] - 0.05:
+        g = np.asarray(peek(min(tt, D - 1e-3)), np.float32).mean(2)
+        paper = np.percentile(g, 90)
+        if (g[y0:y1, x0:x1] < paper - 28).mean() > BOLD_COVER_MAX:
+            return max(e["t0"] + BOLD_MIN_SEC, tt - 0.05)
+        tt += BOLD_COVER_STEP
+    return e["t1"]
+
+
 class Track:
     """Все события клипа: размытие и кот-ведущий, жирные строки — поверх готового кадра экрана."""
 
@@ -507,6 +670,12 @@ class Track:
                             g = np.minimum(g, np.asarray(self.peek(min(tt, self.D - 1e-3)), np.float32))
                     cx, cy, sz, _ = free_spot(g, e["text"], SIZE_PLAIN, prefer=(W/2, H*0.16), avoid=box,
                                               top_band=BOLD_TOP_BAND)
-                e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"])
+                    if e.get("center"):        # владелец 04.12: «жирная строка сверху посередине, по центру»
+                        cx = W/2
+                    if self.peek is not None:  # 09.12 (L03 5:26 «3. 10 минут» на морде): план, где место строки
+                        e["t1"] = bold_clear_until(self.peek, e, cx, cy, sz, self.D)   # занято рисунком, — строка уходит до него
+                e["obj"] = BoldText(e["text"], cx, cy, size=sz, style=e["style"], t0=e["t0"], word_times=e.get("word_times"),
+                                    per=fit_per(e["text"], e["t0"], e["t1"] - BOLD_EXIT_SEC),
+                                    opts={k: e[k] for k in ("underline", "key", "icon", "colors") if e.get(k)})
             f = e["obj"].composite(f, t, t_end=e["t1"])
         return f

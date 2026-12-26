@@ -142,7 +142,19 @@ def size_problem(data, size):
     except Exception:  # noqa: BLE001 — не картинка: об этом скажет проверка кадра
         return None
     want = int(m[1]) / int(m[2])
-    return f"пришло {w}x{h} вместо {size}" if abs(w / h / want - 1) > 0.05 else None
+    if abs(w / h / want - 1) <= 0.05 or _white_edges(data):    # белый фон сборщик дополнит полями без следа
+        return None
+    return f"пришло {w}x{h} вместо {size}"
+
+
+def _white_edges(data):
+    """Края рисунка — чистый белый лист: другие пропорции дополняются тем же белым (canvas), картинка не теряется
+    (26.12: три оплаченных рисунка L05 на белом фоне пришли 1752x897, 1199x1312 и 2172x724)."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(io.BytesIO(data)).convert("RGB"))
+    edge = np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3), a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)])
+    return float((edge.min(1) >= 244).mean()) >= 0.995
 
 
 def build_prompt(frame, n_style, with_hero, hero_states=None, hero_marks=None, palette=None, phone_ref=None):
@@ -596,6 +608,11 @@ def drop_superseded(video_dir, plan):
     with open(rp, encoding="utf-8") as fh:
         rep = json.load(fh)
     new = {f["index"] for f in plan["frames"] if f.get("board") == "new"}
+    sp = os.path.join(video_dir, "storyboard.json")
+    if os.path.exists(sp):                             # план мог отстать от раскадровки (L01, кадр 7: там уже "lib")
+        with open(sp, encoding="utf-8") as fh:
+            sb = json.load(fh).get("frames") or {}
+        new = {i for i in new if not {"lib", "same"} & set(sb.get(str(i + 1)) or {})}
     gone = [r["index"] for r in rep["frames"] if r["index"] in new and re.match(r"library$|same:", r.get("source") or "")]
     if gone:
         rep["frames"] = [r for r in rep["frames"] if r["index"] not in gone]

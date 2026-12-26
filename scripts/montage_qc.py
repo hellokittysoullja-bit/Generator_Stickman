@@ -46,7 +46,8 @@ EXIT_OK, EXIT_BLOCK, EXIT_WARN = 0, 1, 2
 
 # имя: (порог, сравнение, уровень, статус). Сравнение: "<=" — значение не выше порога.
 THRESHOLDS = {
-    "plan_max_sec":           (3.5 + 1/24, "<=", "block", "calibrated"),   # shots.MAX_VIEW_SEC + кадр
+    "plan_max_sec":           (3.5 + 1/24, "<=", "warn", "calibrated"),    # shots.MAX_VIEW_SEC + кадр; 10.12, владелец:
+    #                          «где 2 с, где 3, где 4… по уму» — длинный живой план не брак, предупреждение для глаз
     "plan_len_cv":            (0.25, ">=", "warn", "hypothesis"),
     "plan_near_equal_share":  (0.30, "<=", "warn", "hypothesis"),
     "frozen_share":           (0.05, "<=", "warn", "hypothesis"),         # §1.1: ease_io давал 16% по пикселям, линейный — 0; запас на шум

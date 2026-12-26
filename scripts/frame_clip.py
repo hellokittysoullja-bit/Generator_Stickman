@@ -15,6 +15,7 @@ prepare() — дорогая часть, общая для плана и рен�
 (последовательно по ролику); render() — клип в mp4 (параллельно)."""
 import math
 import json
+import hashlib
 import os
 import subprocess
 
@@ -110,6 +111,20 @@ def reveal_mask(fr, i, scale):
     for x0, y0, x1, y1 in rects:
         m[max(0, int(y0*scale)):max(0, int(y1*scale)), max(0, int(x0*scale)):max(0, int(x1*scale))] = 1
     return np.clip(ndimage.gaussian_filter(m, 10*scale), 0, 1)[..., None]
+
+
+def _to_u8(f, scratch):
+    """Кадр -> байты rgb24: clip(0, 255), округление к чётному, uint8 — как np.clip(f, 0, 255).round().astype(uint8),
+    но у float32 без трёх промежуточных копий кадра (05.12, 16 мс -> 9 мс; те же байты: те же операции в том же типе).
+    Другой тип (uint8, float64) — прежним путём: смена типа до округления могла бы сдвинуть x.5."""
+    if not (isinstance(f, np.ndarray) and f.dtype == np.float32):
+        return np.clip(f, 0, 255).round().astype(np.uint8).tobytes()
+    b = scratch.get(f.shape)
+    if b is None:
+        b = scratch[f.shape] = np.empty(f.shape, np.float32)
+    np.clip(f, 0, 255, out=b)
+    np.rint(b, out=b)
+    return b.astype(np.uint8).tobytes()
 
 
 def _screen(world, win, scale):
@@ -546,17 +561,59 @@ def text_sounds(p, fx, fps):
 def _stage_frame(seg, t):
     """Кадр сцены на бумаге плана seg в момент клипа t. Элементы — PNG, приготовленные сборщиком (поле _png)."""
     import long_stage
+    # Ключ — id(seg), но объект хранит и сам seg: процесс пула рисует клип за клипом, и адрес освобождённого плана
+    # прошлого клипа достаётся плану следующего — без проверки «тот ли это seg» клип рисовал чужую сцену (аудит 05.12:
+    # повтор «bars» → отрисован «pie»). Кэш чистится в начале каждого клипа (render).
     key = id(seg)
-    if key not in _STAGES:
+    hit = _STAGES.get(key)
+    if hit is None or hit[0] is not seg:
         sp = seg["stage"]
-        items = sp["items"] if sp["type"] == "items" else sp["cards"]
-        assets = [np.asarray(Image.open(it["_png"]).convert("RGBA")) for it in items]
-        if sp["type"] == "board":                      # доска расследования (long_board, владелец 04.11)
-            import long_board
-            _STAGES[key] = long_board.Board(sp, [a[..., :3] for a in assets], seg["t1"] - seg["t0"])
+        if sp["type"] == "draw":                       # 04.12: рисунок-объяснялка тушью (long_draw)
+            import long_draw
+            obj = long_draw.Draw(sp, seg["t1"] - seg["t0"])
         else:
-            _STAGES[key] = long_stage.Stage(sp, assets, seg["t1"] - seg["t0"])
-    return _STAGES[key].frame(t - seg["t0"])
+            items = sp["items"] if sp["type"] == "items" else sp["cards"]
+            assets = [np.asarray(Image.open(it["_png"]).convert("RGBA")) for it in items]
+            if sp["type"] == "board":                  # доска расследования (long_board, владелец 04.11)
+                import long_board
+                obj = long_board.Board(sp, [a[..., :3] for a in assets], seg["t1"] - seg["t0"])
+            else:
+                obj = long_stage.Stage(sp, assets, seg["t1"] - seg["t0"])
+        hit = _STAGES[key] = (seg, obj)
+    return hit[1].frame(t - seg["t0"])
+
+
+_OVERLAYS = {}
+
+
+def _overlay(f, seg, t):
+    """Слой поверх рисунка плана (edit.json "overlay", long_draw: шкала meter) — только где задан."""
+    ov = seg.get("overlay")
+    if not ov:
+        return f
+    key = id(seg)
+    hit = _OVERLAYS.get(key)
+    if hit is None or hit[0] is not seg:               # тот же страж, что у _stage_frame: адрес плана мог достаться другому
+        import long_motion
+        hit = _OVERLAYS[key] = (seg, long_motion.Meter(box=tuple(ov["box"]), hits=ov["hits_t"], steps=ov.get("steps"),
+                                                       tone=ov.get("tone", "red"), t_in=ov["in_t"], label=ov.get("label")))
+    return hit[1].frame(t - seg["t0"], np.ascontiguousarray(f, np.float32))
+
+
+_FXS = {}
+
+
+def _fx(f, seg, t):
+    """Приёмы плана поверх кадра (edit.json "fx", long_polish.FrameFx, 05.12) — только где заданы."""
+    fx = seg.get("fx")
+    if not fx:
+        return f
+    key = id(seg)
+    hit = _FXS.get(key)
+    if hit is None or hit[0] is not seg:               # тот же страж, что у _overlay
+        import long_polish
+        hit = _FXS[key] = (seg, long_polish.FrameFx(fx))
+    return hit[1].apply(f, t - seg["t0"])
 
 
 def _screen_pad(world, win, scale):
@@ -638,13 +695,121 @@ def _roll(f, deg):
                           borderMode=cv2.BORDER_REFLECT)
 
 
-def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
+# 09.12, владелец: «пусть моргает там, где успеет моргнуть… если кадр супер быстрый… не моргать… не удлинять»; вечером:
+# «чтобы слишком много моргающих не было, на супер близком плане… не должно быть морганий, а также там, где это смотрится
+# неестественно, а также чтобы подряд две картинки не моргали, только некоторые».
+# Картинка на экране подряд (её планы до смены картинки) — «показ». Моргает только каждый второй показ ролика
+# (BLINK_EVERY_RUN), в показе — одно моргание, в самом спокойном плане: длина ≥ BLINK_MIN_PLAN, без удара-наезда, тряски,
+# прожектора, хлёста и перехода; глаза целиком в окне, на экране не мельче BLINK_MIN_EYE_PX и не крупнее
+# BLINK_MAX_EYE_PX (морда на весь кадр — моргание там слишком крупное и неживое). После склейки глаз привыкает
+# BLINK_SETTLE, моргание BLINK_LEN, до следующей склейки запас BLINK_TAIL. Длина планов не меняется.
+BLINK_SETTLE, BLINK_LEN, BLINK_TAIL = 0.45, 0.25, 0.30
+BLINK_MIN_PLAN = 1.4
+BLINK_MIN_EYE_PX, BLINK_MAX_EYE_PX = 25, 300   # 216 px — ещё средний план (L03 фр.10), 300+ — морда на весь кадр
+BLINK_EVERY_RUN = 2
+BLINK_BUSY = ("punch_from", "shake", "spot", "whip", "whip_out", "trans", "trans_out", "transition", "parallax")
+
+
+def picture_runs(segments):
+    """Показы картинок клипа по порядку: [(ключ, [планы])]; ключ — "pic" плана или "main"; сцены на бумаге — не показ."""
+    runs = []
+    for s_ in sorted(segments, key=lambda x: x["t0"]):
+        if s_.get("stage"):
+            runs.append((None, [s_]))
+            continue
+        key = s_.get("pic") or "main"
+        if runs and runs[-1][0] == key:
+            runs[-1][1].append(s_)
+        else:
+            runs.append((key, [s_]))
+    return [r for r in runs if r[0] is not None]
+
+
+def blink_plan(al, runs, winf, scale, seed=0):
+    """Времена морганий (секунды клипа) картинки al (alive_pic.Alive): по одному на показ из runs (списки планов),
+    в самом длинном подходящем плане; winf(seg, t) — окно камеры в координатах холста (мир в scale раз крупнее)."""
+    if not al.eyes:
+        return []
+    rng = np.random.default_rng(seed)
+    boxes = [tuple(v/scale for v in e["box"]) for e in al.eyes]
+    out = []
+    for segs in runs:
+        best = None
+        for s_ in segs:
+            if s_["t1"] - s_["t0"] < BLINK_MIN_PLAN or any(s_.get(k) for k in BLINK_BUSY):
+                al.why.setdefault("blink", []).append(f"{s_['t1'] - s_['t0']:.1f}с " + ",".join(k for k in BLINK_BUSY if s_.get(k)))
+                continue
+            lo, hi = s_["t0"] + BLINK_SETTLE, s_["t1"] - BLINK_TAIL - BLINK_LEN
+            tb = lo + (hi - lo)*rng.uniform(0.3, 0.7)
+
+            def seen(tt, s_=s_):
+                w = winf(s_, tt)
+                k = W/max(1e-6, w[2] - w[0])
+                return all(b[0] >= w[0] and b[1] >= w[1] and b[2] <= w[2] and b[3] <= w[3]
+                           and BLINK_MIN_EYE_PX <= (b[2] - b[0])*k <= BLINK_MAX_EYE_PX for b in boxes)
+            if not (seen(tb) and seen(tb + BLINK_LEN)):
+                w = winf(s_, tb)
+                al.why.setdefault("blink", []).append(
+                    f"окно: глаз {[(round(b[0] - w[0]), round(w[2] - b[2]), round((b[2] - b[0])*W/(w[2] - w[0]))) for b in boxes]}")
+            if seen(tb) and seen(tb + BLINK_LEN) and (best is None or s_["t1"] - s_["t0"] > best[0]):
+                best = (s_["t1"] - s_["t0"], tb)
+        if best:
+            out.append(best[1])
+    return out
+
+
+def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None, look=None, pics=None):
     """Клип в out. Возвращает [(t0, t1, kind)] штрихов карандаша (от начала клипа).
     anim — сцена движения внутри рисунка (videos/NN/anim/<имя>.py, класс Scene): frame(t, world) -> world с
     движущимися слоями, cam(t) -> {zoom, dx, dy, rot} поверх камеры плана (хук длинного ролика, 27.10).
     fx — события long_fx (кот-ведущий с размытием сцены, жирные строки) поверх готового кадра (28.10)."""
+    _STAGES.clear()                     # сцены и слои прошлого клипа этого процесса здесь не нужны (и не должны найтись)
+    _OVERLAYS.clear()
+    _FXS.clear()
     SW, SH = fr["SW"], fr["SH"]
     track = None
+
+    alive_on = bool((look or {}).get("alive"))
+    alive_cache = {}
+
+    def live(img, t):
+        """09.12, look.alive: живой кот на картинке (scripts/alive_pic: моргание, огонёк, дыхание — каждое только
+        где без артефактов). Без поля — сама картинка, байт в байт."""
+        if not alive_on:
+            return img
+        a = alive_cache.get(id(img))
+        if a is None or a[0] is not img:
+            import alive_pic
+            seed = int(hashlib.sha256(np.ascontiguousarray(img[::37, ::37]).tobytes()).hexdigest()[:6], 16)
+            al = alive_pic.Alive(img, seed=seed)
+            pic = next((k for k, fp in (pics or {}).items() if fp["world"] is img), None)
+            if pic is None:
+                def winf(s_, tt):
+                    return shots.window_at(p, tt, SW, SH)
+            else:
+                def winf(s_, tt):
+                    return long_edit.window_at(s_, tt)
+            run0 = int((look or {}).get("alive_run0", 0))     # сколько показов было в ролике до этого клипа
+            runs = [segs for n, (key, segs) in enumerate(picture_runs(p["segments"]))
+                    if key == (pic or "main") and (run0 + n) % BLINK_EVERY_RUN == 0]
+            segs = [s_ for r in runs for s_ in r]
+            al.blinks = blink_plan(al, runs, winf, UPSCALE, seed)
+            if os.environ.get("ALIVE_LOG"):
+                print(f"alive {out}: глаз {len(al.eyes)} огонёк {bool(al.flame)} моргания {[round(b, 2) for b in al.blinks]} "
+                      f"планы {[round(x['t1'] - x['t0'], 2) for x in segs]} {al.why}", flush=True)
+            a = alive_cache[id(img)] = (img, al)
+        return a[1].frame_u8(t)
+
+    def pic_screen(seg, t, with_win=False):
+        """Экран плана с другой картинкой (edit.json "pic", 04.12): её мир, окно — по её холсту."""
+        fp = pics[seg["pic"]]
+        w = long_edit.window_at(seg, t)
+        w = camera.window((w[0] + w[2])/2, (w[1] + w[3])/2, w[2] - w[0], fp["SW"], fp["SH"])
+        dx, dy = long_edit.shake_px(seg, t)
+        f = _screen(live(fp["world"], t), w, UPSCALE)
+        if dx or dy:
+            f = np.roll(f, (int(round(dy)), int(round(dx))), axis=(0, 1))
+        return (f, w) if with_win else f
     full = fr["world"].copy()                  # рисунок целиком (и подписи, когда появятся)
     assemble = p.get("assemble") and len(fr["recs"]) >= 2
     if assemble:
@@ -659,6 +824,9 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
         import long_fx
         fx = final_fx(p, fx, fps, writes)
         def peek(tt):                                  # кадр плана в момент tt без надписей — куда встанет строка
+            s2 = next((x for x in p["segments"] if x["t0"] <= tt < x["t1"]), p["segments"][-1])
+            if s2.get("pic"):
+                return pic_screen(s2, tt)
             return _screen(world, shots.window_at(p, tt, SW, SH), UPSCALE)
         track = long_fx.Track(fx, D, peek=peek)
     doll = None
@@ -715,7 +883,8 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
             f = paper_tear.compose(torn["img"], f, (t - seg["t0"])/paper_tear.TEAR_SEC)
         else:
             torn["last"] = f
-        proc.stdin.write(np.clip(f, 0, 255).round().astype(np.uint8).tobytes())
+        proc.stdin.write(_to_u8(f, u8buf))
+    u8buf = {}
     tmp = out + ".tmp.mp4"
     proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                              "-r", str(fps), "-i", "-", "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",
@@ -747,12 +916,27 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
                 win = _cam_window(win, cam, SW, SH)
             seg = next((s_ for s_ in p["segments"] if s_["t0"] <= t < s_["t1"]), p["segments"][-1])
             manual = seg.get("kind") == "manual"
+            if seg.get("pic"):                         # 04.12: план с другой картинкой — её мир и окно, без карандаша
+                f, pwin = pic_screen(seg, t, with_win=True)
+                f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, pwin, W, H), seg, t, W, H), seg, t)
+                f = _fx(_overlay(f, seg, t), seg, t)
+                if track is not None:
+                    f = track.apply(np.asarray(f, np.float32), t)
+                if look and look.get("grade"):
+                    f = long_edit.grade(f, look["grade"])
+                if end_fade and t > D - END_FADE_SEC:
+                    a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
+                    f = f*(1 - a) + canvas.CREAM*a
+                emit(f, seg, t)
+                continue
             if seg.get("stage"):                       # сцена на бумаге (long_stage) вместо окна рисунка
                 f = _stage_frame(seg, t)
                 f = long_edit.whip(f, seg, t)
-                f = with_transition(f, seg, t, win)
+                f = _fx(with_transition(f, seg, t, win), seg, t)
                 if track is not None:
                     f = track.apply(np.asarray(f, np.float32), t)
+                if look and look.get("grade"):          # 04.12: тот же вид, что у рисунков (иначе сцена «другого тона»)
+                    f = long_edit.grade(f, look["grade"])
                 if end_fade and t > D - END_FADE_SEC:
                     a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                     f = f*(1 - a) + canvas.CREAM*a
@@ -762,7 +946,7 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
                 dx, dy = long_edit.shake_px(seg, t)
                 if dx or dy:
                     win = _cam_window(win, {"dx": dx, "dy": dy}, SW, SH)
-            base = anim.frame(t, world) if anim is not None else world
+            base = anim.frame(t, world) if anim is not None else (live(world, t) if not assemble else world)
             mwin = moved_window(seg, t, win)
             if mwin is not None:                       # переход move/through: камера едет по миру рисунка
                 win = mwin
@@ -817,10 +1001,13 @@ def render(fr, p, D, out, fps=24, end_fade=False, crf="18", anim=None, fx=None):
             if cam.get("rot"):
                 f = _roll(f, cam["rot"])
             if manual:                                 # прожектор и хлёст — поверх картинки, под затемнением конца
-                f = long_edit.whip(long_edit.spot(f, seg, t, win, W, H), seg, t)
+                f = long_edit.whip(long_edit.vignette(long_edit.spot(f, seg, t, win, W, H), seg, t, W, H), seg, t)
                 f = with_transition(f, seg, t, win, moved=mwin is not None)
+            f = _fx(_overlay(f, seg, t), seg, t)
             if track is not None:                      # кот-ведущий и жирный текст — поверх всего, под затемнением конца
                 f = track.apply(np.asarray(f, np.float32), t)
+            if look and look.get("grade"):              # 04.12: цветокоррекция всего ролика (opt-in, edit.json look)
+                f = long_edit.grade(f, look["grade"])
             if end_fade and t > D - END_FADE_SEC:
                 a = camera.ease_io((t - (D - END_FADE_SEC))/END_FADE_SEC)
                 f = f*(1 - a) + canvas.CREAM*a

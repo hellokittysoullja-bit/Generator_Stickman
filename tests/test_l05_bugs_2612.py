@@ -16,10 +16,10 @@ import look as lk  # noqa: E402
 L05 = os.path.join(ROOT, "videos", "L05_telefon")
 
 
-def _png(w, h):
+def _png(w, h, color="tan"):
     from PIL import Image
     b = io.BytesIO()
-    Image.new("RGB", (w, h), "white").save(b, "PNG")
+    Image.new("RGB", (w, h), color).save(b, "PNG")
     return b.getvalue()
 
 
@@ -52,6 +52,7 @@ def test_auto_phone_changes_task_but_not_paid_plan_sig(tmp_path):
 def test_wrong_proportions_are_caught():
     assert fg.size_problem(_png(1254, 1254), "1536x1024")
     assert fg.size_problem(_png(1535, 1024), "1536x1024") is None
+    assert fg.size_problem(_png(2172, 724, "white"), "1536x1024") is None      # белый лист дополняется полями
 
 
 def test_square_picture_does_not_reach_the_screen(tmp_path):
@@ -159,6 +160,12 @@ def test_library_frame_switched_to_new_is_really_drawn(tmp_path):
         plan = json.load(f)
     fr = next(f for f in plan["frames"] if f["board"] == "lib")
     fr["board"], n = "new", fr["index"] + 1
+    sp = os.path.join(d, "storyboard.json")
+    with open(sp, encoding="utf8") as f:
+        sb = json.load(f)
+    sb["frames"][str(n)] = {"new": "x"}
+    with open(sp, "w", encoding="utf8") as f:
+        json.dump(sb, f)
     assert n in fg.drop_superseded(d, plan) and fg.drop_superseded(d, plan) == []
     cat_library.restore_frames(d)
     assert not os.path.exists(os.path.join(d, "frames", f"{n:03d}.png"))

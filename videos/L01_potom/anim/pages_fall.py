@@ -121,7 +121,7 @@ class Scene:
         return np.clip(base, 0, 255).astype(np.uint8)
 
     def cam(self, t):
-        c = anim.hook_cam(t)
+        c = anim.hook_cam(t, hit=self.times[1])   # 04.12: влёт правил 28–29 с ударом на «понедельника»
         for t0 in self.times[1:]:          # лёгкое вздрагивание на каждом сорванном листке
             u = t - t0
             if 0 <= u < 0.25:

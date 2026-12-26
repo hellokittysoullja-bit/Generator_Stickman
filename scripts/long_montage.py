@@ -83,6 +83,23 @@ def _screens(video_dir):
     return out
 
 
+_PIC_SCREENS = {}
+
+
+def _pic_screen(video_dir, spec):
+    """(холст, сдвиг, на бумаге) картинки плана "pic" (lib:<файл> | phrase:N) — с кэшем."""
+    if spec not in _PIC_SCREENS:
+        from PIL import Image
+
+        import assemble_frames as af
+        import canvas
+        import long_stage
+        rep = af.load_report(video_dir)
+        path = long_stage.resolve_src(spec, video_dir, lambda n: af.frame_source(video_dir, n - 1, rep.get(n - 1) or {})[0])
+        _PIC_SCREENS[spec] = canvas.prepare(Image.open(path))
+    return _PIC_SCREENS[spec]
+
+
 def view_stats(cv, off, w):
     """(средняя яркость, центр внимания по ширине или None) экрана окна w=[cx, cy, ширина] (px рисунка)."""
     import camera
@@ -126,7 +143,8 @@ def hints(video_dir, screens=None):
             if p.get("stage") or not p.get("win") or sc is None:
                 prev = None
                 continue
-            lum_a, cx_a = view_stats(sc[0], sc[1], p["win"])
+            scp = _pic_screen(video_dir, p["pic"]) if p.get("pic") else sc   # 04.12: план с другой картинкой
+            lum_a, cx_a = view_stats(scp[0], scp[1], p["win"])
             if prev is not None and lum_a is not None:
                 pn, pk, lum_p, cx_p = prev
                 led = bool(p.get("transition") or p.get("whip") or p.get("tear"))
@@ -141,7 +159,7 @@ def hints(video_dir, screens=None):
                 signs.append((k, 1 if p["to"][2] < p["win"][2] else -1, p))
             else:
                 signs.append((k, 1, p))
-            le, ce = view_stats(sc[0], sc[1], _end_win(p))
+            le, ce = view_stats(scp[0], scp[1], _end_win(p))
             prev = (n, k, le, ce)
         flips = [(a, b) for a, b in zip(signs, signs[1:]) if a[1] != b[1]]
         for a, b in flips:
