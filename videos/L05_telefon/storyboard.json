@@ -248,15 +248,8 @@
    "note": "«дела начали делаться» — галочки"
   },
   "56": {
-   "new": "evening: the main character sits on a sofa staring at a glowing phone, lit only by its screen; through the window behind, friends sit at a table with a birthday cake with candles and balloons, and one chair at their table is empty",
-   "hero": true,
-   "state": "ember",
-   "details": [
-    "the empty chair at the party",
-    "the glowing phone"
-   ],
-   "note": "поворотная история: пропустил день рождения друга",
-   "phone": true
+   "lib": "2026-12-26_owner_kot_kreslo_telefon_den_rozhdeniya_391dda23.png",
+   "note": "поворотная история: пропустил день рождения друга — вариант владельца 26.12"
   },
   "57": {
    "lib": "2026-10-25_gen_cx_gpt-image-2_3210e6c7.png",
