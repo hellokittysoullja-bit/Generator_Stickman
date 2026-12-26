@@ -8539,19 +8539,6 @@
   "model": "x_gpt-image-2_5"
  },
  {
-  "file": "2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.png",
-  "sha256": "fb928b4f306d915cdbb9a3131cabfc7700a15b9607dd74dd23c45fe1cca911bc",
-  "bytes": 2313680,
-  "size": [
-   1536,
-   1024
-  ],
-  "date": "2026-12-10",
-  "kind": "от владельца",
-  "used_in": [],
-  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
- },
- {
   "file": "2026-12-10_owner_kot_konsol_igra_4948f518.png",
   "sha256": "4948f5186e132e5c33d2ef5e982a0aa9f7b82ad6329f7188278b7368d64614d6",
   "bytes": 2209963,
@@ -8759,19 +8746,18 @@
   "source": "scripts/frame_generator.py videos/L05_telefon --confirm-spend"
  },
  {
-  "file": "2026-12-26_owner_kot_boks_telefon_db4ebcf8.png",
-  "sha256": "db4ebcf8b1982ff07f8d962ffddc539cfd48ca8768d21efc77a2204bbc10ea47",
-  "bytes": 2776912,
+  "file": "2026-12-26_owner_kot_boks_telefon_v2_d9b3e009.png",
+  "sha256": "d9b3e00975662739a33b5335357902d94ed43571d08c92a15c538a5d600b4b08",
+  "bytes": 2656885,
   "size": [
    1536,
    1024
   ],
   "date": "2026-12-26",
-  "kind": "от владельца",
+  "kind": "исправлена владельцем",
   "used_in": [
    "videos/L05_telefon (фраза 24)"
-  ],
-  "note": "запись восстановлена 26.12 (файл был, записи в каталоге не было)"
+  ]
  },
  {
   "file": "2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",

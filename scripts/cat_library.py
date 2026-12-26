@@ -18,6 +18,8 @@ import os
 import re
 import subprocess
 import sys
+import threading
+import contextlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.environ.get("CAT_LIBRARY_DIR") or os.path.join(ROOT, "library", "cat")
@@ -49,15 +51,94 @@ def _paths():
     return o, t, os.path.join(LIB, "catalog.json")
 
 
-def load():
+_TLOCK = threading.RLock()
+_DEPTH = threading.local()
+
+
+@contextlib.contextmanager
+def locked():
+    """Один писатель каталога за раз — потоки одного процесса (параллельная генерация кадров) и разные процессы
+    (две сессии, скрипт рядом с генерацией). Без этого «прочитал — дописал — сохранил» двух писателей терял записи:
+    26.12 найдено 42 оригинала без записи в каталоге (генерации 09–10.12 и картинки владельца L05)."""
+    with _TLOCK:
+        d = getattr(_DEPTH, "n", 0)
+        _DEPTH.n = d + 1
+        f = None
+        try:
+            if d == 0:
+                os.makedirs(LIB, exist_ok=True)
+                f = open(os.path.join(LIB, ".lock"), "a")
+                try:
+                    import fcntl
+                    fcntl.flock(f, fcntl.LOCK_EX)
+                except ImportError:                    # Windows: только блокировка потоков
+                    pass
+            yield
+        finally:
+            _DEPTH.n = d
+            if f:
+                f.close()
+
+
+def _read():
     _, _, c = _paths()
     return json.load(open(c, encoding="utf8")) if os.path.exists(c) else []
 
 
+def _record(fn, path):
+    data = open(path, "rb").read()
+    rec = dict(file=fn, sha256=hashlib.sha256(data).hexdigest(), bytes=len(data), size=_size(path),
+               date=fn[:10] if re.match(r"\d{4}-\d{2}-\d{2}_", fn) else None,
+               kind="от владельца" if "_owner_" in fn else "генерация" if "_gen_" in fn else "без записи",
+               used_in=[], note="запись восстановлена по файлу: в каталоге её не было")
+    return rec
+
+
+def heal(cat):
+    """Каталог всегда равен папке originals/: запись без файла убирается, файл без записи получает запись,
+    двойные записи одной картинки сливаются, снятые владельцем картинки (removed.json) в каталог не попадают."""
+    o, _, _ = _paths()
+    files = {f for f in os.listdir(o) if not f.endswith(".tmp")}
+    gone = removed()
+    out, seen = [], {}
+    for r in cat:
+        if r.get("file") not in files or r.get("sha256") in gone:
+            continue
+        if r["sha256"] in seen:                        # одна картинка двумя записями — места использования вместе
+            keep = seen[r["sha256"]]
+            for u in r.get("used_in", []):
+                if u not in keep.setdefault("used_in", []):
+                    keep["used_in"].append(u)
+            continue
+        seen[r["sha256"]] = r
+        out.append(r)
+    have = {r["file"] for r in out}
+    for fn in sorted(files - have):
+        rec = _record(fn, os.path.join(o, fn))
+        if rec["sha256"] in gone or rec["sha256"] in seen:
+            continue
+        seen[rec["sha256"]] = rec
+        out.append(rec)
+    return out
+
+
+def load():
+    return heal(_read())
+
+
 def save(cat):
+    """Сохранить каталог. Записи, которых нет в переданном списке, но чей файл лежит в originals/, остаются:
+    устаревший список (прочитан до чужого add) больше не стирает чужие записи. Убрать картинку — только remove()."""
     _, _, c = _paths()
-    cat.sort(key=lambda r: (r.get("date", ""), r["file"]))
-    tmp = c + ".tmp"; json.dump(cat, open(tmp, "w", encoding="utf8"), ensure_ascii=False, indent=1); os.replace(tmp, c)
+    with locked():
+        mine = {r["file"] for r in cat}
+        merged = list(cat) + [r for r in _read() if r.get("file") not in mine]
+        merged = heal(merged)
+        merged.sort(key=lambda r: (r.get("date") or "", r["file"]))
+        tmp = c + f".{os.getpid()}.{threading.get_ident()}.tmp"
+        with open(tmp, "w", encoding="utf8") as f:
+            json.dump(merged, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, c)
 
 
 def _ext(data):
@@ -99,6 +180,11 @@ def add(data, name, kind, **meta):
     sha = hashlib.sha256(data).hexdigest()
     if sha in removed():                               # снят владельцем: из истории git не возвращается
         return None
+    with locked():
+        return _add(o, t, data, sha, name, kind, meta)
+
+
+def _add(o, t, data, sha, name, kind, meta):
     cat = load()
     rec = next((r for r in cat if r["sha256"] == sha), None)
     used = meta.pop("used_in", None)
@@ -119,6 +205,115 @@ def add(data, name, kind, **meta):
         rec["used_in"].append(used)
     save(cat)
     return rec
+
+
+def remove(file, why, was=""):
+    """Убрать картинку из библиотеки навсегда: файл, превью, запись, копии в кэшах кадров videos/*/media_plan/image_cache,
+    и sha256 — в removed.json, чтобы --scan и история git её не вернули. Возвращает sha256."""
+    import glob
+    o, t, _ = _paths()
+    with locked():
+        p = os.path.join(o, file)
+        if not os.path.exists(p):
+            raise FileNotFoundError(f"нет в библиотеке: {file}")
+        sha = hashlib.sha256(open(p, "rb").read()).hexdigest()
+        rp = os.path.join(LIB, "removed.json")
+        rem = json.load(open(rp, encoding="utf8")) if os.path.exists(rp) else []
+        if sha not in {r["sha256"] for r in rem}:
+            rem.append({"sha256": sha, "was": was or file, "date": datetime.date.today().isoformat(), "why": why})
+            with open(rp + ".tmp", "w", encoding="utf8") as f:
+                json.dump(rem, f, ensure_ascii=False, indent=1)
+            os.replace(rp + ".tmp", rp)
+        size = os.path.getsize(p)
+        os.remove(p)
+        th = os.path.join(t, file.rsplit(".", 1)[0] + ".jpg")
+        if os.path.exists(th):
+            os.remove(th)
+        for c in glob.glob(os.path.join(ROOT, "videos", "*", "media_plan", "image_cache", "*")):
+            try:                                       # копия снятой картинки в кэше кадров не должна вернуться в ролик
+                if os.path.getsize(c) == size and hashlib.sha256(open(c, "rb").read()).hexdigest() == sha:
+                    os.remove(c)
+            except OSError:
+                pass
+        save([r for r in _read() if r.get("file") != file])
+    return sha
+
+
+def replace(old_file, data, name, kind="исправлена владельцем", why="заменён исправленным вариантом владельца", used_in=None):
+    """Картинка владельца вместо старой: старая — remove(), новая — add(). Возвращает запись новой."""
+    with locked():
+        rec = add(data, name, kind, used_in=used_in)
+        if rec is None:
+            raise ValueError(f"{name}: эта картинка уже снята владельцем (removed.json)")
+        if old_file != rec["file"]:
+            remove(old_file, why, was=used_in or old_file)
+        return rec
+
+
+def check():
+    """Список расхождений библиотеки (пусто — всё в порядке): каталог против файлов, превью, снятые картинки."""
+    o, t, _ = _paths()
+    cat, files, gone = _read(), {f for f in os.listdir(o) if not f.endswith(".tmp")}, removed()
+    names = [r.get("file") for r in cat]
+    bad = [f"файл без записи: {f}" for f in sorted(files - set(names))]
+    bad += [f"запись без файла: {f}" for f in sorted(set(names) - files)]
+    bad += [f"двойная запись: {f}" for f in sorted({f for f in names if names.count(f) > 1})]
+    shas = [r.get("sha256") for r in cat]
+    bad += [f"одна картинка двумя записями: {s[:8]}" for s in sorted({s for s in shas if shas.count(s) > 1})]
+    by_sha = {}
+    for f in sorted(files):
+        by_sha.setdefault(hashlib.sha256(open(os.path.join(o, f), "rb").read()).hexdigest(), []).append(f)
+    bad += [f"одна картинка двумя файлами: {', '.join(fs)}" for fs in by_sha.values() if len(fs) > 1]
+    for f in sorted(files):
+        if hashlib.sha256(open(os.path.join(o, f), "rb").read()).hexdigest() in gone:
+            bad.append(f"снятая владельцем картинка вернулась: {f}")
+        if not os.path.exists(os.path.join(t, f.rsplit(".", 1)[0] + ".jpg")):
+            bad.append(f"нет превью: {f}")
+    return bad
+
+
+def _referenced(file):
+    import glob
+    for p in glob.glob(os.path.join(ROOT, "videos", "*", "storyboard.json")) + glob.glob(os.path.join(ROOT, "videos", "*", "*", "*.json")):
+        try:
+            if file in open(p, encoding="utf8").read():
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def repair():
+    """Починить то, что находит check(): снятые — удалить, превью — сделать, каталог — сверить с файлами."""
+    o, t, _ = _paths()
+    with locked():
+        gone = removed()
+        first = {}
+        for f in sorted(os.listdir(o)):                # одна картинка двумя файлами: второй файл лишний, если на него
+            if f.endswith(".tmp"):                     # не ссылается раскадровка ролика
+                continue
+            sha = hashlib.sha256(open(os.path.join(o, f), "rb").read()).hexdigest()
+            if sha in first and not _referenced(f):
+                os.remove(os.path.join(o, f))
+                th = os.path.join(t, f.rsplit(".", 1)[0] + ".jpg")
+                if os.path.exists(th):
+                    os.remove(th)
+            first.setdefault(sha, f)
+        for f in os.listdir(o):
+            p = os.path.join(o, f)
+            if f.endswith(".tmp"):
+                continue
+            if hashlib.sha256(open(p, "rb").read()).hexdigest() in gone:
+                os.remove(p)
+                th = os.path.join(t, f.rsplit(".", 1)[0] + ".jpg")
+                if os.path.exists(th):
+                    os.remove(th)
+                continue
+            th = os.path.join(t, f.rsplit(".", 1)[0] + ".jpg")
+            if not os.path.exists(th):
+                _thumb(p, th)
+        save(_read())
+    return check()
 
 
 def capture(images, model, prompt, size=None, quality=None, price=None):
@@ -262,8 +457,17 @@ def gallery():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--scan", action="store_true"); ap.add_argument("--gallery", action="store_true")
+    ap.add_argument("--check", action="store_true", help="расхождения каталога и файлов; код 1, если есть")
+    ap.add_argument("--repair", action="store_true", help="починить расхождения и пересобрать галерею")
     ap.add_argument("--extra", nargs="*", default=[], help="ещё файлы: путь — вне репозитория (эталоны сайта)")
     a = ap.parse_args()
+    if a.check:
+        bad = check()
+        print("\n".join(bad) or "библиотека в порядке")
+        sys.exit(1 if bad else 0)
+    if a.repair:
+        bad = repair()
+        print("\n".join(bad) or "библиотека в порядке")
     if a.scan:
         print("добавлено", scan([(p, "эталон сайта", "сайт «Напарник»") for p in a.extra]))
     if a.gallery or not a.scan:

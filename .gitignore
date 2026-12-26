@@ -47,3 +47,4 @@ videos/*/reel/voice/*.wav
 videos/*/g3d/shots/
 videos/*/g3d/mix_raw.wav
 videos/*/g3d/mix.wav
+library/cat/.lock

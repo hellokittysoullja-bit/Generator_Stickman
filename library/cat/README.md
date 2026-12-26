@@ -1,6 +1,6 @@
 # Библиотека оригиналов: кот и всё, что сгенерировано
 
-Картинок: **528**, 1257 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
+Картинок: **527**, 1255 МБ. Оригиналы — `originals/` байт в байт, как пришли из модели (PNG без пересжатия); `thumbs/` — превью для этой страницы; `catalog.json` — промпт, модель, цена, где используется.
 
 Пополняется сама: каждая генерация через шлюз (`llm_gateway.Gateway.image`) кладёт картинку сюда, включая забракованные варианты. Собрать уже лежащее в репозитории: `python scripts/cat_library.py --scan`.
 
@@ -246,12 +246,13 @@
 | ![](thumbs/2026-10-03_look_hero_old_3e246aef.jpg) | [2026-10-03_look_hero_old_3e246aef.png](originals/2026-10-03_look_hero_old_3e246aef.png)<br>1264×848, 2026-10-03 | `look/hero.png (прежняя версия)` |  |
 | ![](thumbs/2026-10-07_look_hero_95243e7a.jpg) | [2026-10-07_look_hero_95243e7a.png](originals/2026-10-07_look_hero_95243e7a.png)<br>1264×848, 2026-10-07 | `look/hero.png` |  |
 
-## исправлена владельцем (6)
+## исправлена владельцем (7)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
 | ![](thumbs/2026-12-04_owner_kot_lenta_telefon_d7931da1.jpg) | [2026-12-04_owner_kot_lenta_telefon_d7931da1.png](originals/2026-12-04_owner_kot_lenta_telefon_d7931da1.png)<br>1671×941, 2026-12-04 | `videos/L02_otvlechenie (фраза 4), videos/L03_vnimanie (фраза 26)`<br>`videos/L01_potom (фраза 7)` |  |
 | ![](thumbs/2026-12-04_owner_kot_za_stolom_telefon_3929cffd.jpg) | [2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png](originals/2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png)<br>1535×1024, 2026-12-04 | `videos/02_sdvg_vremya/frames/001.png`<br>`videos/L01_potom/frames/020.png`<br>`videos/L01_potom (фраза 20)` | Reference images 1-2 show only the drawing style: take from them the line work, colors, shading and simplicity, never their content or characters. Reference image 3 is the main character: keep exactly its head, face, col… |
+| ![](thumbs/2026-12-26_owner_kot_boks_telefon_v2_d9b3e009.jpg) | [2026-12-26_owner_kot_boks_telefon_v2_d9b3e009.png](originals/2026-12-26_owner_kot_boks_telefon_v2_d9b3e009.png)<br>1536×1024, 2026-12-26 | `videos/L05_telefon (фраза 24)` |  |
 | ![](thumbs/2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.jpg) | [2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png](originals/2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png)<br>1536×1024, 2026-12-26 | `videos/L05_telefon (фраза 56)` |  |
 | ![](thumbs/2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.jpg) | [2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png](originals/2026-12-26_owner_kot_ochered_ruka_telefon_db9f9f39.png)<br>1535×1024, 2026-12-26 | `videos/L05_telefon (фраза 26)` |  |
 | ![](thumbs/2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.jpg) | [2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.png](originals/2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.png)<br>1535×1024, 2026-12-26 | `videos/L05_telefon (фраза 44)` |  |
@@ -457,7 +458,7 @@
 | ![](thumbs/2026-10-07_look_style_1_desk_1c1c5a17.jpg) | [2026-10-07_look_style_1_desk_1c1c5a17.jpg](originals/2026-10-07_look_style_1_desk_1c1c5a17.jpg)<br>1264×848, 2026-10-07 | `look/style/1_desk.png`<br>`look/style/1_desk.png (удалён из репозитория)` |  |
 | ![](thumbs/2026-10-07_look_style_2_objects_3fa15648.jpg) | [2026-10-07_look_style_2_objects_3fa15648.jpg](originals/2026-10-07_look_style_2_objects_3fa15648.jpg)<br>1264×848, 2026-10-07 | `look/style/2_objects.png`<br>`look/style/2_objects.png (удалён из репозитория)` |  |
 
-## от владельца (41)
+## от владельца (39)
 
 | превью | оригинал | где | промпт |
 |---|---|---|---|
@@ -491,7 +492,6 @@
 | ![](thumbs/2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.jpg) | [2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.png](originals/2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.png)<br>1536×1024, 2026-12-09 |  |  |
 | ![](thumbs/2026-12-09_owner_kot_budilnik_600_vyglyadyvaet_a59ff50f.jpg) | [2026-12-09_owner_kot_budilnik_600_vyglyadyvaet_a59ff50f.png](originals/2026-12-09_owner_kot_budilnik_600_vyglyadyvaet_a59ff50f.png)<br>1536×1024, 2026-12-09 |  |  |
 | ![](thumbs/2026-12-09_owner_kot_budilnik_730_ustal_fb928b4f.jpg) | [2026-12-09_owner_kot_budilnik_730_ustal_fb928b4f.png](originals/2026-12-09_owner_kot_budilnik_730_ustal_fb928b4f.png)<br>1536×1024, 2026-12-09 |  |  |
-| ![](thumbs/2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.jpg) | [2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.png](originals/2026-12-10_owner_kot_budilnik_odeyalo_fb928b4f.png)<br>1536×1024, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-10_owner_kot_konsol_igra_4948f518.jpg) | [2026-12-10_owner_kot_konsol_igra_4948f518.png](originals/2026-12-10_owner_kot_konsol_igra_4948f518.png)<br>1672×941, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-10_owner_kot_krovat_telefon_den_066d90c6.jpg) | [2026-12-10_owner_kot_krovat_telefon_den_066d90c6.png](originals/2026-12-10_owner_kot_krovat_telefon_den_066d90c6.png)<br>1672×941, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.jpg) | [2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.png](originals/2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.png)<br>1672×941, 2026-12-10 |  |  |
@@ -501,7 +501,6 @@
 | ![](thumbs/2026-12-10_owner_kot_pled_telefon_multik_916_7954b5ea.jpg) | [2026-12-10_owner_kot_pled_telefon_multik_916_7954b5ea.png](originals/2026-12-10_owner_kot_pled_telefon_multik_916_7954b5ea.png)<br>1024×1536, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-10_owner_kot_posuda_rakovina_916_cc20099b.jpg) | [2026-12-10_owner_kot_posuda_rakovina_916_cc20099b.png](originals/2026-12-10_owner_kot_posuda_rakovina_916_cc20099b.png)<br>1024×1536, 2026-12-10 |  |  |
 | ![](thumbs/2026-12-10_owner_kot_shvabra_uborka_eab12b05.jpg) | [2026-12-10_owner_kot_shvabra_uborka_eab12b05.png](originals/2026-12-10_owner_kot_shvabra_uborka_eab12b05.png)<br>1536×1024, 2026-12-10 |  |  |
-| ![](thumbs/2026-12-26_owner_kot_boks_telefon_db4ebcf8.jpg) | [2026-12-26_owner_kot_boks_telefon_db4ebcf8.png](originals/2026-12-26_owner_kot_boks_telefon_db4ebcf8.png)<br>1536×1024, 2026-12-26 | `videos/L05_telefon (фраза 24)` |  |
 
 ## предмет (1)
 
