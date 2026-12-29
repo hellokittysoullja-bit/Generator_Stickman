@@ -1,0 +1,10 @@
+// ПРОБНЫЙ ЛИСТ: node prob.js файл.js out.png [колонок] [ширина] — файл отдаёт [[имя,(c,T)=>…,T],…]; MD — любая папка с words.json, dur.txt, story.js
+const path=require('path'),fs=require('fs'),Module=require('module');
+{const p=require.resolve('./lib'),m=new Module(p,module);m.filename=p;m.paths=Module._nodeModulePaths(__dirname);let s=fs.readFileSync(p,'utf8');
+ s=s.replace("J.push(loadImage(__dirname+'/pic/qr.png')","for(const n of new Set((module.exports.dopKod().match(/o:[a-zA-Z0-9_]+/g)||[]).map(q=>q.slice(2)))){const p=__dirname+'/../originals/'+n+'.png';if(fs.existsSync(p))J.push(loadImage(p).then(i=>img['o:'+n]=i))}J.push(loadImage(__dirname+'/pic/qr.png')").replace("+fs.readFileSync(D+'/story.js','utf8')","+(fs.existsSync(D+'/story.js')?fs.readFileSync(D+'/story.js','utf8'):'')+module.exports.dopKod()").replace('match(/m0\\d_[a-z]+\\d/g)','match(/m[01]\\d_[a-z]+\\d/g)');
+ require.cache[p]=m;m._compile(s+'\nmodule.exports.img=img;module.exports.dopKod=()=>"";',p);m.loaded=true}
+const L=require('./lib');const {createCanvas,W,H}=L;const f=path.resolve(process.argv[2]);
+L.dopKod=()=>Object.keys(require.cache).filter(q=>!q.includes('node_modules')&&!['lib.js','prob.js'].includes(path.basename(q))).map(q=>fs.readFileSync(q,'utf8')).join('\n');
+const S=require(f);(async()=>{await L.load();const cols=+process.argv[4]||3,tw=+process.argv[5]||640,th=Math.round(tw*9/16);const G=createCanvas(cols*tw,Math.ceil(S.length/cols)*th),g=G.getContext('2d');const O=createCanvas(W,H),c=O.getContext('2d');
+S.forEach(([n,fn,T],i)=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.fillStyle='#7E8570';c.fillRect(0,0,W,H);L.TT.v=T||1;c.save();try{fn(c,T||1)}catch(e){console.log('ПАДАЕТ',n,e.stack.split('\n').slice(0,3).join(' | '))}c.restore();g.drawImage(O,(i%cols)*tw,Math.floor(i/cols)*th,tw-4,th-4);g.fillStyle='#e00';g.font='20px IntL';g.fillText(n,(i%cols)*tw+8,Math.floor(i/cols)*th+th-12)});
+fs.writeFileSync(process.argv[3],G.toBuffer('image/png'));if(L.miss.size)console.log('нет картинок:',[...L.miss].join(' '))})();

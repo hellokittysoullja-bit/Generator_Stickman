@@ -39,9 +39,19 @@ const LICO2={
  pobeda:{vl:.62,vr:.62,nl:.25,bl:6,br:6,al:.12,ar:.12,z:1,rot:'ulyb',rot2:'shirok',uho:-.12},
  ne_ponyal:{vl:.16,vr:.4,nl:0,bl:-44,br:10,al:-.05,ar:.2,z:.8,rot:'krivo',rot2:'ugol',lx:.2,ly:-.1},
  chistit:{vl:.5,vr:.5,nl:.2,bl:-4,br:-24,al:-.05,ar:-.15,z:1,rot:'zuby',rot2:'zuby',lx:.1,ly:-.35},
- zavist:{vl:.55,vr:.55,nl:.28,bl:18,br:18,al:.24,ar:.24,z:.8,rot:'krivo',rot2:'szhat',lx:.98,ly:.1,zeleno:1}};
+ zavist:{vl:.55,vr:.55,nl:.28,bl:18,br:18,al:.24,ar:.24,z:.8,rot:'krivo',rot2:'szhat',lx:.98,ly:.1,zeleno:1},
+ spokoy:{vl:.3,vr:.3,nl:.04,bl:-8,br:-10,al:-.03,ar:-.03,z:1.05,rot:'liniya',rot2:'liniya'},
+ spit:{vl:1,vr:1,nl:0,bl:4,br:4,al:-.1,ar:-.1,z:1,rot:'oMal',rot2:'liniya'},
+ dovol:{vl:.52,vr:.52,nl:.2,bl:-18,br:-18,al:-.1,ar:-.1,z:1.15,rot:'ulyb',rot2:'shirok'},
+ trevoga:{vl:.02,vr:.02,nl:.05,bl:-34,br:-34,al:-.36,ar:-.36,z:.75,rot:'volna',rot2:'szhat',pot:1,uho:.2},
+ bespokoy:{vl:.12,vr:.12,nl:.04,bl:-26,br:-26,al:-.3,ar:-.3,z:.9,rot:'volna',rot2:'szhat',uho:.12},
+ umnyy:{vl:.46,vr:.46,nl:.1,bl:-20,br:-34,al:.02,ar:-.06,z:1,rot:'ulyb',rot2:'ugol',lx:.1,ly:-.35},
+ nevinnost:{vl:.1,vr:.1,nl:0,bl:-34,br:-34,al:-.2,ar:-.2,z:1.3,rot:'oMal',rot2:'svist',lx:-.7,ly:-.8},
+ prishchur:{vl:.6,vr:.6,nl:.32,bl:20,br:16,al:.16,ar:.16,z:.75,rot:'nabok',rot2:'ugol'}};
 for(const s of[K.LICO,LICO2])for(const k in s){s[k].uho=s[k].uho??0;s[k].rot2=s[k].rot2||s[k].rot}
 Object.assign(K.LICO,LICO2);
+// другие имена тех же лиц: в сценах писали и так
+for(const[n,k]of[['dovolno','dovol'],['panika','uzhas'],['ozarilo','osenilo'],['rastrogan','nezhno'],['stradanie','plach'],['slezy','plach'],['chihnul','zazhmur'],['zevaet','son'],['kositsya','podozr']])K.LICO[n]=K.LICO[n]||K.LICO[k];
 
 // рот целиком (старые виды повторены, чтобы ложились поверх светлой мордочки); tk — говорит 0…1, v — гласная 'o'|'e'|'a'
 const RM='#5B2A2C',RY='#D88772',RZ='#EDEBE6';
@@ -90,7 +100,7 @@ const ruk=(c,S,H,z,k,v,cl,T,wr,an,m,s)=>{const[E,W]=ik(S,H,205*m,190*m,z),a=atan
  const PP=[S,[lerp(S[0],E[0],.55),lerp(S[1],E[1],.55)],E,[lerp(E[0],W[0],.5),lerp(E[1],W[1],.5)],[W[0]-cos(a)*24,W[1]-sin(a)*24]];
  c.save();c.translate(W[0],W[1]);c.rotate(a+(wr||0));if(v&&an!=2)v(c,T);if(k!='net')kist(c,k,z>0?1:-1);if(v&&an==2)v(c,T);c.restore();
  if(gol||kor){const gw=72*(cl.rt||1),Q=PP.slice();Q[4]=[W[0]-cos(a)*4,W[1]-sin(a)*4];limb(c,Q,gw,fu,s);c.save();c.translate(W[0],W[1]);c.rotate(a);c.fillStyle=fu;c.fillRect(-26,-31,40,62);c.restore();if(kor){limb(c,[S,[lerp(S[0],E[0],.4),lerp(S[1],E[1],.4)],[lerp(S[0],E[0],.72),lerp(S[1],E[1],.72)]],w,cl.ho,s+1)}return[E,W]}
- limb(c,PP,w,cl.ho,s);c.save();c.translate(W[0],W[1]);c.rotate(a);const cw=cl.manj==0?0:1;if(cl.pr)lin(c,[[-190*m,0],[-40,0]],16,s+7,cl.pr);if(cw)fig(c,[[-36,-52],[2,-48],[4,48],[-36,52]],cl.hd,14,95);if(cl.rez)for(const q of[-26,0,26])lin(c,[[-28,q],[-6,q]],6,96+q);c.restore();return[E,W]};
+ limb(c,PP,w,cl.ruk||cl.ho,s);c.save();c.translate(W[0],W[1]);c.rotate(a);const cw=cl.manj==0?0:1;if(cl.pr)lin(c,[[-190*m,0],[-40,0]],16,s+7,cl.pr);if(cw)fig(c,[[-36,-52],[2,-48],[4,48],[-36,52]],cl.man||cl.hd,14,95);if(cl.rez)for(const q of[-26,0,26])lin(c,[[-28,q],[-6,q]],6,96+q);c.restore();return[E,W]};
 const obuv=(c,cl,s)=>{const B=cl.ob||(cl.bos?'bos':'ked'),q=cl.obc;
  if(B=='bos'){fig(c,[[-88,-20],[-86,-80],[-40,-112],[30,-104],[76,-84],[128,-62],[148,-24],[140,-2],[-84,0]],kr(),14,s+20);for(const z of[92,116])lin(c,[[z,-46],[z+10,-14]],8,s+z)}
  else if(B=='tapki'){fig(c,[[-80,-20],[-78,-80],[-36,-108],[20,-100],[40,-20]],kr(),14,s+20);fig(c,[[-94,-22],[-90,2],[140,2],[156,-14],[60,-18]],'#D9CDB4',12,s+24);fig(c,[[6,-24,1],[14,-92],[62,-98],[126,-70],[158,-22],[150,-10]],q||'#7E8570',14,s+21);for(const z of[44,88])lin(c,[[z,-92+(z-44)*.4],[z+8,-22]],8,s+z,'#3f463a');lin(c,[[24,-54],[136,-46]],8,s+3,'#3f463a')}

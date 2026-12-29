@@ -83,8 +83,8 @@ const kist=(c,k,z)=>{const F=(P)=>limb(c,P,22,FU,90);c.save();c.scale(1,z);
  c.restore()};
 const ruka=(c,S,H,z,k,v,cl,T,wr,an)=>{const[E,W]=ik(S,H,205,190,z),a=Math.atan2(W[1]-E[1],W[0]-E[0]);
  c.save();c.translate(W[0],W[1]);c.rotate(a+(wr||0));if(v&&an!=2)v(c,T);kist(c,k,z>0?1:-1);if(v&&an==2)v(c,T);c.restore();
- limb(c,[S,[lerp(S[0],E[0],.55),lerp(S[1],E[1],.55)],E,[lerp(E[0],W[0],.5),lerp(E[1],W[1],.5)],[W[0]-Math.cos(a)*24,W[1]-Math.sin(a)*24]],96,cl.ho,3);
- c.save();c.translate(W[0],W[1]);c.rotate(a);fig(c,[[-36,-52],[2,-48],[4,48],[-36,52]],cl.hd,14,95);c.restore()};
+ limb(c,[S,[lerp(S[0],E[0],.55),lerp(S[1],E[1],.55)],E,[lerp(E[0],W[0],.5),lerp(E[1],W[1],.5)],[W[0]-Math.cos(a)*24,W[1]-Math.sin(a)*24]],96,cl.ruk||cl.ho,3);
+ c.save();c.translate(W[0],W[1]);c.rotate(a);fig(c,[[-36,-52],[2,-48],[4,48],[-36,52]],cl.man||cl.hd,14,95);c.restore()};
 const noga=(c,S,F,z,cl,s)=>{const an=[F[0]-10*Math.cos(F[2]||0),F[1]-96],r=F[2]||0,dn=r>0?Math.sin(r)*140:Math.sin(-r)*84;an[1]=Math.min(an[1],-96-dn+(1-Math.cos(r))*60);const[E,W]=ik(S,an,240,232,z);
  limb(c,[S,[lerp(S[0],E[0],.6),lerp(S[1],E[1],.6)],E,[lerp(E[0],W[0],.5),lerp(E[1],W[1],.5)],[W[0],W[1]+4]],104,cl.je,s);
  c.save();c.translate(W[0]+10,W[1]+96);c.rotate(r);const B=cl.bos;fig(c,[[-88,-20],[-86,-80],[-40,-112],[30,-104],[76,-84],[128,-62],[148,-24],[140,-2],[-84,0]],B?FU:SH,14,s+20);
@@ -117,7 +117,7 @@ const POZY={stoit:{},
  kulak:{rR:[380,-1130],lR:1,kR:'kul',lico:'zlo',lean:.08},chitaet:{rL:[210,-730],rR:[260,-740],lL:1,lR:1,kL:'kul',kR:'kul',gol:.12,gy:10,lico:'obych'},
  kachaet:{hy:-505,lean:.1,rL:[-250,-760],rR:[300,-760],lL:-1,lR:1,kL:'otkr',kR:'otkr',nL:[-120,0,0],nR:[150,-10,0],lico:'strah',gol:-.05}};
 delete POZY['bokа'];delete POZY['kolени'];
-const poza=p=>{const q=typeof p=='string'?{...B0,...POZY[p]}:{...B0,...(p.ot?POZY[p.ot]:{}),...p};q.F=typeof q.lico=='string'?{...LICO[q.lico]}:{...LICO.obych,...q.lico};return q};
+const poza=p=>{const q=typeof p=='string'?{...B0,...POZY[p]}:{...B0,...(p.ot?POZY[p.ot]:{}),...p};q.F=typeof q.lico=='string'?{...(LICO[q.lico]||(globalThis.__netl&&globalThis.__netl(q.lico),LICO.obych))}:{...LICO.obych,...q.lico};return q};
 const mix=(a,b,p)=>{const o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const u=a[k],v=b[k];if(k=='F'){o.F=mix({lx:ZR.lx,ly:ZR.ly,...u},{lx:ZR.lx,ly:ZR.ly,...v},clamp(p));continue}if(typeof u=='number'&&typeof v=='number')o[k]=lerp(u,v,p);else if(Array.isArray(u)&&Array.isArray(v))o[k]=u.map((q,i)=>lerp(q,v[i],p));else o[k]=clamp(p)<.5?u:v}
  // сторона сгиба меняется скачком, в середине рука почти прямая
  for(const k of['lL','lR','kn','kn2'])o[k]=p<.5?a[k]:b[k];return o};

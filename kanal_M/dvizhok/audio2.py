@@ -360,16 +360,68 @@ def grohot(v=None,d=None,i=0):                               # всё посып
 def korzina(v=None,d=None,i=0):return komn(sl(*[(a,_zvyak(1500*r)+.5*korp(.16,300,2600,10,50,.5,.4),g) for a,r,g in((0,1,1),(.05,1.13,.6),(.09,1.5,.4),(.13,.92,.5),(.21,1.05,.3),(.27,1.3,.2))]),.3,-13)        # звякнула проволочная корзина
 def hrust(v=None,d=None,i=0,n=1):return m_hrust(_x('hrust',i),n)                                   # откусил чипсы; n=3 — жуёт
 def krik(v=None,d=None,i=0):return myau('krik',d,i)
+# --- М20: бабушка, гречка, таймер ---
+_NT=dict(zip('C C# D D# E F F# G G# A A# B'.split(),range(12)))
+def _hz(n):return 440*2**((_NT[n[:-1]]+12*(int(n[-1])+1)-69)/12)
+def _garm(f,d,trem=6.,yark=.72):                             # аккордеон: два чуть расстроенных голоса
+    q=t(d);o=sum(yark**k*np.sin(PI2*f*r*(k+1)*q+k) for r in(1,1.006,2.003) for k in range(9) if f*r*(k+1)<9000);return o*(1-.18*kv(np.sin(PI2*trem*q)))*np.minimum(1,q/.012)*np.minimum(1,(d-q)/.03).clip(0)
+def tanec(v=None,d=None,i=0):                                # весёлый аккордеон из телефона, свой мотив; tel — тонко, как из динамика
+    d=d or 3.;b=60/126;M=[(0,'E5',.5),(.5,'G5',.25),(.75,'F#5',.25),(1,'E5',.5),(1.5,'B4',.5),(2,'C5',.5),(2.5,'E5',.25),(2.75,'D5',.25),(3,'C5',.5),(3.5,'A4',.5),(4,'B4',.5),(4.5,'D5',.25),(4.75,'C5',.25),(5,'B4',.5),(5.5,'G4',.5),(6,'A4',.75),(6.75,'B4',.25),(7,'E5',1)];B=['A2','E3','A2','E3','G2','D3','E2','B2']
+    z=[]
+    for r in range(int(d/(8*b))+1):
+        z+=[((r*8+a)*b,_garm(_hz(n),l*b*.92),.5) for a,n,l in M];z+=[((r*8+k)*b,_garm(_hz(n),b*.45,0,.55),.55) for k,n in enumerate(B)]+[((r*8+k+.5)*b,_garm(_hz(n)*2.5,b*.25,0,.5),.22) for k,n in enumerate(B)]
+        z+=[((r*8+k/2)*b,fil(sh(int(.06*SR)),5000)*np.exp(-t(.06)*60),.35 if k%2 else .2) for k in range(16)]
+    x=sl(*z)[:int(d*SR)];x=nm(x);x=fil(x,420,4200) if v=='tel' else x;q=t(len(x)/SR);return x[:len(q)]*np.minimum(1,(len(x)/SR-q)/.12).clip(0)
+def muha(v=None,d=None,i=0):                                 # муха летит: жужжит, голос гуляет
+    d=d or 1.6;q=t(d);f=190+26*np.sin(PI2*1.3*q+i)+14*np.sin(PI2*3.7*q);x=np.tanh(2.2*np.sin(faza(f)))+.5*np.sin(2*faza(f))+.3*np.sin(3*faza(f));return fil(x,160,3800)*(.35+.65*np.sin(PI2*.9*q+i)**2)*np.minimum(1,q/.12)*np.minimum(1,(d-q)/.2).clip(0)
+def zerna(v=None,d=None,i=0):                                # сыплется гречка; odno — щёлкнуло одно зерно
+    if v=='odno':return korp(.05,1500,7000,7,190,.3,.9)
+    d=d or 1.4;return treski(d,int(900*d),1800,9000,150,lambda u:u)*.8+.25*fil(sh(int(d*SR)),2500,8000)*np.sin(np.pi*np.minimum(1,t(d)/d))**.4
+def sekund(v=None,d=None,i=0):q=lambda f:korp(.05,f,9000,9,210,.2,1.1);return sl((0,q(1900),1),(.055,q(2700),.7))      # щёлк кнопкой секундомера
+def taymer(v=None,d=None,i=0):                               # механический звонок; zavod — крутят, трещит
+    if v=='zavod':d=d or .7;return sl(*[(a,korp(.03,1500,7000,7,260,.2,1.),.6+.4*(a/d)) for a in np.arange(0,d,.034)])
+    d=d or 1.3;return komn(sl(*[(a,sum(g*np.sin(PI2*f*t(.3)+f)*np.exp(-t(.3)*k) for g,f,k in((1,2310,13),(.7,2358,13),(.6,3920,18),(.4,6150,24)))+.3*np.r_[fil(sh(480),2000),np.zeros(int(.3*SR)-480)],1) for a in np.arange(0,d-.05,.047)]),.25,-15)
+def zarub(v=None,d=None,i=0):return komn(sl((0,korp(.09,260,3800,16,60,.5,1.1),1),(.03,m_skrip(_x('skrip',i),.16)*.4,1)),.2,-14)     # нож по дереву: тук и коротко скрипнуло
+def radio(v=None,d=None,i=0):                                # радио на всю кухню: духовые и шипение, свой мотив
+    d=d or 1.8;b=.19;M=['G4','G4','C5','E5','D5','C5','E5','G5','F5','E5','D5','B4','C5'];br=lambda f,l:(lambda q:np.tanh(1.7*sum(.8**k*np.sin(PI2*f*(k+1)*q+k*.4) for k in range(10) if f*(k+1)<8000)*np.minimum(1,q/.02)*np.minimum(1,(l-q)/.03).clip(0)))(t(l))
+    x=sl(*[(k*b,br(_hz(n),b*.93)+.6*br(_hz(n)*.75,b*.93),1) for k,n in enumerate((M*3)[:int(d/b)+1])])[:int(d*SR)];q=t(len(x)/SR);x=fil(nm(x),380,3600)+.10*fil(sh(len(x)),2500,7000);return x*np.minimum(1,(len(x)/SR-q[:len(x)])/.06).clip(0)
+def krysh(v=None,d=None,i=0):                                # крышка: звон об пол и юла всё быстрее; zvon — только удар
+    f=[620,1130,1710,2480,3350,4620];q=t(1.6);u=sum(.8**k*np.sin(PI2*a*q+k)*np.exp(-q*(3.2+k*1.3)) for k,a in enumerate(f))+.5*np.r_[fil(sh(960),1500),np.zeros(len(q)-960)]
+    if v=='zvon':return komn(u,.4,-12)
+    d=d or 1.7;g=[];a=.5;st_=.17
+    while a<d:g.append(a);a+=st_;st_=max(.028,st_*.86)
+    return komn(sl((0,u,1),*[(a,u[:int(.12*SR)]*np.exp(-t(.12)*16),.5*(1-.5*a/d)) for a in g]),.4,-12)
+def lyag(v=None,d=None,i=0):q=t(.34);k=lambda f:np.tanh(3*np.sin(faza(f*(1+.25*q/.34))))*(kv(np.sin(PI2*62*q))**2)*np.sin(np.pi*q/.34)**.6;return fil(sl((0,k(330),1),(.42,k(360),.9)),250,3200)      # ква-ква
+def aplod(v=None,d=None,i=0):d=d or 1.6;return komn(sl(*[(a,fil(sh(int(.03*SR)),700*r,3600*r)*np.exp(-t(.03)*170),g) for a,r,g in zip(rng.uniform(0,d-.05,int(70*d)),rng.uniform(.7,1.5,int(70*d)),rng.uniform(.3,1,int(70*d)))]),.6,-8)*1.     # хлопают
+def svistok(v=None,d=None,i=0):d=d or .5;q=t(d);return np.sin(faza(2650+90*np.sin(PI2*38*q)))*np.minimum(1,q/.02)*np.minimum(1,(d-q)/.04).clip(0)+.15*fil(sh(len(q)),2000,6000)
+def _struna(f,d,sila=1.,yark=.5,gash=None):                     # щипок струны (Карплус — Стронг): f — частота, yark 0…1 — ногтем/подушечкой, gash — приглушить через столько секунд
+    n=int(d*SR);b=.5 if f<200 else .36;T=SR/f-b;P=int(T);s=T-P;ex=fil(sh(P+2),None,1400+5200*yark,1);k=max(2,int(P*.19));ex=ex-np.r_[np.zeros(k),ex[:-k]]*.9;x=np.zeros(n);x[:len(ex)]=ex[:n]
+    g=np.exp(-1./(f*(1.25 if f<150 else 1. if f<260 else .85)));a=np.zeros(P+3);a[0]=1;a[P]=-g*(1-b)*(1-s);a[P+1]=-g*((1-b)*s+b*(1-s));a[P+2]=-g*b*s;y=sg.lfilter([1.],a,x);y=y/(np.abs(y[:int(.05*SR)]).max()+1e-9)
+    y=.55*y+.55*fil(y,85,240,1)+.35*fil(y,350,900,1);y*=np.minimum(1,np.arange(n)/40)
+    if gash:q=np.arange(n)/SR;y*=np.where(q<gash,1,np.exp(-(q-gash)*28))
+    return y*sila
+STR6=(329.63,246.94,196.,146.83,110.,82.41)
+def gitara(v=None,d=None,i=0,**_):                             # s1…s6 — одна открытая струна; b1…b6 — бой по первым струнам; ploho — мимо нот; ud — задел ухом; chizh — «Чижик-пыжик» (народная); chizh2 — он же с басом и аккордом; akk — чистый аккорд
+    v=v or 's1';kt=lambda x:komn(x,.55,-13)
+    if v[0]=='s' and v[1:].isdigit():return kt(_struna(STR6[int(v[1:])-1]*(1+.0006*i),d or 2.2,1,.55))
+    if v[0]=='b' and v[1:].isdigit():k=int(v[1:]);return kt(sl(*[(j*.034,_struna(STR6[k-1-j],d or 2.4,.8,.5),1) for j in range(k)]))
+    if v=='akk':return kt(sl(*[(j*.03,_struna(f,d or 2.6,.8,.5),1) for j,f in enumerate((130.81,164.81,196.,261.63,329.63))]))
+    if v=='ploho':return kt(sl(*[(j*.05,_struna(f,d or 1.5,.8,.8,.5+.1*j),1) for j,f in enumerate((92.,117.5,155.,203.,239.,347.))],(0,_shch(700),.4),(.21,pol(t(.3),2600,.5)*np.exp(-t(.3)*12),.12)))
+    if v=='ud':return kt(sl((0,_hlop(.3),.55),*[(.01+j*.012,_struna(f,d or 1.3,.5,.25),1) for j,f in enumerate((82.41,110.,146.83,196.))]))
+    E,C,F,D,G,A_,B_=329.63,261.63,349.23,293.66,196.,220.,246.94;o=.235;M=[(0,E),(1,C),(2,E),(3,C),(4,F),(5,E),(6,D),(8,G),(9,G),(10,G),(11,A_),(11.5,B_),(12,C),(13,C),(14,C)]
+    r=np.random.default_rng(5);krug=lambda a,bas:[(a+k*o+r.uniform(-.012,.014),_struna(f*(1+r.uniform(-.0015,.0015)),1.3 if k not in(6,14) else 2.,.9+.2*r.uniform(-1,1),.6),1) for k,f in M]+([(a+k*o+r.uniform(-.01,.01),_struna(f,1.5,.62,.3),1) for k,f in((0,130.81),(2,98.),(4,146.83/1.),(6,98.),(8,98.),(10,123.47),(12,130.81),(14,98.))] if bas else [])
+    if v=='chizh':return kt(sl(*krug(0,0)))
+    return kt(sl(*krug(0,1),*krug(16*o,1),*[(32*o+j*.036,_struna(f,2.6,.8,.5),1) for j,f in enumerate((130.81,164.81,196.,261.63,329.63))]))
 def pustota(**_):return np.zeros(480)
 SINT=dict(tick=tick,puff=puff,bad=bad,good=good,hit=thud,board=thud,chop=chop,stamp=stamp,roar=roar,off=off,crunch=crunch,paper=paper,voda=voda,plesk=plesk,odeyalo=odeyalo,bumaga=bumaga,rvet=rvet,skrip=skrip,dver=dver,dverca=dverca,holod=holod,poezd=poezd,uda=uda,svist=svist,shagi=shagi,vzdoh=vzdoh,otzhim=otzhim,zub_shchetka=zub_shchetka,dush=dush,chaynik=chaynik,golubi=golubi,myau=myau,klyuchi=klyuchi,lampochka=lampochka,pechat=pechat,serdce=serdce,tikane=tikane,molniya=molniya,vibro=vibro,kassa=kassa,foto=foto,hrap=hrap,shina=shina,velo=velo,shkvor=shkvor,kniga=kniga,zvonok=zvonok,galka=galka,budilnik=budilnik,lozhka=lozhka,grohot=grohot,korzina=korzina,hrust=hrust,krik=krik)
-SINT['pop']=lambda i=0,**_:popw(*((330,820),(300,700),(380,950))[i%3]);SINT['dzyn']=lambda i=0,**_:dzyn((2350,2500)[i%2])
+SINT.update(gitara=gitara,tanec=tanec,muha=muha,zerna=zerna,sekund=sekund,taymer=taymer,zarub=zarub,radio=radio,krysh=krysh,lyag=lyag,aplod=aplod,svistok=svistok);SINT['pop']=lambda i=0,**_:popw(*((330,820),(300,700),(380,950))[i%3]);SINT['dzyn']=lambda i=0,**_:dzyn((2350,2500)[i%2])
 # записи владельца: файл, где у него пик
 F={'whoosh':[('fast_whoosh.mp3',.13)],'tr_push':[('fast_whoosh.mp3',.13),('swoosh.mp3',.35)],'tr_zoom':[('swoosh.mp3',.35),('fast_whoosh.mp3',.13)],'tr_white':[('shock.mp3',.2)],'tr_iris':[('swoosh_deep_low.wav',.7)],'type':[('typing_mech.mp3',.05)],'notify':[('notify_2.mp3',.05)],
    'riser':[('riser_metallic.mp3',1.65)],'oplata':[('pay_success.mp3',.05)],'oof':[('oof.mp3',.1)],'uroven':[('level_up.mp3',.1)],'glitch':[('fast_glitch.mp3',.05)],'radar':[('radar_alarm.mp3',.05)],'type_tel':[('typing_iphone.mp3',.05)],'marker':[(A+'sfx/pencil_a.mp3',0)]}
 F['tr_skvoz']=F['tr_zoom']
 # громкость самого громкого места относительно голоса, дБ. Старые — как были (по мощности), новые — по слуху (взвешено)
 LV=dict(pop=-13,tick=-15,puff=-12,bad=-13,good=-13,hit=-10,board=-10,whoosh=-16,tr_push=-12,tr_zoom=-10,tr_white=-9,tr_iris=-10,type=-14,marker=-15,chop=-11,stamp=-7,dzyn=-8,paper=-14,roar=-9,off=-11,crunch=-11,notify=-8,tr_page=-9,tr_shvab=-11,tr_chas=-10,tr_skvoz=-9,tr_pult=-15)
-LN=dict(voda=-12,plesk=-8,odeyalo=-11,bumaga=-13,rvet=-9,skrip=-14,dver=-10,dverca=-10,holod=-17,poezd=-11,uda=-4,svist=-11,shagi=-14,vzdoh=-11,otzhim=-11,zub_shchetka=-14,dush=-14,chaynik=-12,golubi=-12,myau=-8,krik=-6,klyuchi=-12,lampochka=-11,pechat=-15,serdce=-10,tikane=-15,molniya=-12,vibro=-12,kassa=-14,foto=-11,hrap=-11,shina=-12,velo=-12,shkvor=-14,kniga=-9,zvonok=-11,galka=-14,budilnik=-13,lozhka=-14,grohot=-8,korzina=-14,hrust=-12,riser=-14,oplata=-10,oof=-8,uroven=-11,glitch=-13,radar=-13,type_tel=-15)
+LN=dict(gitara=-7,tanec=-9,muha=-14,zerna=-13,sekund=-10,taymer=-11,zarub=-9,radio=-9,krysh=-9,lyag=-12,aplod=-13,svistok=-13,voda=-12,plesk=-8,odeyalo=-11,bumaga=-13,rvet=-9,skrip=-14,dver=-10,dverca=-10,holod=-17,poezd=-11,uda=-4,svist=-11,shagi=-14,vzdoh=-11,otzhim=-11,zub_shchetka=-14,dush=-14,chaynik=-12,golubi=-12,myau=-8,krik=-6,klyuchi=-12,lampochka=-11,pechat=-15,serdce=-10,tikane=-15,molniya=-12,vibro=-12,kassa=-14,foto=-11,hrap=-11,shina=-12,velo=-12,shkvor=-14,kniga=-9,zvonok=-11,galka=-14,budilnik=-13,lozhka=-14,grohot=-8,korzina=-14,hrust=-12,riser=-14,oplata=-10,oof=-8,uroven=-11,glitch=-13,radar=-13,type_tel=-15)
 # звуки переходов (render.js сам пишет tr_<имя>): пик — в середине перехода
 def shu(d,f0):q=t(d);n=np.convolve(sh(len(q)),np.ones(int(f0))/f0,'same');return nm(np.diff(np.r_[0,n]))*np.sin(np.pi*q/d)**1.5
 def _shvab(**_):q=t(.7);return np.convolve(sh(len(q)),np.ones(9)/9,'same')*np.sin(PI2*3.1*q)**2*np.sin(np.pi*q/.7)

@@ -38,6 +38,9 @@ for f in os.listdir(A):
     if os.path.isfile(A + f) and KOREN.search(f):
         put(f)
 put('urok/plan.md')
+for f in ('urok/fakty_M17_M20.md', 'urok/psihologiya/FORMAT.md', 'OPISANIYA_M17_M20.txt'):
+    if os.path.exists(A + f):
+        put(f)
 for d in ('dorogie', 'prostye', 'nashi', 'remeslo'):
     for f in os.listdir(A + 'urok/' + d):
         if f.endswith('.md'):
