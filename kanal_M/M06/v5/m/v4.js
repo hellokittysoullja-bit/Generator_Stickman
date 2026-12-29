@@ -1,0 +1,41 @@
+globalThis.MESYAC='ФЕВР';module.exports=Fo=>{const {FON,DOB,F,sl,okno,near,Z,DECO,okoshko,kartina,knigi,kust,torsh,listok,kovr,grif}=Fo;const {W,H,INK,PAPER,Y,GT,RT,R,G,clamp,lerp,rnd,ln,g,bx,el,sh,li,pl,snd,pose,TX,pop}=Z;const {sin,cos,PI,abs,min,max,floor}=Math;
+// ===== убранство стен на готовых картинках
+DECO.a_sc_4chasa=(c,T)=>{okoshko(c,140,330,300,290,T,'noch','#4F5F82');kartina(c,600,120,.9,1);kovr(c,1050,860,400,40,'#7A5A86','#8E6E9A')};
+DECO.a_bg_igra=(c,T)=>{okoshko(c,560,150,340,270,T,'noch');knigi(c,1010,260,320,2);kovr(c,900,860,330,38);kust(c,1130,800,.9,T)};
+DECO.b_bg_komnata=(c,T)=>{knigi(c,650,250,330,1);kovr(c,1050,870,340,36);torsh(c,1560,850,.85,T,1);kartina(c,250,210,1.1,0)};
+DECO.b_bg_podezd=(c,T)=>{listok(c,900,330,1.3,'лифт?',-.03,'#EFE3C6');listok(c,1080,320,1.1,'тихо!',.05,'#E8A79A');kust(c,1560,840,1.2,T)};
+DECO.bg_lift=(c,T)=>{listok(c,340,470,1.7,'не курить',-.04,'#EFE3C6');kust(c,160,800,1.2,T);listok(c,1430,480,1.5,'собрание',.04,'#A9D2C0')};
+DECO.bg_prihozhaya=(c,T)=>{kartina(c,760,260,1.2,1);kovr(c,1340,850,200,26);kust(c,210,622,.7,T);};
+DECO.bg_stol_noch=(c,T)=>{knigi(c,560,330,330,3);kartina(c,200,520,1,0);torsh(c,860,850,1,T,1);kovr(c,700,880,330,30,'#7A5A86','#8E6E9A')};
+DECO.sc_daleko=(c,T)=>{okoshko(c,140,390,330,270,T,'den');kust(c,120,860,1,T);kartina(c,1500,470,1,0);kartina(c,560,150,.9,1)};
+DECO.sc_nikakoy=(c,T)=>{okoshko(c,120,190,250,260,T,'den');kust(c,130,760,1.1,T)};
+DECO.sc_ocenka=(c,T)=>{okoshko(c,140,190,300,250,T,'den');kust(c,150,620,.7,T,1);kartina(c,640,110,.7,2)};
+DECO.sc_pokaz=(c,T)=>{okoshko(c,120,190,300,300,T,'vecher');kust(c,150,820,1.15,T);kartina(c,1500,140,.9,1)};
+DECO.sc_spit=(c,T)=>{okoshko(c,150,140,330,300,T,'noch','#4F5F82');kartina(c,740,110,.8,0);kovr(c,430,820,260,30,'#7A5A86','#8E6E9A')};
+DECO.sc_sreda=(c,T)=>{okoshko(c,130,330,290,280,T,'vecher');kust(c,110,820,1.1,T);torsh(c,560,830,.85,T,1)};
+DECO.sc_student=(c,T)=>{okoshko(c,130,330,290,260,T,'den');kartina(c,450,130,.8,2)};
+DECO.sc_utro5=(c,T)=>{knigi(c,130,420,330,2);kartina(c,300,560,.9,1);kust(c,130,800,1.1,T)};
+DECO.sc_zadanie=(c,T)=>{okoshko(c,120,200,280,290,T,'den');kust(c,150,830,1.1,T);listok(c,800,130,1.1,'план');listok(c,960,110,1.1,'срок',-.06,'#A9D2C0')};
+DECO.sc_zapravka=(c,T)=>{kartina(c,1290,140,1,1);kust(c,1590,810,1,T);listok(c,1500,120,1.2,'24 часа',.04,'#E8A79A')};
+DECO.sc_taxi=(c,T)=>{const q=sin(T*5)*.12;g(c,250,60,1,()=>{li(c,[[0,-80],[0,60]],6,1);pl(c,[[0,40],[60,150],[-60,150]],'#5F9450',9,2);pl(c,[[0,100],[74,220],[-74,220]],'#5F9450',9,3);ln(c,'хвоя',0,186,30,PAPER,'center')},q);};
+DECO.b_bg_dvor=(c,T)=>{for(let j=0;j<3;j++){const x=((j*640+T*22)%2100)-200,y=90+j*60;for(const[d,e,r]of[[-74,14,40],[0,-12,58],[76,14,44]])el(c,x+d,y+e,r*1.3,r,'#C9A6C4',0,j)}for(let j=0;j<4;j++){const x=((T*60+j*66)%2000)-150,y=260+j%2*34,w=sin(T*9+j)*12;li(c,[[x-18,y-w],[x,y],[x+18,y-w]],6,j)}};
+DECO.a_sc_telegram=(c,T)=>{okoshko(c,110,380,270,250,T,'vecher');kust(c,110,830,1,T);kartina(c,560,120,.8,2)};
+// ===== места вместо голых стен
+FON(0,F.kv({cx:1500,svet:'vecher'}));FON(1.42,F.kom({svet:'noch',chas:11.98}));
+FON(8.82,F.sneg({cx:1500,svet:'noch'}));FON(10.83,F.kv({cx:1500}));FON(15.17,F.kom({svet:'den'}));
+FON(16.33,F.metro({cx:1100}));FON(21.38,F.kuh({cx:1150}));FON(23.43,F.muzey());FON(26.42,F.kv({cx:1500}));
+FON(33.19,F.doska());FON(40.29,F.of({cx:1250}));FON(51.88,F.zal({cx:1250,tablo:'КОГДА?'}));FON(56.7,F.stolS());
+FON(64.42,F.holod());FON(68.76,F.kom({svet:'noch',chas:9}));FON(73.02,F.van({cx:1100,dush:0}));FON(74.81,F.bus({cx:1200}));
+FON(81.47,F.doska());FON(85.65,F.kom({svet:'vecher',chas:6}));FON(96.2,F.bus({cx:1250,svet:'vecher'}));FON(101.05,F.of({cx:1250}));
+FON(112.27,sl(F.of({cx:1250}),grif(260,50,1400,980)));FON(116.45,F.muzey());FON(118.87,F.ekran({i:1,chas:'14:58'}));FON(125.55,F.of({cx:1200}));FON(128.69,F.ekran({i:3,chas:'17:20'}));
+FON(147.08,F.kv({cx:1500,svet:'noch'}));FON(151.94,F.kuh({cx:1150,svet:'noch'}));FON(156.12,F.kom({svet:'vecher'}));
+FON(168.23,F.of({cx:1300,svet:'noch'}));FON(172.23,F.ekran({i:4,chas:'09:57'}));FON(178.7,F.kv({cx:1500}));FON(182.84,F.holod());FON(191.73,F.doska());
+FON(209.82,F.ekran({i:5,chas:'19:05'}));FON(211.39,F.kom({svet:'vecher',chas:7}));FON(212.93,F.kom({svet:'vecher',chas:7}));
+FON(213.71,F.prih({cx:1150}));FON(215.36,F.prih({cx:1150}));FON(217.19,F.prih({cx:1150}));FON(222.08,F.prih({cx:1250}));
+FON(224.55,F.cirk());FON(229.49,F.cirk());FON(233.07,F.kom({svet:'noch'}));FON(237.09,F.kv({cx:1500,svet:'vecher'}));
+FON(241.43,F.ekran({i:2,chas:'20:10'}));FON(244.49,F.doska());FON(247.93,F.polki({y:[440,840]}));FON(253.16,F.kv({cx:1500,svet:'noch'}));
+FON(257.99,F.vrach({cx:1300}));FON(262.66,F.kv({cx:1500}));FON(275.37,F.park({cx:1200}));FON(277.61,F.kv({cx:1500,svet:'vecher'}));
+// ===== переходы по смыслу
+for(const[t,k]of[[1.42,'zoom'],[8.82,'dveri'],[16.33,'dveri'],[34.53,'forma'],[38.05,'kalendar'],[51.88,'klubok'],[64.42,'shtamp'],[74.81,'telefon'],[94.92,'lift'],[118.87,'kartochka'],[125.55,'dveri'],[151.94,'zevok'],[168.23,'cut'],[178.7,'telefon'],[213.71,'dveri'],[219.24,'zanav'],[224.55,'zanav'],[270.28,'forma'],[273.16,'odeyalo']])if(k!='cut'&&k!='shtamp'&&near(t))near(t).tr=k;
+near(38.05).po={mes:'ФЕВР',n:[8,15]};
+};

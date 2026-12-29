@@ -52,6 +52,8 @@ for d in sorted(os.listdir(A)):
         walk(d + '/m', lambda f: f.endswith(('.js', '.py', '.sh')) or f in ('svoi.txt', 'fon.json', 'tishina.json', 'dur.txt'))
     if os.path.isdir(A + d + '/v3/m'):
         walk(d + '/v3/m', lambda f: f.endswith('.js') or f == 'dur.txt')
-    if os.path.isdir(A + d + '/v4/m'):
-        walk(d + '/v4/m', lambda f: f.endswith(('.js', '.sh')) or f in ('dur.txt', 'pages.json', 'scr.json'))
+    for v in ('/v4/m', '/v5/m'):
+        if not os.path.isdir(A + d + v):
+            continue
+        walk(d + v, lambda f: f.endswith(('.js', '.sh')) or f in ('dur.txt', 'pages.json', 'scr.json'))
 print(f'скопировано {n[0]}, всего {n[1] / 1e6:.0f} МБ')
