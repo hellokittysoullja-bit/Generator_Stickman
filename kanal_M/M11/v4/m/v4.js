@@ -1,0 +1,65 @@
+module.exports=Fo=>{const {FON,DOB,F,sl,okno,near,Z,A2,I,V1,V2,V3,VA,sm,bk,put,S1,S2,S3}=Fo;const {W,H,INK,PAPER,Y,GT,RT,R,G,X,VS,clamp,lerp,rnd,ln,g,bx,el,sh,li,pl,limb,snd,pose,TX,panel,medal,tort,ucheb,gitara,gitarist,lepka,gant,muz,pop,luchi,konfetti}=Z;const {sin,cos,PI,abs,min,max,floor}=Math;
+Fo.DECO.sc_telegram=(c,T)=>{Fo.okoshko(c,110,380,270,250,T,'vecher');Fo.kust(c,110,830,1,T);Fo.kartina(c,560,120,.8,2)};
+const ris=(c,x,y,k,r=0)=>g(c,x,y,k,()=>{bx(c,-150,-190,300,380,PAPER,10,2);sh(c,[[-80,60],[-60,-60],[-30,-20],[30,-20],[60,-70],[84,60],[0,120]],'#C9A46A',8,3);el(c,-30,30,8,10,INK,0,4,6);el(c,34,24,8,10,INK,0,5,6);li(c,[[-30,70],[0,84],[40,66]],7,6)},r);
+const zam=(t,f)=>{near(t).f=f};
+const ram=(...P)=>(c,T)=>P.forEach(([x,y,w,h],i)=>{bx(c,x-w/2-22,y-h/2-22,w+44,h+44,'#C99A4A',13,i+2);bx(c,x-w/2,y-h/2,w,h,'#EFE3C6',8,i+5)});
+const knop=(...P)=>(c,T)=>P.forEach(([x,y,k],i)=>{el(c,x,y,15*(k||1),15*(k||1),['#C9584A','#4F97AB','#E9BB55'][i%3],7,i)});
+// 4,4 четыре увлечения: в каждой полосе Сёма занят делом
+{const P=[[4.45,'ГИТАРА',F.kv({cx:1500}),(c,T)=>{gitarist(c,960,1010,640,T);muz(c,1150,420,.9,T)}],[4.95,'ИСПАНСКИЙ',F.bus({cx:900}),(c,T)=>{pose(c,'m07_kniga0',960,1000,600,T);g(c,1120,330,.42,()=>ucheb(c,0,0,1),.12)}],[5.85,'ЛЕПКА',F.kuh({cx:900}),(c,T)=>{pose(c,'m03_ustal1',900,1010,480,T);lepka(c,1010,1010,.75)}],[6.75,'ГАНТЕЛИ',F.razd({cx:1300}),(c,T)=>{pose(c,'m02_igraet2',930,1000,640,T,{dy:abs(sin(T*5))*-30});g(c,930,350+abs(sin(T*5))*-30,.9,()=>gant(c,0,0,1.1))}]];
+ zam(4.4,(c,T,a)=>{c.fillStyle='#3B4254';c.fillRect(0,0,W,H);P.forEach(([t,s,f,q],i)=>panel(c,i*480,480,T,t,()=>{okno(c,i*480,480,(c,T)=>{f(c,T);q(c,T)},T);}));TX(c,T,P.map(([t,s],i)=>[s,240+i*480,130,i==1?78:92,t+.15]),a)})}
+FON(10.15,sl(F.doska(),knop([160,150],[1770,150],[160,930],[1770,930]),(c,T)=>{g(c,250,330,.8,()=>gitara(c,0,0,.7,-.5));g(c,1680,300,.9,()=>ris(c,0,0,.9,.08));g(c,1680,720,.8,()=>ucheb(c,0,0,1.1));g(c,250,760,.9,()=>gant(c,0,0,.9,-.3))}));
+FON(13.35,F.kom({svet:'vecher'}));
+FON(15.75,F.balk({cx:1150,svet:'vecher'}));
+FON(19.05,F.holmy({svet:'den',sx:300}));
+DOB(19.05,(c,T,a)=>{const w=sin(T*5)*8;li(c,[[1720,640],[1720,380]],20,2,INK);li(c,[[1720,640],[1720,380]],9,2,'#EFE3C6');sh(c,[[1726,386],[1850,400+w],[1850,490-w],[1726,480]],'#C9584A',11,3)});
+FON(20.95,F.polki({y:[420,760]}));
+FON(24.35,F.of({cx:1600}));
+FON(39.5,F.kv({cx:1500,svet:'noch'}));
+FON(41.0,F.kom({svet:'den',n:0}));
+FON(45.4,F.kv({cx:1600,svet:'vecher'}));
+FON(49.1,F.kuh({cx:1250,svet:'vecher'}));
+const EE=(p)=>[260+p*1400,880-(1-Math.pow(1-p,3))*640+120];
+const gora=(o={})=>sl(F.holmy({sx:300,bez:1}),(c,T)=>{const P=[[-300,1300],[-300,1000],[260,1000]];for(let i=0;i<=20;i++)P.push(EE(i/20));P.push([2300,360],[2300,1300]);sh(c,P,'#7E9A63',12,3);for(let i=0;i<22;i++){const p=rnd(i)*1.25,x=320+p*1400,y0=EE(min(1,p))[1]+60+rnd(i+30)*500;if(y0<1060)li(c,[[x,y0],[x+14,y0-26],[x+28,y0]],7,i,'#5E7A48')}for(let i=0;i<5;i++){const p=.12+i*.1,[x,y]=EE(p);el(c,x+40,y+90+i*20,34,22,'#A9A292',9,i)}});
+FON(52.6,gora());FON(58.75,gora());
+FON(64.7,F.zal({cx:1250,tablo:'НОВОЕ!'}));
+FON(68.7,F.polki({y:[430,750]}));
+FON(71.45,F.prih({cx:1000}));
+FON(79.1,F.kom({svet:'utro',chas:9}));
+FON(84.5,F.balk({cx:1150,svet:'den'}));
+FON(92.3,sl(F.muzey(),ram([260,430,400,380],[560,430,250,380],[1360,430,330,380],[1660,430,300,380])));
+FON(95.45,F.stolS());
+FON(106.9,F.perron({cx:1350}));
+FON(111.35,F.zal({cx:1250,tablo:'ВСЁ СРАЗУ'}));
+FON(118.35,F.bus({cx:1200}));
+FON(127.6,F.holod());
+DOB(127.6,(c,T)=>{[[430,130],[1490,130]].forEach(([x,y],i)=>el(c,x,y,24,24,['#C9584A','#4F97AB'][i],9,i));g(c,300,820,.8,()=>ris(c,0,0,.8,-.08))});
+FON(135.65,F.kom({svet:'vecher'}));
+// 145,4 трое друзей: у каждого своё место
+{const w=W/3,t=[145.45,147.6,150.05];zam(145.4,(c,T,a)=>{c.fillStyle='#3B4254';c.fillRect(0,0,W,H);
+ panel(c,0,w,T,t[0],()=>{okno(c,0,w,F.velo({v:700}),T);li(c,[[60,300],[60,1000]],22,1);li(c,[[600,300],[600,1000]],22,2);bx(c,40,250,580,110,'#C9584A',12,3);ln(c,'ФИНИШ',330,306,76,'#fff','center');pose(c,'m02_ryzhiy1',300,1000,600,T);medal(c,500,560,.8);konfetti&&0});
+ panel(c,w,w,T,t[1],()=>{okno(c,w,w,F.perron({cx:1350}),T);pose(c,'m05_lyudi3',w+230,1000,640,T);ucheb(c,w+490,600,.75,'ENGLISH','#6C8696');bx(c,w+390,820,190,180,'#8E7FA3',12,4);li(c,[[w+440,820],[w+440,770],[w+530,770],[w+530,820]],10,4)});
+ panel(c,2*w,w,T,t[2],()=>{okno(c,2*w,w,F.kuh({cx:900}),T);pose(c,'m05_lyudi2',2*w+210,1000,640,T);tort(c,2*w+480,830,.95);if(T>151.6)g(c,2*w+470,560,pop(T,151.6),()=>{bx(c,-140,-48,280,96,'#F2C84B',11,3);ln(c,'500 ₽',0,4,70,INK,'center')},.05)});
+ TX(c,T,[['МАРАФОН',w/2,140,100,t[0]+.2],['ПЕРЕЕХАЛ',w*1.5,140,100,t[1]+.2],['ТОРТЫ',w*2.5,140,110,t[2]+.2]],a)})}
+FON(161.95,F.park({cx:1150}));
+FON(166.1,F.cirk());
+FON(171.3,F.cheb({cx:1200,prod:0}));FON(175.7,F.cheb({cx:1500,prod:0}));
+FON(179.6,F.doska());
+FON(184.2,F.kv({cx:1650,svet:'noch'}));
+FON(198.3,F.kom({svet:'vecher',chas:8}));
+{const f=[F.park({cx:1000}),F.kom({svet:'den'}),F.of({cx:1150}),F.razd({cx:1300}),F.balk({cx:1100,svet:'vecher'}),F.kv({cx:1600,svet:'noch'})];FON(207.0,(c,T)=>f[clamp(floor((T-207.4)/.5),0,5)](c,T))}
+FON(212.9,F.kv({cx:1500,svet:'vecher'}));
+FON(216.6,F.kryshi({v:900}));
+FON(224.95,F.kom({svet:'den'}));
+DOB(224.95,(c,T)=>{pose(c,T>227.4?'m03_ustal2':'m07_ochered3',420,1010,740,T)});
+FON(228.1,F.kv({cx:1500,svet:'den'}));
+FON(233.9,F.dacha({cx:1200}));
+FON(238.2,F.holod());
+DOB(238.2,(c,T)=>{const k=pop(T,238.6);el(c,960,150*1,30*k,30*k,'#C9584A',10,2)});
+FON(241.5,F.stolS());
+FON(244.6,F.balk({cx:1050,svet:'vecher'}));
+FON(262.3,F.holod());
+FON(269.7,F.polki({y:[470,870]}));
+FON(272.8,F.kom({svet:'utro',chas:9}));
+for(const[t,k]of[[15.75,'listva'],[39.5,'telefon'],[64.7,'glaza'],[71.45,'dveri'],[106.9,'elektrichka'],[118.35,'avtobus'],[127.6,'kalendar'],[166.1,'zanav'],[171.3,'dveri'],[198.3,'kalendar'],[210.9,'zevok'],[241.5,'kalendar'],[262.3,'holodil']])near(t).tr=k;
+near(127.6).po={mes:'ДЕНЬ',n:['30','1']};near(198.3).po={mes:'ДЕНЬ',n:['СБ','ВС']};near(241.5).po={mes:'МЕСЯЦ',n:['1','2']};
+};
