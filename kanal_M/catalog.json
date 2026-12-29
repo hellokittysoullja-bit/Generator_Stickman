@@ -3521,5 +3521,445 @@
   "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Clear warm colours, four or five in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights, no clutter. Every page, cover, sign and screen is blank or has only plain wavy strokes, no letters. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear moment, the main character is large. Cafe table at closing time, chairs turned upside down on the other tables. The cat with shining eyes and waving paw reads aloud from a small worn blue notebook. Opposite him a human friend sleeps with his cheek on the table, an old waiter with a mop waits.",
   "parent": "",
   "sha256": "5d7f3f8f9f308355f7ad1b43c2db39a050ed33282d7e9593880af4939eedf061"
+ },
+ "m01v3_v_ruki": {
+  "file": "originals/m01v3_v_ruki.png",
+  "kind": "scene",
+  "text": "взял себя в руки буквально",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Plain bright red background with thin rays. The cat stands and holds in his two open paws a tiny copy of himself, small as a hamster, in the same hoodie. Both look at each other, puzzled. Close shot, waist up.",
+  "parent": "",
+  "sha256": "e252ca89060e224ebeba972aa43c8f12eee7ac0b2b93121a49080421fa9e9b0d"
+ },
+ "m01v3_finish": {
+  "file": "originals/m01v3_finish.png",
+  "kind": "scene",
+  "text": "финиш забега десять километров",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. City street, blue sky. The cat, red in the face, tongue out, exhausted and happy, bursts through a red finish ribbon with both arms up, confetti in the air. Behind the fence a cheering crowd of humans, one grandmother with a frying pan as a drum.",
+  "parent": "",
+  "sha256": "8dcf89540c405ed6aa7664237f1a7621244220bb8ad0c9046fe794957a6d624c"
+ },
+ "m01v3_turist": {
+  "file": "originals/m01v3_turist.png",
+  "kind": "scene",
+  "text": "говорит по-английски с туристом",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Sunny street of an old town, yellow and terracotta houses, blue sky. A tall confused human tourist with a big backpack, a panama hat and a huge map turned upside down. Next to him the cat points confidently to the side with a straight arm like an expert. Free sky above them.",
+  "parent": "",
+  "sha256": "611d91bfb5c9b5e19d20a3cb4e3603282cd31cd501bf49ea180339aa9c881b0e"
+ },
+ "m01v3_rabota": {
+  "file": "originals/m01v3_rabota.png",
+  "kind": "scene",
+  "text": "новая работа, пожимает руку начальнице",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Bright modern office, big window with a city, warm yellow light. A cheerful human woman boss in a red jacket shakes the cat's paw so hard that his feet leave the floor. The cat is surprised and proud. Two colleagues clap in the background.",
+  "parent": "",
+  "sha256": "1d5a07258609642132dd98cf2811aaf35905cdd9ceea5c1c552cd275a3e8f0cc"
+ },
+ "m01v3_plohoy": {
+  "file": "originals/m01v3_plohoy.png",
+  "kind": "scene",
+  "text": "гордится ужасным рисунком",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Art studio with a warm orange wall. The cat with a paint-stained apron over his hoodie stands proudly next to an easel. On the easel a large canvas with a terribly bad childish drawing of a crooked horse with five legs. A human art teacher in a beret looks at it and clutches her head.",
+  "parent": "",
+  "sha256": "42d2a49fb305c14741ad11056c9df059f756d7a70fb0d7b7bfc8567ca9822bed"
+ },
+ "m01v3_do": {
+  "file": "originals/m01v3_do.png",
+  "kind": "scene",
+  "text": "пять лет на диване, борода, комната в пыли",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A dark dusty living room with brown walls and closed curtains. The cat sits slumped in the middle of an old sagging orange sofa, with an absurdly long grey beard down to the floor, phone in his paw, cobwebs on the lamp and on the sofa, dozens of torn calendar sheets on the floor, dirty mugs, a dumbbell under dust. On the wall above the sofa one empty nail.",
+  "parent": "",
+  "sha256": "e194269e9635aa528453db9bb8db63218d3abe17604f0c6affb85e632940a9c7"
+ },
+ "m01v3_svet": {
+  "file": "originals/m01v3_svet.png",
+  "kind": "scene",
+  "text": "выбирает свет, комната в лампах",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A small room packed with blinding studio lamps, softboxes and ring lights, all aimed at one empty chair. The cat stands among them in black sunglasses, hair standing on end from the heat, holding one more lamp. Purple walls, strong yellow light.",
+  "parent": "",
+  "sha256": "050c65b619d61b289e5b5ae349effd4451938976213b9f77f091ff5b2f9641f8"
+ },
+ "m01v3_drug": {
+  "file": "originals/m01v3_drug.png",
+  "kind": "scene",
+  "text": "друг снимает на старый телефон",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Night, a dim old-fashioned living room with a red wall carpet and one weak lamp. A plump ginger cat with orange fur, in a green sweater and brown trousers, happily films himself with an old cracked phone at arm's length, waves with the other paw. His own ordinary ginger tail without any flame. The black cat is not in the picture.",
+  "parent": "",
+  "sha256": "eecc505a731ae39f2910d17a02c4fd2afed13a6db0efa96c81c6092422c46193"
+ },
+ "m01v3_dela": {
+  "file": "originals/m01v3_dela.png",
+  "kind": "scene",
+  "text": "дела стоят в очереди и ждут",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A corridor with a teal wall. On the left the cat sits on a stool and polishes one white sneaker with a tiny brush, looking at it through a magnifying glass, very serious. To the right a long queue of things with thin black legs and bored faces: a guitar, a barbell, a book, a frying pan, a suitcase. They have waited so long that cobwebs hang on them, the suitcase has fallen asleep.",
+  "parent": "",
+  "sha256": "b585b2032b912331a393ff0eca26ed55328b330e8c8fbb7ee61e32813c6326d8"
+ },
+ "m01v3_prised1": {
+  "file": "originals/m01v3_prised1.png",
+  "kind": "scene",
+  "text": "приседания в пижаме, стоит",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Morning living room with a light blue wall and a round red rug. The cat stands straight on the rug in striped pyjama trousers, big fluffy slippers and his grey hoodie, arms stretched forward, full height, sleepy face. A yellow armchair behind him. Side three-quarter view, the whole figure fits.",
+  "parent": "",
+  "sha256": "82e3ae96bf0354de42dc91eaba82e8bbbb86db4bc12f6bb7f9ee9d589ab82167"
+ },
+ "m01v3_kamery": {
+  "file": "originals/m01v3_kamery.png",
+  "kind": "scene",
+  "text": "выбирает камеру две недели",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A camera shop, tall dark blue shelves with hundreds of cameras up to the ceiling. The cat stands in front, hung with ten cameras on straps, holding one more in each paw, comparing them with suffering eyes. A human shop assistant behind the counter has fallen asleep on his elbow.",
+  "parent": "",
+  "sha256": "d965b0bb88a1dc0f9da049b358c1b3e2f268ca8d3e161c1944a2b42038317590"
+ },
+ "m01v3_ostanovka": {
+  "file": "originals/m01v3_ostanovka.png",
+  "kind": "scene",
+  "text": "ждёт настроение на остановке",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A lonely bus stop in a green field, big sky. The cat sits on the bench of the bus stop and looks into the distance. He has waited so long that ivy and grass grew over his legs and a bird built a nest on his head. Next to him a bus stop pole with one large completely blank yellow sign.",
+  "parent": "",
+  "sha256": "a69b13b06e87fd48c17c9c17123bdc46e83ae128918a811806a07f47cbaf5518"
+ },
+ "m01v3_rezume": {
+  "file": "originals/m01v3_rezume.png",
+  "kind": "scene",
+  "text": "пишет кривое резюме за десять минут",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Evening kitchen, ochre wall. The cat writes very fast on a sheet at the table, tongue out, papers and crumpled balls fly around, a kitchen timer shaped like an egg stands next to the mug. The sheet has crooked wavy strokes and a coffee stain.",
+  "parent": "",
+  "sha256": "40962822f5224ea5b6999ccdbfe6e93fc18a33b21eaa79c48bff63e6680c3405"
+ },
+ "m01v3_lezhit": {
+  "file": "originals/m01v3_lezhit.png",
+  "kind": "scene",
+  "text": "немного полежит, учебник забыт",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Evening room with warm orange light, a window with a pink sunset. The cat lies on a long blue sofa on his back, legs on the armrest, paws behind his head, absolutely content. In front, on a low table, an open blank textbook waits with a pencil and a sad little face drawn on its cover by nature of its folds.",
+  "parent": "",
+  "sha256": "2c29693dcec141888c1dd0b93db4e3d341079957aac802050885986cbff6b109"
+ },
+ "m01v3_iskra1": {
+  "file": "originals/m01v3_iskra1.png",
+  "kind": "scene",
+  "text": "скучно начинает, огонёк маленький",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Evening. The cat sits at a wooden desk, side view, cheek on his paw, bored to death, writing the first line in a notebook. His tail rises behind the chair in the centre of the picture, large, and the flame on its tip is almost out: a tiny weak spark with a thin line of smoke. Dark blue wall, one desk lamp.",
+  "parent": "",
+  "sha256": "4f356375e4cc6069a26a3578ecc14ba6595067b43971961ff67a9193bce94c52"
+ },
+ "m01v3_tv": {
+  "file": "originals/m01v3_tv.png",
+  "kind": "scene",
+  "text": "смотрит сериал ночью",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Dark night room lit only by the bright blue light of a TV that stands with its back to us on the left. The cat sits under a blanket on the sofa, only the face and the paws are out, eyes like saucers, a huge bowl of popcorn, plates and dumplings all around. A window with a moon.",
+  "parent": "",
+  "sha256": "6b49f1525a6257970757388711717cb758ef3eb7e9a6fec359343cc91b58c3cd"
+ },
+ "m01v3_spor": {
+  "file": "originals/m01v3_spor.png",
+  "kind": "scene",
+  "text": "два одинаковых кота перетягивают канат",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Two identical copies of the cat pull one rope in opposite directions, a tug of war. The left one wears a sport headband and pulls towards an open door with sunlight. The right one wears a blanket like a cape and pulls towards a sofa. Both lean back hard, the rope is stretched tight. Pink wall, wooden floor.",
+  "parent": "",
+  "sha256": "d7c9edc8b1ecad487b2ad8b9de336f5941b95480ff66ea27da6d72065f19faf8"
+ },
+ "m01v3_utro_dver": {
+  "file": "originals/m01v3_utro_dver.png",
+  "kind": "scene",
+  "text": "утром обещает вечером бегать",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Bright sunny morning in a small hallway: a brown front door on the right, a coat rack, a shoe shelf with a pair of old grey running sneakers on it, light yellow wall. The cat stands in the middle, full of energy, one foot forward, and points at the running sneakers with a promise.",
+  "parent": "",
+  "sha256": "61e06612b4b72636f54b2d1d1f1d3a80755ae070b0923cb3c9b8edd29152eff7"
+ },
+ "m01v3_uborka": {
+  "file": "originals/m01v3_uborka.png",
+  "kind": "scene",
+  "text": "чистый только стол",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A room buried in a mountain of clothes, boxes, socks and plates. Only one desk in the middle is perfectly clean and shines, with a few sparkle lines. The cat stands next to it with a cloth, very proud, up to his knees in mess. Yellow wall.",
+  "parent": "",
+  "sha256": "506d866b5babdbac2adbe36ef713e3c8172dde2eb3c4b3bcf19057f274de1bfe"
+ },
+ "m01v3_divan": {
+  "file": "originals/m01v3_divan.png",
+  "kind": "scene",
+  "text": "лежит лицом вниз на диване",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The cat lies face down on a long mustard sofa, one arm hangs to the floor, still wearing one street boot and a scarf, a bag dropped next to him. Dark green evening wall, a floor lamp.",
+  "parent": "",
+  "sha256": "667733be5d66ff83b2f5162ca16073e9da8d465d3c1b939950415a9ee55b7b74"
+ },
+ "m01v3_golv": {
+  "file": "originals/m01v3_golv.png",
+  "kind": "scene",
+  "text": "психолог Голлвитцер в кабинете",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A cosy professor's study, dark red bookshelves, a green desk lamp. An elderly human professor with grey hair, round glasses and a brown jacket sits at the desk and looks up at us with a kind clever smile, holding a pencil. Tall stacks of paper on both sides. The cat is not in the picture.",
+  "parent": "",
+  "sha256": "b2fc3985f2cb92fb12ddd695ba1472134be739632e51d6354f80596687658288"
+ },
+ "m01v3_rynok": {
+  "file": "originals/m01v3_rynok.png",
+  "kind": "scene",
+  "text": "покупает арбуз на рынке",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Sunny market. A stall with a red and white awning and a big heap of green striped watermelons. A cunning human seller woman with a headscarf holds out one more watermelon. The cat already hugs one watermelon and looks at the new one with love. Free space at the top.",
+  "parent": "",
+  "sha256": "875e1f841795ce128646e2aa1c4864b987f4940af2f6566d3f6af812d32da7d8"
+ },
+ "m01v3_vse_srazu": {
+  "file": "originals/m01v3_vse_srazu.png",
+  "kind": "scene",
+  "text": "жонглирует всем сразу и роняет",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A room with a warm red wall. The cat rides a tiny unicycle and tries to juggle a guitar, a frying pan, dumbbells, books, a cake and a briefcase, everything is falling down at the same moment, his eyes are round with panic.",
+  "parent": "",
+  "sha256": "a00117e2f0beda3464dcc00b822536a31fe89a7cf3a14fbe9cc36a8635f124b9"
+ },
+ "m01v3_shtanga": {
+  "file": "originals/m01v3_shtanga.png",
+  "kind": "scene",
+  "text": "три часа в зале",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A gym with dark violet walls. The cat, eyes popping out, red in the face, holds a gigantic barbell above his head, legs shaking, a puddle of sweat on the floor. Around him five more machines smoke from overuse. A human coach with a towel looks in horror. Free wall space on the right.",
+  "parent": "",
+  "sha256": "3b966f8c31c602d04f92da25a83f84a56fe06f1d6b843e0f22f5a927fa68da10"
+ },
+ "m01v3_rostok1": {
+  "file": "originals/m01v3_rostok1.png",
+  "kind": "scene",
+  "text": "поливает один росток, тот вырос",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A light room with a turquoise wall and a long white windowsill. On the windowsill in the middle one single red pot with a big healthy blooming sunflower. The cat calmly waters it with a small watering can, satisfied. The rest of the windowsill is empty.",
+  "parent": "",
+  "sha256": "c52e7e75fa7715b4e32244dda80ebefb0104260a2e3c13339ee20394cd42917f"
+ },
+ "m01v3_dozhd": {
+  "file": "originals/m01v3_dozhd.png",
+  "kind": "scene",
+  "text": "маленькая прогулка под дождём",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Heavy rain in the evening, blue and violet park alley with yellow street lamps and puddles. The cat walks slowly under a red umbrella in a yellow raincoat over his hoodie, tired but calm. A frog in a puddle watches with respect.",
+  "parent": "",
+  "sha256": "a4a3693e9ab5805e8352ecce53041eba1a4acf72bbb870c6cb6829fea6a57248"
+ },
+ "m01v3_ochered": {
+  "file": "originals/m01v3_ochered.png",
+  "kind": "scene",
+  "text": "арбузы в очереди в приёмной",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A waiting room with a mint wall and a row of orange chairs. Five green striped watermelons with thin legs, arms and calm faces sit on the chairs like patients, one reads a newspaper, one sleeps. On the right a door is slightly open and the cat in the doorway invites the first watermelon in.",
+  "parent": "",
+  "sha256": "d1ed5bf5389f7a6560b5067eaef2882d7411d4e6372f60e25f4da4c025767178"
+ },
+ "m01v3_sneg": {
+  "file": "originals/m01v3_sneg.png",
+  "kind": "scene",
+  "text": "чистый снег, первый шаг",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Early winter morning, an endless perfectly clean white snowy field, pale pink sky, one far tree. The cat in a scarf stands on the left edge on a small wooden porch and is about to put one foot on the untouched snow, delighted. Lots of empty white space on the right.",
+  "parent": "",
+  "sha256": "3230d99096e58c87258acf7a4cc6ad334bf0c5101f6357d7e8b3128b2d93f520"
+ },
+ "m01v3_gamak": {
+  "file": "originals/m01v3_gamak.png",
+  "kind": "scene",
+  "text": "шесть дней в гамаке",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A hammock is stretched right across the living room between a wardrobe and a lamp. The cat lies in it in black sunglasses and a flowered shirt over his hoodie, with a coconut drink with a straw, feet up. Under the hammock a dusty barbell and textbooks. Orange wall, a fan.",
+  "parent": "",
+  "sha256": "431573e43573c4fd19e6c88cfc2217bf67ee4e53a39803a7dd3d08a9ce02a9ba"
+ },
+ "m01v3_kalendar": {
+  "file": "originals/m01v3_kalendar.png",
+  "kind": "scene",
+  "text": "у настенного календаря с маркером",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. Close shot from behind the shoulder. The cat stands at a wall and holds a black marker, seen from behind at the left edge. In front of him, large, on the right two thirds of the picture, a big wall calendar with a red top strip and one large completely blank white sheet. Warm evening wall, a sport bag on the floor.",
+  "parent": "",
+  "sha256": "d598be8fbdb0d9dd47a4a4f315eece1b0a12c70905b1ef620503ccc08fdbc484"
+ },
+ "m01v3_hem": {
+  "file": "originals/m01v3_hem.png",
+  "kind": "scene",
+  "text": "Хемингуэй за пишущей машинкой",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. A bright room by the sea, a big open window with palm trees and turquoise water. An elderly human writer with a white beard and a rolled up striped shirt gets up from the desk with a typewriter, puts on a straw hat and calmly goes fishing with a rod on his shoulder. A sheet with a few wavy strokes stays in the typewriter. The cat is not in the picture.",
+  "parent": "",
+  "sha256": "9364b9ffb5ff787700e8d30ed9f2bbda53556eee95a964fa840a51c3bab5f4d3"
+ },
+ "m01v3_prised2": {
+  "file": "originals/m01v3_prised2.png",
+  "kind": "scene",
+  "text": "приседания в пижаме, присел",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now the cat is in a deep squat, knees bent, arms still stretched forward, cheeks puffed out, eyes wide with effort.",
+  "parent": "",
+  "sha256": "ec700a6b3f5190434ed75a4b7f1a7982aaac674242864d07cf824059e77de4a7"
+ },
+ "m01v3_lestnica": {
+  "file": "originals/m01v3_lestnica.png",
+  "kind": "scene",
+  "text": "утром не может спуститься по лестнице",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Another place: a staircase of an apartment house in the morning, blue wall, green railing. The cat slides down the steps on his stomach with stiff straight legs, face full of pain. A very old human grandmother with a cane and shopping bags overtakes him, looking back with pity. Everything else in the same drawing style.",
+  "parent": "",
+  "sha256": "17706bebbbda697fca75586eb2e9509642711ce0ba3e01025595ea3bfa5b6bcb"
+ },
+ "m01v3_posle": {
+  "file": "originals/m01v3_posle.png",
+  "kind": "scene",
+  "text": "та же комната чистая, новая жизнь",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now it is a bright morning, the curtains are open, the walls are cheerful yellow, the room is clean, the sofa is neat with a cushion. The cat has no beard, stands in front of the sofa straight and calm, paws on hips, a medal on a ribbon on his chest, an ordinary full face. On the wall above the sofa a framed photo. No cobwebs, no torn sheets, no mugs.",
+  "parent": "",
+  "sha256": "173d864c84ae3895b2adf32a02545333c8087c869ebca80dbe4cc4ad02c0c71e"
+ },
+ "m01v3_iskra2": {
+  "file": "originals/m01v3_iskra2.png",
+  "kind": "scene",
+  "text": "втянулся, огонёк горит",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now the cat writes with enthusiasm, leaning forward, a small smile, pages turn by themselves. The flame on the tip of the tail in the centre has grown into a big bright orange fire that lights the whole wall.",
+  "parent": "",
+  "sha256": "cc981cb2dd6aa9e051808fc7b17302bb26d6f8b84d7803809c976b1d80efa11f"
+ },
+ "m01v3_prishel": {
+  "file": "originals/m01v3_prishel.png",
+  "kind": "scene",
+  "text": "вечером пришёл уставший",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now it is a dark blue rainy evening behind the open front door on the right. The cat has just come in from work, soaked, shoulders down, dark circles under his eyes, a heavy bag drags on the floor. The running sneakers stand on the same shelf. The hallway is dim, violet and brown.",
+  "parent": "",
+  "sha256": "23af46f25dced18576de9ba6857cc2704ae28f9902be399b7e040fc53c224f35"
+ },
+ "m01v3_krossovki": {
+  "file": "originals/m01v3_krossovki.png",
+  "kind": "scene",
+  "text": "сразу надевает кроссовки",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now it is evening, the front door is closed, a warm lamp is on. The cat sits on the floor in the middle and quickly pulls on the old grey running sneakers, determined; his work bag lies thrown aside. The shoe shelf is empty.",
+  "parent": "",
+  "sha256": "2c7e53da8933239d9eb4ca1fda0d51eb35b02137cfacdc281162dc9733ba37e3"
+ },
+ "m01v3_arbuz5": {
+  "file": "originals/m01v3_arbuz5.png",
+  "kind": "scene",
+  "text": "несёт пять арбузов без пакета",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Another place: a sunny street with houses. The cat walks with a shaking tower of exactly five watermelons in his arms, higher than his head, knees bending, he sees nothing. No bag. Everything else in the same drawing style.",
+  "parent": "",
+  "sha256": "aa622e238bc5011c343fbb7e194a0529e00b71be8d3f71a522ffa0e541fc799d"
+ },
+ "m01v3_rostok5": {
+  "file": "originals/m01v3_rostok5.png",
+  "kind": "scene",
+  "text": "пять ростков завяли",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now five pots stand on the windowsill in a row and all five plants are brown, dry and hang down. The cat runs between them with five watering cans, out of breath, water splashes everywhere except into the pots.",
+  "parent": "",
+  "sha256": "10132939f9f012a0bbd580c9849123f782cd891722b52d17178109d996a5b169"
+ },
+ "m01v3_razbil": {
+  "file": "originals/m01v3_razbil.png",
+  "kind": "scene",
+  "text": "донёс один арбуз с трещиной",
+  "used": [
+   "M01v3"
+  ],
+  "prompt": "Draw in EXACTLY the same hand-drawn cartoon style as the reference images: thick uneven slightly shaky black marker line that overshoots at corners, flat colour fills laid by hand, minimal faces with plain flat eyes and small black pupils. Rich clear colours, five or six in the picture, a simple light and shadow split in flat shapes. No gloss, no gradients, no airbrush, no big sparkling eyes, no house plants, no string lights. Every page, cover, sign, calendar and screen is completely blank or has only plain wavy strokes: no letters, no digits anywhere. Character: the same black cat as in the references: ear on the viewer's left folded down, ear on the right upright, three orange stripes on each cheek, yellow-green half-closed eyes, grey hoodie, dark jeans, white sneakers, black tail with a small orange flame on the tip. Two arms, two legs, one tail. SCENE, wide 16:9, the drawing fills the whole picture to every edge, one clear funny moment, the main character is large. The same place, the same camera, the same colours and the same size of everything as in the reference image, only the following is different. Now four watermelons lie smashed on the road, red pieces and seeds everywhere, a pigeon eats one. The cat stands in the middle and holds one last watermelon with a big crack, stunned.",
+  "parent": "",
+  "sha256": "c06352dfe3b1f3d3793f47c2897779e6f31a7f1e2abf81135548fc501fabbe06"
  }
 }
