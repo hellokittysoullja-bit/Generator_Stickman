@@ -13,7 +13,7 @@ const fs=require('fs'),path=require('path'),Module=require('module');const cmd0=
 // lib.js берём как есть, но: картинки ищем во всех загруженных файлах движка и ролика, имена m0X_ и m1X_, свои картинки 'o:имя' из originals; в режиме sfx холсты пустые
 {const p=require.resolve('./lib'),m=new Module(p,module);m.filename=p;m.paths=Module._nodeModulePaths(__dirname);let s=fs.readFileSync(p,'utf8');const zam=(a,b)=>{if(!s.includes(a))console.log('render2: lib.js изменился, не нашёл',a.slice(0,40));s=s.replace(a,b)};
  zam("+fs.readFileSync(D+'/story.js','utf8');const N","+fs.readFileSync(D+'/story.js','utf8')+module.exports.dopKod();const N");zam('match(/m0\\d_[a-z]+\\d/g)','match(/m[01]\\d_[a-z]+\\d/g)');
- zam("J.push(loadImage(__dirname+'/pic/qr.png')","for(const n of new Set((src.match(/o:[a-zA-Z0-9_]+/g)||[]).map(q=>q.slice(2)))){const p=__dirname+'/../originals/'+n+'.png';if(fs.existsSync(p))J.push(loadImage(p).then(i=>img['o:'+n]=i))}J.push(loadImage(__dirname+'/pic/qr.png')");
+ zam("J.push(loadImage(__dirname+'/pic/qr.png')","for(const n of new Set((src.match(/o:[a-zA-Z0-9_]+/g)||[]).map(q=>q.slice(2)))){const p2=process.env.MD+'/pic/'+n+'.png',p=fs.existsSync(p2)?p2:__dirname+'/../originals/'+n+'.png';if(fs.existsSync(p))J.push(loadImage(p).then(i=>img['o:'+n]=i))}J.push(loadImage(__dirname+'/pic/qr.png')");
  require.cache[p]=m;m._compile(s+'\nmodule.exports.img=img;module.exports.dopKod=()=>"";',p);m.loaded=true}
 const L=require('./lib');const {createCanvas,W,H,clamp,io,eo}=L;const {spawn}=require('child_process');
 L.dopKod=()=>{const md=path.resolve(process.env.MD),bez=new Set(['lib.js','render2.js','story.js']);return Object.keys(require.cache).filter(f=>(path.dirname(f)==__dirname||path.dirname(f).startsWith(md))&&!f.includes('node_modules')&&!bez.has(path.basename(f))&&f.endsWith('.js')).map(f=>fs.readFileSync(f,'utf8')).join('\n')};
@@ -40,7 +40,7 @@ function zblur(c,src,z,amt){let P=src,Q=M;let a=amt/2;const dr=(g,im,s)=>g.drawI
 function frame(T){let i=0;while(i+1<X.length&&X[i+1].t<=T)i++;
  let j=-1,w=null;for(const q of [i,i+1]){const x=X[q];if(!x||q==0)continue;w=okno(x);if(!w)continue;if(T>=x.t-w[0]*w[1]&&T<x.t+w[0]*(x.tr in TD?.6:1-w[1])){j=q;break}}
  const c=cv(O);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';
- if(j<0){draw(O,i,T);if(i==0&&T<.2){c.globalAlpha=1-T/.2;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=1}}
+ if(j<0){draw(O,i,T);}
  else{const x=X[j],d=w[0],p=clamp((T-x.t+d*w[1])/d),k=x.tr;
   if(!(k in TD)){draw(A,j-1,T);draw(B,j,T);L.TT.v=T;c.save();PER[k].f(c,A,B,p,T,{...x.po,t:x.t});c.restore()}
   else if('LRUD'.includes(k)){const e=io(p),v=(io(p+.5/FPS/d)-io(p-.5/FPS/d))*.95;draw(A,j-1,T);draw(B,j,T);const hz=k=='L'||k=='R';let P=hz?PH:PV,Q=hz?QH:QV;const g=cv(P);const fwd=k=='L'||k=='U';const o1=fwd?0:1,o2=fwd?1:0;g.globalAlpha=1;g.drawImage(A,hz?W*o1:0,hz?0:H*o1);g.drawImage(B,hz?W*o2:0,hz?0:H*o2);

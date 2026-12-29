@@ -50,4 +50,6 @@ for f in os.listdir(A + 'dvizhok/pic'):  # ссылки: кладём сами �
 for d in sorted(os.listdir(A)):
     if re.fullmatch(r'M\d\d', d) and os.path.isdir(A + d + '/m'):
         walk(d + '/m', lambda f: f.endswith(('.js', '.py', '.sh')) or f in ('svoi.txt', 'fon.json', 'tishina.json', 'dur.txt'))
+    if os.path.isdir(A + d + '/v3/m'):
+        walk(d + '/v3/m', lambda f: f.endswith('.js') or f == 'dur.txt')
 print(f'скопировано {n[0]}, всего {n[1] / 1e6:.0f} МБ')
