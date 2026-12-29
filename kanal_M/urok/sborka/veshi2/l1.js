@@ -1,0 +1,5 @@
+const D='/home/user/library_M/dvizhok/';const list=require('./list.js');const V=require(D+'veshi2.js'),K=require(D+'kukla.js');
+const q=(n,k,o,T,y=400,x=240)=>[n+' '+JSON.stringify(o||{}).slice(0,40),(c,t)=>V[n](c,x,y,k,t,o||{}),T];
+const G=(n,o,T=1.3,p='stoit')=>['на голове '+n,(c,t)=>K.kuk(c,240,800,760,t,p,{hat:V.naGol(V[n],o)}),T];
+list('1_m14_a',[q('akula',1.7),G('akula'),q('ochkiP',1.8),G('ochkiP'),G('ochkiP',{lob:1}),q('abon',1.6),q('abon',1.6,{n:1}),q('maskaTr',1.2),G('maskaTr'),q('vyshka',.37),q('svistok',4,{v:1}),q('krugM',1.45),q('krugM',1.4,{v:.25,shi:1}),q('shtanina',.8,{},.2),q('shtanina',.75,{},.98,400,190),q('shkafR',.5,{open:2,v:.8})]);
+list('1_m14_b',[q('klBras',3),G('polot'),q('polot',.85),q('polot',3,{vid:'vaf'}),q('polot',1.6,{vid:'stop'}),q('sumkaS',.8),q('sumkaS',.8,{v:1,lico:'dovol'}),q('lesB',.8),q('grad',.72,{},1,400,280),q('grad',.72,{v:1}),q('ldinki',.52),q('dorozhki',.38,{n:3}),q('tumba',1.2),q('chasyB',1),q('doskaP',1.2),['масштаб',(c,t)=>{c.scale(.5,.5);K.kuk(c,300,800,760,t,'neset',{vR:V.vLapu(V.sumkaS,{k:.8,dy:260})});V.krugM(c,720,560,1,t)}]]);

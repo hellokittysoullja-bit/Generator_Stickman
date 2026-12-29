@@ -1,0 +1,3 @@
+// вещи натурального размера рядом с Сёмой 760 px: node ryadom.js out.jpg имена
+process.env.MD=process.env.MD||'/home/user/library_M/M08/m';const Z=require('/home/user/library_M/dvizhok/shapka.js'),V=require('/home/user/library_M/dvizhok/veshi3.js'),K=require('/home/user/library_M/dvizhok/kukla.js');
+const N=process.argv[3].split('/').map(a=>a.split(',')),cv=Z.createCanvas(1920,1080*N.length),c=cv.getContext('2d'),T=2.1;Z.L.TT.v=T;N.forEach((R,r)=>{c.fillStyle=['#7E8570','#C4A674','#6C8696'][r%3];c.fillRect(0,r*1080,1920,1080);K.kuk(c,240,r*1080+980,760,T,'stoit');let x=470;R.forEach(n=>{const w=V.KAT[n].r[0];x+=w/2+20;V[n](c,x,r*1080+980,1,T,V.KAT[n].sost.at(-1));x+=w/2+20})});require('fs').writeFileSync(process.argv[2],cv.toBuffer('image/jpeg',85));

@@ -1,0 +1,5 @@
+// имена и цена кадра
+process.env.MD='/home/user/library_M/M08/m';const D='/home/user/library_M/dvizhok/',M=require(D+'mesta3'),Z=require(D+'shapka'),L=require(D+'lib'),fs=require('fs');
+const kl=Object.keys(M).filter(k=>k in Z);console.log('совпало с shapka:',kl);for(const f of['mesta1','mesta2','veshi1','veshi2','aktery','perehody','krup'])try{const Q=require(D+f);console.log(f,Object.keys(Q).filter(k=>k in M&&k!='KAT'))}catch(e){console.log(f,'не читается:',e.message.slice(0,80))}
+console.log('без KAT:',Object.keys(M).filter(k=>k!='KAT'&&!M.KAT[k]),'лишнее в KAT:',Object.keys(M.KAT).filter(k=>!M[k]));
+L.load().then(()=>{const A=L.createCanvas(1920,1080),c=A.getContext('2d');for(const n of['palatka_detstva','detskaya','zavtrak','metro','tumba_romana','kupe','poezd_noch','perron','stranitsa'])for(const svet of['den','noch']){let t=0;for(let i=0;i<9;i++){L.TT.v=1+i/30*4;const q=Date.now();c.save();M[n](c,L.TT.v,{svet,n:3});M[n+'_per'](c,L.TT.v,0);if(n=='kupe')M.rasskaz_ramka(c);c.restore();A.data();if(i>4)t+=Date.now()-q}console.log(n,svet,Math.round(t/4)+' мс')}});

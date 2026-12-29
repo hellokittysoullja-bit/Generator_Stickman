@@ -1,0 +1,5 @@
+// node list.js out.png kolonki W_ячейки T имя[:json] …  — лист с клетками, масштаб под клетку
+process.env.MD=process.env.MD||'/home/user/library_M/M08/m';const Z=require('/home/user/library_M/dvizhok/shapka.js'),V=require('/home/user/library_M/dvizhok/veshi1.js');const fs=require('fs');
+const[,,out,K,CW,T0,...A]=process.argv;const k=+K,cw=+CW,ch=+(process.env.CH||cw),n=A.length,r=Math.ceil(n/k);const cv=Z.createCanvas(k*cw,r*ch),c=cv.getContext('2d');const col=['#7E8570','#C4A674','#6C8696','#9A8698','#A0787C','#71857E'];
+A.forEach((a,i)=>{const m=a.match(/^(\w+)(?::(.*))?$/),nm=m[1],o=m[2]?eval('('+m[2]+')'):{},T=o.T??+T0;Z.L.TT.v=T;const x=(i%k)*cw,y=Math.floor(i/k)*ch;c.save();c.beginPath();c.rect(x,y,cw,ch);c.clip();c.fillStyle=col[(i+Math.floor(i/k))%6];c.fillRect(x,y,cw,ch);const R=V.KAT[nm].r,s=o.z||Math.min((cw*.8)/R[0],(ch*.76)/R[1]);V[nm](c,x+cw/2+(o.X||0),y+ch*.9,s,T,o);c.fillStyle='#fff';c.font='22px IntL';c.fillText(nm+(m[2]||''),x+6,y+20);c.restore()});
+fs.writeFileSync(out,cv.toBuffer('image/jpeg',88));

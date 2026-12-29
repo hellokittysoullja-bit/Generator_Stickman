@@ -1,0 +1,8 @@
+process.env.MD='/home/user/library_M/M10/m';const D='/home/user/library_M/dvizhok/',L=require(D+'lib'),I=require(D+'igra2');const {spawn}=require('child_process');
+const N=Object.keys(I.REAK);if(process.argv[2]=='l'){console.log(N.map(n=>n+':'+I.REAK[n].d.toFixed(1)).join(' '));process.exit()}
+const FON=[['#8E9A84','#74806C'],['#C4A674','#A2875A'],['#7C98A6','#5F7986'],['#A98690','#8A6A74']];
+const S=process.argv[2].split(',').map(x=>x.split('+')),SEK=+process.argv[3]||10;const G=L.createCanvas(1920,1080),g=G.getContext('2d'),cc=L.createCanvas(476,536),c=cc.getContext('2d');
+const P=S.map((a,i)=>{let t=.45+(i%4)*.12;const o=[];for(const n of a){o.push([t,n]);t+=I.REAK[n].d+.12}return o});
+(async()=>{const ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-threads','2','-movflags','+faststart',__dirname+'/reakcii.mp4'],{stdio:['pipe','inherit','inherit']});
+for(let f=0;f<SEK*30;f++){const T=f/30;L.TT.v=T;g.fillStyle='#fff';g.fillRect(0,0,1920,1080);S.forEach((_,i)=>{const X=i%4,Y=i>>2,F=FON[(i+Y)%4];c.setTransform(1,0,0,1,0,0);c.fillStyle=F[0];c.fillRect(0,0,476,536);c.fillStyle=F[1];c.fillRect(0,468,476,68);c.save();c.scale(.6,.6);try{I.akt(c,T+1+i*.43,P[i].map(q=>[q[0]+1+i*.43,q[1]]),{x:380,y:815,h:690})}catch(e){if(!f)console.log(i,e.message)}c.restore();g.drawImage(cc,X*480+2,Y*540+2)});
+if(!ff.stdin.write(Buffer.from(G.data())))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('ok',P.map(p=>p.length))})();

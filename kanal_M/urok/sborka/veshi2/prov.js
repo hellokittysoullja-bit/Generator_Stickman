@@ -1,0 +1,2 @@
+process.env.MD='/home/user/library_M/M08/m';const D='/home/user/library_M/dvizhok/';const V=require(D+'veshi2.js');const n=Object.keys(V).filter(a=>a!='KAT');console.log(n.length,'нет в KAT',n.filter(a=>!V.KAT[a]),'лишнее',Object.keys(V.KAT).filter(a=>!V[a]));
+for(const f of['shapka','kukla','pom','ris','lib','veshi1','mesta1','mesta2','mesta3','krup','perehody','aktery','kv','kv2','kv3','kv4','kv5','rot'])try{const X=require(D+f+'.js');console.log(f,n.filter(a=>a in X).join(' ')||'-')}catch(e){console.log(f,'не читается',e.message.split('\n')[0])}

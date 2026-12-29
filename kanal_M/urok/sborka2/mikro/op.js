@@ -1,0 +1,1 @@
+module.exports={m_nitka:{oba:1,sh:70},m_sled:{lap:1},m_plamya:{spichka:1},m_ekran:{palec:1},m_sneg:{w:900,h:500,n:40},m_dozhd:{w:900,h:500,n:40},m_konf:{w:1000,h:650},m_listya:{_d:6},m_chasyT:{sk:30},m_kapel:{_d:1.1},m_zvonok:{_p:[.01,.05,.12,.2,.62,.7]}};

@@ -1,0 +1,1 @@
+const {X}=require('./eng/story');console.log('планов',X.length);let r=[];X.forEach((x,i)=>{const d=(X[i+1]||{t:285}).t-x.t;if(d<.75||d>4.6)console.log('длина',x.t.toFixed(2),d.toFixed(2));});console.log(X.map((x,i)=>{const e=(X[i+1]||{t:285}).t;return (e-.12).toFixed(2)}).join(' '))

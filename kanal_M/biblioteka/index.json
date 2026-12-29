@@ -1,0 +1,1810 @@
+{
+"m02_dela0": {
+"h": 427,
+"w": 338,
+"sheet": "m02_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "книга бордовая"
+},
+"m02_dela1": {
+"h": 439,
+"w": 265,
+"sheet": "m02_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "телефон"
+},
+"m02_dela2": {
+"h": 415,
+"w": 452,
+"sheet": "m02_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "стопка бумаг"
+},
+"m02_dela3": {
+"h": 408,
+"w": 344,
+"sheet": "m02_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "листок рваный"
+},
+"m02_dela4": {
+"h": 415,
+"w": 298,
+"sheet": "m02_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "стакан кофе"
+},
+"m02_dela5": {
+"h": 431,
+"w": 432,
+"sheet": "m02_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "наушники"
+},
+"m02_moyka0": {
+"h": 288,
+"w": 412,
+"sheet": "m02_ob_moyka",
+"blink": false,
+"kind": "object",
+"opis": "карточка пустая"
+},
+"m02_moyka1": {
+"h": 366,
+"w": 339,
+"sheet": "m02_ob_moyka",
+"blink": false,
+"kind": "object",
+"opis": "печать штамп"
+},
+"m02_moyka2": {
+"h": 346,
+"w": 457,
+"sheet": "m02_ob_moyka",
+"blink": false,
+"kind": "object",
+"opis": "машина грязная"
+},
+"m02_moyka3": {
+"h": 371,
+"w": 457,
+"sheet": "m02_ob_moyka",
+"blink": false,
+"kind": "object",
+"opis": "машина в пене"
+},
+"m02_moyka4": {
+"h": 319,
+"w": 422,
+"sheet": "m02_ob_moyka",
+"blink": false,
+"kind": "object",
+"opis": "губка"
+},
+"m02_moyka5": {
+"h": 431,
+"w": 396,
+"sheet": "m02_ob_moyka",
+"blink": false,
+"kind": "object",
+"opis": "морковка на палке"
+},
+"m02_schet0": {
+"h": 415,
+"w": 339,
+"sheet": "m02_ob_schet",
+"blink": false,
+"kind": "object",
+"opis": "банка пустая"
+},
+"m02_schet1": {
+"h": 417,
+"w": 344,
+"sheet": "m02_ob_schet",
+"blink": false,
+"kind": "object",
+"opis": "банка с макаронами"
+},
+"m02_schet2": {
+"h": 223,
+"w": 287,
+"sheet": "m02_ob_schet",
+"blink": false,
+"kind": "object",
+"opis": "макаронина"
+},
+"m02_schet3": {
+"h": 297,
+"w": 399,
+"sheet": "m02_ob_schet",
+"blink": false,
+"kind": "object",
+"opis": "конверт"
+},
+"m02_schet4": {
+"h": 414,
+"w": 374,
+"sheet": "m02_ob_schet",
+"blink": false,
+"kind": "object",
+"opis": "пакет с макаронами"
+},
+"m02_schet5": {
+"h": 408,
+"w": 258,
+"sheet": "m02_ob_schet",
+"blink": false,
+"kind": "object",
+"opis": "колокольчик"
+},
+"m02_igraet0": {
+"h": 529,
+"w": 471,
+"sheet": "m02_sh_igraet",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит играет в приставку"
+},
+"m02_igraet1": {
+"h": 529,
+"w": 471,
+"sheet": "m02_sh_igraet",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма играет увлечён, язык"
+},
+"m02_igraet2": {
+"h": 646,
+"w": 427,
+"sheet": "m02_sh_igraet",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма прыгает от победы"
+},
+"m02_igraet3": {
+"h": 505,
+"w": 455,
+"sheet": "m02_sh_igraet",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма кладёт приставку на пол"
+},
+"m02_lica0": {
+"h": 553,
+"w": 494,
+"sheet": "m02_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо спокойное"
+},
+"m02_lica1": {
+"h": 554,
+"w": 509,
+"sheet": "m02_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо скучает"
+},
+"m02_lica2": {
+"h": 562,
+"w": 510,
+"sheet": "m02_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо хитрое"
+},
+"m02_lica3": {
+"h": 564,
+"w": 507,
+"sheet": "m02_sh_lica",
+"blink": false,
+"kind": "pose",
+"opis": "лицо удивлён глаза круглые"
+},
+"m02_makarona0": {
+"h": 568,
+"w": 326,
+"sheet": "m02_sh_makarona",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма держит макаронину"
+},
+"m02_makarona1": {
+"h": 553,
+"w": 370,
+"sheet": "m02_sh_makarona",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма роняет макароны"
+},
+"m02_makarona2": {
+"h": 446,
+"w": 491,
+"sheet": "m02_sh_makarona",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма ищет на полу на четвереньках"
+},
+"m02_makarona3": {
+"h": 576,
+"w": 290,
+"sheet": "m02_sh_makarona",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма с банкой"
+},
+"m02_nalogi0": {
+"h": 585,
+"w": 423,
+"sheet": "m02_sh_nalogi",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма берёт листок"
+},
+"m02_nalogi1": {
+"h": 613,
+"w": 360,
+"sheet": "m02_sh_nalogi",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма карандаши в голове"
+},
+"m02_nalogi2": {
+"h": 507,
+"w": 435,
+"sheet": "m02_sh_nalogi",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма лежит на стопке бумаг"
+},
+"m02_nalogi3": {
+"h": 529,
+"w": 433,
+"sheet": "m02_sh_nalogi",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит пишет"
+},
+"m02_noutbuk0": {
+"h": 506,
+"w": 389,
+"sheet": "m02_sh_noutbuk",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма за ноутбуком на стуле"
+},
+"m02_noutbuk1": {
+"h": 503,
+"w": 536,
+"sheet": "m02_sh_noutbuk",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма падает со стула"
+},
+"m02_noutbuk2": {
+"h": 512,
+"w": 385,
+"sheet": "m02_sh_noutbuk",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма на корточках держит лист"
+},
+"m02_noutbuk3": {
+"h": 591,
+"w": 393,
+"sheet": "m02_sh_noutbuk",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма стоит печатает злой"
+},
+"m02_palka0": {
+"h": 602,
+"w": 372,
+"sheet": "m02_sh_palka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма поднял палку"
+},
+"m02_palka1": {
+"h": 581,
+"w": 347,
+"sheet": "m02_sh_palka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма с палкой смотрит вверх"
+},
+"m02_palka2": {
+"h": 555,
+"w": 353,
+"sheet": "m02_sh_palka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма крадётся с палкой"
+},
+"m02_palka3": {
+"h": 500,
+"w": 607,
+"sheet": "m02_sh_palka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма выпад палкой"
+},
+"m02_posuda0": {
+"h": 576,
+"w": 399,
+"sheet": "m02_sh_posuda",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма моет тарелку в наушниках"
+},
+"m02_posuda1": {
+"h": 531,
+"w": 462,
+"sheet": "m02_sh_posuda",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма трёт сковороду"
+},
+"m02_posuda2": {
+"h": 623,
+"w": 395,
+"sheet": "m02_sh_posuda",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма подкидывает губку"
+},
+"m02_posuda3": {
+"h": 596,
+"w": 331,
+"sheet": "m02_sh_posuda",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма слушает разводит руками"
+},
+"m02_ryzhiy0": {
+"h": 503,
+"w": 396,
+"sheet": "m02_sh_ryzhiy",
+"blink": false,
+"kind": "pose",
+"opis": "Рыжий ест чипсы сидя"
+},
+"m02_ryzhiy1": {
+"h": 529,
+"w": 435,
+"sheet": "m02_sh_ryzhiy",
+"blink": false,
+"kind": "pose",
+"opis": "Рыжий машет"
+},
+"m02_ryzhiy2": {
+"h": 545,
+"w": 412,
+"sheet": "m02_sh_ryzhiy",
+"blink": false,
+"kind": "pose",
+"opis": "Рыжий с телефоном"
+},
+"m02_ryzhiy3": {
+"h": 590,
+"w": 467,
+"sheet": "m02_sh_ryzhiy",
+"blink": false,
+"kind": "pose",
+"opis": "Рыжий выходит в дверь"
+},
+"m02_topor0": {
+"h": 562,
+"w": 387,
+"sheet": "m02_sh_topor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма замахнулся топором"
+},
+"m02_topor1": {
+"h": 492,
+"w": 530,
+"sheet": "m02_sh_topor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма рубит"
+},
+"m02_topor2": {
+"h": 616,
+"w": 430,
+"sheet": "m02_sh_topor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма несёт бревно"
+},
+"m02_topor3": {
+"h": 632,
+"w": 387,
+"sheet": "m02_sh_topor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма устал с топором"
+},
+"m03_byt0": {
+"h": 421,
+"w": 469,
+"sheet": "m03_ob_byt",
+"blink": false,
+"kind": "object",
+"opis": "корзина белья"
+},
+"m03_byt1": {
+"h": 336,
+"w": 470,
+"sheet": "m03_ob_byt",
+"blink": false,
+"kind": "object",
+"opis": "тапки"
+},
+"m03_byt2": {
+"h": 380,
+"w": 453,
+"sheet": "m03_ob_byt",
+"blink": false,
+"kind": "object",
+"opis": "коробка"
+},
+"m03_byt3": {
+"h": 326,
+"w": 287,
+"sheet": "m03_ob_byt",
+"blink": false,
+"kind": "object",
+"opis": "зуб"
+},
+"m03_byt4": {
+"h": 349,
+"w": 486,
+"sheet": "m03_ob_byt",
+"blink": false,
+"kind": "object",
+"opis": "шоколадка"
+},
+"m03_byt5": {
+"h": 433,
+"w": 351,
+"sheet": "m03_ob_byt",
+"blink": false,
+"kind": "object",
+"opis": "будильник"
+},
+"m03_smysl0": {
+"h": 436,
+"w": 324,
+"sheet": "m03_ob_smysl",
+"blink": false,
+"kind": "object",
+"opis": "ведро дырявое"
+},
+"m03_smysl1": {
+"h": 400,
+"w": 453,
+"sheet": "m03_ob_smysl",
+"blink": false,
+"kind": "object",
+"opis": "пианино"
+},
+"m03_smysl2": {
+"h": 349,
+"w": 439,
+"sheet": "m03_ob_smysl",
+"blink": false,
+"kind": "object",
+"opis": "жираф спит"
+},
+"m03_smysl3": {
+"h": 423,
+"w": 489,
+"sheet": "m03_ob_smysl",
+"blink": false,
+"kind": "object",
+"opis": "пруд"
+},
+"m03_smysl4": {
+"h": 420,
+"w": 446,
+"sheet": "m03_ob_smysl",
+"blink": false,
+"kind": "object",
+"opis": "рыбак злой"
+},
+"m03_smysl5": {
+"h": 436,
+"w": 351,
+"sheet": "m03_ob_smysl",
+"blink": false,
+"kind": "object",
+"opis": "ведро с пластырями"
+},
+"m03_dela0": {
+"h": 446,
+"w": 624,
+"sheet": "m03_sh_dela",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма лежит на спине"
+},
+"m03_dela1": {
+"h": 545,
+"w": 369,
+"sheet": "m03_sh_dela",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит думает глаза вверх"
+},
+"m03_dela2": {
+"h": 528,
+"w": 384,
+"sheet": "m03_sh_dela",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит пишет список"
+},
+"m03_dela3": {
+"h": 623,
+"w": 401,
+"sheet": "m03_sh_dela",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма длинный список шок"
+},
+"m03_korobki0": {
+"h": 546,
+"w": 330,
+"sheet": "m03_sh_korobki",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма несёт коробки"
+},
+"m03_korobki1": {
+"h": 463,
+"w": 750,
+"sheet": "m03_sh_korobki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма толкает пианино"
+},
+"m03_korobki2": {
+"h": 579,
+"w": 355,
+"sheet": "m03_sh_korobki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма жест стоп рукой"
+},
+"m03_korobki3": {
+"h": 575,
+"w": 305,
+"sheet": "m03_sh_korobki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит с телефоном чешет голову"
+},
+"m03_kuhnya0": {
+"h": 567,
+"w": 370,
+"sheet": "m03_sh_kuhnya",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма наливает чай"
+},
+"m03_kuhnya1": {
+"h": 556,
+"w": 381,
+"sheet": "m03_sh_kuhnya",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма моет посуду спиной"
+},
+"m03_kuhnya2": {
+"h": 548,
+"w": 405,
+"sheet": "m03_sh_kuhnya",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма у стойки спиной"
+},
+"m03_kuhnya3": {
+"h": 582,
+"w": 326,
+"sheet": "m03_sh_kuhnya",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма вытирает руки"
+},
+"m03_lica0": {
+"h": 507,
+"w": 478,
+"sheet": "m03_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо злое"
+},
+"m03_lica1": {
+"h": 508,
+"w": 477,
+"sheet": "m03_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо устал вздыхает"
+},
+"m03_lica2": {
+"h": 521,
+"w": 476,
+"sheet": "m03_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо доволен"
+},
+"m03_lica3": {
+"h": 522,
+"w": 476,
+"sheet": "m03_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо удивлён"
+},
+"m03_progulka0": {
+"h": 608,
+"w": 349,
+"sheet": "m03_sh_progulka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма идёт"
+},
+"m03_progulka1": {
+"h": 625,
+"w": 378,
+"sheet": "m03_sh_progulka",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма стоит дышит глаза закрыты"
+},
+"m03_progulka2": {
+"h": 618,
+"w": 331,
+"sheet": "m03_sh_progulka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма ест шоколадку"
+},
+"m03_progulka3": {
+"h": 601,
+"w": 352,
+"sheet": "m03_sh_progulka",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит с пакетиком грустный"
+},
+"m03_svoyo0": {
+"h": 516,
+"w": 426,
+"sheet": "m03_sh_svoyo",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит играет"
+},
+"m03_svoyo1": {
+"h": 462,
+"w": 666,
+"sheet": "m03_sh_svoyo",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма лежит рисует"
+},
+"m03_svoyo2": {
+"h": 597,
+"w": 505,
+"sheet": "m03_sh_svoyo",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма в кресле"
+},
+"m03_svoyo3": {
+"h": 545,
+"w": 593,
+"sheet": "m03_sh_svoyo",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма под пледом"
+},
+"m03_telefon0": {
+"h": 528,
+"w": 425,
+"sheet": "m03_sh_telefon",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит листает телефон"
+},
+"m03_telefon1": {
+"h": 517,
+"w": 434,
+"sheet": "m03_sh_telefon",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма листает злой"
+},
+"m03_telefon2": {
+"h": 554,
+"w": 446,
+"sheet": "m03_sh_telefon",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма листает чешет голову"
+},
+"m03_telefon3": {
+"h": 577,
+"w": 586,
+"sheet": "m03_sh_telefon",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма прячет телефон в коробку"
+},
+"m03_ustal0": {
+"h": 278,
+"w": 608,
+"sheet": "m03_sh_ustal",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма лежит лицом в пол"
+},
+"m03_ustal1": {
+"h": 490,
+"w": 483,
+"sheet": "m03_sh_ustal",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит у стены"
+},
+"m03_ustal2": {
+"h": 587,
+"w": 484,
+"sheet": "m03_sh_ustal",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма бредёт уставший"
+},
+"m03_ustal3": {
+"h": 659,
+"w": 356,
+"sheet": "m03_sh_ustal",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма трёт глаза"
+},
+"m04_polka0": {
+"h": 505,
+"w": 577,
+"sheet": "m04_sh_polka",
+"blink": true,
+"kind": "pose",
+"opis": "полка"
+},
+"m04_polka1": {
+"h": 529,
+"w": 503,
+"sheet": "m04_sh_polka",
+"blink": false,
+"kind": "pose",
+"opis": "дрель"
+},
+"m04_polka2": {
+"h": 635,
+"w": 418,
+"sheet": "m04_sh_polka",
+"blink": true,
+"kind": "pose",
+"opis": "доска"
+},
+"m04_polka3": {
+"h": 621,
+"w": 275,
+"sheet": "m04_sh_polka",
+"blink": true,
+"kind": "pose",
+"opis": "стремянка"
+},
+"m04_polka4": {
+"h": 348,
+"w": 356,
+"sheet": "m04_ob_polka",
+"blink": false,
+"kind": "object",
+"opis": "ведро с тряпкой"
+},
+"m04_polka5": {
+"h": 332,
+"w": 339,
+"sheet": "m04_ob_polka",
+"blink": false,
+"kind": "object",
+"opis": "стикер жёлтый"
+},
+"m04_bolen0": {
+"h": 545,
+"w": 432,
+"sheet": "m04_sh_bolen",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма в пледе с градусником"
+},
+"m04_bolen1": {
+"h": 610,
+"w": 339,
+"sheet": "m04_sh_bolen",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма сморкается"
+},
+"m04_bolen2": {
+"h": 644,
+"w": 312,
+"sheet": "m04_sh_bolen",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит смотрит влево"
+},
+"m04_bolen3": {
+"h": 649,
+"w": 330,
+"sheet": "m04_sh_bolen",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма закатывает рукав"
+},
+"m04_nachalnik0": {
+"h": 605,
+"w": 323,
+"sheet": "m04_sh_nachalnik",
+"blink": false,
+"kind": "pose",
+"opis": "начальник с телефоном"
+},
+"m04_nachalnik1": {
+"h": 607,
+"w": 342,
+"sheet": "m04_sh_nachalnik",
+"blink": false,
+"kind": "pose",
+"opis": "начальник читает лист"
+},
+"m04_nachalnik2": {
+"h": 590,
+"w": 404,
+"sheet": "m04_sh_nachalnik",
+"blink": false,
+"kind": "pose",
+"opis": "начальник сидит злой"
+},
+"m04_nachalnik3": {
+"h": 612,
+"w": 311,
+"sheet": "m04_sh_nachalnik",
+"blink": false,
+"kind": "pose",
+"opis": "начальник стоит"
+},
+"m04_okno0": {
+"h": 565,
+"w": 429,
+"sheet": "m04_sh_okno",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма моет окно спиной"
+},
+"m04_okno1": {
+"h": 568,
+"w": 351,
+"sheet": "m04_sh_okno",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма идёт с телефоном и тряпкой"
+},
+"m04_okno2": {
+"h": 574,
+"w": 439,
+"sheet": "m04_sh_okno",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма несёт гору одежды"
+},
+"m04_okno3": {
+"h": 497,
+"w": 414,
+"sheet": "m04_sh_okno",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит с тряпкой на плече"
+},
+"m04_utro0": {
+"h": 537,
+"w": 409,
+"sheet": "m04_sh_utro",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма на стуле держится за голову"
+},
+"m04_utro1": {
+"h": 539,
+"w": 391,
+"sheet": "m04_sh_utro",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит думает согнувшись"
+},
+"m04_utro2": {
+"h": 594,
+"w": 326,
+"sheet": "m04_sh_utro",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма читает записку"
+},
+"m04_utro3": {
+"h": 580,
+"w": 396,
+"sheet": "m04_sh_utro",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма на стуле печатает в воздухе"
+},
+"m04_zloy0": {
+"h": 551,
+"w": 357,
+"sheet": "m04_sh_zloy",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма злой с телефоном"
+},
+"m04_zloy1": {
+"h": 501,
+"w": 374,
+"sheet": "m04_sh_zloy",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма печатает со злостью"
+},
+"m04_zloy2": {
+"h": 553,
+"w": 415,
+"sheet": "m04_sh_zloy",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма шок смотрит в телефон"
+},
+"m04_zloy3": {
+"h": 464,
+"w": 442,
+"sheet": "m04_sh_zloy",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма поднимает телефон с пола"
+},
+"m05_dela0": {
+"h": 259,
+"w": 360,
+"sheet": "m05_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "конверт"
+},
+"m05_dela1": {
+"h": 387,
+"w": 386,
+"sheet": "m05_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "конверт открыт"
+},
+"m05_dela2": {
+"h": 345,
+"w": 432,
+"sheet": "m05_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "учебник"
+},
+"m05_dela3": {
+"h": 337,
+"w": 504,
+"sheet": "m05_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "книга раскрыта"
+},
+"m05_dela4": {
+"h": 371,
+"w": 431,
+"sheet": "m05_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "кружки грязные"
+},
+"m05_dela5": {
+"h": 463,
+"w": 427,
+"sheet": "m05_ob_dela",
+"blink": false,
+"kind": "object",
+"opis": "рюкзак"
+},
+"m05_veshi0": {
+"h": 442,
+"w": 386,
+"sheet": "m05_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "пакет пельменей"
+},
+"m05_veshi1": {
+"h": 353,
+"w": 355,
+"sheet": "m05_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "дискета"
+},
+"m05_veshi2": {
+"h": 370,
+"w": 258,
+"sheet": "m05_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "кактус"
+},
+"m05_veshi3": {
+"h": 399,
+"w": 356,
+"sheet": "m05_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "таймер пустой"
+},
+"m05_veshi4": {
+"h": 432,
+"w": 270,
+"sheet": "m05_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "наручные часы"
+},
+"m05_veshi5": {
+"h": 410,
+"w": 355,
+"sheet": "m05_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "фото Сёмы в рамке"
+},
+"m05_boitsya0": {
+"h": 567,
+"w": 506,
+"sheet": "m05_sh_boitsya",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма боится открыть ноутбук"
+},
+"m05_boitsya1": {
+"h": 500,
+"w": 465,
+"sheet": "m05_sh_boitsya",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма наклонился к ноутбуку"
+},
+"m05_boitsya2": {
+"h": 613,
+"w": 478,
+"sheet": "m05_sh_boitsya",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит у ноутбука"
+},
+"m05_boitsya3": {
+"h": 616,
+"w": 500,
+"sheet": "m05_sh_boitsya",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма у ноутбука чешет голову"
+},
+"m05_lica0": {
+"h": 565,
+"w": 497,
+"sheet": "m05_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо ухмылка"
+},
+"m05_lica1": {
+"h": 564,
+"w": 498,
+"sheet": "m05_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо страх зубы"
+},
+"m05_lica2": {
+"h": 588,
+"w": 491,
+"sheet": "m05_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо думает глаза вверх"
+},
+"m05_lica3": {
+"h": 577,
+"w": 494,
+"sheet": "m05_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо спокойное"
+},
+"m05_lyudi0": {
+"h": 621,
+"w": 275,
+"sheet": "m05_sh_lyudi",
+"blink": false,
+"kind": "pose",
+"opis": "девушка с телефоном"
+},
+"m05_lyudi1": {
+"h": 601,
+"w": 359,
+"sheet": "m05_sh_lyudi",
+"blink": false,
+"kind": "pose",
+"opis": "парень сидит думает"
+},
+"m05_lyudi2": {
+"h": 661,
+"w": 360,
+"sheet": "m05_sh_lyudi",
+"blink": false,
+"kind": "pose",
+"opis": "девушка с кружками"
+},
+"m05_lyudi3": {
+"h": 672,
+"w": 271,
+"sheet": "m05_sh_lyudi",
+"blink": false,
+"kind": "pose",
+"opis": "парень с рюкзаком и телефоном"
+},
+"m05_otvlek0": {
+"h": 555,
+"w": 490,
+"sheet": "m05_sh_otvlek",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма скребёт лёд"
+},
+"m05_otvlek1": {
+"h": 588,
+"w": 396,
+"sheet": "m05_sh_otvlek",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма несёт таз льда"
+},
+"m05_otvlek2": {
+"h": 581,
+"w": 450,
+"sheet": "m05_sh_otvlek",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма поливает кактус"
+},
+"m05_otvlek3": {
+"h": 470,
+"w": 567,
+"sheet": "m05_sh_otvlek",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма трёт пол"
+},
+"m05_rabota0": {
+"h": 535,
+"w": 404,
+"sheet": "m05_sh_rabota",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма печатает"
+},
+"m05_rabota1": {
+"h": 513,
+"w": 428,
+"sheet": "m05_sh_rabota",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма печатает быстро"
+},
+"m05_rabota2": {
+"h": 486,
+"w": 434,
+"sheet": "m05_sh_rabota",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма уткнулся в ноутбук"
+},
+"m05_rabota3": {
+"h": 547,
+"w": 495,
+"sheet": "m05_sh_rabota",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма откинулся с ноутбуком"
+},
+"m05_spor0": {
+"h": 586,
+"w": 406,
+"sheet": "m05_sh_spor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма протягивает руку"
+},
+"m05_spor1": {
+"h": 583,
+"w": 311,
+"sheet": "m05_sh_spor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма держит пельмени"
+},
+"m05_spor2": {
+"h": 595,
+"w": 322,
+"sheet": "m05_sh_spor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма руки скрещены"
+},
+"m05_spor3": {
+"h": 592,
+"w": 321,
+"sheet": "m05_sh_spor",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма смотрит на часы"
+},
+"m05_zavtra0": {
+"h": 597,
+"w": 351,
+"sheet": "m05_sh_zavtra",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма закрывает ноутбук"
+},
+"m05_zavtra1": {
+"h": 598,
+"w": 310,
+"sheet": "m05_sh_zavtra",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма пишет в блокнот"
+},
+"m05_zavtra2": {
+"h": 593,
+"w": 347,
+"sheet": "m05_sh_zavtra",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма идёт с кружкой"
+},
+"m05_zavtra3": {
+"h": 569,
+"w": 389,
+"sheet": "m05_sh_zavtra",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит с ноутбуком"
+},
+"m06_veshi0": {
+"h": 387,
+"w": 336,
+"sheet": "m06_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "ключи"
+},
+"m06_veshi1": {
+"h": 430,
+"w": 343,
+"sheet": "m06_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "мешок мусора"
+},
+"m06_veshi2": {
+"h": 346,
+"w": 442,
+"sheet": "m06_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "кроссовки со щёткой"
+},
+"m06_veshi3": {
+"h": 447,
+"w": 259,
+"sheet": "m06_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "маркер"
+},
+"m06_veshi4": {
+"h": 419,
+"w": 410,
+"sheet": "m06_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "часы круглые"
+},
+"m06_veshi5": {
+"h": 368,
+"w": 340,
+"sheet": "m06_ob_veshi",
+"blink": false,
+"kind": "object",
+"opis": "флешка"
+},
+"m06_kalendar0": {
+"h": 593,
+"w": 389,
+"sheet": "m06_sh_kalendar",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма пишет маркером высоко"
+},
+"m06_kalendar1": {
+"h": 590,
+"w": 382,
+"sheet": "m06_sh_kalendar",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма рисует крестик"
+},
+"m06_kalendar2": {
+"h": 590,
+"w": 309,
+"sheet": "m06_sh_kalendar",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма считает на пальцах"
+},
+"m06_kalendar3": {
+"h": 608,
+"w": 278,
+"sheet": "m06_sh_kalendar",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит смотрит вверх"
+},
+"m06_krossovki0": {
+"h": 604,
+"w": 420,
+"sheet": "m06_sh_krossovki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма держит ноутбук закрытый"
+},
+"m06_krossovki1": {
+"h": 582,
+"w": 352,
+"sheet": "m06_sh_krossovki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма чистит кроссовок"
+},
+"m06_krossovki2": {
+"h": 540,
+"w": 454,
+"sheet": "m06_sh_krossovki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма завязывает шнурки"
+},
+"m06_krossovki3": {
+"h": 585,
+"w": 503,
+"sheet": "m06_sh_krossovki",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма тянет ноутбук"
+},
+"m06_lica0": {
+"h": 547,
+"w": 465,
+"sheet": "m06_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо испуг"
+},
+"m06_lica1": {
+"h": 546,
+"w": 446,
+"sheet": "m06_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо устал хитрый"
+},
+"m06_lica2": {
+"h": 563,
+"w": 468,
+"sheet": "m06_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо не выспался"
+},
+"m06_lica3": {
+"h": 564,
+"w": 447,
+"sheet": "m06_sh_lica",
+"blink": true,
+"kind": "pose",
+"opis": "лицо смотрит в сторону"
+},
+"m06_noch0": {
+"h": 528,
+"w": 423,
+"sheet": "m06_sh_noch",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма печатает ночью дрожит"
+},
+"m06_noch1": {
+"h": 485,
+"w": 439,
+"sheet": "m06_sh_noch",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма в ноутбуке глаза круглые"
+},
+"m06_noch2": {
+"h": 596,
+"w": 453,
+"sheet": "m06_sh_noch",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма ура руки вверх"
+},
+"m06_noch3": {
+"h": 561,
+"w": 463,
+"sheet": "m06_sh_noch",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма зевает"
+},
+"m06_sbory0": {
+"h": 421,
+"w": 585,
+"sheet": "m06_sh_sbory",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма ищет под тумбой"
+},
+"m06_sbory1": {
+"h": 556,
+"w": 479,
+"sheet": "m06_sh_sbory",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма несёт мусор"
+},
+"m06_sbory2": {
+"h": 598,
+"w": 413,
+"sheet": "m06_sh_sbory",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма жмёт кнопку"
+},
+"m06_sbory3": {
+"h": 580,
+"w": 415,
+"sheet": "m06_sh_sbory",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма бежит с телефоном"
+},
+"m07_delo0": {
+"h": 351,
+"w": 460,
+"sheet": "m07_ob_delo",
+"blink": false,
+"kind": "object",
+"opis": "микроволновка"
+},
+"m07_delo1": {
+"h": 297,
+"w": 266,
+"sheet": "m07_ob_delo",
+"blink": false,
+"kind": "object",
+"opis": "чек"
+},
+"m07_delo2": {
+"h": 410,
+"w": 381,
+"sheet": "m07_ob_delo",
+"blink": false,
+"kind": "object",
+"opis": "таблица"
+},
+"m07_delo3": {
+"h": 376,
+"w": 442,
+"sheet": "m07_ob_delo",
+"blink": false,
+"kind": "object",
+"opis": "книги стопкой"
+},
+"m07_delo4": {
+"h": 321,
+"w": 340,
+"sheet": "m07_ob_delo",
+"blink": false,
+"kind": "object",
+"opis": "кружка"
+},
+"m07_delo5": {
+"h": 405,
+"w": 249,
+"sheet": "m07_ob_delo",
+"blink": false,
+"kind": "object",
+"opis": "телефон"
+},
+"m07_eda0": {
+"h": 383,
+"w": 406,
+"sheet": "m07_ob_eda",
+"blink": false,
+"kind": "object",
+"opis": "суп"
+},
+"m07_eda1": {
+"h": 335,
+"w": 474,
+"sheet": "m07_ob_eda",
+"blink": false,
+"kind": "object",
+"opis": "яичница"
+},
+"m07_eda2": {
+"h": 398,
+"w": 305,
+"sheet": "m07_ob_eda",
+"blink": false,
+"kind": "object",
+"opis": "пульт"
+},
+"m07_eda3": {
+"h": 377,
+"w": 340,
+"sheet": "m07_ob_eda",
+"blink": false,
+"kind": "object",
+"opis": "таймер"
+},
+"m07_eda4": {
+"h": 403,
+"w": 429,
+"sheet": "m07_ob_eda",
+"blink": false,
+"kind": "object",
+"opis": "наушники"
+},
+"m07_eda5": {
+"h": 367,
+"w": 452,
+"sheet": "m07_ob_eda",
+"blink": false,
+"kind": "object",
+"opis": "зарядка"
+},
+"m07_divan0": {
+"h": 597,
+"w": 475,
+"sheet": "m07_sh_divan",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит скучает"
+},
+"m07_divan1": {
+"h": 598,
+"w": 575,
+"sheet": "m07_sh_divan",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма щёлкает пультом"
+},
+"m07_divan2": {
+"h": 619,
+"w": 467,
+"sheet": "m07_sh_divan",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма с пультом и телефоном"
+},
+"m07_divan3": {
+"h": 625,
+"w": 475,
+"sheet": "m07_sh_divan",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма зевает"
+},
+"m07_est0": {
+"h": 573,
+"w": 477,
+"sheet": "m07_sh_est",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма ест с телефоном"
+},
+"m07_est1": {
+"h": 585,
+"w": 478,
+"sheet": "m07_sh_est",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма ест суп"
+},
+"m07_est2": {
+"h": 582,
+"w": 470,
+"sheet": "m07_sh_est",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма ест яичницу"
+},
+"m07_est3": {
+"h": 577,
+"w": 481,
+"sheet": "m07_sh_est",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма пьёт из миски"
+},
+"m07_kniga0": {
+"h": 544,
+"w": 447,
+"sheet": "m07_sh_kniga",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма читает"
+},
+"m07_kniga1": {
+"h": 502,
+"w": 419,
+"sheet": "m07_sh_kniga",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма уткнулся в книгу"
+},
+"m07_kniga2": {
+"h": 586,
+"w": 420,
+"sheet": "m07_sh_kniga",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма закрывает книгу"
+},
+"m07_kniga3": {
+"h": 663,
+"w": 321,
+"sheet": "m07_sh_kniga",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма несёт книги"
+},
+"m07_molcha0": {
+"h": 588,
+"w": 331,
+"sheet": "m07_sh_molcha",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма сидит на стуле глаза круглые"
+},
+"m07_molcha1": {
+"h": 586,
+"w": 412,
+"sheet": "m07_sh_molcha",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма на стуле качает ногой"
+},
+"m07_molcha2": {
+"h": 633,
+"w": 382,
+"sheet": "m07_sh_molcha",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма на стуле смотрит вверх"
+},
+"m07_molcha3": {
+"h": 636,
+"w": 411,
+"sheet": "m07_sh_molcha",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма идёт крутит ручку"
+},
+"m07_naush0": {
+"h": 593,
+"w": 582,
+"sheet": "m07_sh_naush",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма моет пол в наушниках"
+},
+"m07_naush1": {
+"h": 608,
+"w": 416,
+"sheet": "m07_sh_naush",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма идёт с пакетом в наушниках"
+},
+"m07_naush2": {
+"h": 614,
+"w": 411,
+"sheet": "m07_sh_naush",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма идёт наушники на шее"
+},
+"m07_naush3": {
+"h": 316,
+"w": 600,
+"sheet": "m07_sh_naush",
+"blink": false,
+"kind": "pose",
+"opis": "Сёма лежит с телефоном"
+},
+"m07_ochered0": {
+"h": 602,
+"w": 311,
+"sheet": "m07_sh_ochered",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма стоит ждёт"
+},
+"m07_ochered1": {
+"h": 601,
+"w": 359,
+"sheet": "m07_sh_ochered",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма руки скрещены топает"
+},
+"m07_ochered2": {
+"h": 623,
+"w": 384,
+"sheet": "m07_sh_ochered",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма показывает рукой"
+},
+"m07_ochered3": {
+"h": 628,
+"w": 358,
+"sheet": "m07_sh_ochered",
+"blink": true,
+"kind": "pose",
+"opis": "Сёма разводит руками"
+}
+}

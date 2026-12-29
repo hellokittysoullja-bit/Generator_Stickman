@@ -1,0 +1,2 @@
+const {list,V,K,q,G,Lp}=require('./l0.js');const L=(n,p,o,x=100,y=640)=>Lp(n,p,o,1.6,x,y);
+list('11_final',[...[0,.2,.35,.45,.55,.7,.85,1].map(v=>q('odeyD',.8,{v},1.3,400,190)),q('detektiv',1.6,{mask:.5}),q('detektiv',1.6,{mask:1}),q('vesyBE',.62),q('usadba',.4,{n:.5}),q('usadba',.4,{n:1.6}),q('moroz',.44,{v:1}),q('akula',1.4),q('raspB',.8,{v:.6}),L('roman','neset',{dy:50,dx:-70}),L('detektiv','neset',{dy:50,dx:-40}),L('kasha','neset',{dy:14,dx:-40}),q('zakl',.8,{v:.6})],{w:480,h:440,n:5,z:.75});

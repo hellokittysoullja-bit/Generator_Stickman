@@ -1,0 +1,3 @@
+const {list,V,K}=require('./l0.js');const s=(n,k,of,t0,dt,N=8,x=120)=>[...Array(N)].map((_,i)=>[n+' '+i,(c,t)=>V[n](c,x,400,k,t,of(i/(N-1),i)),t0+i*dt]);
+list('7_polosy_a',[...s('svitok',.5,(p,i)=>({f:i/7}),1,.1),...s('svitok',.46,(p,i)=>({vid:'tolst',f:i/7}),1,.1),...s('svitok',.46,(p,i)=>({vid:'uhod'}),1,.1),...s('rubilnik',.55,p=>({v:p}),1,.05),...s('odeyD',.45,p=>({v:p}),1,.5),...s('golubS',1,p=>({v:p*.5}),1,.05,8,60)],{w:240,h:440,n:8});
+list('7_polosy_b',[...s('domino',.25,p=>({v:p}),1,.1),...s('galki',.28,p=>({v:p}),1,.1,8,100),...s('usadba',.3,p=>({v:p,n:p*3|0}),1,.1),...s('podstak',1.6,p=>({}),1,.034),...s('moroz',.42,p=>({v:p}),1,.07),...s('poezd',.13,p=>({}),1,.034)],{w:240,h:440,n:8});

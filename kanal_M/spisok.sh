@@ -1,0 +1,2 @@
+# spisok.sh M07: планы со временем и словами, которые в них звучат
+MD=/home/user/library_M/$1/m node -e "const {X,END}=require(process.env.MD+'/story.js');const w=require('/home/user/library_M/dvizhok/lib.js').words;X.forEach((x,i)=>{const e=(X[i+1]||{t:END}).t;console.log(x.t.toFixed(2),(e-x.t).toFixed(1),x.tr,'|',w.filter(q=>q[1]>=x.t-.1&&q[1]<e-.1).map(q=>q[0]+'·'+q[1].toFixed(1)).join(' '))})"

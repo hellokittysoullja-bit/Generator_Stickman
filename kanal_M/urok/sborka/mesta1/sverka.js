@@ -1,0 +1,3 @@
+process.env.MD='/home/user/library_M/M08/m';const Z=require('/home/user/library_M/dvizhok/shapka.js'),M=require('/home/user/library_M/dvizhok/mesta1.js');
+const e=Object.keys(M).filter(k=>k!='KAT');console.log('занятые:',e.filter(k=>k in Z),'без каталога:',e.filter(k=>!M.KAT[k]),'лишние:',Object.keys(M.KAT).filter(k=>!M[k]),e.length);
+const c=Z.createCanvas(1920,1080).getContext('2d');for(const n of e.filter(k=>M[k+'_per']))for(const svet of['utro','den','vecher','noch',undefined]){for(const T of[0,3.3]){Z.TT.v=T;const a=c.getTransform();try{M[n](c,T,{svet});M[n+'_per'](c,T,100)}catch(x){console.log(n,svet,x.message)}const b=c.getTransform();if(a.a!=b.a||a.e!=b.e||c.globalAlpha!=1)console.log('сбит холст',n,b.a,c.globalAlpha)}}

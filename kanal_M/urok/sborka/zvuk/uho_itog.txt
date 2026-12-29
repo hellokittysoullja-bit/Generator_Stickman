@@ -1,0 +1,88 @@
+ДА  myau               Cat 0.89 место 1                               | Cat 0.89, Meow 0.80, Domestic animals, pets 0.50, Animal 0.50
+ДА  myau:vopros        Cat 0.94 место 1                               | Cat 0.94, Animal 0.92, Domestic animals, pets 0.92, Meow 0.80
+ДА  myau:krik          Cat 0.59 место 1                               | Cat 0.59, Meow 0.47, Domestic animals, pets 0.41, Animal 0.28
+ДА  myau:dovol         Cat 0.98 место 1                               | Cat 0.98, Animal 0.97, Domestic animals, pets 0.97, Meow 0.92
+нет myau:murr          Purr 0.04 место 13                             | Fart 0.52, Stomach rumble 0.21, Synthesizer 0.19, Vehicle 0.16
+нет myau:ship          Hiss 0.11 место 4                              | Spray 0.33, Liquid 0.20, Sanding 0.15, Hiss 0.11
+ДА  golubi:4           Bird 0.61 место 2                              | Wild animals 0.67, Bird 0.61, Animal 0.59, Pigeon, dove 0.57
+нет golubi:vzlet       Bird flight, flapping wings 0.00 место 26      | Music 0.20, Sound effect 0.11, Cacophony 0.11, Electronic music 0.04
+ДА  klyuchi            Jingle, tinkle 0.64 место 2                    | Bell 0.65, Jingle, tinkle 0.64, Jingle bell 0.55, Wind chime 0.44
+ДА  klyuchi:pol        Coin (dropping) 0.26 место 1                   | Coin (dropping) 0.26, Music 0.08, Glass 0.04, Chink, clink 0.03
+ДА  klyuchi:ishchet    Jingle, tinkle 0.56 место 2                    | Jingle bell 0.70, Jingle, tinkle 0.56, Bicycle bell 0.31, Bell 0.26
+нет klyuchi:zamok      Mechanisms 0.00 место 33                       | Dishes, pots, and pans 0.15, Cutlery, silverware 0.15, Inside, small room 0.08, Percussion 0.08
+ДА  plesk              Splash, splatter 0.41 место 1                  | Slosh 0.41, Splash, splatter 0.41, Water 0.26, Liquid 0.20
+ДА  plesk:mal          Splash, splatter 0.33 место 1                  | Splash, splatter 0.33, Slosh 0.33, Liquid 0.33, Whack, thwack 0.26
+ДА  plesk:bomb         Slosh 0.29 место 2                             | Silence 0.34, Slosh 0.29, Splash, splatter 0.24, Liquid 0.19
+ДА  voda               Pour 0.44 место 1                              | Pour 0.44, Water 0.43, Stream 0.40, Liquid 0.39
+ДА  voda:kran          Water 0.07 место 2                             | Engine 0.09, Water 0.07, Snake 0.06, Hiss 0.06
+ДА  voda:kapli         Plop 0.91 место 1                              | Plop 0.91, Sound effect 0.09, Arrow 0.04, Wood block 0.03
+ДА  odeyalo            Whoosh, swoosh, swish 0.41 место 1             | Whoosh, swoosh, swish 0.41, Sound effect 0.20, Hiss 0.15, Arrow 0.15
+нет bumaga             Shuffling cards 0.15 место 5                   | Crack 0.20, Snake 0.20, Crackle 0.20, Fire 0.20
+ДА  bumaga:myat        Crumpling, crinkling 0.11 место 3              | Inside, small room 0.20, Snake 0.15, Coin (dropping) 0.11, Rustle 0.11
+ДА  rvet               Tearing 0.41 место 1                           | Tearing 0.41, Crumpling, crinkling 0.26, Inside, small room 0.20, Rustle 0.11
+ДА  skrip              Squeak 0.67 место 1                            | Squeak 0.67, Door 0.26, Domestic animals, pets 0.20, Animal 0.15
+нет skrip:pol          Creak 0.06 место 8                             | Explosion 0.15, Gunshot, gunfire 0.15, Vehicle horn, car horn, honking 0.15, Fart 0.11
+ДА  dver               Squeak 0.33 место 1                            | Squeak 0.33, Animal 0.20, Dog 0.20, Domestic animals, pets 0.20
+ДА  dver:hlop          Door 0.50 место 2                              | Bouncing 0.59, Door 0.50, Slam 0.33, Knock 0.33
+ДА  dver:stuk          Knock 0.99 место 1                             | Knock 0.99, Door 0.94, Tap 0.04, Inside, small room 0.02
+ДА  dverca:shkaf       Door 0.41 место 2                              | Squeak 0.74, Door 0.41, Knock 0.20, Inside, small room 0.20
+ДА  dverca             Glass 0.08 место 3                             | Sound effect 0.20, Plop 0.11, Glass 0.08, Chink, clink 0.08
+ДА  holod              Mechanical fan 0.43 место 1                    | Mechanical fan 0.43, White noise 0.35, Noise 0.20, Hum 0.20
+ДА  poezd:4            Rail transport 0.87 место 1                    | Rail transport 0.87, Train 0.86, Vehicle 0.76, Railroad car, train wagon 0.69
+ДА  poezd:gudok        Train horn 0.21 место 3                        | Vehicle horn, car horn, honking 0.69, Vehicle 0.36, Train horn 0.21, Train 0.17
+ДА  uda                Explosion 0.50 место 1                         | Explosion 0.50, Gunshot, gunfire 0.50, Machine gun 0.20, Sound effect 0.11
+ДА  svist              Whoosh, swoosh, swish 0.67 место 1             | Whoosh, swoosh, swish 0.67, Arrow 0.50, Sound effect 0.20, Hiss 0.08
+нет shagi:n=5          Walk, footsteps 0.16 место 9                   | Knock 0.26, Door 0.24, Explosion 0.19, Fireworks 0.19
+нет shagi:plitka:n=5   Walk, footsteps 0.08 место 17                  | Arrow 0.31, Gunshot, gunfire 0.27, Explosion 0.26, Thump, thud 0.26
+ДА  shagi:kover:n=5    Walk, footsteps 0.20 место 1                   | Walk, footsteps 0.20, Music 0.17, Door 0.09, Inside, small room 0.09
+нет shagi:asfalt:n=5   Walk, footsteps 0.03 место 18                  | Drum machine 0.19, Music 0.14, Explosion 0.11, Synthesizer 0.11
+ДА  shagi:sneg:n=5     Crushing 0.47 место 1                          | Crushing 0.47, Scrape 0.39, Crack 0.36, Breaking 0.33
+нет shagi:trava:n=5    Rustle 0.08 место 21                           | Sound effect 0.24, Crackle 0.21, Static 0.21, White noise 0.17
+ДА  shagi:voda:n=5     Water 0.25 место 2                             | Gunshot, gunfire 0.27, Water 0.25, Splash, splatter 0.24, Explosion 0.23
+ДА  vzdoh              Sigh 0.15 место 3                              | Sound effect 0.26, Whoosh, swoosh, swish 0.20, Sigh 0.15, Arrow 0.15
+нет vzdoh:vyd          Sigh 0.11 место 4                              | Sound effect 0.41, Whoosh, swoosh, swish 0.26, Arrow 0.20, Sigh 0.11
+нет vzdoh:ah           Gasp 0.08 место 7                              | Sneeze 0.20, Whoosh, swoosh, swish 0.20, Sound effect 0.20, Arrow 0.11
+ДА  otzhim             Grunt 0.20 место 1                             | Grunt 0.20, Sound effect 0.19, Groan 0.15, Fart 0.07
+ДА  zub_shchetka       Toothbrush 0.50 место 1                        | Toothbrush 0.50, Scratch 0.38, Sanding 0.28, Electric toothbrush 0.27
+ДА  dush               Spray 0.53 место 1                             | Spray 0.53, Liquid 0.50, White noise 0.34, Noise 0.24
+ДА  chaynik            Boiling 0.24 место 2                           | Frog 0.28, Boiling 0.24, Water 0.24, Stomach rumble 0.20
+ДА  chaynik:svist      Whistle 0.47 место 1                           | Whistle 0.47, Whistling 0.30, Screaming 0.24, Liquid 0.23
+ДА  lampochka          Ding 0.74 место 1                              | Ding 0.74, Clang 0.41, Music 0.15, Doorbell 0.11
+ДА  pechat             Computer keyboard 0.15 место 1                 | Computer keyboard 0.15, Coin (dropping) 0.15, Rattle 0.15, Sound effect 0.15
+ДА  pechat:klava       Typing 0.59 место 1                            | Typing 0.59, Computer keyboard 0.59, Camera 0.15, Silence 0.08
+ДА  serdce:4           Heart sounds, heartbeat 0.58 место 1           | Heart sounds, heartbeat 0.58, Heart murmur 0.44, Throbbing 0.30, Music 0.24
+нет tikane:4           Tick 0.08 место 7                              | Finger snapping 0.46, Ping 0.26, Hands 0.22, Music 0.12
+нет molniya            Zipper (clothing) 0.06 место 19                | Crackle 0.33, Firecracker 0.26, Explosion 0.26, Fireworks 0.26
+ДА  vibro              Buzz 0.68 место 1                              | Buzz 0.68, Insect 0.68, Fart 0.62, Fly, housefly 0.52
+ДА  kassa              Beep, bleep 0.74 место 1                       | Beep, bleep 0.74, Ringtone 0.50, Telephone 0.50, Buzzer 0.20
+ДА  foto               Camera 0.80 место 1                            | Camera 0.80, Single-lens reflex camera 0.74, Mechanisms 0.20, Gunshot, gunfire 0.08
+ДА  hrap               Snoring 0.61 место 2                           | Breathing 0.62, Snoring 0.61, Motorcycle 0.23, Vehicle 0.23
+нет shina              Hiss 0.06 место 6                              | Snake 0.33, Rattle 0.26, Wild animals 0.11, Animal 0.08
+ДА  velo               Bicycle bell 0.52 место 1                      | Bicycle bell 0.52, Ding 0.42, Glass 0.33, Ping 0.25
+ДА  shkvor             Frying (food) 0.54 место 1                     | Frying (food) 0.54, Sizzle 0.39, Liquid 0.24, Stir 0.18
+нет kniga              Thump, thud 0.03 место 9                       | Whack, thwack 0.15, Door 0.11, Knock 0.11, Sound effect 0.11
+ДА  kniga:zahl         Slap, smack 0.20 место 1                       | Slap, smack 0.20, Inside, small room 0.20, Door 0.20, Hands 0.15
+нет zvonok             Doorbell 0.16 место 4                          | Silence 0.48, Cowbell 0.35, Vehicle horn, car horn, honking 0.32, Doorbell 0.16
+нет galka              Scratch 0.00 место 35                          | Music 0.15, Silence 0.08, Drum machine 0.06, Sound effect 0.06
+ДА  budilnik           Alarm 0.94 место 1                             | Telephone 0.94, Alarm 0.94, Ringtone 0.92, Alarm clock 0.33
+ДА  lozhka             Chink, clink 0.44 место 2                      | Glass 0.54, Chink, clink 0.44, Dishes, pots, and pans 0.30, Cutlery, silverware 0.22
+нет grohot             Breaking 0.22 место 5                          | Glass 0.39, Snoring 0.33, Breathing 0.33, Chink, clink 0.26
+нет korzina            Clang 0.06 место 10                            | Telephone 0.20, Telephone bell ringing 0.15, Inside, small room 0.15, Glass 0.11
+ДА  hrust              Crack 0.11 место 2                             | Coin (dropping) 0.15, Crack 0.11, Scrape 0.08, Fart 0.08
+ДА  F:avtobus          Vehicle 0.65 место 1                           | Vehicle 0.65, Motor vehicle (road) 0.34, Car 0.34, Whir 0.13
+ДА  F:poezd            Rail transport 0.90 место 1                    | Rail transport 0.90, Train 0.88, Vehicle 0.80, Railroad car, train wagon 0.67
+нет F:metro            Rail transport 0.37 место 5                    | Ocean 0.53, Waves, surf 0.53, Vehicle 0.42, Water 0.40
+ДА  F:ulica            Vehicle 0.39 место 1                           | Vehicle 0.39, Ocean 0.31, Waves, surf 0.31, Pink noise 0.30
+ДА  F:bassein          Water 0.39 место 2                             | Ocean 0.47, Water 0.39, Waves, surf 0.39, Rowboat, canoe, kayak 0.35
+нет F:noch             Inside, small room 0.03 место 40               | White noise 0.65, Noise 0.41, Pink noise 0.32, Eruption 0.20
+ДА  F:sverchki         Insect 0.54 место 1                            | Insect 0.54, Wild animals 0.52, Cricket 0.51, Animal 0.42
+ДА  F:park             Bird 0.74 место 3                              | Animal 0.78, Wild animals 0.77, Bird 0.74, Owl 0.58
+нет F:magazin          Beep, bleep 0.04 место 13                      | Speech 0.39, Vehicle 0.16, Chink, clink 0.15, Glass 0.12
+нет F:kafe             Dishes, pots, and pans 0.05 место 20           | Speech 0.47, Hammer 0.28, Glass 0.19, Tools 0.19
+ДА  F:ofis             Typing 0.68 место 1                            | Typing 0.68, Computer keyboard 0.55, Speech 0.40, Insect 0.39
+ДА  F:holodilnik       Mechanical fan 0.45 место 1                    | Mechanical fan 0.45, White noise 0.38, Noise 0.24, Hum 0.18
+ДА  F:dozhd            Water 0.57 место 2                             | Waterfall 0.71, Water 0.57, Static 0.51, Noise 0.43
+ДА  F:voda             Stream 0.69 место 1                            | Stream 0.69, Water 0.52, Rowboat, canoe, kayak 0.34, Boat, Water vehicle 0.33
+ДА  F:more             Ocean 0.76 место 1                             | Ocean 0.76, Waves, surf 0.70, Water 0.67, Pink noise 0.52
+ДА  F:dush             Water 0.40 место 2                             | Waterfall 0.51, Water 0.40, Noise 0.33, White noise 0.24
+узнаёт в первой тройке 63 из 87
