@@ -125,6 +125,24 @@ def bez_teni(o, y0):
     return o
 
 
+def kroshki(o, dn=170):
+    """светлые крошки пола под лапами — вон: пустота затекает во всё светлое бесцветное у нижнего края"""
+    h = o.shape[0]
+    q = np.pad(o[h - dn :], ((0, 6), (6, 6), (0, 0)))
+    L = lab_(q)
+    C = np.hypot(L[..., 1], L[..., 2])
+    pu = ((q[..., 3] < 60) | ((L[..., 0] > 54) & (C < 24))).astype(np.uint8)
+    m = np.zeros((q.shape[0] + 2, q.shape[1] + 2), np.uint8)
+    cv2.floodFill(pu, m, (0, pu.shape[0] - 1), 2)
+    vn = cv2.GaussianBlur(cv2.dilate((pu == 2).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.8)
+    A = q[..., 3] * (1 - vn)
+    k, lb, s, _ = cv2.connectedComponentsWithStats((A > 20).astype(np.uint8), 8)
+    vis = np.isin(lb, [i for i in range(1, k) if s[i, 4] < 900 and s[i, 1] > 4])
+    A[vis] = 0
+    o[h - dn :, :, 3] = A[:-6, 6:-6].round().astype(np.uint8)
+    return o
+
+
 def beloe_proch(o, minpl=260):
     """белый лист, запертый между усами, хвостом и бывшим огоньком: касается пустоты — значит фон"""
     b = ((o[..., :3].min(2) > 214) & (o[..., 3] > 0)).astype(np.uint8)
@@ -168,7 +186,7 @@ def kot5(n, kart_, box, ogon=None, dyrki=(), ten_=None, lapy=(), stir=(), lin=No
         q = ogon_proch(q, *ogon)
     if ten_:
         q = bez_teni(q, ten_)
-    q = ostrova(beloe_proch(q), 2600)
+    q = kroshki(ostrova(beloe_proch(q), 2600))
     return gotovo(q, n, glaza, lapy, veki, zr, **kw)
 
 
@@ -223,7 +241,7 @@ def k_zaval():
 
 
 def k_cheshet():
-    kot5('k_cheshet', '006', (200, 1380, 2048, 3000), lin=(2740, 2840), ogon=((1170, 360, 1400, 690), 668), dyrki=((600, 1470),), ten_=1380, lapy=[(320, 1330, 560, 1531), (640, 1330, 880, 1531), (950, 830, 1160, 980)])
+    kot5('k_cheshet', '006', (200, 1380, 2048, 3000), lin=(2740, 2840), ogon=((1170, 360, 1400, 690), 668), dyrki=((600, 1470),), ten_=1380, lapy=[(320, 1330, 560, 1531), (640, 1330, 880, 1531), (950, 830, 1160, 980)], lim=1.13)
 
 
 def k_polot():
@@ -310,7 +328,7 @@ def k_ruki():
 
 
 def k_magnit():
-    kot5('k_magnit', '017', (0, 300, 2200, 1900), ogon=((290, 330, 420, 450), 424), ten_=1390, lapy=[(120, 1330, 400, 1500), (640, 1330, 920, 1500), (1600, 960, 1800, 1180), (1840, 860, 2010, 1060)], zr=False)
+    kot5('k_magnit', '017', (0, 300, 2200, 1900), ogon=((290, 330, 420, 450), 424), ten_=1476, lapy=[(120, 1330, 400, 1500), (640, 1330, 920, 1500), (1600, 960, 1800, 1180), (1840, 860, 2010, 1060)], zr=False)
 
 
 def podushki(o, boxes, col=(236, 128, 132)):
@@ -346,6 +364,7 @@ def k_upal():
     f = q[..., :3].astype(np.float32)
     f = np.clip((f - 30) * np.array([1.04, 1.02, 1.02]) + 28, 0, 255)
     q[..., :3] = f.round().astype(np.uint8)
+    q = kroshki(q)
     q = podushki(q, [(0, 600, 130, 780), (960, 560, 1140, 740), (180, 1080, 440, 1390), (900, 1040, 1160, 1330)])
     gotovo(q, 'k_upal', zr=False, veki=False)
 
@@ -377,7 +396,20 @@ def k_kolpak():
     m_ = cv2.GaussianBlur(lp.astype(np.float32), (0, 0), 2)[..., None]
     q[..., :3] = (f * (1 - m_) + nv * m_).round().astype(np.uint8)
     q = bez_teni(q, 1808 - b[1])
-    q = ostrova(beloe_proch(q), 2600)
+    q = kroshki(ostrova(beloe_proch(q), 2600))
+    # край стекла шёл поперёк лапы: полоса закрыта мехом, низ лапы обведён заново
+    M = np.zeros(q.shape[:2], np.uint8)
+    cv2.fillPoly(M, [np.array([(1492, 862), (1512, 838), (1552, 812), (1562, 850), (1560, 1072), (1520, 1100), (1484, 1120)], np.int32)], 1)
+    q = meh(q, cv2.GaussianBlur(M.astype(np.float32), (0, 0), 5), (560, 1010, 760, 1210))
+    niz = np.array([(1440, 1134), (1470, 1122), (1500, 1106), (1532, 1090), (1562, 1070), (1584, 1052)], np.float32)
+    cv2.fillPoly(M, [np.array([(1452, 1136), (1500, 1112), (1532, 1096), (1566, 1074), (1566, 1200), (1452, 1200)], np.int32)], 2)
+    q[..., 3] = (q[..., 3] * (1 - cv2.GaussianBlur((M == 2).astype(np.float32), (0, 0), 0.8))).round().astype(np.uint8)
+    s_ = Sloi(q.shape[1] / 2, q.shape[0] / 2)
+    s_.liniya(niz / 2, 3.6)
+    s_.liniya([(772, 416), (778, 409), (786, 405)], 3.2)
+    A_ = s_.a[: q.shape[0], : q.shape[1], None]
+    q[..., :3] = (q[..., :3] * (1 - A_) + s_.c[: q.shape[0], : q.shape[1], :3] * A_).clip(0, 255).round().astype(np.uint8)
+    q[..., 3] = np.maximum(q[..., 3], (A_[..., 0] * 255).round().astype(np.uint8))
     gotovo(q, 'k_kolpak', zr=False, lapy=[(180 - b[0], 1640 - b[1], 420 - b[0], 1800 - b[1]), (480 - b[0], 1640 - b[1], 740 - b[0], 1800 - b[1]), (1560 - b[0], 800 - b[1], 1740 - b[0], 1060 - b[1])], veki=False)
 
 
@@ -440,38 +472,89 @@ def k_noch():
 
 
 def k_krovat():
-    """ночь в кровати: тлеющий огонёк живой"""
+    """ночь в кровати: тлеющий огонёк живой, зрачки бегут по экрану, глаза моргают"""
     a = x2('013').copy()
     a = _inp(a, [(430, 1290), (520, 1240), (560, 1330), (545, 1420), (470, 1440), (440, 1380)])
+    # второй глаз: отсвет экрана на радужке чуть зеленее, чтобы не путать его с бликом
+    P_ = [(1320, 840), (1330, 815), (1340, 800), (1360, 789), (1380, 787), (1400, 788), (1420, 792), (1440, 800), (1460, 812), (1480, 828), (1500, 850), (1512, 875), (1520, 900), (1515, 920), (1500, 934), (1480, 943), (1460, 947), (1440, 948), (1420, 944), (1400, 938), (1380, 928), (1360, 913), (1340, 895), (1328, 872), (1322, 855)]
+    (x, y), (d1, d2), r = cv2.fitEllipse(np.array(P_, np.float32))
+    e2 = [round(float(v), 3) for v in (x, y, d1 / 2 + 1, d2 / 2 + 1, math.radians(r))]
+    zr_ = [1415, 857, 41, 70, math.radians(-35)]
+    ra = oval(a.shape, *e2) * (1 - np.maximum(oval(a.shape, *zr_), oval(a.shape, 1411, 816, 21, 18, 0.4)))
+    a = (a * (1 - 0.4 * ra[..., None]) + np.array([150, 236, 120]) * 0.4 * ra[..., None]).round().astype(np.uint8)
     a = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)])
-    gotovo(a, 'k_krovat', cvet=False, zr=False, veki=False)
+    G = [[1110.1, 1017.8, 101.8, 118.6, 1.544], e2]
+    print(e2)
+    gotovo(a, 'k_krovat', glaza=G, cvet=False, veki=False)
+    # зрачок второго глаза чистым овалом с бликом, в тон первому
+    z = np.asarray(Image.open(os.path.join(S5, 'zr_k_krovat.png'))).copy()
+    z[760:960, 1300:1540] = 0
+    m, bl, kr = (cv2.GaussianBlur(v, (0, 0), 0.7) for v in (oval(z.shape, *zr_), oval(z.shape, 1413, 818, 19, 16, 0.5), oval(z.shape, zr_[0], zr_[1], zr_[2] - 5, zr_[3] - 5, zr_[4])))
+    yy = np.mgrid[: z.shape[0], : z.shape[1]][0].astype(np.float32)
+    t_ = (np.array([17, 20, 32], np.float32) + np.array([8, 12, 22], np.float32) * np.clip((yy - 800) / 130, 0, 1)[..., None]) * kr[..., None] + np.array([8, 8, 12], np.float32) * (1 - kr[..., None])
+    t_ = t_ * (1 - bl[..., None]) + 250 * bl[..., None]
+    A_ = np.maximum(m, bl)
+    ok = A_ > 0.004
+    z[ok] = np.dstack([t_, A_ * 255])[ok].round().astype(np.uint8)
+    sv(z, 'zr_k_krovat')
+    z = zakryt(a, [[*e[:2], e[2] * 1.12, e[3] * 1.1, e[4], -1] for e in G], 40, 1.25)
+    sv(z, 'zv_k_krovat')
 
 
 def k_stul():
-    """кот на стуле на горе листков: серая комната убрана, группа — на прозрачном"""
+    """кот на стуле на горе листков: стена и пол убраны, стул тёплый, листки белые, хвост и стул — по точным контурам"""
     a = x2('014')[420:2020, 40:2120].copy()
-    f = a.astype(np.float32)
     h, w = a.shape[:2]
-    l = cv2.GaussianBlur(f.mean(2), (0, 0), 1.0)
-    # стена и пол — ровный серый; листки светлее, тушь темнее
-    fon = cv2.GaussianBlur(cv2.medianBlur(cv2.resize(a, (w // 8, h // 8), interpolation=cv2.INTER_AREA), 31).mean(2).astype(np.float32), (0, 0), 6)
-    fon = np.full_like(l, 206)
-    fon[1190:] = 196
-    sv_ = ((l > 150) & (l < 231)).astype(np.uint8)
-    tu_ = cv2.dilate((l < 135).astype(np.uint8), np.ones((3, 3), np.uint8))
-    sv_ = sv_ & (1 - tu_)
+    st_ = (206, 205, 204)
+    # календарь на стене, линии пола и угла, огонёк с дымом — цветом стены
+    for P_ in ([(1500, -5), (2085, -5), (2085, 1210), (1990, 1235), (1840, 1190), (1700, 1010), (1500, 700), (1460, 380)], [(-5, -5), (560, -5), (560, 560), (500, 600), (500, 900), (380, 980), (330, 1130), (-5, 1290)], [(380, 960), (530, 900), (700, 960), (690, 1010), (560, 1040), (400, 1030)], [(540, -5), (700, -5), (700, 440), (668, 560), (640, 600), (624, 622), (600, 622), (574, 606), (556, 560)]):
+        cv2.fillPoly(a, [np.array(P_, np.int32)], st_)
+    f = a.astype(np.float32)
+    l = f.mean(2)
+    # у хвоста на месте огонька — контур тушью
+    tu_ = cv2.morphologyEx((l < 150).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    sv_ = ((l > 150) & (l < 226)).astype(np.uint8) & (1 - tu_)
     pad = np.pad(sv_, 2, constant_values=1)
     m = np.zeros((pad.shape[0] + 2, pad.shape[1] + 2), np.uint8)
     cv2.floodFill(pad, m, (0, 0), 2)
-    bg = (pad == 2)[2:-2, 2:-2].astype(np.uint8)
-    bg = cv2.morphologyEx(bg, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    o = 1 - bg
-    o = cv2.morphologyEx(o, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    k, lb, s, _ = cv2.connectedComponentsWithStats(o, 8)
-    o = np.isin(lb, [i for i in range(1, k) if s[i, 4] > 5000]).astype(np.uint8)
+    o = 1 - (pad == 2)[2:-2, 2:-2].astype(np.uint8)
+    o = cv2.morphologyEx(o, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    o = cv2.morphologyEx(o, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    c, _ = cv2.findContours(o, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(c, key=cv2.contourArea)
+    o = np.zeros_like(o)
+    cv2.drawContours(o, [c], -1, 1, -1)
+    # дерево — только сам стул
+    st = np.zeros((h, w), np.uint8)
+    for P_ in (
+        [(721, 494), (738, 480), (769, 480), (776, 496), (809, 826), (757, 842)],
+        [(774, 503), (890, 500), (950, 560), (1000, 600), (950, 662), (924, 685), (796, 685)],
+        [(757, 925), (792, 912), (875, 902), (1015, 938), (1022, 1016), (1320, 1016), (1328, 932), (1336, 918), (1426, 939), (1425, 984), (1403, 987), (1411, 1277), (1378, 1277), (1351, 1226), (1344, 1066), (1249, 1068), (1245, 1131), (1222, 1139), (1197, 1128), (1197, 1071), (981, 1074), (977, 1286), (966, 1302), (922, 1302), (918, 1066), (815, 1037), (804, 1092), (772, 1113), (751, 1111)],
+    ):
+        cv2.fillPoly(st, [np.array(P_, np.int32)], 1)
+    L = lab_(a)
+    C = np.hypot(L[..., 1], L[..., 2])
+    kot_ = cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx((l < 92).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))), np.ones((17, 17), np.uint8)).astype(np.float32), (0, 0), 2.5)
+    k_ = cv2.GaussianBlur(st.astype(np.float32), (0, 0), 1.2) * np.clip((l - 70) / 40, 0, 1) * (C < 16) * (1 - np.clip(kot_, 0, 1))
+    der = np.array([238, 176, 108], np.float32) * np.clip(l / 180, 0.3, 1.12)[..., None]
+    be = np.clip((f - 128) * 1.16 + 128 + np.array([10, 10, 13]), 0, 255)
+    kb = (1 - k_[..., None]) * (1 - np.clip(kot_, 0, 1)[..., None])
+    f = f * (1 - k_[..., None] - kb) + der * k_[..., None] + be * kb
     A = cv2.GaussianBlur(cv2.erode(o, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0)
+    # стена в просветах: завиток хвоста, паутина под спинкой и сбоку — остаются только линии
+    pr_ = np.zeros((h, w), np.uint8)
+    for P_ in ([(612, 700), (660, 690), (728, 650), (748, 690), (762, 838), (700, 842), (640, 800), (606, 760)], [(798, 690), (932, 690), (900, 760), (850, 800), (806, 822)], [(630, 626), (690, 580), (728, 520), (742, 640), (748, 700), (724, 700), (712, 650), (676, 634)]):
+        cv2.fillPoly(pr_, [np.array(P_, np.int32)], 1)
+    pr_ = (pr_ > 0) & (st == 0)
+    A = np.where(pr_, np.minimum(A, np.clip((188 - l) / 70, 0, 1)), A)
     q = np.dstack([f, A * 255]).clip(0, 255).round().astype(np.uint8)
-    sv(q, 'k_stul')
+    s_ = Sloi(w / 2, h / 2)
+    s_.liniya([(292, 319), (299, 314), (306, 312.5), (314, 312.5), (322, 312)], 3.4)
+    A_ = s_.a[:h, :w, None]
+    q[..., :3] = (q[..., :3] * (1 - A_) + s_.c[:h, :w, :3] * A_).clip(0, 255).round().astype(np.uint8)
+    q[..., 3] = np.maximum(q[..., 3], (A_[..., 0] * 255).round().astype(np.uint8))
+    q = ostrova(q, 9000)
+    gotovo(q, 'k_stul', cvet=False, thr=47, lim=1.2)
 
 
 K = {n: f for n, f in globals().items() if n.startswith('k_')}
