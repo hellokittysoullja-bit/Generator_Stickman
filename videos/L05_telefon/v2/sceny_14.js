@@ -38,12 +38,13 @@ function s51a(c,T){steny(c);const q=ss(u(T,312.6,313.5)),d=T-K51,bk=T>315.2,m=na
  pult(c,T,NZ,K51,{ud});
  // за секунду
  if(T>312.3&&T<K51){const k=back(u(T,312.34,312.52),2)*(1-ei(u(T,K51-.16,K51-.02)));c.save();c.translate(1800,756);c.scale(k,k);nad(c,'1 сек',0,0,154,{al:'center',ob:32});c.restore()}
- if(T>313.7){const k=back(u(T,314.0,314.2),2),s=clamp(15-Math.floor(T-314.57),0,15);c.save();c.translate(1838,740);c.scale(k,k);nad(c,'жди '+s+' сек',0,0,140,{al:'center',ob:30});c.restore()}
+ if(T>313.7){const k=back(u(T,314.0,314.2),2),s=clamp(15-Math.floor(T-314.57),0,15);c.save();c.translate(1868,736);c.scale(k,k);nad(c,'жди '+s+' сек',0,0,128,{al:'center',ob:28});c.restore()}
  if(!bk){const nz=NZ.some(t=>T>=t&&T<t+.15),ot=d>0?eo(u(d,0,.16)):0,h=d>0?hop(T,K51+.02,40):{y:0,sy:1,sx:1},hv=5*Math.sin(T*(d<0?7:2.4)+0),zl=ss(u(T,314.7,315.15));
   if(nz)kot(c,'kn_a',{x:1157,y:1500,s:1,T,dyh:.3,hv,og:{h:.2,st:'n'}});else kot(c,'kn_b',{x:1180-46*ot,y:1490+h.y,s:1,sy:h.sy,sx:h.sx,r:-.05*ot+zl*.01*Math.sin(T*50),T,dyh:.4,zr:d>0?[kf(T,[[K51,0],[K51+.15,8,eo],[314.3,8],[314.45,-6,eo],[314.9,-6],[315.0,12,eo]]),kf(T,[[K51,0],[K51+.15,-16,eo],[314.3,-16],[314.45,16,ss],[314.9,16],[315.0,2,eo]])]:[0,0],hv,uh:[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0],ml:[[310.05,.05],[314.6,.05]],og:{h:lerp(d>0?.12:.17,.24,zl),st:'n'}})}
  else{const bl=t=>{const d=T-t;return d<-.16||d>.28?0:d<-.06?-.5*ss(u(d,-.16,-.06)):d<0?lerp(-.5,1,u(d,-.06,0)):1-ss(u(d,.05,.24))},v=U51.reduce((a,t)=>a+bl(t),0),h=hop(T,315.22,50);ten(c,760,1884,520,28,.36);
+  for(const t of U51)shtr(c,1560,1290,120,270,10,1.6,4.7,u(T,t,t+.2),16,t*7|0,'#ff8a2b');
   kot(c,'k_boks',{x:714+v*66,y:1880+h.y,s:.66,T,r:.05*v-.01,sy:h.sy,sx:h.sx,hv:10*Math.sin(T*8),uh:[-3*v,3*v],og:{h:.21,st:'n'},nad:g=>{boksr(g,v)}});
-  for(const t of U51)shtr(c,1560,1290,80,240,10,1.6,4.7,u(T,t,t+.2),16,t*7|0,'#ff8a2b');dym(c,520,900,330,T*1.8,.6,1);dym(c,960,860,330,T*1.8,.6,2.4)}
+  dym(c,520,900,330,T*1.8,.6,1);dym(c,960,860,330,T*1.8,.6,2.4)}
  c.restore()}
 // ---- 51б. «К телефону тянет ещё сильнее»: магнит, лапы скребут пол
 const G51=317.24,P51=317.62;
@@ -56,7 +57,7 @@ function s51b(c,T){steny(c);const d=T-P51,d2=T-G51,m=naezd([1500,1160,.70],[1560
  const mw=1120*632/1748*s;c.save();c.translate(2320,1880);c.rotate((d>0?.05*sprs(d,3,5):0)+.004*Math.sin(T*60)*(d<0?1:0));ten(c,0,0,260,22,.36);svet(c,0,-520,760,'120,190,255',.34+(d2>0?.2:0));pic(c,'v_magnit',-mw/2,-1120*s,mw,1120*s);c.restore();
  ten(c,x+40,1884,560*(d>0?.6:1),28,.34);
  if(d<0)kot(c,'k_magnit',{x:x+dr,y:1880-60*Math.sin(Math.PI*.5*u(T,G51+.1,P51)),s:.64,T,r:-.03+.012*Math.sin(T*TAU*6)+.08*u(T,G51+.1,P51),hv:-9,uh:[-5,-5],og:{h:d2>0?.27:.2,st:'n',nak:0}});
- else{const h=hop(T,P51,40);kot(c,'k_kolpak',{x:1790,y:1880+h.y,s:.60,T,r:.07-.03*Math.exp(-d*4),sy:h.sy,sx:h.sx,hv:7*Math.sin(T*8),uh:[-5,-4],og:{h:.27,st:'n'}});shtr(c,2160,1300,120,300,12,1.7,4.6,u(d,0,.26),18,5);for(let i=0;i<7;i++){const q=((T-P51)*1.1+i*.143)%1;if(T-P51>i*.1)serd(c,2130+hash(i*3.1)*380,1060-q*520,(1.4+hash(i))*Math.sin(Math.PI*q),.95,'#ff4d6d')}}
+ else{const h=hop(T,P51,40);shtr(c,2160,1300,120,300,12,1.7,4.6,u(d,0,.26),18,5);kot(c,'k_kolpak',{x:1790,y:1880+h.y,s:.60,T,r:.07-.03*Math.exp(-d*4),sy:h.sy,sx:h.sx,hv:7*Math.sin(T*8),uh:[-5,-4],og:{h:.27,st:'n'}});for(let i=0;i<7;i++){const q=((T-P51)*1.1+i*.143)%1;if(T-P51>i*.1)serd(c,2130+hash(i*3.1)*380,1060-q*520,(1.4+hash(i))*Math.sin(Math.PI*q),.95,'#ff4d6d')}}
  c.restore()}
 // ---- 52а. «Значит, схема работает»: карточка, лапа ставит галочку
 function s52a(c,T){bel(c);const t0=319.86,d=T-t0,pd=u(T,318.72,319.02),e=eo(pd),z=1+.05*u(T,318.7,320.45),x=930,y=540;c.save();kam(c,960,540+(d>0?spr(d,8,12)*9:0),z);nadst(c,'v_karta2',x+lerp(-900,0,e),y+lerp(300,0,e),-.05+lerp(-.6,0,e),1.8,{w:420,h:520,vys:1-e});

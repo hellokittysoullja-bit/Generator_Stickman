@@ -375,16 +375,16 @@ def k_magnit():
     kot5('k_magnit', '017', (0, 300, 2200, 1900), ogon=((290, 330, 420, 450), 424), ten_=1476, lapy=[(120, 1330, 400, 1500), (640, 1330, 920, 1500), (1600, 960, 1800, 1180), (1840, 860, 2010, 1060)], zr=False)
 
 
-def podushki(o, boxes, col=(236, 128, 132)):
+def podushki(o, boxes, col=(236, 128, 132), otk=13, malo=260):
     """серые подушечки на сером рисунке → розовые, как у остальных котов"""
     f = o[..., :3].astype(np.float32)
     L = lab_(o)
     m = np.zeros(o.shape[:2], np.float32)
     for x0, y0, x1, y1 in boxes:
         t = (L[y0:y1, x0:x1, 0] > 45).astype(np.uint8)
-        t = cv2.morphologyEx(t, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+        t = cv2.morphologyEx(t, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (otk, otk)))
         k, lb, s, _ = cv2.connectedComponentsWithStats(t, 8)
-        t = np.isin(lb, [i for i in range(1, k) if 260 < s[i, 4] < 16000 and s[i, 4] > 0.6 * s[i, 2] * s[i, 3] and max(s[i, 2], s[i, 3]) < 1.9 * min(s[i, 2], s[i, 3])])
+        t = np.isin(lb, [i for i in range(1, k) if malo < s[i, 4] < 16000 and s[i, 4] > 0.6 * s[i, 2] * s[i, 3] and max(s[i, 2], s[i, 3]) < 1.9 * min(s[i, 2], s[i, 3])])
         m[y0:y1, x0:x1] = np.maximum(m[y0:y1, x0:x1], cv2.dilate(t.astype(np.uint8), np.ones((5, 5), np.uint8)))
     m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
     l = f.mean(2, keepdims=True)
@@ -409,7 +409,7 @@ def k_upal():
     f = np.clip((f - 30) * np.array([1.04, 1.02, 1.02]) + 28, 0, 255)
     q[..., :3] = f.round().astype(np.uint8)
     q = kroshki(q)
-    q = podushki(q, [(0, 600, 130, 780), (960, 560, 1140, 740), (180, 1080, 440, 1390), (900, 1040, 1160, 1330)])
+    q = podushki(q, [(0, 690, 130, 840), (960, 560, 1140, 740), (150, 1080, 440, 1300), (900, 1040, 1160, 1300)], otk=9, malo=110)
     gotovo(q, 'k_upal', zr=False, veki=False)
 
 

@@ -12,7 +12,7 @@ function tucha(c,T,x,y,s,o={}){c.save();c.translate(x,y);if(o.r)c.rotate(o.r);c.
  for(const [ex,ey] of E1){const ly=ey-r+2*r*vk;if(vk<.97){c.save();c.beginPath();c.rect(ex-r-8,ly,2*r+16,3*r);c.clip();put(c,krP(ex,ey,r));c.fillStyle='#fff';c.fill();c.save();c.clip();c.beginPath();c.arc(ex+gx,ey+gy*(1-vk)+vk*4,13.5,0,TAU);c.fillStyle=TU;c.fill();c.restore();lin_(c,krP(ex,ey,r),6,TU,ex);c.restore()}lin_(c,[[ex-46,ly-3],[ex-40,ly],[ex,ly+1],[ex+40,ly],[ex+46,ly-7]],7,TU,ex+2)}
  const mx=242,my=236;if(o.rot=='o'){c.beginPath();c.ellipse(mx,my-4,11,14,0,0,TAU);c.fillStyle='#4a3438';c.fill();lin_(c,Array.from({length:20},(_,i)=>[mx+11*Math.cos(i/19*TAU),my-4+14*Math.sin(i/19*TAU)]),4.6,TU,3)}else if(o.rot=='u')lin_(c,[[mx-26,my-8],[mx-6,my+3],[mx+18,my-3],[mx+32,my-17]],6.5,TU,4);else lin_(c,[[mx-19,my+4],[mx-10,my-6],[mx,my-9],[mx+10,my-6],[mx+19,my+4]],6.5,TU,4);c.restore()}
 // ---- 22. «Это самые обычные моменты, но в каждом есть скука»: четыре мелочи дня, из-за каждой выглядывает туча
-const K22=[[262,'#cfe5ff',107.6],[728,'#ffe0c4',107.74],[1194,'#d5f2d2',107.9],[1660,'#e8dcff',108.06]],V22=[109.96,110.1,110.24,110.38];
+const K22=[[262,'#cfe5ff',107.48],[728,'#ffe0c4',107.74],[1194,'#d5f2d2',107.9],[1660,'#e8dcff',108.06]],V22=[109.96,110.1,110.24,110.38];
 function s22(c,T){bel(c);const sl=ei(u(T,110.8,111.0)),z=lerp(1,1.03,u(T,107.45,110.8)),d=T-111.0;c.save();kam(c,960,540,z);
  K22.forEach(([x,col,t],i)=>{const k=u(T,t,t+.24);if(k<=0)return;const e=back(k,1.6),b=T-V22[i],pr=b>0?spr(b,3,7)*.02:0;c.save();c.translate(x,540+(1-e)*700);c.rotate((i%2?.018:-.02)+(1-k)*.25+pr);const w=430,h=690;{const zz=zt(c);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=20*zz;c.shadowOffsetX=8*zz;c.shadowOffsetY=14*zz;put(c,ugl(-w/2,-h/2,w,h,38));c.fillStyle='#fff';c.fill();c.restore()}c.save();put(c,ugl(-w/2+15,-h/2+15,w-30,h-30,27));c.clip();c.fillStyle=col;c.fillRect(-w/2,-h/2,w,h);c.fillStyle='rgba(255,255,255,.4)';c.fillRect(-w/2,h/2-190,w,190);
   // туча вылезает из-за предмета
@@ -36,11 +36,11 @@ function s23(c,T){bel(c);const z=lerp(1,1.05,u(T,111.75,118.3)),tr=UD.reduce((a,
  const vylez=i=>TT.filter(q=>q[0]==i).forEach(([n,a,b,hl],j)=>{const k=back(u(T,a,a+.2),1.7)*(1-(hl?ei(u(T,b,b+.07)):ei(u(T,b,b+.1))));if(k<=0||T<a)return;const [x,y]=NP(n),zad=n>2,s=zad?.5:.68,sq=hl&&T>b-.03?.7:1;c.save();c.beginPath();c.rect(x-300,-200,600,y+200);c.ellipse(x,y,(zad?82:100)*KB[2]-6,(zad?25:33)*KB[2]-4,0,0,TAU);c.clip();const sm=n==1&&T<113.9;tucha(c,T,x,y+lerp(190,-86,k)*s/.68,s,{q:n,sy:sq,vk:hl&&T>b-.24?.05:sm&&T>112.8?.3:.46,gl:sm?[lerp(9,-9,ss(u(T,112.7,112.9))*(1-ss(u(T,113.3,113.5)))),-5]:hl&&T>b-.24?[0,-14]:[T<115?-9:9,-6],rot:hl&&T>b-.24?'o':n==4&&T<115?'u':'n',r:.04*Math.sin(T*3+n)});c.restore()});
  vylez(3);vylez(4);
  // чем только не бьют: ведёрко и мяч — мимо
- const mim=(n,t,tn,s,r0)=>{const p=u(T,t-.3,t);if(p<=0)return;const [x,y]=NP(tn),d=T-t,e=p*p,vb=d>0?u(d,0,.62):0,X_=x+(tn?1:-1)*vb*620,Y_=(d>0?y-70-520*vb*(1-vb)*1.6+vb*vb*620:lerp(-260,y-70,e));if(vb>=1)return;c.save();c.translate(X_,Y_);c.rotate(r0*(1-e)+(d>0?(tn?1:-1)*d*8:0));const im=IMG[n],w=im.width*s,h=im.height*s;pic(c,n,-w/2,-h/2,w,h);c.restore();shtr(c,x,y-50,120,200,7,-2.9,-.25,u(d,0,.2),11,tn+2)};
+ const mim=(n,t,tn,s,r0)=>{const p=u(T,t-.3,t);if(p<=0)return;const [x,y]=NP(tn),d=T-t,e=p*p,vb=d>0?u(d,0,.62):0,X_=x+(tn?1:-1)*vb*620,Y_=(d>0?y-70-520*vb*(1-vb)*1.6+vb*vb*620:lerp(-260,y-70,e));if(vb>=1)return;shtr(c,x,y-50,120,200,7,-2.9,-.25,u(d,0,.2),11,tn+2);c.save();c.translate(X_,Y_);c.rotate(r0*(1-e)+(d>0?(tn?1:-1)*d*8:0));const im=IMG[n],w=im.width*s,h=im.height*s;pic(c,n,-w/2,-h/2,w,h);c.restore()};
  for(const i of [0,1,2])vylez(i);mim('popkorn',114.38,0,1.25,-.5);mim('myach',114.88,4,1.2,.7);
+ for(const [n,t] of UD){const [x,y]=NP(n);shtr(c,x,y-20,190,310,10,-Math.PI*1.05,.05*Math.PI,u(T,t,t+.2),14,n+3,n%2?'#e2433f':TU)}
  // телефон-колотушка в лапе
  if(T>115.66){let q=[1460,300,.5];const PT=[[115.66,[1500,-420,.6]],[115.95,[1330,250,.42],eo]];UD.forEach(([n,t],i)=>{const [x,y]=NP(n);PT.push([t-.07,[x+130,y-330,.42],ss],[t,[x+14,y-150,.04],ei],[t+.05,[x+14,y-146,.04]])});PT.push([117.62,[1010,560,-.05],back],[118.4,[1010,560,-.03]]);q=kf(T,PT);const f=UD.some(([,t])=>T>t-.02&&T<t+.12);c.save();c.translate(q[0],q[1]);c.rotate(q[2]);tel(c,0,-40,.62,0,g=>lenta(g,T,UD.map(e=>e[1]+.02),{i0:3,d:.12}),{ten:1,vys:f?.05:.7});c.restore();}
- for(const [n,t] of UD){const [x,y]=NP(n);shtr(c,x,y-20,150,270,10,-Math.PI*1.05,.05*Math.PI,u(T,t,t+.2),14,n+3,n%2?'#e2433f':TU)}
  c.restore()}
 // ---- 24а. «методы, которые советуют в интернете, не работают»: наклейки лепят на телефон — и все отваливаются
 const N24=[['v_sov1',-250,-170,-.12,119.1],['v_sov2',255,-60,.1,119.62],['v_sov3',-215,110,.08,120.1],['v_sov4',215,240,-.09,120.62]];
@@ -57,8 +57,8 @@ function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([
  // телефон вместо груши
  c.save();c.translate(1560,-120);c.rotate(-kac);lin_(c,[[0,0],[2,160],[0,330]],13,TU,2);lin_(c,[[0,0],[2,160],[0,330]],7,'#e8b26a',2);tel(c,0,330+448*.8,.8,0,g=>lenta(g,T,U24,{i0:5}),{ten:0});c.restore();
  const bl=t=>{const d=T-t;return d<-.2||d>.3?0:d<-.07?-.5*ss(u(d,-.2,-.07)):d<0?lerp(-.5,1,u(d,-.07,0)):1-ss(u(d,.05,.3))},v=U24.reduce((a,t)=>a+bl(t),0),X_=800+v*46,Y_=1010;ten(c,820,1016,420,30,.36);
+ for(const t of U24)shtr(c,1335,560,96,216,9,-1.5,1.5,u(T,t,t+.22),15,t*7|0,'#ff8a2b');
  kot(c,'k_boks',{x:X_,y:Y_,s:.5,T,r:.05*v-.01,zr:[-78*q,-34*q],hv:10*Math.sin(T*8)*(1-q)+3*Math.sin(T*2.4)*q,uh:[-3*v,3*v],og:{h:.13,st:'n'},nad:g=>{boksr(g,v)}});
- for(const t of U24)shtr(c,1335,560,60,190,9,-1.5,1.5,u(T,t,t+.22),15,t*7|0,'#ff8a2b');
  const uh=T>124.9;tucha(c,T,TU_[0],TU_[1]+6*Math.sin(T*2),.92*(1+.04*(uh?spr(T-124.92,3,6):0)),{q:2,vk:uh?.36:.5,gl:uh?[lerp(9,-1,ss(u(T,124.9,125.1))),-3]:[11,2],rot:uh?'u':'n'});
  if(T>125.36)bukvy(c,'скука',TU_[0]-14,TU_[1]+224,88,T,125.38,{dt:.03});c.restore()}
 const PL=[[107.56,'s22',s22,['bumaga',...X.SL,'l_muzh','l_zhen','chainik','stiralka','v_tucha','ogon_n']],[111.75,'s23',s23,[...SLT,'v_korob','v_tucha','popkorn','myach','ogon_n',...KT('kot_kosit')]],[118.35,'s24a',s24a,[...SLT,...KT('kot_dumaet'),'k_ruki','v_sov1','v_sov2','v_sov3','v_sov4','ogon_n','ogon_z']],[122.9,'s24b',s24b,[...SLT,...KT('k_boks'),'boks_ruka2','v_tucha','ogon_n']]];

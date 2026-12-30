@@ -29,7 +29,7 @@ function s31b(c,T){bel(c);const vd=kf(T,[[VD-.04,0],[VY-.1,1,ss],[VY+.5,0,eo]]),
 // ---- 32. «есть одна вещь, без которой ни один шаг не сработает»: доска выпадает прямо под лапой
 const MX=[300,60],D0=167.82;
 function most_(c,T,o={}){const h=T>D0?hop(T,D0+.02,34):{y:0,sy:1,sx:1};pic(c,h.y<-2?'most1':'most0');return h}
-function s32(c,T){bel(c);const d=T-D0,k=ss(u(T,170.6,171.3)),q=ss(u(T,167.1,167.9)),tr=d>0?spr(d,8,8)*9:0,m=naezd([1560,1000,.60],[1560,1066,.565],ss(u(T,167.6,168.3)));c.save();kam(c,m[0],m[1]+tr,m[2]);
+function s32(c,T){bel(c);const d=T-D0,k=ss(u(T,170.6,171.3)),q=ss(u(T,167.1,167.9)),tr=d>0?spr(d,8,8)*9:0,m=naezd([1560,962,.60],[1560,1054,.545],ss(u(T,167.6,168.3)));c.save();kam(c,m[0],m[1]+tr,m[2]);
  // доска падает, переворачивается и ложится перед мостом
  const f=u(T,D0,D0+.38),na=f>=1,h=most_(c,T);
  const kt=()=>kot(c,'k_most',{x:486+800,y:93+1280+h.y,s:1,T,sy:h.sy,sx:h.sx,dyh:.4,zr:d<0?[kf(T,[[167.1,26],[167.8,20]]),-26]:[kf(T,[[D0,20],[D0+.2,-30,eo],[170.4,-30],[170.6,30,ss],[171.0,-16,ss]]),kf(T,[[D0,-20],[D0+.2,18,eo],[170.4,18],[170.6,-20,ss],[171.0,10,ss]])],hv:d>0?10*spr(d,2,3)+4*Math.sin(T*3):4*Math.sin(T*2),uh:[d>0?-7*spr(d,3,4):0,d>0?7*spr(d,3,4):0],ml:[[168.9,.05],[170.3,.06]],og:{h:.14,st:'n'}});
@@ -41,7 +41,7 @@ function s32(c,T){bel(c);const d=T-D0,k=ss(u(T,170.6,171.3)),q=ss(u(T,167.1,167.
  c.restore()}
 // ---- 33а. «Эта вещь называется посредник»: рука возвращает доску на место
 const D1=174.36;
-function s33a(c,T){bel(c);const d=T-D1,k=io(u(T,172.95,D1)),up=d>0?ei(u(T,174.6,175.0)):0,h=d>0?hop(T,D1+.02,20):{y:0,sy:1,sx:1},tr=d>0?spr(d,8,9)*8:0,m=naezd([1620,1010,.62],[1700,980,.68],ss(u(T,172.9,174.6)));c.save();kam(c,m[0],m[1]+tr,m[2]);pic(c,h.y<-2?'most1':'most0');
+function s33a(c,T){bel(c);const d=T-D1,k=io(u(T,172.95,D1)),up=d>0?ei(u(T,174.6,175.0)):0,h=d>0?hop(T,D1+.02,20):{y:0,sy:1,sx:1},tr=d>0?spr(d,8,9)*8:0,m=naezd([1620,936,.62],[1690,900,.645],ss(u(T,172.9,174.6)));c.save();kam(c,m[0],m[1]+tr,m[2]);pic(c,h.y<-2?'most1':'most0');
  const x=lerp(2050,1535,k)+up*1900,y=lerp(120,1420,k)-up*160-70*Math.sin(Math.PI*k);
  if(d>=0)pic(c,'doska_m',1290,1240);
  kot(c,'k_most',{x:486+800,y:93+1280+h.y,s:1,T,sy:h.sy,sx:h.sx,dyh:.4,zr:[clamp((x-1500)*.05,-14,30)+(d>0?-6:0),lerp(-34,14,k)*(1-up)-20*up],hv:4*Math.sin(T*2.4),uh:[d>0?5*spr(d,3,4):0,d>0?-5*spr(d,3,4):0],ml:[[173.5,.05],[174.9,.06]],og:{h:lerp(.14,.2,eo(u(T,D1,D1+.3))),st:'n'}});
