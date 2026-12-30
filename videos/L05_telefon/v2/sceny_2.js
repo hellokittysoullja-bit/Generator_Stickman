@@ -53,4 +53,4 @@ function s4d(c,T){bel(c);const z=lerp(1.0,1.1,ss(u(T,11.95,13.67))),d=SW4.reduce
  let q=[1290,1130,1];SW4.forEach((t,i)=>{const n=SW4[i+1]||99;if(T>=t-.2&&T<n-.2)q=kf(T,[[t-.2,[1290,1130,1]],[t-.04,[1110,900,.2],eo],[t,[1100,870,0]],[t+.15,[1080,560,0],eo],[t+.3,[1290,820,1],ss],[t+.42,[1290,1130,1],ss]])});lapa(c,q[0],q[1],-.3,q[2]*.8,{fl:1,s:.98});c.restore()}
 const PL=[[1.96,'s2',s2,['k_chasy0','v_bud','d_cif','ogon_n']],[4.08,'s3',s3,[...SLT,'stol_sverhu','lapa_kota']],[7.12,'s4a',s4a,[...X.SL,'d_sdat0','d_sdat1','d_kn_sdat0','d_kn_sdat1']],
  [8.25,'s4b',s4b,[...X.SL,'d_sdat0','d_sdat1','d_kn_sdat0','d_kn_sdat1','stena','komn','skam','kot_otdyh','ogon_g','ogon_n']],[9.4,'s4c',s4c,['k_zaval','k_zaval_bz','zr_k_zaval','zv_k_zaval','ogon_n','ogon_z','d_kal','d_skoba',...Array.from({length:14},(_,i)=>'d_l'+(i+1))]],[11.95,'s4d',s4d,[...SLT,'stena','komn_bk','nb_pered','lp_l','lp_r','lapa_kota']]];
-module.exports={PL,sdat};
+module.exports={PL,sdat,tyan};
