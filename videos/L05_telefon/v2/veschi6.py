@@ -154,6 +154,14 @@ def v_chas():
     s.save('ek_ch_1501')
 
 
+def v_sek():
+    """подпись «N сек» в окне загрузки: от нуля, чтобы двадцать секунд досчитались до конца"""
+    for n in range(20):
+        s = Sloi(190, 70)
+        s.tekst(4, 35, f'{n} сек', 50, 'Ruka800', '#e2433f')
+        s.save(f'ek_s{n}')
+
+
 V = {n: f for n, f in list(globals().items()) if n.startswith('v_') and callable(f)}
 if __name__ == '__main__':
     for n in sys.argv[1:] or V:
