@@ -257,7 +257,7 @@ const spektakl=(T,S,o={})=>{o={x:960,y:1010,h:760,...o};const M=razbor(S,o),k=M.
  // сдвиги от реакций с перемещением
  for(const p of P)if(p.tip=='reak'&&p.R.put&&T>p.t)x+=p.R.put(T-p.t)*p.k;
  // 2. вещь в лапе
- let nesu=null;for(const p of P){const t=T-p.t;if(p.tip=='derzhit'){if(t>=0)nesu={v:p.v,l:p.o.lapa||'R',w:1,t0:p.t,o:p.o}}else if(p.tip=='beret'){const d=p.o.d||.42;if(t<d){if(!p.o.nich&&(t>=-90))vesh.push({v:p.v,X:p.X,Y:p.Y,l:null,r:0});p.zh=0}else nesu={v:p.v,l:p.o.lapa||'R',w:sm((t-d)/.34),t0:p.t+d,o:p.o,X:p.X,Y:p.Y}}
+ let nesu=null;for(const p of P){const t=T-p.t;if(p.tip=='derzhit'){if(t>=0)nesu=p.v?{v:p.v,l:p.o.lapa||'R',w:1,t0:p.t,o:p.o}:null}else if(p.tip=='beret'){const d=p.o.d||.42;if(t<d){if(!p.o.nich&&(t>=-90))vesh.push({v:p.v,X:p.X,Y:p.Y,l:null,r:0});p.zh=0}else nesu={v:p.v,l:p.o.lapa||'R',w:sm((t-d)/.34),t0:p.t+d,o:p.o,X:p.X,Y:p.Y}}
   else if(p.tip=='kladet'){const d=p.o.d||.42;if(t>=d&&nesu){if(!p.o.daet)vesh.push({v:nesu.v,X:p.X,Y:p.Y,l:null,r:0,posle:p.o.posle});nesu=null}}}
  if(nesu&&nesu.w>0){const l=nesu.l,N=nesu.o.nes||NES[l];q={...q};q['r'+l]=duga(plecho(q,l),q['r'+l],tors(q,...N),nesu.w,1);q['l'+l]=lerp(q['l'+l],1,nesu.w);q['k'+l]='kul';if(l=='R')q.fr=1}
  // 3. жизнь, когда ничего не происходит: взгляд, перенос веса, ухо — редко и мелко

@@ -669,7 +669,7 @@ def sobrat(papka,stems=None):
     e=np.repeat(maximum_filter1d(ogib(kw(fx),.05)[::48],41),48)[:N];e=np.pad(e,(0,N-len(e)),'edge');g=np.minimum(1,VK*dB(POTOLOK)/np.maximum(e,1e-9));g=uniform_filter1d(minimum_filter1d(g[::48],15),15);fx*=np.interp(np.arange(N),np.arange(len(g))*48,g)[:,None].astype(np.float32);sum_pr=float((g<.98).mean())
     fx=fx*gu[:,None]+ud
     F_=ustup(F_,pr,-6)*(gf*gu)[:,None].astype(np.float32)
-    m=petlya(ld(A+'music/wisps_of_whorls.mp3',2)[:-SR],N,3*SR);g=np.ones(N,np.float32);g[:SR]=np.linspace(0,1,SR);g[-3*SR:]=np.linspace(1,0,3*SR);m*=float(VR*dB(MUZ)/np.sqrt(np.mean(m**2)))
+    m=petlya(ld(A+'music/wisps_of_whorls.mp3',2)[:-5*SR],N,3*SR);g=np.ones(N,np.float32);g[:SR]=np.linspace(0,1,SR);g[-3*SR:]=np.linspace(1,0,3*SR);m*=float(VR*dB(MUZ)/np.sqrt(np.mean(m**2)))
     m*=(g*gm*gu*dB(PRISED*pr))[:,None].astype(np.float32);go=np.c_[voice,voice]
     if stems is not None:stems.update(golos=go,muzyka=m,fon=F_,zvuki=fx,pr=pr,VR=VR,VK=VK)
     print(f'звуков {n} музыка под голосом {MUZ+PRISED:.0f} в паузах {MUZ:.0f} дБ, фон кусков {len(kuski)}, тишин {len(tih)}, ударов {len(pauz)}, прижато звуков {len(prizh)} (сумма прижата {100*sum_pr:.1f} % времени)')
