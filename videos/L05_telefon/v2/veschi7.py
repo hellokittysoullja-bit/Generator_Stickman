@@ -147,7 +147,7 @@ def v_zamok():
     K_, T_, O_ = '#e0876f', '#c96f5b', '#6a4038'
     holm = [(20, 730), (60, 640), (190, 590), (430, 574), (680, 588), (800, 640), (842, 730)]
     s.zaliv(holm, '#a9cf86', grad='#8fbb70', kray=0.07, volna=0.06)
-    s.liniya(holm, 5)
+    s.liniya(holm, 5, zam=True)
 
     def bash(x, y, w, h, kr, zn=1):
         q = pr(x, y, w, h, 5)

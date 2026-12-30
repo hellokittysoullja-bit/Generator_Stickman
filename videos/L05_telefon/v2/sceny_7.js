@@ -53,13 +53,13 @@ function s24a(c,T){bel(c);const t0=122.28,z=lerp(1,1.06,ss(u(T,118.35,121.2))),x
 const U24=[123.36,123.84,124.3];
 // бьющая лапа: плечо уходит за шерсть груди и не ложится на вторую перчатку
 function boksr(g,v){g.save();g.beginPath();g.rect(-200,-200,3200,3200);g.ellipse(925,1000,186,194,0,0,TAU);g.clip('evenodd');g.translate(1213+130*v-26,566-20*v);g.translate(70,440);g.rotate(-.05*v+.03);g.translate(-70,-440);pic(g,'boks_ruka2',-260,0);g.restore()}
-function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[TU_[0]+6,TU_[1]+66,2.15],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);
+function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[606,470,1.37],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);
  // телефон вместо груши
  c.save();c.translate(1560,-120);c.rotate(-kac);lin_(c,[[0,0],[2,160],[0,330]],13,TU,2);lin_(c,[[0,0],[2,160],[0,330]],7,'#e8b26a',2);tel(c,0,330+448*.8,.8,0,g=>lenta(g,T,U24,{i0:5}),{ten:0});c.restore();
  const bl=t=>{const d=T-t;return d<-.2||d>.3?0:d<-.07?-.5*ss(u(d,-.2,-.07)):d<0?lerp(-.5,1,u(d,-.07,0)):1-ss(u(d,.05,.3))},v=U24.reduce((a,t)=>a+bl(t),0),X_=800+v*46,Y_=1010;ten(c,820,1016,420,30,.36);
- kot(c,'k_boks',{x:X_,y:Y_,s:.5,T,r:.05*v-.01,hv:10*Math.sin(T*8)*(1-q),uh:[-3*v,3*v],og:{h:.13,st:'n'},nad:g=>{boksr(g,v)}});
+ kot(c,'k_boks',{x:X_,y:Y_,s:.5,T,r:.05*v-.01,zr:[-78*q,-34*q],hv:10*Math.sin(T*8)*(1-q)+3*Math.sin(T*2.4)*q,uh:[-3*v,3*v],og:{h:.13,st:'n'},nad:g=>{boksr(g,v)}});
  for(const t of U24)shtr(c,1335,560,60,190,9,-1.5,1.5,u(T,t,t+.22),15,t*7|0,'#ff8a2b');
  const uh=T>124.9;tucha(c,T,TU_[0],TU_[1]+6*Math.sin(T*2),.92*(1+.04*(uh?spr(T-124.92,3,6):0)),{q:2,vk:uh?.36:.5,gl:uh?[lerp(9,-1,ss(u(T,124.9,125.1))),-3]:[11,2],rot:uh?'u':'n'});
- if(T>125.36)bukvy(c,'скука',TU_[0]+4,TU_[1]+222,86,T,125.38,{dt:.03});c.restore()}
+ if(T>125.36)bukvy(c,'скука',TU_[0]-14,TU_[1]+224,88,T,125.38,{dt:.03});c.restore()}
 const PL=[[107.56,'s22',s22,['bumaga',...X.SL,'l_muzh','l_zhen','chainik','stiralka','v_tucha','ogon_n']],[111.75,'s23',s23,[...SLT,'v_korob','v_tucha','popkorn','myach','ogon_n',...KT('kot_kosit')]],[118.35,'s24a',s24a,[...SLT,...KT('kot_dumaet'),'k_ruki','v_sov1','v_sov2','v_sov3','v_sov4','ogon_n','ogon_z']],[122.9,'s24b',s24b,[...SLT,...KT('k_boks'),'boks_ruka2','v_tucha','ogon_n']]];
 module.exports={boksr,PL,tucha,bukvy};

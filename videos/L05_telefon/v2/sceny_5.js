@@ -13,7 +13,7 @@ function s15a(c,T){bel(c);const q=ss(u(T,68.75,69.5)),m=naezd([1240,1180,.80],[1
  c.restore()}
 // ---- 15б–16а. «благодаря одной схеме. Она простая и бесплатная»: лапа кладёт лист, два шага, ценник
 const KA=[1306,556,1.72],KP=(x,y)=>[(x-210)*KA[2],(y-260)*KA[2]];
-function s15b(c,T){bel(c);const t0=70.98,p=u(T,69.92,t0),e=eo(p),d=T-t0,z=lerp(1,1.05,u(T,71,74))*(1+.012*(d>0?spr(d,5,9):0)),sdv=back(u(T,71.6,71.9),1.25),x=lerp(960,KA[0],sdv),y=lerp(1650,KA[1],e),r=lerp(.22,-.022,e)+.05*Math.sin(Math.PI*u(T,71.6,71.9));c.save();kam(c,960,540,z*lerp(1.1,1,ss(u(T,71.5,71.9))));
+function s15b(c,T){bel(c);const t0=70.98,p=u(T,69.76,t0),e=eo(p),d=T-t0,z=lerp(1,1.05,u(T,71,74))*(1+.012*(d>0?spr(d,5,9):0)),sdv=back(u(T,71.6,71.9),1.25),x=lerp(960,KA[0],sdv),y=lerp(1500,KA[1],e),r=lerp(.22,-.022,e)+.05*Math.sin(Math.PI*u(T,71.6,71.9));c.save();kam(c,960,540,z*lerp(1.1,1,ss(u(T,71.5,71.9))));
  const L=e<1||T<71.5,k2=ei(u(T,71.12,71.5));
  nadst(c,'v_shema',x,y,r,KA[2],{w:420,h:520,vys:1-e*.9,a:.4,nad:g=>{g.save();g.scale(1/KA[2],1/KA[2]);
   const o=u(T,71.02,71.4);if(o>0){const P=[];for(let i=0;i<=34;i++){const a=-2.4+i/34*TAU*1.07;P.push([KP(208,82)[0]+Math.cos(a)*(236+i*.5),KP(208,82)[1]+Math.sin(a)*(84+i*.4)])}lin_(g,P,13,'#e2433f',5,false,o)}

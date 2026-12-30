@@ -55,14 +55,14 @@ function s48(c,T){bel(c);const g=gde(T),A=[170,545,.98],LV=[-530,640,.88];let m=
  else if(DY)kot(c,'k_dysh',{x:g.x,y:g.y+4,s:.27+.004*vz,T,dyh:.2,sy:1+.03*vz,sx:1+.015*vz,hv:3*Math.sin(T*2),og:{h:.13,st:'n'}});
  else if(W8)kot(c,'k_pech',{x:g.x,y:g.y+4,s:.30,T,zr:[-34,20],hv:3*Math.sin(T*3),ml:[[298.7,.08],[299.0,.08]],og:{h:.11,st:'n'}});
  else kot(c,T>296.2?'k_pech':'k_shag',{x:g.x,y:g.y+4,s:T>296.2?.30:.31,T,r:g.dv?.05*Math.sin(T*30):0,hv:9*Math.sin(T*12),uh:[4*Math.sin(T*18),-4*Math.sin(T*18)],og:{h:.13,st:'n'}});
- if(ot>.4){const k=back(u(T,300.4,300.6),2);c.save();c.translate(-760,-70);c.scale(k,k);nad(c,'1 шаг',0,0,290,{al:'center',ob:54});c.restore();c.save();c.translate(2090,1530);c.scale(k,k);nad(c,KAM.length+' шаг',0,0,300,{al:'center',ob:54});c.restore()}
+ if(ot>.4){const k=back(u(T,300.4,300.6),2);c.save();c.translate(-760,-70);c.scale(k,k);nad(c,'1 шаг',0,0,262,{al:'center',ob:50});c.restore();c.save();c.translate(2206,1520);c.scale(k,k);nad(c,KAM.length+' шаг',0,0,252,{al:'center',ob:48});c.restore()}
  c.restore()}
 const o_=(T,t)=>back(u(T,t,t+.22),1.5);
 const pesok2=(c,T)=>{const t=T>298.4&&T<299.3?T*1:T;pesok(c,t,0,0,.62,0)};
 // ---- 49. «Согласись, легче доделать работу»
-function s49(c,T){bel(c);const G=302.3,d=T-G,q=io(u(T,301.75,302.55)),m=naezd([1420,1150,.325*(1+.03*u(T,300.7,301.8))],[-610,640,.88],q);c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*8:0),m[2]);karta(c,T,{vse:1,gl:.4+.6*u(d,0,.2)});{c.save();c.translate(KAM[23][0]-330,KAM[23][1]+20);pesok2(c,T);c.restore()}ukaz(c,T,1,0,0);
- for(const i of [18,27])chert(c,KAM[i][0],KAM[i][1]-250,330,330,0,1,15,T);
- const a=1-ei(u(T,301.7,301.95));if(a>0){c.save();c.globalAlpha=a;c.save();c.translate(-760,-70);nad(c,'1 шаг',0,0,290,{al:'center',ob:54});c.restore();c.save();c.translate(2090,1530);nad(c,KAM.length+' шаг',0,0,300,{al:'center',ob:54});c.restore();c.restore()}
+function s49(c,T){bel(c);const G=302.3,d=T-G,q=io(u(T,301.75,302.55)),m=naezd([1420,1150,.325*(1+.03*u(T,300.7,301.8))],[-318,574,.80],q);c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*8:0),m[2]);karta(c,T,{vse:1,gl:.4+.6*u(d,0,.2)});{c.save();c.translate(KAM[23][0]-330,KAM[23][1]+20);pesok2(c,T);c.restore()}ukaz(c,T,1,0,0);
+ for(const i of [18,27]){chert(c,KAM[i][0],KAM[i][1]-250,330,330,0,1,15,T);nad(c,'15',KAM[i][0],KAM[i][1]-196,200,{al:'center',ob:38})}
+ const a=1-ei(u(T,301.7,301.95));if(a>0){c.save();c.globalAlpha=a;c.save();c.translate(-760,-70);nad(c,'1 шаг',0,0,262,{al:'center',ob:50});c.restore();c.save();c.translate(2206,1520);nad(c,KAM.length+' шаг',0,0,252,{al:'center',ob:48});c.restore();c.restore()}
  // один прыжок через один камень
  const p1=u(T,301.86,302.06),p2=u(T,302.08,G),x=p2>0?lerp(-440,-560,p2):lerp(0,-440,p1),y=p2>0?lerp(1010,1006,p2)-120*Math.sin(Math.PI*p2):1006-230*Math.sin(Math.PI*p1),gt=T>=302.08;
  puf(c,-546,1016,.60,'#8fb7ea');ten(c,x,1018,170,22,.35);if(!gt)kot(c,'kot_plechi',{x,y,s:.62,T,zr:[T<301.2?34*ss(u(T,300.8,300.95)):lerp(34,-40,eo(u(T,301.2,301.35))),0],hv:5*Math.sin(T*3),ml:[[301.15,.05]],og:{h:.12,st:'n'}});

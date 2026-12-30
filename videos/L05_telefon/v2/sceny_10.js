@@ -21,7 +21,7 @@ function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1015,.63],[1360,90
  if(d>0)shtr(c,FC[0]+40,FC[1]-60,150,290,8,-2.7,.3,u(d,0,.26),13,5);c.restore()}
 // ---- 30. «Почти наверняка ты скажешь себе „нет“, подождёшь двадцать секунд и вернёшься к делу»
 const N30=155.24;
-function voprosN(g,T){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#7cc4ff');b.addColorStop(1,'#4d86f0');g.fillStyle=b;g.fillRect(0,0,EW,EH);for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,.09)';g.beginPath();g.arc((i*137)%EW,(i*211+T*14)%EH,30+i*7,0,TAU);g.fill()}g.save();g.translate(203,150);g.scale(1.6,1.6);znachok(g,12,{bez:1});g.restore();for(const [s,y,q,cl] of [['Тебе правда',404,55,'#fff'],['туда надо?',478,60,'#ffe04a']])nad(g,s,203,y,q,{al:'center',ob:16,col:cl});
+function voprosN(g,T){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#7cc4ff');b.addColorStop(1,'#4d86f0');g.fillStyle=b;g.fillRect(0,0,EW,EH);for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,.09)';g.beginPath();g.arc((i*137)%EW,(i*211+T*14)%EH,30+i*7,0,TAU);g.fill()}g.save();g.translate(203,150);g.scale(1.6,1.6);znachok(g,12,{bez:1});g.restore();for(const [s,y,q,cl] of [['Тебе правда',404,50,'#fff'],['туда надо?',474,54,'#ffe04a']])nad(g,s,203,y,q,{al:'center',ob:16,col:cl});
  const n=T>N30,k=n?1-.09*Math.max(0,1-(T-N30)*7):1;for(const [t,y,c1,on] of [['Да',594,'#e8edf6',0],['Нет',724,n?'#41c96a':'#ffffff',1]]){g.save();g.translate(203,y);if(on)g.scale(k,k);g.beginPath();g.roundRect(-150,-52,300,104,40);g.fillStyle=c1;g.globalAlpha=on||!n?1:.6;g.fill();g.lineWidth=7;g.strokeStyle=TU;g.stroke();g.font='62px Ruka800';g.textAlign='center';g.fillStyle=on&&n?'#fff':TU;g.fillText(t,0,22);g.restore()}}
 function s30(c,T){bel(c);const d=T-N30,uh_=ei(u(T,155.62,156.0)),m=T<157.5?naezd([960,610,1.5],[985,610,1.86],ss(u(T,155.6,156.3))):naezd([985,610,1.86],[985,712,1.86],ss(u(T,157.66,158.1))),ZK=157.2;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,14)*3:0),m[2]*(1+.02*u(T,156.3,158.7)));
  const pr=T<155.9?.22+.02*(T-153):lerp(.28,1,u(T,155.9,157.12)),se=Math.max(0,Math.round(20*(1-u(T,155.9,157.12))));
@@ -71,8 +71,9 @@ function s36(c,T){bel(c);const f=T-198.24,q=ss(u(T,198.2,199.3)),q2=ss(u(T,199.9
  const Z=[[194.9,40,20],[196.0,40,20],[196.12,-46,-52],[196.75,-46,-52],[196.9,30,-60],[197.35,30,-60],[197.5,58,-22],[198.05,58,-22],[198.24,-40,58],[203.2,-40,58]];const zr=[kf(T,Z.map((e,i)=>i?[e[0],e[1],eo]:[e[0],e[1]])),kf(T,Z.map((e,i)=>i?[e[0],e[2],eo]:[e[0],e[2]]))];
  kot(c,'z_okno',{x:1672,y:1882,s:1,T,dyh:0,mig:0,zr:[zr[0]*.62,zr[1]*.62],hv:4*Math.sin(T*(T<198.2?1.6:4)),uh:[f>0?6*spr(f,3,4):0,f>0?-6*spr(f,3,4):0],ml:[[195.5,.12],[196.82,.05],[199.2,.06],[201.6,.06]],og:{h:lerp(.13,.22,sv),st:{n:1,z:0}}});
  // телефон под колпаком на краю стола: туда нельзя
- const hx=2860,hy=1640;ten(c,hx,hy+16,250,30,.42);c.save();c.translate(hx,hy-16);pic(c,'v_tlezh',-190,-114,380,217);c.restore();svet(c,hx,hy-40,240,'160,208,255',.3+.12*Math.sin(T*5));c.save();c.translate(hx,hy+20);c.scale(.84,.84);pic(c,'d_kolp',-300,-600,600,700);c.restore();
- const sek=clamp(15-Math.floor((T-195.3)*2.1),0,15);c.save();c.translate(hx,hy-610);nad(c,String(sek),0,0,120,{al:'center',ob:26});c.restore();
+ const hx=2860,hy=1640;ten(c,hx,hy+16,250,30,.42);c.save();c.translate(hx,hy-16);pic(c,'v_tlezh',-190,-114,380,217);c.restore();svet(c,hx,hy-40,240,'160,208,255',.3+.12*Math.sin(T*5));
+ // отсчёт — внутри колпака, над запертым телефоном
+c.save();c.translate(hx,hy+20);c.scale(.84,.84);pic(c,'d_kolp',-300,-600,600,700);c.restore();nad(c,String(clamp(15-Math.floor((T-195.3)*2.1),0,15)),hx,hy-200,150,{al:'center',ob:30});
  // свет от листа — на морду
  if(sv>0){svet(c,1200,1780,760,'255,206,110',.5*sv);svet(c,1350,1450,420,'255,214,130',.26*sv)}
  // лист: «Отчёт» ложится на бумагу в её же наклоне

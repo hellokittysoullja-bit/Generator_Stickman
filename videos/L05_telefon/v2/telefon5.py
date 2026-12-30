@@ -281,7 +281,7 @@ def limit():
             s.liniya(pr(10, 16, 320, 84, 30), 4.4, zam=True)
         s.zaliv(Q, c, kray=0.05)
         s.liniya(Q, 5, zam=True)
-        s.tekst(170, 50 + dy, 'Ещё 15 минут', 40, 'Ruka800', BEL, al='m')
+        s.tekst(170, 50 + dy, 'Ещё 15 минут', 35, 'Ruka800', BEL, al='m')
         s.save(n)
 
 

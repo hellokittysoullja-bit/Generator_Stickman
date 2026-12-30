@@ -72,7 +72,7 @@ def v_birka():
     q = krug(50, 68, 9)
     s.zaliv(q, '#ffffff', kray=0)
     s.liniya(q, 3.6, zam=True)
-    s.tekst(140, 70, '0 руб', 46, R8, '#d9403d', al='m')
+    s.tekst(137, 70, '0 руб', 41, R8, '#d9403d', al='m')
     s.save('v_birka')
 
 
@@ -112,8 +112,8 @@ def v_karta2():
         s.zaliv(q, c, kray=0.08)
         s.liniya(q, 4.6, zam=True)
         s.tekst(84, y, str(i + 1), 48, R8, al='m')
-        s.tekst(140, y - 22, a, 46, R8, al='l')
-        s.tekst(140, y + 26, b, 46, R8, al='l')
+        s.tekst(138, y - 22, a, 43, R8, al='l')
+        s.tekst(138, y + 25, b, 43, R8, al='l')
     s.save('v_karta2')
 
 
