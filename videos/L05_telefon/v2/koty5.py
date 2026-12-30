@@ -1,6 +1,8 @@
 """Коты и вещи из картинок L05 → слои без фона: огонёк срезан (в кадре живой), зрачки отдельно, закрытые глаза из меха.
 python3 koty5.py [имя…]; данные о глазах — zrachki5.json, позы — pozy5.json (хвост, уши — руками)."""
 
+import fcntl
+
 from glaz5 import *
 
 import cvet3
@@ -78,13 +80,21 @@ def glaza_avto(o, n=2):
     return sorted(R_)
 
 
+def zapis_glaz(n, glaza):
+    """глаза одной вырезки в общий файл: под замком, иначе параллельные нарезки стирают записи друг друга"""
+    with open(J + '.zamok', 'w') as z:
+        fcntl.flock(z, fcntl.LOCK_EX)
+        d = json.load(open(J)) if os.path.exists(J) else {}
+        d[n] = glaza
+        json.dump(d, open(J, 'w'), ensure_ascii=False)
+
+
 def gotovo(o, n, glaza=None, lapy=(), veki=True, zr=True, cvet=True, thr=47, lim=1.42):
     """слой, глаза без зрачков, зрачки, закрытые глаза"""
     if cvet:
         o = cvet3.kot_cvet(o, lapy)
         o = o[0] if isinstance(o, tuple) else o
         o = np.clip(o, 0, 255).round().astype(np.uint8)
-    d = json.load(open(J)) if os.path.exists(J) else {}
     if glaza is None and zr:
         glaza = glaza_avto(o)
         print('  глаза', n, glaza)
@@ -94,8 +104,7 @@ def gotovo(o, n, glaza=None, lapy=(), veki=True, zr=True, cvet=True, thr=47, lim
         bz[..., 3] = o[..., 3]
         sv(bz, n + '_bz')
         sv(z, 'zr_' + n)
-        d[n] = glaza
-        json.dump(d, open(J, 'w'), ensure_ascii=False)
+        zapis_glaz(n, glaza)
     if veki and glaza:
         sv(zakryt(o, [[e[0], e[1], max(e[2], e[3]) * 1.08, max(e[2], e[3]) * 1.08, 0, -1] for e in glaza], thr, lim), 'zv_' + n)
     return o
@@ -448,12 +457,12 @@ def k_kolpak():
     gotovo(q, 'k_kolpak', zr=False, lapy=[(180 - b[0], 1640 - b[1], 420 - b[0], 1800 - b[1]), (480 - b[0], 1640 - b[1], 740 - b[0], 1800 - b[1]), (1560 - b[0], 800 - b[1], 1740 - b[0], 1060 - b[1])], veki=False)
 
 
-def verh_hvosta(q, duga, niz):
+def verh_hvosta(q, duga, niz, kr=(30, 6)):
     """огонёк был срезан вместе с верхом завитка: дыра под дугой затянута соседним мехом, контур тушью по дуге"""
     h, w = q.shape[:2]
     D = np.array(duga, np.float32)
     M = np.zeros((h, w), np.uint8)
-    cv2.fillPoly(M, [np.concatenate([D, np.array([(D[-1, 0] + 6, niz), (D[0, 0] - 30, niz)], np.float32)]).round().astype(np.int32)], 1)
+    cv2.fillPoly(M, [np.concatenate([D, np.array([(D[-1, 0] + kr[1], niz), (D[0, 0] - kr[0], niz)], np.float32)]).round().astype(np.int32)], 1)
     x0, x1, y0, y1 = int(D[:, 0].min()) - 90, int(D[:, 0].max()) + 60, int(D[:, 1].min()) - 60, niz + 90
     f = q[y0:y1, x0:x1, :3].astype(np.float32)
     al = q[y0:y1, x0:x1, 3].astype(np.float32) / 255
