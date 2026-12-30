@@ -34,4 +34,4 @@ function nadst(c,n,x,y,r,s,o={}){const im=IMG[n],w=o.w??im.width,h=o.h??im.heigh
 // пометка карандашом пишется сама: k 0 … 1
 const POM3=JSON.parse(fs.readFileSync(D+'/sloi/pometki.json')),PK={};
 function pom3(c,n,x,y,s,k,col=[36,30,30]){if(k<=0)return;const I=POM3[n],f=k*I.n;let P=PK[n];if(!P){const t=createCanvas(I.w,I.h),g=cx(t);g.drawImage(IMG['pom_'+n],0,0);P=PK[n]={d:g.getImageData(0,0,I.w,I.h).data,o:createCanvas(I.w,I.h)}}const g=cx(P.o),id=g.createImageData(I.w,I.h),d=id.data;for(let i=0;i<d.length;i+=4){const a=P.d[i+3];if(!a)continue;const v=clamp((f-P.d[i])/1.6);if(v<=0)continue;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=a*v}g.putImageData(id,0,0);c.imageSmoothingQuality='high';c.drawImage(P.o,x,y,I.w*s,I.h*s)}
-module.exports={...E,pom3,load,pic,kus,kot,hop,bel,svet,ten,shtr,nadst,mip,R};
+module.exports={...E,GLAZ,psev,pom3,load,pic,kus,kot,hop,bel,svet,ten,shtr,nadst,mip,R};
