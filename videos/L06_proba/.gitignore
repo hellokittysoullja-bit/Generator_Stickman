@@ -1,0 +1,7 @@
+# копии и то, что пересобирается: исходники лежат в library/cat/originals (gen_spisok.json), x2 и закрытые глаза делает vosstanovit.py
+gen/
+x2/
+sloi/zv_*.png
+__pycache__/
+# готовые ролики отдаются владельцу файлом, в git их нет (как videos/*/final.mp4)
+*.mp4

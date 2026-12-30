@@ -1,5 +1,5 @@
 'use strict';
-// node proba.js kadry out.png t1 t2 … | seg out.mp4 f0 f1 | full out.png t
+// node proba.js hesh t1 t2 … — отпечатки кадров (сверка до/после правки) | kadry out.png t1 t2 … | seg out.mp4 f0 f1 | full out.png t
 const fs=require('fs'),{spawn}=require('child_process');const E=require('./dvig.js'),{createCanvas,W,H,FPS,cx}=E;const A=require('./sceny.js'),B=fs.existsSync(__dirname+'/sceny2.js')?require('./sceny2.js'):{};
 const S=Object.assign({},A,B);const PL=[[0,'s1'],[2.5,'s2'],[6.35,'s3'],[9.78,'s4'],[11.22,'s5'],[14.02,'s6'],[15.42,'s7'],[18.24,'s8'],[21.5,'s9'],[24.66,'s10'],[25.86,'s11'],[28.7,'s12'],[31.86,'s13'],[38.04,'s15'],[40.24,'s16'],[41.48,'s17'],[44.15,'s18']];const END=50.4;
 // где движение быстрое — смаз: средний из нескольких моментов внутри кадра
@@ -9,6 +9,7 @@ function kadr(T,mb=true){const m=mb&&MB.find(q=>T>=q[0]&&T<q[1]);let q0=PL.filte
 const SL=['zv_kot_skuka','zv_kot_kosit','zv_kot_tel2','zv_kot_lico','bumaga','mekh','ogon_n','ogon_z','ogon_g','stol','taburet','okno','telefon','stol_sverhu','glazami_telefona','kot_lico','lapa_bol','pom_chasy','kot_spina','kot_skuka','kot_kosit','kot_tel1','kot_tel2','kot_led'];
 (async()=>{const [,,cmd,out,...a]=process.argv;for(const n of [...SL,...(B.SL||[])])await E.load(n);
  if(cmd=='kadry'){const n=a.length,k=Math.ceil(Math.sqrt(n*1.0)),w=Math.floor(1920/k),h=Math.round(w*9/16),cn=createCanvas(1920,Math.ceil(n/k)*h),c=cx(cn);const t0=Date.now();a.forEach((t,i)=>{const f=kadr(+t);c.imageSmoothingQuality='high';c.drawImage(f,(i%k)*w,(i/k|0)*h,w-3,h-3);c.font='22px Shantell';c.fillStyle='#c00';c.strokeStyle='#fff';c.lineWidth=5;c.strokeText(t,(i%k)*w+8,(i/k|0)*h+h-12);c.fillText(t,(i%k)*w+8,(i/k|0)*h+h-12)});fs.writeFileSync(out,cn.toBuffer('image/png'));console.log(n,'кадров,',Math.round((Date.now()-t0)/n),'мс на кадр')}
+ else if(cmd=='hesh'){for(const t of [out,...a])console.log(t,require('crypto').createHash('sha1').update(Buffer.from(kadr(+t).data())).digest('hex').slice(0,16))}
  else if(cmd=='full'){fs.writeFileSync(out,kadr(+a[0]).toBuffer('image/png'))}
  else if(cmd=='seg'){const f0=+a[0],f1=+a[1],ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',W+'x'+H,'-r',FPS,'-i','-','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-threads','1',out],{stdio:['pipe','inherit','inherit']});const D=(process.env.DOP&&require(process.env.DOP));for(let f=f0;f<f1;f++){const k=kadr(f/FPS);if(D){const c=cx(k);c.setTransform(1,0,0,1,0,0);c.save();D(c,f/FPS,E);c.restore()}const b=Buffer.from(k.data());if(!ff.stdin.write(b))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('готово',f0,f1)}
  module.exports={}})();
