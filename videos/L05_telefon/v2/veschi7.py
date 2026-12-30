@@ -290,11 +290,33 @@ def v_ukaz():
         s.save(f'v_uk_{n}')
 
 
+def dver_ramka(a, dx=806):
+    """косяк и створка — белые, как в рисунке: голубое и песочное из коридора не заходит за проём"""
+    h, w = a.shape[:2]
+    m = np.zeros((h, w), np.uint8)
+    pr = np.array([(66, 119), (377, 84), (377, 900), (289, 861), (66, 852)], np.int32) + (dx, 0)
+    ob = np.array([(2, 0), (463, 0), (463, 944), (377, 900), (60, 856), (2, 850)], np.int32) + (dx, 0)
+    cv2.fillPoly(m, [ob], 1)
+    cv2.fillPoly(m, [pr], 0)
+    c = a[..., :3].astype(np.float32)
+    y = c.mean(2)
+    r = c[..., 0] - c[..., 2]
+    k = m * np.clip(np.maximum(-r - 7, r - 22) / 8, 0, 1) * np.clip((y - 120) / 70, 0, 1)
+    k = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 0.8)[..., None] * m[..., None]
+    z = y - cv2.GaussianBlur(y, (0, 0), 9)
+    b = np.array([254, 248, 244], np.float32) + z[..., None]
+    a[..., :3] = (c * (1 - k) + b * k).clip(0, 255).round().astype(np.uint8)
+    return a
+
+
 def dv_kom():
     """дверь в коридор: та же, что у третьего ученика, только без табуретки"""
     from PIL import Image as I
 
-    a = np.array(I.open(os.path.join(S5, 'uf_3.png')).convert('RGBA'))[:, 806:].copy()
+    u = dver_ramka(np.array(I.open(os.path.join(S5, 'uf_3.png')).convert('RGBA')))
+    u[751:777, 1058:1087] = u[751:777, 1018:1047]  # серый обрубок под ножкой табуретки — это её тень
+    I.fromarray(u).save(os.path.join(S5, 'uf_3.png'))
+    a = u[:, 806:].copy()
     h, w = a.shape[:2]
     m = np.zeros((h, w), np.uint8)
     cv2.fillPoly(m, [np.array([(100, 540), (352, 540), (352, 800), (330, 820), (90, 806)], np.int32)], 255)
@@ -308,7 +330,11 @@ def dv_kom():
     a[..., :3] = b
     a[3:936, w - 7 :, 3] = 255
     a = a[: 945]
-    I.fromarray(a).save(os.path.join(S5, 'dv_kom.png'))
+    m = np.zeros(a.shape[:2], np.uint8)  # угол чужого стола внизу и белый уголок над створкой
+    cv2.fillPoly(m, [np.array([(0, 826), (5, 838), (10, 851), (38, 853), (44, 944), (0, 944)], np.int32)], 1)
+    cv2.fillPoly(m, [np.array([(300, 0), (300, 29), (360, 21), (421, 15), (436, 18), (447, 25), (455, 22), (463, 17), (463, 0)], np.int32)], 1)
+    a[m > 0] = 0
+    I.fromarray(dver_ramka(a, 0)).save(os.path.join(S5, 'dv_kom.png'))
     print('dv_kom', a.shape)
 
 
