@@ -57,7 +57,7 @@ function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([
  // телефон вместо груши
  c.save();c.translate(1560,-120);c.rotate(-kac);lin_(c,[[0,0],[2,160],[0,330]],13,TU,2);lin_(c,[[0,0],[2,160],[0,330]],7,'#e8b26a',2);tel(c,0,330+448*.8,.8,0,g=>lenta(g,T,U24,{i0:5}),{ten:0});c.restore();
  const bl=t=>{const d=T-t;return d<-.2||d>.3?0:d<-.07?-.5*ss(u(d,-.2,-.07)):d<0?lerp(-.5,1,u(d,-.07,0)):1-ss(u(d,.05,.3))},v=U24.reduce((a,t)=>a+bl(t),0),X_=800+v*46,Y_=1010;ten(c,820,1016,420,30,.36);
- kot(c,'k_boks',{x:X_,y:Y_,s:.5,T,r:.05*v-.01,zr:[4,0],hv:10*Math.sin(T*8)*(1-q),uh:[-3*v,3*v],og:{h:.13,st:'n'},nad:g=>{boksr(g,v)}});
+ kot(c,'k_boks',{x:X_,y:Y_,s:.5,T,r:.05*v-.01,hv:10*Math.sin(T*8)*(1-q),uh:[-3*v,3*v],og:{h:.13,st:'n'},nad:g=>{boksr(g,v)}});
  for(const t of U24)shtr(c,1335,560,60,190,9,-1.5,1.5,u(T,t,t+.22),15,t*7|0,'#ff8a2b');
  const uh=T>124.9;tucha(c,T,TU_[0],TU_[1]+6*Math.sin(T*2),.92*(1+.04*(uh?spr(T-124.92,3,6):0)),{q:2,vk:uh?.36:.5,gl:uh?[lerp(9,-1,ss(u(T,124.9,125.1))),-3]:[11,2],rot:uh?'u':'n'});
  if(T>125.36)bukvy(c,'скука',TU_[0]+4,TU_[1]+222,86,T,125.38,{dt:.03});c.restore()}

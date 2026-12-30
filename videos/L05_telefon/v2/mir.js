@@ -2,7 +2,9 @@
 // Мир новой версии L05: движок и комната пробы L06, живой телефон с лентой, часы, предметы. Сцены — sceny_*.js, рендер — proba5.js
 const fs=require('fs'),V6=__dirname+'/../../L06_proba/',E=require(V6+'v3/dvig3.js'),X=require(V6+'v3/ekran3.js'),S6=require(V6+'v3/sceny3.js');
 const {loadImage}=require('/home/user/library_M/dvizhok/node_modules/@napi-rs/canvas');
-const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,kam,naezd,cx,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,kot,hop,bel,svet,ten,shtr,nadst,mip,R}=E,TU='#1d1716';
+const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,kam,naezd,cx,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,kot,hop,bel,svet,ten,nadst,mip,R}=E,TU='#1d1716';
+// штрихи удара: к концу тают по толщине, а не остаются чёрными точками
+const shtr=(c,x,y,r0,r1,n,a0,a1,k,w=8,q=1,col=TU)=>{if(k<=0||k>=1)return;const e=eo(k),w_=w*(1-k*.5)*Math.min(1,(1-k)*3);if(w_<1.6)return;for(let i=0;i<n;i++){const a=lerp(a0,a1,n>1?i/(n-1):.5),L=(r1-r0)*(.75+.5*hash(i+q)),s=r0+L*Math.max(0,e*1.25-.35),f=r0+L*e;if(f-s<2)continue;lin_(c,[[x+Math.cos(a)*s,y+Math.sin(a)*s],[x+Math.cos(a)*f,y+Math.sin(a)*f]],w_,col,i+q)}};
 const GDE=[__dirname+'/sloi'].concat(['v3/sloi','v2/sloi','sloi','x2'].map(p=>V6+p),__dirname+'/../../../library/predmety');
 const iskat=n=>GDE.map(p=>p+'/'+n+'.png').find(p=>fs.existsSync(p));
 async function load(n){if(IMG[n])return;const f=iskat(n);if(!f)throw Error('нет слоя '+n);IMG[n]=await loadImage(f)}
@@ -69,4 +71,4 @@ function vremya(c,T,ch,sp=1){pic(c,'te_vremya',0,0,EW,EH);const hh=Math.floor(ch
 const SLV=['te_vremya','ik_tt','ik_yt','ik_insta','ik_tg'],SLT=['tel5','kot_plechi','sh_ui','sh_solnce','sh_volna','sh_nosok','sg_ryba','sg_mysh','sg_mysh1','sg_tv','sg_popkorn2','sg_myach2','sg_klubok','sg_klubok1','sg_pech','sg_park',...['ryba','mysh','igra','popkorn','more','gol','klubok','noski','pech'].map(n=>'sh_f_'+n)],SLD=['te_dom','tel5',...IK.map(q=>'ik_'+q[0])];
 // «выпрыгивание»: до начала строго ноль — иначе остаток округления рисовал точки и раздувал цифры до своего времени
 const back0=(x,s)=>x<=0?0:x>=1?1:back(x,s);
-module.exports={...E,...S6.pom,back:back0,X,TU,IK,ikM,IKR,znachok,domoy,SLD,load,iskat,nad,krP,serd,EW,EH,ROL,POR,rolik,lenta,tel,uved,sred,SLT,strel,ostalos,cifer,budil,konf,derzh,vremya,SLV,ramka};
+module.exports={...E,...S6.pom,shtr,back:back0,X,TU,IK,ikM,IKR,znachok,domoy,SLD,load,iskat,nad,krP,serd,EW,EH,ROL,POR,rolik,lenta,tel,uved,sred,SLT,strel,ostalos,cifer,budil,konf,derzh,vremya,SLV,ramka};

@@ -37,7 +37,7 @@ function s16v(c,T){bel(c);const J=[[76.36,76.62],[76.86,77.14],[77.24,77.56]],P4
  if(!pad)kus_(-20,-40,1760,1140,0);else{
   if(pad<1)kus_(590,395,1760,900,pad*1100);
   // флажок остался там, где была верхняя ступень
-  kus_(1290,-40,1760,408,0);kus_(-20,780,1760,1140,0);
+  kus_(1290,-40,1760,391,0);kus_(1327,391,1380,424,0);kus_(-20,780,598,1140,0);kus_(598,803,1760,1140,0);
   c.save();c.translate(ST[0],ST[1]-300*ST[2]);c.scale(ST[2],ST[2]);c.save();put(c,[[590,806],[1690,800],[1560,866],[1440,916],[590,916]]);c.fillStyle='#fde4be';c.fill();c.clip();for(const [a,b,e] of [[620,830,900],[700,852,1240],[1010,836,1480],[640,880,860],[980,892,1380]])lin_(c,[[a,b],[(a+e)/2,b+3],[e,b-1]],2.6,'#eec894',a);c.restore();lin_(c,[[590,805],[1100,802],[1690,799]],7,TU,3);lin_(c,[[590,915],[1000,914],[1440,914]],6,TU,5);lin_(c,[[1440,914],[1560,862],[1690,799]],6,TU,7);
   c.setLineDash([26,20]);c.lineWidth=6;c.strokeStyle='#a9a2a6';c.lineJoin='round';for(const P of PUN){c.beginPath();P.forEach((q,k)=>k?c.lineTo(...q):c.moveTo(...q));c.stroke()}c.setLineDash([]);c.restore()}
  const F=SP(1337,20),vniz=T>T2;

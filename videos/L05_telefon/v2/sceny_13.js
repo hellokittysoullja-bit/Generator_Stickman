@@ -46,8 +46,8 @@ function s48(c,T){bel(c);const g=gde(T),A=[170,545,.98],LV=[-530,640,.88];let m=
  const KA=KAM[18],KB=KAM[23],KC=KAM[27];
  if(r1>0&&T<298.3){c.save();c.globalAlpha=1-u(T,298.0,298.2);chert(c,KA[0],KA[1]-250,330,330,0,r1,o1,T);c.restore();if(T>296.9&&T<298.1){const n=o1;c.save();c.translate(KA[0]+470,KA[1]-420);nad(c,String(n),0,0,190,{al:'center',ob:34});c.restore()}}
  {const k=o_(T,290.4);c.save();c.translate(KB[0]-330,KB[1]+20);c.scale(k,k);pesok2(c,T);c.restore()}
- if(T>298.4&&T<299.4){const mi=5*(1-u(T,298.5,299.2));c.save();c.translate(KB[0]-330,KB[1]-560);nad(c,Math.floor(mi)+':'+String(Math.floor(mi%1*60)).padStart(2,'0'),0,0,150,{al:'center',ob:30});c.restore()}
- if(r2>0){chert(c,KC[0],KC[1]-250,330,330,0,r2,o2,T);if(T<300.3){c.save();c.translate(KC[0]+470,KC[1]-420);nad(c,String(o2),0,0,190,{al:'center',ob:34});c.restore()}}
+ if(T>298.4&&T<299.26){const mi=5*(1-u(T,298.5,299.12));c.save();c.globalAlpha=1-u(T,299.16,299.26);c.translate(KB[0]-330,KB[1]-560);nad(c,Math.floor(mi)+':'+String(Math.floor(mi%1*60)).padStart(2,'0'),0,0,150,{al:'center',ob:30});c.restore()}
+ if(r2>0){chert(c,KC[0],KC[1]-250,330,330,0,r2,o2,T);if(T>299.5&&T<300.3){c.save();c.translate(KC[0]+470,KC[1]-420);nad(c,String(o2),0,0,190,{al:'center',ob:34});c.restore()}}
  // кот
  const nd=T<293.2?0:1,DY=(T>296.72&&T<298.0)||T>299.5,W8=T>298.4&&T<299.26,vz=DY?Math.sin((T-296.72)*TAU*.75)*.5+.5:0;
  ten(c,g.x,(T<293.2?1000:lerp(g.y,TK(g.n)[1],1))+6,150,20,.32);

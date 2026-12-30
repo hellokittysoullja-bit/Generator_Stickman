@@ -12,8 +12,12 @@ function s2(c,T){bel(c);const b=u(T,1.9,2.4),x=lerp(-560,800,1-Math.pow(1-b,1.7)
 // ---- 3. «…и ты перестанешь залипать»: лапа прилипла к экрану, тянет — и отлипает
 const P3=[2250,1010],A3=-.4,N3=[.52,.854],OP=[[-148,-66],[-66,-150],[44,-154],[140,-76],[-10,-120]];
 // тянучка от экрана к лапе: у концов толстая, посередине тонкая; k — уже лопнула
-function tyan(c,A,B,w,k,q){const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);if(L<6)return;const nx=-dy/L,ny=dx/L,ton=clamp(1.1-L/330,.2,1),kus_=(P,Q,l)=>{const a=[],b=[],n=12;for(let i=0;i<=n;i++){const t=i/n,X_=lerp(P[0],Q[0],t*l),Y_=lerp(P[1],Q[1],t*l),h=w*(k>0?lerp(1.1,.12,Math.pow(t,.6)):lerp(1.25,ton,Math.sin(Math.PI*t)**.55)),v=k>0?Math.sin(t*5+q)*10*l*t:0;a.push([X_+nx*(h+v),Y_+ny*(h+v)]);b.push([X_-nx*(h-v),Y_-ny*(h-v)])}put(c,a.concat(b.reverse()));c.fillStyle='#ff9db4';c.fill();c.lineWidth=6;c.lineJoin='round';c.strokeStyle=TU;c.stroke();lin_(c,a.slice(1,n-1).map((p,i)=>[lerp(p[0],b[n-1-i][0],.3),lerp(p[1],b[n-1-i][1],.3)]),4.5,'#ffd7e0',q)};
- if(k<=0)kus_(A,B,1);else if(k<1){const l=.5*(1-eo(k));kus_(A,B,l);kus_(B,A,l)}else{c.beginPath();c.ellipse(A[0],A[1],w*1.3,w*.9,0,0,TAU);c.fillStyle='#ff9db4';c.fill();c.lineWidth=5;c.strokeStyle=TU;c.stroke()}}
+function tyan(c,A,B,w,k,q){if(k>=1)return;const e=k>0?ei(k):0,P=[lerp(A[0],B[0],e),lerp(A[1],B[1],e)],dx=B[0]-P[0],dy=B[1]-P[1],L=Math.hypot(dx,dy),pr=Math.hypot(B[0]-A[0],B[1]-A[1]);if(pr<6)return;
+ // приклеена: лепёшка на стекле и жгут к лапе; отлипла — круглая капля летит за лапой
+ const nx=L>1?-dy/L:0,ny=L>1?dx/L:0,ton=clamp(1.1-pr/330,.26,1),a=[],b=[],n=18,v=k>0?Math.sin(k*9+q)*9*(1-k):0;for(let i=0;i<=n;i++){const t=i/n,h=w*(k>0?lerp(.62,1.05,t)*(1-.5*Math.sin(Math.PI*t)):lerp(1.02,ton,Math.pow(Math.sin(Math.PI*Math.min(1,t*1.02)),.5))),m=v*Math.sin(Math.PI*t);a.push([P[0]+dx*t+nx*(h+m),P[1]+dy*t+ny*(h+m)]);b.push([P[0]+dx*t-nx*(h-m),P[1]+dy*t-ny*(h-m)])}
+ const kap=()=>{c.beginPath();if(k>0)c.arc(P[0],P[1],w*.86,0,TAU);else c.ellipse(P[0],P[1]+w*.1,w*1.42,w*1.04,0,0,TAU)},zh=()=>put(c,a.concat(b.slice().reverse()));
+ c.lineJoin='round';c.strokeStyle=TU;c.lineWidth=12;if(L>8){zh();c.stroke()}kap();c.stroke();c.fillStyle='#ff9db4';if(L>8){zh();c.fill()}kap();c.fill();
+ if(L>40)lin_(c,a.slice(3,n-2).map((p,i)=>[lerp(p[0],b[i+3][0],.3),lerp(p[1],b[i+3][1],.3)]),4.5,'#ffd7e0',q);c.save();c.translate(P[0]-w*(k>0?.3:.62),P[1]-w*(k>0?.34:.34));c.rotate(-.5);c.beginPath();c.ellipse(0,0,w*.3,w*.15,0,0,TAU);c.fillStyle='#fff';c.globalAlpha=.85;c.fill();c.restore()}
 function s3(c,T){bel(c);const rv=kf(T,[[4.08,0],[4.3,0],[4.44,58,eo],[4.6,0,ei],[4.74,0],[4.9,104,eo],[5.06,0,ei],[5.12,0],[5.4,250,eo],[5.62,300],[5.78,345],[5.9,1100,ei]]),SN=[5.5,5.58,5.66,5.73,5.79],d=T-5.8,dr=(rv>4&&T<5.8)?Math.sin(T*TAU*12)*2.2*clamp(rv/200):0,z=lerp(1.0,1.08,u(T,4.08,5.8)),tr=spr(d,6,8)*12*(d>0?1:0);
  // потом лапа возвращается и отодвигает погасший телефон
  const uh=T>6.3?kf(T,[[6.3,0],[6.86,1,x=>x*x*(3-2*x)]]):0,gas=.97*u(T,6.1,6.2),x=P3[0]-uh*1500+rv*.05*(T<5.8?1:0),y=P3[1]+uh*330+rv*.06*(T<5.8?1:0),r=.03-uh*.5+dr*.002;
@@ -21,7 +25,6 @@ function s3(c,T){bel(c);const rv=kf(T,[[4.08,0],[4.3,0],[4.44,58,eo],[4.6,0,ei],
  const Q=[P3[0]+74,P3[1]+150],L=[Q[0]+N3[0]*rv+dr,Q[1]+N3[1]*rv];
  if(T<6.12)OP.forEach((o,i)=>{const a=A3,ox=o[0]*Math.cos(a)-o[1]*Math.sin(a),oy=o[0]*Math.sin(a)+o[1]*Math.cos(a),k=u(T,SN[i],SN[i]+.16);tyan(c,[Q[0]+ox,Q[1]+oy],[L[0]+ox*.94,L[1]+oy*.94+8],27-i%2*5,k,i)});
  if(T<5.92)lapa(c,L[0],L[1],A3+.03*Math.sin(T*3),T>5.8?u(T,5.8,5.9):.1*clamp(rv/100),{fl:1,s:1.02});
- for(const s of SN)shtr(c,(Q[0]+L[0])/2,(Q[1]+L[1])/2,30,110,5,0,TAU*.8,u(T,s,s+.16),7,s*9|0);
  if(T>6.02){const q=kf(T,[[6.02,[P3[0]+900,P3[1]+980,1]],[6.28,[P3[0]+262,P3[1]+190,.1],eo],[6.34,[P3[0]+250,P3[1]+186,0]],[6.86,[P3[0]-560,P3[1]+330,0],x=>x*x*(3-2*x)],[7.12,[P3[0]-240,P3[1]+900,.8],ei]]);lapa(c,q[0],q[1],-.72,q[2],{fl:1,s:1.02})}c.restore()}
 // ---- 4а. «Недавно я доделал…»: кнопка «Сдать» на экране ноутбука
 const OW=[504,372],KB=[OW[0]+304,OW[1]+300];
