@@ -2,7 +2,7 @@
 // 5:03–5:39. Первые три дня хуже: мозг злится и успокаивается; один вечер, тридцать дней, «до и после», четыре часа
 const M=require('./mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,serd,POR,strel,komnata,okno,lampa,LAM,okr}=M;
-const {pyl}=require('./sceny_4.js'),{kartochka}=require('./sceny_6.js'),{bukvy}=require('./sceny_7.js'),{galka,chasy4}=require('./sceny_11.js'),{domik}=require('./sceny_10.js'),{tyan}=require('./sceny_2.js');
+const {pyl}=require('./sceny_4.js'),{kartochka}=require('./sceny_6.js'),{bukvy,boksr}=require('./sceny_7.js'),{galka,chasy4}=require('./sceny_11.js'),{domik}=require('./sceny_10.js'),{tyan}=require('./sceny_2.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat),SLK=['bumaga','stena','komn','skam','kot_spina','obl1','obl2','kusty','lampa','ogon_n','ogon_z'];
 // след лапки
 const sled=(c,x,y,s,col,r=0)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);c.fillStyle=col;for(const [X_,Y_,a,b,q] of [[-58,-14,19,26,-.5],[-22,-52,20,28,-.15],[22,-52,20,28,.15],[58,-14,19,26,.5]]){c.beginPath();c.ellipse(X_,Y_,a,b,q,0,TAU);c.fill()}c.beginPath();c.moveTo(0,-10);c.bezierCurveTo(34,-10,60,32,48,54);c.bezierCurveTo(38,72,16,60,0,60);c.bezierCurveTo(-16,60,-38,72,-48,54);c.bezierCurveTo(-60,32,-34,-10,0,-10);c.fill();c.restore()};
@@ -42,7 +42,7 @@ function s51a(c,T){steny(c);const q=ss(u(T,312.6,313.5)),d=T-K51,bk=T>315.2,m=na
  if(!bk){const nz=NZ.some(t=>T>=t&&T<t+.15),ot=d>0?eo(u(d,0,.16)):0,h=d>0?hop(T,K51+.02,40):{y:0,sy:1,sx:1},hv=5*Math.sin(T*(d<0?7:2.4)+0),zl=ss(u(T,314.7,315.15));
   if(nz)kot(c,'kn_a',{x:1157,y:1500,s:1,T,dyh:.3,hv,og:{h:.2,st:'n'}});else kot(c,'kn_b',{x:1180-46*ot,y:1490+h.y,s:1,sy:h.sy,sx:h.sx,r:-.05*ot+zl*.01*Math.sin(T*50),T,dyh:.4,zr:d>0?[kf(T,[[K51,0],[K51+.15,8,eo],[314.3,8],[314.45,-6,eo],[314.9,-6],[315.0,12,eo]]),kf(T,[[K51,0],[K51+.15,-16,eo],[314.3,-16],[314.45,16,ss],[314.9,16],[315.0,2,eo]])]:[0,0],hv,uh:[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0],ml:[[310.05,.05],[314.6,.05]],og:{h:lerp(d>0?.12:.17,.24,zl),st:'n'}})}
  else{const bl=t=>{const d=T-t;return d<-.16||d>.28?0:d<-.06?-.5*ss(u(d,-.16,-.06)):d<0?lerp(-.5,1,u(d,-.06,0)):1-ss(u(d,.05,.24))},v=U51.reduce((a,t)=>a+bl(t),0),h=hop(T,315.22,50);ten(c,760,1884,520,28,.36);
-  kot(c,'k_boks',{x:714+v*66,y:1880+h.y,s:.66,T,r:.05*v-.01,sy:h.sy,sx:h.sx,zr:[4,0],hv:10*Math.sin(T*8),uh:[-3*v,3*v],og:{h:.21,st:'n'},nad:g=>{g.save();g.translate(1213+130*v-26,566-20*v);g.translate(70,440);g.rotate(-.05*v+.03);g.translate(-70,-440);pic(g,'boks_ruka',0,0);g.restore()}});
+  kot(c,'k_boks',{x:714+v*66,y:1880+h.y,s:.66,T,r:.05*v-.01,sy:h.sy,sx:h.sx,zr:[4,0],hv:10*Math.sin(T*8),uh:[-3*v,3*v],og:{h:.21,st:'n'},nad:g=>{boksr(g,v)}});
   for(const t of U51)shtr(c,1560,1290,80,240,10,1.6,4.7,u(T,t,t+.2),16,t*7|0,'#ff8a2b');dym(c,520,900,330,T*1.8,.6,1);dym(c,960,860,330,T*1.8,.6,2.4)}
  c.restore()}
 // ---- 51б. «К телефону тянет ещё сильнее»: магнит, лапы скребут пол
@@ -67,7 +67,7 @@ const DN=[[320.4,4,'k_boks',.62,820,.22,'n'],[320.84,5,'kot_dumaet',.74,900,.15,
 function s52b(c,T){steny(c);let i=0;while(i<3&&T>=DN[i+1][0])i++;const [t0,n,p,s,x,og,st]=DN[i],d=T-t0,m=naezd([1330,1130,.74],[1180,1130,.84],ss(u(T,321.7,323.1)));c.save();kam(c,m[0],m[1],m[2]);mozgi(c);listok(c,560,700,1.75,n,T,t0);pult(c,T,[],300,{ud:i==0?.6*Math.sin(T*40)*Math.exp(-d*4):0});
  if(i>1)pautina(c,1550,1444,190,-Math.PI*.985,-Math.PI*.56,ss(u(T,321.3,321.9)));
  const h=hop(T,t0,24+(i==3?20:0));ten(c,x+20,1884,440,28,.36);
- kot(c,p,{x,y:1880+h.y,s,sy:h.sy,sx:h.sx,T,r:i==0?.02*Math.sin(T*30):0,zr:i==1?[lerp(18,4,ss(u(T,321.0,321.15))),-10]:i==2?[26,-14]:null,hv:i==0?10*Math.sin(T*9):5*Math.sin(T*2.2),uh:[4*spr(d,3,5),-4*spr(d,3,5)],og:{h:og,st},nad:i?undefined:g=>pic(g,'boks_ruka',1187,566)});c.restore()}
+ kot(c,p,{x,y:1880+h.y,s,sy:h.sy,sx:h.sx,T,r:i==0?.02*Math.sin(T*30):0,zr:i==1?[lerp(18,4,ss(u(T,321.0,321.15))),-10]:i==2?[26,-14]:null,hv:i==0?10*Math.sin(T*9):5*Math.sin(T*2.2),uh:[4*spr(d,3,5),-4*spr(d,3,5)],og:{h:og,st},nad:i?undefined:g=>boksr(g,0)});c.restore()}
 // ---- 53а. «Вот так за один вечер можно перестать залипать в телефоне»: вечер, лапы отлипают
 const L53=[325.2,325.42,325.7],V53=325.74;
 function s53a(c,T){bel(c);const k=kf(T,[[323.15,.18],[325.0,1,x=>x*x*(3-2*x)]]),on=324.42,lk=u(T,on,on+.12),d=T-V53,z=lerp(.93,1.0,u(T,323.15,327))*(d>0?1+.02*spr(d,5,8):1);c.save();kam(c,2330-120*ss(u(T,325.6,326.4))+(d>0?spr(d,8,10)*8:0),700,z);komnata(c,g=>X.ekr(g,T,{got:1,chas:T<324.3?'1840':'2108'}),{okno:()=>okno(c,T,k,{dx:1500*ss(u(T,323.15,325.2))})});lampa(c,lk);
@@ -128,6 +128,6 @@ function s54v(c,T){bel(c);const mi=20*ss(u(T,336.3,337.3)),d=T-S54,m=naezd([1560
  chasy4(c,T,2440,540,1.75,9+mi/60,mi/60);if(d>-.05){const e=back(u(d,-.05,.13),2);c.save();c.translate(2440,1080);c.scale(e,e);nad(c,'20 минут',0,0,190,{al:'center',ob:40,col:'#ff6a4d'});c.restore();shtr(c,2440,540,430,540,12,0,TAU,u(d,0,.26),15,7)}c.restore()}
 
 const BR=['mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','kalendar','ogon_n','bumaga'];
-const PL=[[303.5,'s50',s50,[...SLT,...BR,...KT('kn_a'),...KT('kn_b')]],[309.72,'s51a',s51a,[...SLT,...BR,...KT('kn_a'),...KT('kn_b'),...KT('k_boks'),'boks_ruka']],[316.2,'s51b',s51b,[...SLT,...BR,'v_magnit','k_magnit','k_kolpak']],[318.72,'s52a',s52a,['v_karta2','lapa_kota','bumaga']],[320.4,'s52b',s52b,[...SLT,...BR,'ogon_g','boks_ruka',...KT('k_boks'),...KT('kot_dumaet'),...KT('k_pech'),...KT('kot_otdyh')]],
+const PL=[[303.5,'s50',s50,[...SLT,...BR,...KT('kn_a'),...KT('kn_b')]],[309.72,'s51a',s51a,[...SLT,...BR,...KT('kn_a'),...KT('kn_b'),...KT('k_boks'),'boks_ruka2']],[316.2,'s51b',s51b,[...SLT,...BR,'v_magnit','k_magnit','k_kolpak']],[318.72,'s52a',s52a,['v_karta2','lapa_kota','bumaga']],[320.4,'s52b',s52b,[...SLT,...BR,'ogon_g','boks_ruka2',...KT('k_boks'),...KT('kot_dumaet'),...KT('k_pech'),...KT('kot_otdyh')]],
  [323.15,'s53a',s53a,[...SLT,...SLK,...X.SL,'k_magnit',...KT('k_upal')]],[327.0,'s53b',s53b,['ogon_n','ogon_g',...KT('k_shag'),...KT('kot_otdyh')]],[329.3,'s53v',s53v,['z_ust',...KT('z_bodr'),'lapa_kota']],[333.35,'s54a',s54a,['lapa_kota','bumaga']],[334.66,'s54b',s54b,['d_nast','ogon_n','ogon_g',...KT('z_nau')]],[336.02,'s54v',s54v,['d_nast','ogon_n','tel_zad','nbt_lapa',...KT('z_nbt')]]];
 module.exports={PL,sled,pautina,listok};

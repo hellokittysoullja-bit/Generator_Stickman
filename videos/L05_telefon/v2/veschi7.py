@@ -286,7 +286,7 @@ def v_ukaz():
         s.liniya(P, 6.5, zam=True)
         x0 = w - 48 if zn < 0 else 48
         s.zaliv(krug(x0, 92, 8), '#8a5b33', kray=0)
-        s.tekst(w / 2 + (18 if zn < 0 else -18), 94, t, 104, R8, al='m')
+        s.tekst(w / 2 + (14 if zn < 0 else -10), 94, t, 88 if zn < 0 else 90, R8, al='m')
         s.save(f'v_uk_{n}')
 
 
