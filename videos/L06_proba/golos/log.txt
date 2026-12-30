@@ -1,0 +1,6 @@
+    [L06p] заказ 01a2c5c8-9773-76b4-941c-54bbfec46b3f создан, жду готовности...
+    [L06p] аудио скачано: /home/user/Generator_Stickman/videos/L06_proba/golos/section_00.mp3
+    [L06p] alignment распознан (726 символов)
+{'section': 'L06p', 'order_id': '01a2c5c8-9773-76b4-941c-54bbfec46b3f', 'status': 'completed', 'audio_path': '/home/user/Generator_Stickman/videos/L06_proba/golos/section_00.mp3', 'reason': None}
+47.490563
+КОНЕЦ 0
