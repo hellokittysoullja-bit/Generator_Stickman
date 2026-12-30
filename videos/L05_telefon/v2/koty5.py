@@ -125,6 +125,41 @@ def bez_teni(o, y0):
     return o
 
 
+def bez_kajmy(o, r=9):
+    """белые уголки между прядями и светлые точки у края вырезки — вон (на тёмном фоне они светятся)"""
+    L = lab_(o)
+    C = np.hypot(L[..., 1], L[..., 2])
+    H, W_ = o.shape[:2]
+    # белое, выходящее наружу: стенка — тёмное, вода — от края листа
+    sv_ = ((L[..., 0] > 56) & (C < 20) | (o[..., 3] < 40)).astype(np.uint8)
+    pd = cv2.copyMakeBorder(sv_, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=1)
+    k, lb, st, _ = cv2.connectedComponentsWithStats(pd, 4)
+    vn = (lb == lb[0, 0])[1:-1, 1:-1]
+    # уголки за волоском: маленькие светлые пятна рядом с наружным
+    rjd = cv2.dilate(vn.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    k, lb, st, _ = cv2.connectedComponentsWithStats((sv_ > 0).astype(np.uint8) * (vn == 0), 8)
+    for i in range(1, k):
+        x, y, w, h, n = st[i]
+        if n < 1400 and rjd[y : y + h, x : x + w][lb[y : y + h, x : x + w] == i].any():
+            vn[y : y + h, x : x + w][lb[y : y + h, x : x + w] == i] = True
+    m = cv2.GaussianBlur(cv2.dilate(vn.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.8)
+    q = o.astype(np.float32)
+    kr = cv2.GaussianBlur(cv2.dilate(vn.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1.6) * np.clip((L[..., 0] - 30) / 20, 0, 1) * np.clip((24 - C) / 8, 0, 1)
+    q[..., :3] = q[..., :3] * (1 - kr[..., None]) + np.array([26, 23, 26], np.float32) * kr[..., None]
+    q[..., 3] *= 1 - m
+    return q.clip(0, 255).round().astype(np.uint8)
+
+
+def nochnoy(n, m):
+    """тот же кот для тёмных сцен: без светлой каймы; имя m"""
+    for p in ('', '_bz'):
+        sv(bez_kajmy(np.asarray(Image.open(os.path.join(S5, n + p + '.png'))).copy()), m + p)
+    for p in ('zr_', 'zv_'):
+        f = os.path.join(S5, p + n + '.png')
+        if os.path.exists(f):
+            Image.open(f).save(os.path.join(S5, p + m + '.png'), compress_level=6)
+
+
 def kroshki(o, dn=170):
     """светлые крошки пола под лапами — вон: пустота затекает во всё светлое бесцветное у нижнего края"""
     h = o.shape[0]
@@ -413,6 +448,54 @@ def k_kolpak():
     gotovo(q, 'k_kolpak', zr=False, lapy=[(180 - b[0], 1640 - b[1], 420 - b[0], 1800 - b[1]), (480 - b[0], 1640 - b[1], 740 - b[0], 1800 - b[1]), (1560 - b[0], 800 - b[1], 1740 - b[0], 1060 - b[1])], veki=False)
 
 
+def verh_hvosta(q, duga, niz):
+    """огонёк был срезан вместе с верхом завитка: дыра под дугой затянута соседним мехом, контур тушью по дуге"""
+    h, w = q.shape[:2]
+    D = np.array(duga, np.float32)
+    M = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(M, [np.concatenate([D, np.array([(D[-1, 0] + 6, niz), (D[0, 0] - 30, niz)], np.float32)]).round().astype(np.int32)], 1)
+    x0, x1, y0, y1 = int(D[:, 0].min()) - 90, int(D[:, 0].max()) + 60, int(D[:, 1].min()) - 60, niz + 90
+    f = q[y0:y1, x0:x1, :3].astype(np.float32)
+    al = q[y0:y1, x0:x1, 3].astype(np.float32) / 255
+    m = M[y0:y1, x0:x1]
+    # дыра: светлое или прозрачное под дугой, с запасом, чтобы не осталось каймы
+    d = ((f.min(2) > 168) | (al < 0.8)) & (m > 0)
+    d = cv2.dilate(d.astype(np.uint8), np.ones((9, 9), np.uint8)) & cv2.dilate(m, np.ones((3, 3), np.uint8))
+    vne = ((m == 0) & ((f.min(2) > 168) | (al < 0.8))).astype(np.uint8)
+    # снаружи дуги — белый лист: красить от него нельзя
+    k = 3
+    sm = cv2.resize(f.clip(0, 255).astype(np.uint8), None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA)
+    ms = cv2.resize(cv2.dilate(d | vne, np.ones((7, 7), np.uint8)), (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_NEAREST)
+    z = cv2.inpaint(sm, ms, 9, cv2.INPAINT_TELEA)
+    z = cv2.resize(cv2.GaussianBlur(z, (0, 0), 1.6), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    zerno = f - cv2.GaussianBlur(f, (0, 0), 5)
+    zerno = np.roll(np.where((d | vne)[..., None] > 0, 0, zerno), (-46, 30), (0, 1))
+    z = z + np.clip(zerno, -14, 14)
+    a_ = cv2.GaussianBlur(d.astype(np.float32), (0, 0), 1.6)[..., None] * np.maximum(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8), (d > 0) * 1.0)[..., None]
+    q[y0:y1, x0:x1, :3] = (f * (1 - a_) + z * a_).clip(0, 255).round().astype(np.uint8)
+    q[y0:y1, x0:x1, 3] = (np.maximum(al, a_[..., 0]) * 255).round().astype(np.uint8)
+    s_ = Sloi(w / 2, h / 2)
+    s_.liniya(D / 2, 3.2)
+    for t in (0.2, 0.47, 0.76):
+        t *= len(D) - 1
+        j = int(t)
+        e = D[min(j + 1, len(D) - 1)] - D[j]
+        e /= np.hypot(*e) + 1e-6
+        p_ = D[j] + (D[min(j + 1, len(D) - 1)] - D[j]) * (t - j)
+        nr = np.array([e[1], -e[0]])
+        A_ = p_ + e * 44 + nr * 8
+        s_.liniya([(p_ - e * 8) / 2, (p_ + e * 18 + nr * 5) / 2, A_ / 2], 2.4)
+        s_.liniya([A_ / 2, (p_ + e * 22 - nr * 1) / 2, (p_ - e * 2 - nr * 9) / 2], 1.9)
+    A_ = s_.a[:h, :w, None]
+    q[..., :3] = (q[..., :3] * (1 - A_) + s_.c[:h, :w, :3] * A_).clip(0, 255).round().astype(np.uint8)
+    q[..., 3] = np.maximum(q[..., 3], (A_[..., 0] * 255).round().astype(np.uint8))
+    return q
+
+
+def k_bezt():
+    nochnoy('k_bezp', 'k_bezt')
+
+
 def k_bumer():
     """холм: трава зелёная, бумеранг и пунктир убраны, хвост и зрачки живые"""
     a = belo(x2('012')).round().astype(np.uint8)
@@ -439,6 +522,7 @@ def k_bumer():
     al = q[..., 3:].astype(np.float32) / 255
     q[..., :3] = (q[..., :3] * al + 255 * (1 - al)).round().astype(np.uint8)
     q[..., 3] = 255
+    q = verh_hvosta(q, [(432, 752), (470, 748), (505, 753), (540, 764), (572, 780), (602, 800), (628, 822)], 814)
     gl = glaza_avto(np.dstack([a, np.full((h, w), 255, np.uint8)])[:1100])
     print(gl)
     gotovo(q, 'k_bumer', gl, lapy=[(1740, 1050, 1920, 1260)])

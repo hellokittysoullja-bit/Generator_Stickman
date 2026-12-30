@@ -3,7 +3,7 @@
 const M=require('./mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,naezd,zt,ogon,dym,lin_,ugl,put,txt,pic,kot,hop,bel,svet,ten,shtr,nadst,mip,R,TU,X,EW,EH,lenta,tel,SLT,SLV,komnata,skam,okno,lampa,lapa,SID,cifer,budil,konf,derzh,strel,vremya,krP}=M;
 // ---- 5а. «…с девяти утра до часу ночи»: день пролетает за окном, на стене бегут часы, на столе копятся кружки
-const CH5=[1795,262],KRU=[['stakan_kofe',2450,1094,1.0,16.5],['kruzhka_lapka',1130,1098,.68,16.62],['banka',2570,1090,1.05,16.72],['kruzhka_lapka',2680,1102,.68,16.82],['stakan_kofe',960,1092,1.0,16.92],['kruzhka_sinyaya',2226,930,.86,17.02],['banka',1270,1094,1.05,17.12]];
+const CH5=[1795,262],KRU=[['stakan_kofe',2450,1094,1.0,16.5],['kruzhka_lapka',1130,1098,.68,16.62],['banka',2570,1090,1.05,16.72],['kruzhka_lapka',2680,1102,.68,16.82],['stakan_kofe',960,1092,1.0,16.92],['kruzhka_sinyaya',2226,930,.86,17.02]];
 const chas5=T=>T<16.42?8.35+.65*io(u(T,13.67,15.94)):9+16*io(u(T,16.42,17.26));
 function s5a(c,T){bel(c);const h=chas5(T),g=u(h,9,25),d=T-17.26,sp=T>16.42&&T<17.26?Math.sin(Math.PI*u(T,16.42,17.26)):0,k=ss(u(T,14.1,15.9)),z=lerp(.86,.7,k)*(1+.02*u(T,15.9,17.85)),noch=u(g,.66,.95);
  c.save();kam(c,lerp(1600,1930,k),lerp(960,790,k)+spr(d,7,10)*7*(d>0?1:0),z);komnata(c,q=>X.ekr(q,T,{chas:noch>.5?null:'1120'}),{okno:()=>okno(c,T,g,{dx:1500*g+(T-13.67)*14})});
@@ -46,10 +46,10 @@ function stol7(c,T){pic(c,'stol_sverhu');let n=0;for(let j=0;j<13;j++)if(T>T8(j)
 const kam7=T=>naezd([1960,800,.775*(1+.02*u(T,20.6,25.7))],[K7[0],K7[1]+6,1.82],io(u(T,26.86,27.28)));
 function s67(c,T){bel(c);const m=kam7(T);let tr=0;for(let i=0;i<16;i++){const d=T-T6(i)-.15;if(d>0&&d<.3)tr+=spr(d,9,14)*4}const d=T-24.9;if(d>0)tr+=spr(d,8,9)*12;c.save();kam(c,m[0],m[1]+tr,m[2]*(1+.012*u(T,27.24,27.9)));stol7(c,T);c.restore()}
 // ---- 8а. «За шесть минут покажу…»: выныривает из-за стола к будильнику
-function s8a(c,T){bel(c);const z=1+.035*u(T,27.84,29.25),p=back(u(T,27.88,28.14),1.5),Y=892,Q=720,d=T-28.36;c.save();kam(c,980,560,z);pic(c,'tyl_b3',-24,-14,1968,1108);
+function s8a(c,T){bel(c);const z=1+.035*u(T,27.84,29.25),p=back(u(T,27.88,28.14),1.5),Y=892,Q=690,d=T-28.36;c.save();kam(c,980,560,z);pic(c,'tyl_b3',-24,-14,1968,1108);
  c.save();c.beginPath();c.rect(-100,-200,2200,Y+200);c.clip();kot(c,'kot_kosit',{x:Q,y:Y+640*(1-p),s:.86,T,r:.012*spr(T-28.14,3,6)*(T>28.14?1:0),zr:[kf(T,[[27.84,0],[28.22,0],[28.32,26,eo],[28.86,26],[28.94,0,eo]]),kf(T,[[27.84,0],[28.22,0],[28.32,4,eo],[28.86,4],[28.94,0,eo]])],uh:[4*spr(T-28.14,4,6)*(T>28.14?1:0),-4*spr(T-28.14,4,6)*(T>28.14?1:0)],ml:[[28.2,.05],[28.88,.05]],og:{h:.15,st:'n'}});c.restore();
- c.save();c.drawImage(IMG.stol_sverhu,1150,1290,2150,330,-60,Y-8,2040,313);c.restore();lin_(c,[[-60,Y-6],[1980,Y-4]],6.5,TU,3);ten(c,1330,Y+66,250,26,.45);
- const t=Math.floor(T*2)/2,tk=T-t,hp=d>0?hop(T,28.36,30):{y:0};budil(c,T,1330,Y+66+hp.y,.86,.02*sprs(tk,6,14),{cf:{sek:M.ostalos(T)/60,mn:M.ostalos(T)/60,cs:'#ff7f6e'}});c.restore()}
+ c.save();c.drawImage(IMG.stol_sverhu,1150,1290,2150,330,-60,Y-8,2040,313);c.restore();lin_(c,[[-60,Y-6],[1980,Y-4]],6.5,TU,3);ten(c,1500,Y+66,250,26,.45);
+ const t=Math.floor(T*2)/2,tk=T-t,hp=d>0?hop(T,28.36,30):{y:0};budil(c,T,1500,Y+66+hp.y,.86,.02*sprs(tk,6,14),{cf:{sek:M.ostalos(T)/60,mn:M.ostalos(T)/60,cs:'#ff7f6e'}});c.restore()}
 // ---- 8б. «…почему тебя тянет к телефону»: магнит тащит кота, лапы едут по полу
 function s8b(c,T){bel(c);const x=kf(T,[[29.25,330],[29.55,380,ss],[29.86,390],[30.0,560,eo],[30.32,590],[30.46,770,eo],[31.15,842]]),dr=Math.sin(T*TAU*11)*3,z=lerp(1,1.05,u(T,29.25,31.15)),Y=968;c.save();kam(c,990,540,z);
  svet(c,1500,560,680,'120,190,255',.34+.08*Math.sin(T*9));ten(c,1660,Y+4,250,30,.36);ten(c,x+60,Y+4,470,30,.34);

@@ -289,7 +289,7 @@ def akkaunt():
     s = Sloi(EW, EH)
     s.zaliv(pr(-4, -4, EW + 8, EH + 8), '#eaf4ff', grad='#cfe5ff', kray=0, volna=0.02, fak='bumaga')
     verh(s, '21:08', (24, 19, 18))
-    s.tekst(EW / 2, 150, 'Кто смотрит?', 48, 'Ruka800', al='m')
+    s.tekst(EW / 2, 134, 'Кто смотрит?', 46, 'Ruka800', al='m')
     s.save('te_akk')
     kot_ = P('kartinka_kot')
     for i, (t, t2, c) in enumerate((('Я', 'обычный', '#ffd9a0'), ('Я', 'рабочий', '#a8d8ff'))):
@@ -312,7 +312,7 @@ def akkaunt():
         if i:  # галстук
             s.forma([(x - 7, y + 32), (x + 7, y + 32), (x + 5, y + 40), (x + 11, y + 62), (x, y + 72), (x - 11, y + 62), (x - 5, y + 40)], KR['k'], 3.6)
         s.tekst(168, 70, t, 50, 'Ruka800')
-        s.tekst(168, 118, t2, 36, 'Ruka600', '#5b5360')
+        s.tekst(168, 118, t2, 31, 'Ruka600', '#5b5360')
         s.save(f'te_akk{i}')
 
 
