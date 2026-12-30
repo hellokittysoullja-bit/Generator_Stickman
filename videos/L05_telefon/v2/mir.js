@@ -58,7 +58,7 @@ const KONF=['#ff6f66','#ffc14d','#5fd06e','#5aa9ff','#c58bff','#ff9ecb'];
 function konf(c,T,t0,x,y,n,o={}){const d=T-t0;if(d<=0)return;for(let i=0;i<n;i++){const a=-Math.PI/2+(hash(i*3.1+(o.q||0))-.5)*(o.sh||1.9),v=(o.v||1500)*(.5+.6*hash(i*7.7+1)),tr=1.6,g=o.g||1500,vx=Math.cos(a)*v,vy=Math.sin(a)*v,e=(1-Math.exp(-tr*d))/tr,X=x+vx*e+18*Math.sin(d*6+i*2),Y=y+vy*e+g*(d-e)/tr*.6,al=clamp((o.zh||9)-d);if(al<=0||Y>(o.niz||1e9))continue;const w=(o.r||17)*(.7+.6*hash(i*5.3)),h=w*.62;c.save();c.translate(X,Y);c.rotate(i+d*(3+4*hash(i))*(i%2?1:-1));c.scale(1,Math.max(.12,Math.abs(Math.cos(d*(6+5*hash(i*2.2))+i))));c.beginPath();c.rect(-w/2,-h/2,w,h);c.fillStyle=KONF[i%6];c.fill();c.lineWidth=2.6;c.strokeStyle=TU;c.stroke();c.restore()}}
 // две лапы держат телефон: рисуются поверх него в тех же мерах
 const LP=fs.existsSync(__dirname+'/lapy.json')?JSON.parse(fs.readFileSync(__dirname+'/lapy.json')):{},derzh=(c,x,y,s,r,o={})=>{c.save();c.translate(x,y);if(r)c.rotate(r);c.scale(s,s);for(const n of o.kto||['lp_l','lp_r'])pic(c,n,...LP[n]);c.restore()};
-E.psev('k_chasy0','k_chasy');
+E.psev('k_chasy0','k_chasy');E.psev('k_chasyb','k_chasy');
 const PRIL=[['tt','TikTok','4 ч 50 мин'],['yt','YouTube','3 ч 10 мин'],['insta','Instagram','2 ч 30 мин'],['tg','Telegram','2 ч']],
  RAB=[0,3,8];
 function vremya(c,T,ch,sp=1){pic(c,'te_vremya',0,0,EW,EH);const hh=Math.floor(ch+1e-6),mm=Math.round((ch-hh)*60);c.save();c.textAlign='center';c.font='58px Ruka800';c.fillStyle='#e2433f';c.fillText(`${hh} ч${mm?' '+mm+' мин':''}`,EW/2,226);c.restore();

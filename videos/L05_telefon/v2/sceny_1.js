@@ -28,7 +28,7 @@ function s1(c,T){bel(c);const L=.34,k=eo5(u(T,-.04,.5)),d=T-.96,ud=spr(d,2.6,5.5
  // зрачки бегают за лентой
  const [zc,g]=holst('zr1',900,560),dv=[kf(T,[[0,0],[.12,0],[.24,9],[.5,-5],[.6,8],[.93,-6],[1.03,10],[1.3,-5],[1.4,8],[1.66,-6],[1.76,8]]),kf(T,[[0,0],[.12,2],[.24,12],[.5,-3],[.6,11],[.93,-3],[1.03,14],[1.3,-3],[1.4,11],[1.66,-3],[1.76,10]])];g.scale(2,2);pic(g,'s1_zr',dv[0],dv[1],450,280);g.globalCompositeOperation='destination-in';pic(g,'s1_gm',0,0,450,280);c.imageSmoothingQuality='high';c.drawImage(zc,860,580,450,280);
  // свет экрана на морде меняется вместе с роликом
- const cv=['255,140,160','255,214,90','150,130,255','255,130,90','255,170,120','110,225,190','130,215,140','140,200,255','255,225,120','170,215,255'][Math.floor(ph+.5)%10];svet(c,1180,640,430,cv,.2);
+ const cv=['255,140,160','255,214,90','150,130,255','255,130,90','255,170,120','110,225,190','130,215,140','140,200,255','255,225,120','170,215,255'][Math.floor(ph+.5)%10];{const q=c.getTransform(),[lx,lg]=holst('svet1');lg.setTransform(q);svet(lg,1180,640,430,cv,.2);lg.globalCompositeOperation='destination-out';pic(lg,'s1_maska');lg.setTransform(1,0,0,1,0,0);c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(lx,0,0);c.restore()}
  ogon(c,2356,1138,262,T,'n',{q:3,gl:.7});c.restore()}
 const PL=[[0,'s1',s1,[...SLT,'bumaga','ogon_n','ogon_z','ogon_g','s1_fon','s1_maska','s1_zr','s1_gm']]];
 module.exports={PL};

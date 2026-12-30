@@ -33,10 +33,14 @@ if __name__ == '__main__':
     cv2.drawContours(kot, [q for q in c if cv2.contourArea(q) > 20000], -1, 1, -1)
     # между хвостом и телом виден ковёр
     kot[(L[..., 0] > 62) & (C < 12) & (xx > 1900) & (xx < 2560) & (yy > 1130) & (yy < 1480)] = 0
+    # верх хвоста под огоньком светлый — в маску кота его добавляет контур
+    cv2.fillPoly(kot, [np.array([(2226, 1290), (2240, 1232), (2262, 1190), (2290, 1152), (2284, 1112), (2310, 1108), (2420, 1108), (2480, 1111), (2540, 1138), (2600, 1198), (2628, 1262), (2640, 1330), (2560, 1330), (2440, 1296), (2404, 1262), (2342, 1262), (2330, 1300), (2300, 1330)], np.int32)], 1)
     # ковёр: серое → цвет, белое остаётся белым
     el = ((xx - 1690) / 1680) ** 2 + ((yy - 1130) / 860) ** 2 < 1
     tl = np.zeros((h, w), np.uint8)
-    cv2.fillPoly(tl, [np.array([(1150, 300), (1335, 270), (1530, 640), (1390, 720), (1270, 680)], np.int32)], 1)
+    cv2.fillPoly(tl, [np.array([(1140, 335), (1168, 304), (1330, 270), (1358, 276), (1378, 298), (1496, 520), (1534, 652), (1400, 710), (1290, 680)], np.int32)], 1)
+    cv2.fillPoly(tl, [np.array([(1466, 524), (1530, 508), (1568, 550), (1614, 628), (1656, 716), (1676, 778), (1690, 852), (1560, 860), (1480, 640)], np.int32)], 1)
+    cv2.fillPoly(tl, [np.array([(560, 250), (1160, 250), (1160, 620), (560, 620)], np.int32)], 1)
     l = cv2.GaussianBlur(a.mean(2).astype(np.float32), (0, 0), 0.8)
     k = np.clip((250 - l) / 70, 0, 1) * np.clip((l - 58) / 60, 0, 1) * (C < 13) * el * (tl == 0) * (1 - cv2.GaussianBlur(kot.astype(np.float32), (0, 0), 1.2))
     k = k[..., None]
@@ -44,11 +48,34 @@ if __name__ == '__main__':
     ton = a * (cv / 200) * 1.02
     ton = np.minimum(ton, 255)
     a = a * (1 - k) + (ton * 0.86 + a * 0.14) * k
-    a = np.clip(a, 0, 255).round().astype(np.uint8)
+    # стена и белая лента — чисто белые, без зерна бумаги
+    q = np.clip((a.min(2) - 238) / 10, 0, 1)[..., None]
+    a = np.clip(a * (1 - q) + 255 * q, 0, 255).round().astype(np.uint8)
     gl = [[978, 764, 102, 86, -0.05], [1254, 662, 74, 70, 0.1]]
     vid = np.ones((h, w), np.float32)
     cv2.fillPoly(vid, [np.array([(1276, 590), (1302, 655), (1294, 668), (1282, 740), (1420, 740), (1420, 560), (1262, 560)], np.int32)], 0)
     bz, zr, gm = zrachki5(a, gl, vid, [None, [1262, 650, 44, 49, -0.35]])
+    # зрачки — ровными овалами, блик круглый
+    for x, y, rx, ry in ((gl[0][0], gl[0][1], 140, 120), (gl[1][0], gl[1][1], 110, 100)):
+        w_ = np.s_[max(0, y - ry) : y + ry, max(0, x - rx) : x + rx]
+        q = zr[w_].copy()
+        p_ = (q[..., 3] > 128).astype(np.uint8)
+        b_ = ((q[..., :3].min(2) > 170) & (p_ > 0)).astype(np.uint8)
+        b_ = cv2.morphologyEx(b_, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        c_, _ = cv2.findContours(p_, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        e = cv2.fitEllipse(cv2.convexHull(max(c_, key=cv2.contourArea)))
+        ys, xs = np.nonzero(b_)
+        print('зрачок', [round(v, 1) for v in (*e[0], *e[1], e[2])], 'блик', len(xs) and (round(float(xs.mean()), 1), round(float(ys.mean()), 1), round(math.sqrt(len(xs) / math.pi), 1)))
+        P_ = cv2.GaussianBlur(oval(q.shape, e[0][0], e[0][1], e[1][0] / 2, e[1][1] / 2, math.radians(e[2])), (0, 0), 0.7)
+        q = np.zeros_like(q, np.float32)
+        q[..., :3] = (17, 15, 18)
+        if len(xs) > 60:
+            r_ = math.sqrt(len(xs) / math.pi) * 1.06
+            B_ = cv2.GaussianBlur(oval(q.shape, xs.mean(), ys.mean(), r_, r_ * 0.94), (0, 0), 0.7)
+            q[..., :3] = q[..., :3] * (1 - B_[..., None]) + 254 * B_[..., None]
+            P_ = np.maximum(P_, B_)
+        q[..., 3] = P_ * 255
+        zr[w_] = np.where(P_[..., None] > 0.003, q.round(), 0).astype(np.uint8)
     sv(bz, 's1_fon')
     x0, y0, x1, y1 = 860, 580, 1310, 860
     sv(zr[y0:y1, x0:x1], 's1_zr')
