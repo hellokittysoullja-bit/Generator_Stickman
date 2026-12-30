@@ -41,11 +41,26 @@ function s27(c,T){bel(c);const ob=io(u(T,136.7,137.12)),q=ss(u(T,136.6,138.5)),m
  ten(c,470,1050,300,26,.34);kot(c,'k_magaz',{x:460,y:1046,s:.5,T,r:-.02,zr:[14,-14+3*Math.sin(T*2)],hv:5*Math.sin(T*2.6),uh:[-4*spr(T-137,3,5)*(d>0?1:0),4*spr(T-137,3,5)*(d>0?1:0)],ml:[[136.3,.05],[137.9,.05],[140.3,.06]],og:{h:.12,st:'n'}});
  svet(c,x,y,700,'150,205,255',.26*ob);ruka(c,T,x,y,1.06,-.2+.016*Math.sin(T*2.1)+.03*spr(d,3,5)*(d>0?1:0),{ekr:g=>vopros(g,T,T),ob});c.restore()}
 // ---- 28. «Подумав, ты честно отвечаешь себе: нет, это я скуку забиваю»: думает, мотает головой, туча тает
-function s28(c,T){bel(c);const nt=143.5,mot=Math.sin((T-nt)*TAU*2.6)*Math.exp(-(T-nt)*2.4)*(T>nt?1:0),v=back(u(T,141.0,141.4),1.4),ta=ss(u(T,144.62,145.5)),z=lerp(1.0,1.08,ss(u(T,140.8,144.4))),L=ss(u(T,144.05,144.25));c.save();kam(c,960,540,z);ten(c,850,1040,360,30,.34);
- kot(c,'k_dumal',{x:830,y:1036,s:.5,T,r:.012*Math.sin(T*1.6)+.03*mot,zr:[lerp(kf(T,[[140.9,0],[141.7,-14,ss],[142.3,-14],[142.7,4,ss]]),44,L)+26*mot,lerp(kf(T,[[140.9,0],[141.7,-18,ss],[142.3,-18],[142.7,4,ss]]),-34,L)],hv:4*Math.sin(T*1.8)+8*mot,uh:[6*mot,-6*mot],ml:[[142.2,.12],[143.42,.05],[145.1,.06]],og:{h:.12,st:{n:1,z:0}}});
- const tx=1430,ty=300+8*Math.sin(T*1.8);if(ta<1)tucha(c,T,tx,lerp(-260,ty,v)+ta*40,1.12*(1-.45*ta),{sx:1+.3*ta,a:1-ta*ta,vk:L>0?.3:.5,gl:[lerp(-9,-15,L),lerp(-2,8,L)],rot:T>144.3?'o':'n',r:.03*Math.sin(T*1.5)});
- // тает каплями
- for(let i=0;i<16;i++){const t0=144.55+i*.055,p=u(T,t0,t0+.6);if(p<=0||p>=1)continue;const X_=tx-190+hash(i*3.1)*380,Y_=ty+110+p*p*560;c.save();c.globalAlpha=1-ei(p);c.beginPath();c.moveTo(X_,Y_-26);c.quadraticCurveTo(X_+17,Y_+4,X_,Y_+12);c.quadraticCurveTo(X_-17,Y_+4,X_,Y_-26);c.fillStyle='#a7b3cc';c.fill();c.lineWidth=5;c.strokeStyle=TU;c.stroke();c.restore()}
+function s28(c,T){bel(c);const nt=143.5,mot=Math.sin((T-nt)*TAU*2.6)*Math.exp(-(T-nt)*2.2)*(T>nt?1:0),v=back(u(T,141.0,141.4),1.4),z=lerp(1.0,1.035,ss(u(T,140.8,144.2))),L=ss(u(T,143.98,144.12));c.save();kam(c,975,lerp(532,522,ss(u(T,140.8,144.2))),z);ten(c,850,1040,360,30,.34);
+ // взгляд: на тучку → на телефон → «нет» головой → снова на тучку
+ kot(c,'k_dumal',{x:830,y:1036,s:.5,T,r:.012*Math.sin(T*1.6)+.034*mot,zr:[lerp(kf(T,[[140.9,0],[141.2,0],[141.32,42,eo],[142.1,42],[142.22,18,eo],[143.0,18],[143.14,-10,eo]]),44,L)+30*mot,lerp(kf(T,[[140.9,0],[141.2,0],[141.32,-34,eo],[142.1,-34],[142.22,30,eo],[143.0,30],[143.14,-14,eo]]),-34,L)],hv:4*Math.sin(T*1.8)+8*mot,uh:[6*mot+4*spr(T-141.36,3,4)*(T>141.36?1:0),-6*mot-4*spr(T-141.36,3,4)*(T>141.36?1:0)],ml:[[142.16,.05],[143.07,.05],[143.42,.05]],og:{h:.12,st:{n:1,z:0}}});
+ tucha(c,T,1490+(T>nt?16*mot:0),lerp(-260,300+8*Math.sin(T*1.8),v),1.12,{vk:.5,gl:[lerp(-9,-15,L),lerp(-2,8,L)],rot:T>143.6?'o':'n',r:.03*Math.sin(T*1.5)});c.restore()}
+// ---- 28б. «я скуку забиваю»: телефоном, как молотком, — тучку вбивают в пол
+const UD=[144.56,144.95,145.36],POL=868;
+function s28b(c,T){bel(c);let n=0;while(n<3&&T>=UD[n])n++;const d=n?T-UD[n-1]:9,tr=n?spr(d,9,9)*(12+6*n):0,z=1.02+.05*u(T,144.2,145.72);c.save();kam(c,1010,560+tr,z);
+ // куда вбита тучка: каждый удар — на треть ниже
+ const G=[640,772,888,968],yc=n?lerp(G[n-1],G[n],eo(u(d,0,.07)))+(n<3?-14:-6)*Math.max(0,spr(d-.07,4,9))*(d>.07?1:0):G[0]+6*Math.sin(T*5),szh=n?1-.2*Math.exp(-d*14):1;
+ // лапа с телефоном: замах — удар — подъём; ось за левым краем
+ const O=[-400,560],R0=1400,vys=i=>G[i]-198-O[1]-160,uo=i=>Math.asin((vys(i)+[62,36,8][i])/R0),VV=-.42;let a=VV;
+ for(let i=0;i<3;i++){const t=UD[i];if(T>=t-.13&&T<t)a=lerp(i?VV:-.5,uo(i),ei(u(T,t-.13,t)));else if(T>=t&&T<(i<2?UD[i+1]-.13:999))a=lerp(uo(i)+(yc-G[i])/R0+.09*eo(u(T,t,t+.07)),i<2?VV:-.2,ss(u(T,t+.1,t+(i<2?.25:.34))))}
+ if(T<UD[0]-.13)a=lerp(-.3,-.5,ss(u(T,144.2,144.42)));
+ // пол: тучка уходит под него
+ ten(c,1010,POL+6,560,22,.3);c.save();c.beginPath();c.rect(-200,-400,2400,POL+400);c.clip();tucha(c,T,1010,yc+(1-szh)*150,1.62,{sx:1/szh**.6,sy:szh,vk:n?(d<.16?.92:.25):.3,gl:n<3?[-14,-10]:[-12,-14],rot:'o',r:n?.05*spr(d,5,7):.015*Math.sin(T*3)});c.restore();
+ lin_(c,[[230,POL],[700,POL+3],[1300,POL-2],[1800,POL+1]],9,TU,5);
+ c.save();c.translate(O[0],O[1]);c.rotate(a);c.save();c.translate(1190,0);c.rotate(Math.PI/2);c.shadowColor='rgba(70,50,44,.28)';c.shadowBlur=26;c.shadowOffsetY=20;pic(c,'tel_zad',-160,-294,321,588);c.restore();c.save();c.translate(985,4);c.rotate(Math.PI/2);c.scale(.92,.92);c.translate(-222,-60);pic(c,'lapa_kota',0,0,445,1170);c.restore();c.restore();
+ // удар: штрихи, пыль у пола, трещины
+ if(n){const y=G[n-1]-190;shtr(c,1010,y,250,390,13,-Math.PI*.94,-Math.PI*.06,u(d,0,.24),15,5+n);pyl(c,T,UD[n-1],1010,POL-6,16,{r:22,v:330+60*n,w:330,h:70,d:.55,q:n})}
+ for(let i=0;i<n;i++){const k=eo(u(T-UD[i],0,.12)),L=[[[640,0],[590,22],[566,58],[520,78]],[[1390,0],[1440,26],[1452,62],[1510,90]],[[1010,4],[990,40],[1030,70],[1010,112]]][i];lin_(c,L.map(q=>[q[0],POL+q[1]]),7,TU,3+i,false,k)}
  c.restore()}
-const PL=[[126.22,'s25',s25,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[128.95,'s26a',s26a,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[131.5,'s26b',s26b,[...SLT,...KT('k_ochered'),...KT('k_magaz'),'m_polka','bumaga','r_tel','r_pust','r_bol','ogon_n']],[135.5,'s27',s27,[...SLT,...KT('k_magaz'),'ik_tt','bumaga','r_tel','r_pust','r_bol','ogon_n']],[140.85,'s28',s28,[...KT('k_dumal'),'v_tucha','ogon_n']]];
+const PL=[[126.22,'s25',s25,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[128.95,'s26a',s26a,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[131.5,'s26b',s26b,[...SLT,...KT('k_ochered'),...KT('k_magaz'),'m_polka','bumaga','r_tel','r_pust','r_bol','ogon_n']],[135.5,'s27',s27,[...SLT,...KT('k_magaz'),'ik_tt','bumaga','r_tel','r_pust','r_bol','ogon_n']],[140.85,'s28',s28,[...KT('k_dumal'),'v_tucha','ogon_n']],[144.2,'s28b',s28b,['lapa_kota','tel_zad','v_tucha']]];
 module.exports={PL,ruka,chert,vopros,lyudi};

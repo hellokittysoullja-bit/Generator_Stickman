@@ -14,7 +14,7 @@ function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1015,.63],[1360,90
  kot(c,'z_nbt',{x:1535,y:2048,s:1,T,dyh:0,mig:0,zr:[zx,zy],hv:d>0?9*spr(d,2,3)+4*Math.sin(T*3):4*Math.sin(T*1.8),uh:[(d1>0?3*spr(d1,3,5):0)+(d>0?-6*spr(d,3,4):0),d>0?6*spr(d,3,4):0],ml:[[146.9,.05],[150.0,.06],[152.35,.05]],og:{h:.15,st:'n'}});
  if(sv>0)svet(c,1190,1010,330,'150,205,255',.22*sv);
  // окно «Сохраняю файл» над ноутбуком
- const p=back(u(T,147.5,147.68),1.8);if(p>0){c.save();c.translate(2150,430+(1-p)*120);c.scale(.94*Math.max(.02,p),.94*Math.max(.02,p));okno5(c,T,0,0,1,.012*Math.sin(T*2),{pr:u(T,147.7,170)*.95+.04,sek:20,t0:147.7});c.restore()}
+ const p=back(u(T,147.5,147.68),1.8);if(p>0){c.save();c.translate(2150,430+(1-p)*120);c.scale(.94*Math.max(.02,p),.94*Math.max(.02,p));okno5(c,T,0,0,1,.012*Math.sin(T*2),{pr:u(T,147.7,170)*.95+.04,sek:20,t0:Math.min(T,147.7)});c.restore()}
  // телефон в лапе: из-под стола
  if(vy>0&&d<0){const s=236/642,l=330*(1-vy),nk=lerp(.13,NK,ss(u(T,149.05,149.5))),dr=.012*Math.sin(T*9)*(1-u(T,149.2,149.6));c.save();c.beginPath();c.rect(600,600,1100,799);c.clip();c.translate(FC[0]-20*(1-u(T,149.05,149.5))-Math.sin(.13)*l,FC[1]+13*(1-u(T,149.05,149.5))+Math.cos(.13)*l);c.rotate(nk+dr);c.scale(s,s);pic(c,'tel_zad',-321,-588);c.restore();pic(c,'nbt_lapa',854,1189)}
  if(T>150.42&&d<.75){const e=eo(u(T,150.5,G29-.04));if(d<0){const P=[lerp(3300,FC[0],e),lerp(1500,FC[1],e)];ruka(c,T,P[0],P[1],FS,FA,{pust:1})}else{ruka(c,T,TP[0]+ei(u(d,.4,.75))*1500,TP[1]-ei(u(d,.4,.75))*300,lerp(FS,.95,kk),lerp(FA,-.3,kk));if(d<.12)pic(c,'nbt_lapa',854,1189)}}

@@ -49,12 +49,12 @@ function s33a(c,T){bel(c);const d=T-D1,k=io(u(T,172.95,D1)),up=d>0?ei(u(T,174.6,
  if(d>0){pyl(c,T,D1,1535,1560,10,{r:22,v:240,w:240});bukvy(c,'посредник',2500,470,176,T,D1+.02,{al:'c',dt:.035,col:'#ff8a3c',ob:36})}
  c.restore()}
 // ---- 33б. «Не твоя собственная голова»: кот договаривается с собой в зеркале — и телефон уже выезжает из-за спины
-function s33b(c,T){bel(c);const m=naezd([960,540,1.02],[820,560,1.12],ss(u(T,179.9,181.1)));c.save();kam(c,...m);const s=.56,kx=560,ky=1010,zx=1200,zy=1012,zs=.545;
- const pz=T>177.7&&T<179.3?Math.sin((T-177.7)*TAU*1.9)*Math.min(1,(T-177.7)*5)*ss(u(179.3-T,0,.4)):0,vy=eo(u(T,180.42,180.86)),lk=ss(u(T,180.3,180.5)),mg=[[176.0,.05],[178.95,.22],[180.2,.05]];
+function s33b(c,T){bel(c);const m0=naezd([556,372,2.02],[960,540,1.02],io(u(T,177.26,177.86))),m=T<178?[m0[0],m0[1],m0[2]*(1+.03*u(T,175.3,177.2)*(1-u(T,177.26,177.86)))]:naezd([960,540,1.02],[820,560,1.12],ss(u(T,180.0,181.1)));c.save();kam(c,...m);const s=.56,kx=560,ky=1010,zx=1200,zy=1012,zs=.545;
+ const pz=T>178.1&&T<179.0?Math.sin((T-178.1)*TAU*2.9)*Math.min(1,(T-178.1)*8)*ss(u(179.0-T,0,.3)):0,net=T>175.42&&T<176.1?Math.sin((T-175.42)*TAU*2.4)*ss(u(T,175.42,175.52))*ss(u(176.1-T,0,.2)):0,golo=ss(u(T,176.4,176.5))*(1-ss(u(T,177.02,177.14))),vdoh=ss(u(T,179.3,179.72))*(1-ss(u(T,179.95,180.3))),vy=eo(u(T,180.42,180.86)),lk=ss(u(T,180.3,180.5)),mg=[[176.24,.05],[177.6,.05]],zak=T>179.02&&T<180.16;
  const odin=(o)=>{const d=o.otr?-1:1;c.save();
   // телефон из-за спины
   if(vy>0){const px=lerp(-60,-330,vy)*1,py=lerp(-330,-470,vy);c.save();c.translate(px,py);svet(c,0,0,420,'160,208,255',.34*vy);tel(c,0,0,.62,-.2*vy+.02*Math.sin(T*3),g=>lenta(g,T,[180.98,181.34,181.66],{i0:4}),{ten:o.otr?0:1,vys:.2,gas:1-u(T,180.5,180.6)});c.restore()}
-  kot(c,'k_zerk',{x:0,y:0,s:o.s,T,r:.012*pz,zr:[lerp(0,-50,lk),lerp(0,16,lk)],hv:5*Math.sin(T*2.1+(o.otr?.0:0)),uh:[3*pz,-3*pz],ml:mg,og:{h:lerp(.14,.1,lk),st:lk>.5?'z':'n'}});c.restore()};
+  kot(c,'k_zerk',{x:0,y:-7*Math.abs(pz),s:o.s*(1+.022*vdoh),T,r:.026*pz+.014*net,zr:[lerp(-34*net-10*golo,-50,lk),lerp(-46*golo,16,lk)],hv:5*Math.sin(T*2.1)+6*pz,uh:[3*pz+4*net-3*golo,-3*pz+4*net+3*golo],ml:zak?[[179.05,1.08]]:mg,og:{h:lerp(.14,.1,lk),st:lk>.5?'z':'n'}});c.restore()};
  ten(c,kx,ky+8,330,26,.34);ten(c,zx+60,zy+4,420,26,.3);
  // зеркало: отражение — тот же кот, живой
  c.save();c.translate(zx,zy);c.scale(zs,zs);c.translate(-600,-1860);pic(c,'zerk_rama');c.save();put(c,[[206,196],[1104,76],[1134,98],[1030,1712],[1004,1738],[104,1712],[84,1690]]);c.clip();c.save();c.translate(806,1690);c.scale(-1/zs*.94,1/zs*.94);c.translate(0,0);odin({s:s,otr:1});c.restore();
@@ -62,7 +62,7 @@ function s33b(c,T){bel(c);const m=naezd([960,540,1.02],[820,560,1.12],ss(u(T,179
  c.globalAlpha=.34;c.fillStyle='#fff';put(c,[[700,60],[800,60],[420,1800],[330,1800]]);c.fill();put(c,[[850,60],[884,60],[500,1800],[470,1800]]);c.fill();c.restore();c.restore();
  c.save();c.translate(kx,ky+0);odin({s});c.restore();
  // искорки сделки там, где сошлись кулаки
- const fx=kx+(1480-720)*s,fy=ky+(830-1486)*s;shtr(c,fx+10,fy,70,150,9,0,TAU,u(T,177.76,178.0),11,2);if(T>178.0&&T<179.4)for(let i=0;i<4;i++){const a=i/4*TAU+.6,e=Math.sin(Math.PI*u(T,178.0+i*.1,178.8+i*.1));zvezda(c,fx+Math.cos(a)*130,fy+Math.sin(a)*110,26*e,'#ffd23f')}c.restore()}
+ const fx=kx+(1480-720)*s,fy=ky+(830-1486)*s;shtr(c,fx+10,fy,70,150,9,0,TAU,u(T,178.12,178.36),11,2);if(T>178.2&&T<179.4)for(let i=0;i<4;i++){const a=i/4*TAU+.6,e=Math.sin(Math.PI*u(T,178.2+i*.08,178.9+i*.08));zvezda(c,fx+Math.cos(a)*130,fy+Math.sin(a)*110,26*e,'#ffd23f')}c.restore()}
 // ---- 34. «Нужно что-то снаружи, что на пятнадцать секунд отрезает тебя от телефона»: рука ставит песочные часы стеной
 const P0=184.84;
 function pesok(c,T,x,y,s,ru){c.save();c.translate(x,y);c.scale(s,s);if(ru)pic(c,'r_pes',-240,-1372);else pic(c,'pes',-208,-640);const X_=ru?0:20,b=ru?-1372:-640;
