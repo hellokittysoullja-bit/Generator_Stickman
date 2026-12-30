@@ -29,7 +29,7 @@ function s19a(c,T){bel(c);const t1=92.2,d=T-t1,z=lerp(1,1.05,u(T,90.3,93.05)),S=
  okno5(c,T,960,YO,S,0,{pr:.075+.02*(T-90.3),sek:25-Math.floor(T-88.52),t0:88.52+Math.floor(T-88.52)});shtr(c,1530,KR_-160,240,320,7,-2.7,-.45,u(T,t1+.02,t1+.28),11,5);c.restore()}
 // ---- 19б. «…если можно взять телефон и открыть ролики?»: тычет в TikTok, окно загрузки осталось позади
 function s19b(c,T){bel(c);const tp=93.34,x=1090,y=548,s=1.06,r=.02,z=lerp(1,1.07,ss(u(T,93.05,94.7))),SW=[94.1,94.42],I=ikM(12),P=naEkr(x,y,s,r,...I),go=T>tp+.05,k=eo(u(T,tp+.05,tp+.32)),f=SW.reduce((a,t)=>a+Math.max(0,1-Math.abs(T-t)/.14),0);c.save();kam(c,lerp(900,1010,u(T,93.05,94.7)),540,z);
- okno5(c,T,400,330,.82,-.05,{pr:.13+.02*(T-93),sek:25-Math.floor(T-88.52),t0:88.52+Math.floor(T-88.52)});
+ okno5(c,T,400,330,.82,-.05,{pr:.13+.02*(T-93),sek:Math.max(20,25-Math.floor(T-88.52)),t0:88.52+Math.min(5,Math.floor(T-88.52))});
  tel(c,x,y,s,r+.008*(T>tp?spr(T-tp,5,9):0),g=>{domoy(g,T,{mod:i=>i==12?{s:T<tp?1+.06*Math.sin((T-93)*18):.9,bezt:1}:null});if(go){g.save();if(k<1){g.beginPath();g.arc(...I,k*960,0,TAU);g.clip()}lenta(g,T,SW,{i0:4});g.restore();if(k<1){g.beginPath();g.arc(...I,k*960,0,TAU);g.lineWidth=12*(1-k);g.strokeStyle='#fff';g.stroke()}}},{ten:1,vys:.5});
  derzh(c,x,y,s,r,{kto:['lp_l']});const q=kf(T,[[93.0,[1500,1290,.9]],[tp,[P[0]+6,P[1]+36,0],io],[tp+.12,[P[0]+6,P[1]+36,0]],[93.9,[x+150,y+330,.35],ss],[94.7,[x+150,y+330,.35]]]);lapa(c,q[0],q[1]-190*f,-.16,q[2]+.2*f,{fl:1,s:.9});shtr(c,P[0],P[1],60,120,6,-2.9,-.2,u(T,tp,tp+.2),8,3);c.restore()}
 // ---- 20а. «Через тридцать минут ты ловишь себя на том, что всё ещё листаешь шортсы»: гора просмотренного растёт

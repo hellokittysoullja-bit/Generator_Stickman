@@ -2,7 +2,7 @@
 // 2:06–2:39. «Представь»: очередь со спины, рука в зелёном рукаве забирает телефон, вопрос на экране, «нет», то же самое за работой
 const M=require('./mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,komnata,skam,SID,okno}=M;
-const {pyl,naEkr}=require('./sceny_4.js'),{okno5,kartochka}=require('./sceny_6.js'),{tucha,bukvy}=require('./sceny_7.js');
+const {spina}=require('./sceny_3.js'),{pyl,naEkr}=require('./sceny_4.js'),{okno5,kartochka}=require('./sceny_6.js'),{tucha,bukvy}=require('./sceny_7.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // рука в зелёном рукаве: x,y — центр телефона в ней, s — размер руки (телефон ×.753), a — поворот от наклона .26; ekr — лицо экрана, zad — задняя сторона, ob 0…1 разворот
 const RC=[255,535];
@@ -17,7 +17,7 @@ function s26a(c,T,vn){if(!vn)bel(c);const q=ss(u(T,128.9,131.1)),m=naezd([1330,1
  pic(c,'m_polka',150,120);
  for(const [n,x,y,s,f] of [['l_zhen',1905,420,.94,.4],['l_muzh',1560,240,1,0]])lyudi(c,n,x,y,s,.011*Math.sin(T*1.3+f*9),1+.004*Math.sin(T*1.8+f*7));
  const P=[1650,1090+6*Math.sin(T*1.7),.09];svet(c,P[0],P[1],640,'160,208,255',.3+.06*noise(T*8,2));tel(c,P[0],P[1],.9,P[2],g=>lenta(g,T,SW,{i0:7}),{ten:1,vys:.3});
- kot(c,'kot_spina',{x:1010,y:1960,s:1.02,T,r:.02+.006*Math.sin(T*2),hv:5*Math.sin(T*1.7),uh:[T>131.3?-5*spr(T-131.3,3,5):0,T>131.3?5*spr(T-131.3,3,5):0],og:{h:.15,st:'n'}});
+ spina(c,{x:1010,y:1960,s:1.02,T,r:.02+.006*Math.sin(T*2),gr:kf(T,[[126.2,0],[126.5,-2.4,ss],[126.84,-2.4],[127.1,3.6,eo],[127.62,3.2],[128.0,0,ss]]),gx:kf(T,[[126.2,0],[126.5,-12,ss],[126.84,-12],[127.1,16,eo],[127.62,14],[128.0,0,ss]]),gy:kf(T,[[126.2,0],[126.5,6,ss],[126.84,6],[127.1,-10,eo],[127.62,-8],[128.0,-14,ss]]),hv:5*Math.sin(T*1.7),uh:[T>131.3?-5*spr(T-131.3,3,5):0,T>131.3?5*spr(T-131.3,3,5):0],og:{h:.15,st:'n'}});
  c.save();c.translate(P[0]+165,P[1]+300);c.rotate(-.62);c.scale(.92,.92);pic(c,'lapa_kota',-222,-120);c.restore();c.restore()}
 // ---- 25. «А теперь представь такую ситуацию»: лапы держат картинку — и камера ныряет в неё
 function s25(c,T){bel(c);const q=x=>x*x*(3-2*x),k=q(u(T,127.62,128.94)),p=back(u(T,126.2,126.52),1.4),s=lerp(.56,1,k),X_=960,Y_=lerp(1500,lerp(470,540,k),p),r=lerp(-.045,0,k)+.012*Math.sin(T*2.2)*(1-k),B=26*(1-k*.2);c.save();c.translate(X_,Y_);c.rotate(r);c.scale(s,s);
@@ -47,5 +47,5 @@ function s28(c,T){bel(c);const nt=143.5,mot=Math.sin((T-nt)*TAU*2.6)*Math.exp(-(
  // тает каплями
  for(let i=0;i<16;i++){const t0=144.55+i*.055,p=u(T,t0,t0+.6);if(p<=0||p>=1)continue;const X_=tx-190+hash(i*3.1)*380,Y_=ty+110+p*p*560;c.save();c.globalAlpha=1-ei(p);c.beginPath();c.moveTo(X_,Y_-26);c.quadraticCurveTo(X_+17,Y_+4,X_,Y_+12);c.quadraticCurveTo(X_-17,Y_+4,X_,Y_-26);c.fillStyle='#a7b3cc';c.fill();c.lineWidth=5;c.strokeStyle=TU;c.stroke();c.restore()}
  c.restore()}
-const PL=[[126.22,'s25',s25,['bumaga',...SLT,'kot_spina','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[128.95,'s26a',s26a,['bumaga',...SLT,'kot_spina','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[131.5,'s26b',s26b,[...SLT,...KT('k_ochered'),...KT('k_magaz'),'m_polka','bumaga','r_tel','r_pust','r_bol','ogon_n']],[135.5,'s27',s27,[...SLT,...KT('k_magaz'),'ik_tt','bumaga','r_tel','r_pust','r_bol','ogon_n']],[140.85,'s28',s28,[...KT('k_dumal'),'v_tucha','ogon_n']]];
+const PL=[[126.22,'s25',s25,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[128.95,'s26a',s26a,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_zhen','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[131.5,'s26b',s26b,[...SLT,...KT('k_ochered'),...KT('k_magaz'),'m_polka','bumaga','r_tel','r_pust','r_bol','ogon_n']],[135.5,'s27',s27,[...SLT,...KT('k_magaz'),'ik_tt','bumaga','r_tel','r_pust','r_bol','ogon_n']],[140.85,'s28',s28,[...KT('k_dumal'),'v_tucha','ogon_n']]];
 module.exports={PL,ruka,chert,vopros,lyudi};

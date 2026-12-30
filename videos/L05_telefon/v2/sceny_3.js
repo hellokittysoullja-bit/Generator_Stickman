@@ -5,6 +5,8 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
 // ---- 5а. «…с девяти утра до часу ночи»: день пролетает за окном, на стене бегут часы, на столе копятся кружки
 const CH5=[1795,262],KRU=[['stakan_kofe',2450,1094,1.0,16.5],['kruzhka_lapka',1130,1098,.68,16.62],['banka',2570,1090,1.05,16.72],['kruzhka_lapka',2680,1102,.68,16.82],['stakan_kofe',960,1092,1.0,16.92],['kruzhka_sinyaya',2226,930,.86,17.02]];
 const chas5=T=>T<16.42?8.35+.65*io(u(T,13.67,15.94)):9+16*io(u(T,16.42,17.26));
+// кот со спины с отдельной головой: gr — поворот в градусах, gx, gy — сдвиг в точках рисунка
+const spina=(c,o)=>kot(c,'sp_telo',{...o,uh:null,nad:g=>kot(g,'sp_gol',{x:745+(o.gx||0),y:800+(o.gy||0),s:1,r:(o.gr||0)*Math.PI/180,T:o.T,uh:o.uh,dyh:0})});
 function s5a(c,T){bel(c);const h=chas5(T),g=u(h,9,25),d=T-17.26,sp=T>16.42&&T<17.26?Math.sin(Math.PI*u(T,16.42,17.26)):0,k=ss(u(T,14.1,15.9)),z=lerp(.86,.7,k)*(1+.02*u(T,15.9,17.85)),noch=u(g,.66,.95);
  c.save();kam(c,lerp(1600,1930,k),lerp(960,790,k)+spr(d,7,10)*7*(d>0?1:0),z);komnata(c,q=>X.ekr(q,T,{chas:noch>.5?null:'1120'}),{okno:()=>okno(c,T,g,{dx:1500*g+(T-13.67)*14})});
  if(noch>0){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=noch;c.fillStyle='#c3c4e2';c.fillRect(-3400,-1700,10100,5300);c.restore();svet(c,1663,760,760,'190,215,255',.34*noch)}
@@ -13,7 +15,9 @@ function s5a(c,T){bel(c);const h=chas5(T),g=u(h,9,25),d=T-17.26,sp=T>16.42&&T<17
  const mn=h%1,ch=h/12;if(sp>.12){c.save();c.globalAlpha=.55*sp;const q=c.createConicGradient(mn*TAU-Math.PI/2,0,0);q.addColorStop(0,'rgba(50,38,36,0)');q.addColorStop(.35,'rgba(50,38,36,.1)');q.addColorStop(1,'rgba(50,38,36,.8)');c.fillStyle=q;c.beginPath();c.arc(0,0,136,0,TAU);c.fill();c.restore()}strel(c,ch,88,15);if(sp<.5)strel(c,mn+.012*sprs(T-15.94,4,9)*(T>15.94?1:0)+.02*sprs(d,4,8)*(d>0?1:0),132,9.5);c.beginPath();c.arc(0,0,12,0,TAU);c.fillStyle='#e2433f';c.fill();c.lineWidth=4;c.strokeStyle=TU;c.stroke();c.restore();
  for(const [n,x,y,s,t] of KRU){const p=u(T,t,t+.2);if(p<=0)continue;const im=IMG[n],q=p<1?back(p,2.2):1,w=im.width*s,hh=im.height*s;ten(c,x,y-4,w*.6,12,.34);c.save();c.translate(x,y);c.scale(q,q);pic(c,n,-w/2,-hh,w,hh);c.restore()}
  lampa(c,clamp(u(g,.55,.62)*(1-.5*Math.abs(spr(T-16.95,9,9))*(T>16.95&&T<17.3?1:0))));const Q=1500;skam(c,Q);const pc=T<16.4?Math.abs(Math.sin((T-13.67)*TAU*2.3)):T>17.3?.5*Math.abs(Math.sin((T-17.3)*TAU*1.1)):Math.abs(Math.sin(T*TAU*4)),ust=ss(u(g,.5,1));
- kot(c,'kot_spina',{x:Q,y:SID+16*ust-5*pc,s:.82,T,r:.05*ust+.006*Math.sin((T-13.67)*TAU*2.3)*(1-ust),hv:lerp(4,-9,ust)+(T<16.4?6*Math.sin(T*2.6):0),uh:[-5*ust,5*ust],og:{h:lerp(.17,.08,ust),st:'n'}});svet(c,2790,820,900,'255,206,112',.2*noch);c.restore()}
+ // голова отдельно: кивает в такт клавишам, на «с девяти» — к часам, к часу ночи клюёт носом и вздрагивает
+ const kv=T<15.75?Math.sin((T-13.67)*TAU*1.15):0,gr=kf(T,[[13.67,0],[15.72,0],[15.94,5.6,eo],[16.36,5.2],[16.5,0,ss],[17.22,0],[17.56,-6.6,ei],[17.62,-6.6],[17.7,1.6,eo],[17.85,-1]]),gy=kf(T,[[13.67,0],[15.72,0],[15.94,-16,eo],[16.36,-16],[16.5,0,ss],[17.22,4],[17.56,40,ei],[17.62,40],[17.7,-6,eo],[17.85,8]]),bys=T>16.45&&T<17.22?1:0;
+ spina(c,{x:Q,y:SID+16*ust-5*pc,s:.82,T,r:.05*ust+.006*kv*(1-ust),hv:lerp(4,-9,ust)+(T<16.4?6*Math.sin(T*2.6):0),uh:[-5*ust,5*ust],og:{h:lerp(.17,.08,ust),st:'n'},gr:gr+1.5*kv+bys*1.8*Math.sin(T*TAU*3.1),gx:lerp(0,20,u(gr,0,5.6))-lerp(0,14,u(-gr,0,6.6)),gy:gy-7*Math.abs(kv)-bys*8*Math.abs(Math.sin(T*TAU*3.1))});svet(c,2790,820,900,'255,206,112',.2*noch);c.restore()}
 // ---- 5б. «Шестнадцать часов»: ночь (картинка владельца), кот еле смотрит
 function s5b(c,T){bel(c);const z=lerp(.66,.76,ss(u(T,17.85,19.34))),mr=.5+.5*noise(T*4.6,3);c.save();kam(c,lerp(1532,1600,u(T,17.85,19.34)),lerp(1050,1090,u(T,17.85,19.34)),z);
  const sn=ss(u(T,18.2,18.62))*(1-u(T,18.9,18.98));kot(c,'k_noch',{x:1532,y:2054,s:1,T,dyh:0,hvz:.8,zr:[kf(T,[[17.85,-6],[18.2,-10],[18.62,0,ss],[18.94,6],[19.1,14,eo]]),kf(T,[[17.85,2],[18.2,6],[18.62,16,ss],[18.94,-4],[19.1,-8,eo]])],uh:[-3*sn,3*sn],mig:0,ml:[[18.12,.05],[18.5,.36]],og:{h:.066,st:'n',dy:12,gl:1.1}});
@@ -73,7 +77,7 @@ function s8d(c,T){bel(c);const t0=34.74,p=u(T,t0-.16,t0),d=T-t0,a=p<1?lerp(1.42,
  // лапа листает, после шлагбаума упирается в него
  let q=[1290,1130,1];SW.forEach((t,i)=>{const n=SW[i+1]||34.62;if(T>=t-.2&&T<n-.2)q=kf(T,[[t-.2,[1290,1130,1]],[t-.04,[1110,900,.2],eo],[t,[1100,870,0]],[t+.15,[1080,560,0],eo],[t+.3,[1290,820,1],ss],[t+.42,[1290,1130,1],ss]])});if(T>34.42+.42)q=kf(T,[[34.84,[1290,1130,1]],[35.06,[1090,860,.1],eo],[35.12,[1090,860,0]],[35.24,[1085,700,0],eo],[35.32,[1096,740,.1]],[35.42,[1088,694,0],eo],[35.7,[1120,790,.3],ss]]);
  lapa(c,q[0],q[1],-.3,q[2]*.8,{fl:1,s:.98});const td=T-35.24;shlag(c,1430,472+(td>0?-9*spr(td,4,10):0),1.0,a+(td>0?.02*spr(td,4,9):0));shtr(c,900,470,60,180,8,-Math.PI*.95,-.05,u(d,0,.24),13,5);c.restore()}
-const SLK=['bumaga','stena','komn','skam','kot_spina','obl1','obl2','kusty','lampa','ogon_n','ogon_z'];
+const SLK=['bumaga','stena','komn','skam','sp_telo','sp_gol','obl1','obl2','kusty','lampa','ogon_n','ogon_z'];
 const PL=[[13.67,'s5a',s5a,[...X.SL,...SLK,'d_nast','stakan_kofe','kruzhka_lapka','banka','kruzhka_sinyaya']],[17.85,'s5b',s5b,['k_noch','k_noch_bz','zr_k_noch','zv_k_noch','ogon_n']],[19.34,'s6a',s6a,['k_cheshet','k_cheshet_bz','zr_k_cheshet','zv_k_cheshet','ogon_n']],[20.6,'s67',s67,[...SLT,...SLV,'stol_sverhu','lapa_kota','v_bud','d_cif']],
  [27.9,'s8a',s8a,['tyl_b3','stol_sverhu','kot_kosit','kot_kosit_bz','zr_kot_kosit','zv_kot_kosit','v_bud','d_cif','ogon_n']],[29.25,'s8b',s8b,['k_magnit','v_magnit','ogon_n']],[31.15,'s8c',s8c,['k_kolpak','d_stolik','d_kolp','v_tlezh','uv_video','uv_kto','uv_skid','ogon_n']],[33.35,'s8d',s8d,[...SLT,'stena','komn_bk','nb_pered','lp_l','lp_r','lapa_kota','d_shl_b','d_shl_s','d_shl_o']]];
-module.exports={PL,shlag,stol7};
+module.exports={PL,shlag,stol7,spina};
