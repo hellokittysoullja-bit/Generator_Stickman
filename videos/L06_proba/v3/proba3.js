@@ -1,0 +1,11 @@
+'use strict';
+// третья проба: node v3/proba3.js kadry out.png t1 t2 … | full out.png t | seg out.mp4 f0 f1 | hesh t1 t2 …
+const fs=require('fs'),{spawn}=require('child_process'),E=require('./dvig3.js'),{createCanvas,W,H,FPS,cx}=E,S=require('./sceny3.js');
+const PL=S.PL||[[0,'s1'],[6.26,'s3'],[9.62,'s4'],[11.06,'s5'],[13.82,'s6'],[15.06,'s7'],[17.64,'s8'],[20.6,'s9'],[24.16,'s10'],[25.02,'s11'],[28.12,'s12'],[31.04,'s15'],[33.22,'s16'],[34.46,'s17'],[37.2,'s18']],END=42.4,F=createCanvas(W,H);
+function kadr(T){const c=cx(F);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';let q=PL[0];for(const p of PL)if(T>=p[0]-1e-6)q=p;c.save();if(!S[q[1]]){c.fillStyle='#ddd';c.fillRect(0,0,W,H)}else S[q[1]](c,T);c.restore();return F}
+module.exports={PL,END,kadr};
+if(require.main===module)(async()=>{const [,,cmd,out,...a]=process.argv;for(const n of new Set(S.SL))await E.load(n);
+ if(cmd=='kadry'){const n=a.length,k=Math.min(n,+(process.env.KOL||Math.ceil(Math.sqrt(n)))),w=Math.floor(1920/k),h=Math.round(w*9/16),cn=createCanvas(1920,Math.ceil(n/k)*h),c=cx(cn),t0=Date.now();a.forEach((t,i)=>{const f=kadr(+t);c.imageSmoothingQuality='high';c.drawImage(f,(i%k)*w,(i/k|0)*h,w-3,h-3);c.font='22px Ruka800';c.fillStyle='#c00';c.strokeStyle='#fff';c.lineWidth=5;c.strokeText(t,(i%k)*w+8,(i/k|0)*h+h-12);c.fillText(t,(i%k)*w+8,(i/k|0)*h+h-12)});fs.writeFileSync(out,cn.toBuffer('image/png'));console.log(n,'кадров,',Math.round((Date.now()-t0)/n),'мс на кадр')}
+ else if(cmd=='hesh')for(const t of [out,...a])console.log(t,require('crypto').createHash('sha1').update(Buffer.from(kadr(+t).data())).digest('hex').slice(0,16));
+ else if(cmd=='full')fs.writeFileSync(out,kadr(+a[0]).toBuffer('image/png'));
+ else if(cmd=='seg'){const f0=+a[0],f1=+a[1],ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',W+'x'+H,'-r',FPS,'-i','-','-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-threads','1',out],{stdio:['pipe','inherit','inherit']});for(let f=f0;f<f1;f++){const b=Buffer.from(kadr(f/FPS).data());if(!ff.stdin.write(b))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('готово',f0,f1)}})();

@@ -1,0 +1,522 @@
+{
+ "noutbuk_levyi": {
+  "file": "noutbuk_levyi.png",
+  "from_": "2026-11-13_owner_IMG_4935_ed4e01e1.png",
+  "box": [
+   165,
+   640,
+   1000,
+   1020
+  ],
+  "what": "ноутбук, крышка влево"
+ },
+ "noutbuk_pravyi": {
+  "file": "noutbuk_pravyi.png",
+  "from_": "2026-12-10_owner_kot_noutbuk_stol_okno_3c3b4781.png",
+  "box": [
+   715,
+   505,
+   1365,
+   865
+  ],
+  "what": "ноутбук, крышка вправо"
+ },
+ "noutbuk_belyi_stol": {
+  "file": "noutbuk_belyi_stol.png",
+  "from_": "2026-11-13_owner_IMG_4948_5531c43c.png",
+  "box": [
+   95,
+   535,
+   890,
+   905
+  ],
+  "what": "ноутбук на столе, лапка на крышке"
+ },
+ "telefon_lezhit": {
+  "file": "telefon_lezhit.png",
+  "from_": "2026-11-13_owner_IMG_4932_fe45b33b.png",
+  "box": [
+   290,
+   880,
+   615,
+   985
+  ],
+  "what": "телефон лежит на столе"
+ },
+ "telefon_pered": {
+  "file": "telefon_pered.png",
+  "from_": "2026-12-26_owner_uchenaya_telefon_grafik_a5207fa8.png",
+  "box": [
+   600,
+   165,
+   990,
+   920
+  ],
+  "what": "телефон спереди, экран чёрный"
+ },
+ "kruzhka_lapka": {
+  "file": "kruzhka_lapka.png",
+  "from_": "2026-11-13_owner_IMG_4932_fe45b33b.png",
+  "box": [
+   75,
+   640,
+   385,
+   915
+  ],
+  "what": "белая кружка с лапкой"
+ },
+ "stakan_kofe": {
+  "file": "stakan_kofe.png",
+  "from_": "2026-11-05_owner_focus_headphones_87b328fb.png",
+  "box": [
+   250,
+   630,
+   435,
+   870
+  ],
+  "what": "стакан с крышкой"
+ },
+ "bumaga_smyataya": {
+  "file": "bumaga_smyataya.png",
+  "from_": "2026-11-13_owner_IMG_4935_ed4e01e1.png",
+  "box": [
+   1020,
+   855,
+   1235,
+   1005
+  ],
+  "what": "смятая бумага"
+ },
+ "pismo": {
+  "file": "pismo.png",
+  "from_": "2026-11-13_owner_IMG_4948_5531c43c.png",
+  "box": [
+   1090,
+   800,
+   1480,
+   935
+  ],
+  "what": "конверт с лапкой"
+ },
+ "kubok": {
+  "file": "kubok.png",
+  "from_": "2026-11-13_owner_IMG_4934_83897867.png",
+  "box": [
+   1070,
+   95,
+   1470,
+   500
+  ],
+  "what": "золотой кубок"
+ },
+ "budilnik": {
+  "file": "budilnik.png",
+  "from_": "2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.png",
+  "box": [
+   58,
+   618,
+   352,
+   788
+  ],
+  "what": "будильник 6:00"
+ },
+ "kalendar": {
+  "file": "kalendar.png",
+  "from_": "2026-12-07_owner_kot_knopka_tok_nazhal_dd4f2f7e.png",
+  "box": [
+   1095,
+   115,
+   1375,
+   445
+  ],
+  "what": "отрывной календарь"
+ },
+ "klubok": {
+  "file": "klubok.png",
+  "from_": "2026-11-13_owner_IMG_4944_54122419.png",
+  "box": [
+   20,
+   655,
+   410,
+   1005
+  ],
+  "what": "клубок"
+ },
+ "mysh": {
+  "file": "mysh.png",
+  "from_": "2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.png",
+  "box": [
+   1155,
+   775,
+   1500,
+   925
+  ],
+  "what": "мышка"
+ },
+ "myach": {
+  "file": "myach.png",
+  "from_": "2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.png",
+  "box": [
+   1438,
+   600,
+   1628,
+   782
+  ],
+  "what": "розовый мячик"
+ },
+ "popkorn": {
+  "file": "popkorn.png",
+  "from_": "2026-11-15_owner_IMG_5176_bac0a666.png",
+  "box": [
+   935,
+   800,
+   1195,
+   1000
+  ],
+  "what": "миска попкорна"
+ },
+ "banka": {
+  "file": "banka.png",
+  "from_": "2026-11-15_owner_IMG_5176_bac0a666.png",
+  "box": [
+   1190,
+   775,
+   1330,
+   980
+  ],
+  "what": "банка"
+ },
+ "chainik": {
+  "file": "chainik.png",
+  "from_": "2026-12-07_owner_kot_zhdet_chainik_27aed65d.png",
+  "box": [
+   960,
+   105,
+   1380,
+   525
+  ],
+  "what": "чайник"
+ },
+ "prihvatka": {
+  "file": "prihvatka.png",
+  "from_": "2026-12-07_owner_kot_zhdet_chainik_27aed65d.png",
+  "box": [
+   65,
+   275,
+   260,
+   575
+  ],
+  "what": "прихватка"
+ },
+ "vedro": {
+  "file": "vedro.png",
+  "from_": "2026-12-10_owner_kot_shvabra_uborka_eab12b05.png",
+  "box": [
+   52,
+   632,
+   348,
+   912
+  ],
+  "what": "ведро с водой"
+ },
+ "korzina": {
+  "file": "korzina.png",
+  "from_": "2026-12-07_owner_kot_u_stiralki_d575d0d4.png",
+  "box": [
+   40,
+   655,
+   335,
+   920
+  ],
+  "what": "корзина с носком"
+ },
+ "stiralka": {
+  "file": "stiralka.png",
+  "from_": "2026-12-07_owner_kot_u_stiralki_d575d0d4.png",
+  "box": [
+   890,
+   235,
+   1480,
+   915
+  ],
+  "what": "стиральная машина"
+ },
+ "lampa_kot": {
+  "file": "lampa_kot.png",
+  "from_": "2026-12-10_owner_kot_krovat_telefon_den_066d90c6.png",
+  "box": [
+   1308,
+   430,
+   1592,
+   722
+  ],
+  "what": "лампа-кот"
+ },
+ "cvetok_v_gorshke": {
+  "file": "cvetok_v_gorshke.png",
+  "from_": "2026-12-07_owner_kot_stikery_utro_19ef331d.png",
+  "box": [
+   85,
+   478,
+   318,
+   752
+  ],
+  "what": "цветок в горшке"
+ },
+ "okno_den": {
+  "file": "okno_den.png",
+  "from_": "2026-12-07_owner_kot_stikery_utro_19ef331d.png",
+  "box": [
+   1010,
+   70,
+   1502,
+   722
+  ],
+  "what": "окно днём, розовая занавеска"
+ },
+ "okno_noch": {
+  "file": "okno_noch.png",
+  "from_": "2026-12-04_owner_kot_za_stolom_telefon_3929cffd.png",
+  "box": [
+   925,
+   40,
+   1497,
+   708
+  ],
+  "what": "окно ночью"
+ },
+ "okno_prazdnik": {
+  "file": "okno_prazdnik.png",
+  "from_": "2026-12-26_owner_kot_kreslo_den_rozhdeniya_belyi_fon_a556a019.png",
+  "box": [
+   995,
+   30,
+   1492,
+   632
+  ],
+  "what": "окно, внутри праздник"
+ },
+ "kartinka_luna": {
+  "file": "kartinka_luna.png",
+  "from_": "2026-12-10_owner_kot_krovat_telefon_den_066d90c6.png",
+  "box": [
+   575,
+   42,
+   825,
+   328
+  ],
+  "what": "картинка: луна"
+ },
+ "kartinka_kot": {
+  "file": "kartinka_kot.png",
+  "from_": "2026-12-10_owner_kot_krovat_telefon_den_066d90c6.png",
+  "box": [
+   840,
+   160,
+   1008,
+   352
+  ],
+  "what": "картинка: кот"
+ },
+ "kartinka_pole": {
+  "file": "kartinka_pole.png",
+  "from_": "2026-12-10_owner_kot_noutbuk_stol_okno_3c3b4781.png",
+  "box": [
+   915,
+   112,
+   1138,
+   378
+  ],
+  "what": "картинка: поле"
+ },
+ "kartinka_lapka": {
+  "file": "kartinka_lapka.png",
+  "from_": "2026-12-10_owner_kot_noutbuk_stol_okno_3c3b4781.png",
+  "box": [
+   1122,
+   190,
+   1302,
+   410
+  ],
+  "what": "картинка: лапка"
+ },
+ "kartinka_zvezda": {
+  "file": "kartinka_zvezda.png",
+  "from_": "2026-12-10_owner_kot_mysh_kovrik_c2e93a5b.png",
+  "box": [
+   720,
+   85,
+   902,
+   302
+  ],
+  "what": "картинка: звезда"
+ },
+ "televizor": {
+  "file": "televizor.png",
+  "from_": "2026-12-10_owner_kot_konsol_igra_4948f518.png",
+  "box": [
+   1108,
+   198,
+   1668,
+   742
+  ],
+  "what": "телевизор с игрой"
+ },
+ "miska": {
+  "file": "miska.png",
+  "from_": "2026-12-10_owner_kot_konsol_igra_4948f518.png",
+  "box": [
+   948,
+   805,
+   1152,
+   908
+  ],
+  "what": "миска"
+ },
+ "serdce": {
+  "file": "serdce.png",
+  "from_": "2026-11-05_owner_fish_hug_13982999.png",
+  "box": [
+   288,
+   275,
+   420,
+   412
+  ],
+  "what": "сердце"
+ },
+ "mozg": {
+  "file": "mozg.png",
+  "from_": "2026-11-05_owner_focus_headphones_87b328fb.png",
+  "box": [
+   508,
+   68,
+   682,
+   208
+  ],
+  "what": "мозг"
+ },
+ "iskra": {
+  "file": "iskra.png",
+  "from_": "2026-11-05_owner_focus_headphones_87b328fb.png",
+  "box": [
+   1118,
+   184,
+   1212,
+   302
+  ],
+  "what": "жёлтая искра"
+ },
+ "galochka": {
+  "file": "galochka.png",
+  "from_": "2026-11-05_owner_sleep_laptop_efd6df9e.png",
+  "box": [
+   630,
+   105,
+   740,
+   215
+  ],
+  "what": "зелёная галочка"
+ },
+ "shlagbaum": {
+  "file": "shlagbaum.png",
+  "from_": "2026-12-26_owner_kot_shlagbaum_telefon_lapy_1bf43bd6.png",
+  "box": [
+   738,
+   532,
+   1390,
+   938
+  ],
+  "what": "шлагбаум"
+ },
+ "krasnaya_knopka": {
+  "file": "krasnaya_knopka.png",
+  "from_": "2026-12-07_owner_kot_knopka_tok_tyanetsya_d2ad3e14.png",
+  "box": [
+   770,
+   560,
+   1035,
+   735
+  ],
+  "what": "красная кнопка"
+ },
+ "noutbuk_ekran": {
+  "file": "noutbuk_ekran.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "ноутбук, на экране отчёт"
+ },
+ "okno_soobscheniya": {
+  "file": "okno_soobscheniya.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "окно «Файл сохранён»"
+ },
+ "okno_zagruzki": {
+  "file": "okno_zagruzki.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "окно «Сохраняю файл»"
+ },
+ "telefon_ekran": {
+  "file": "telefon_ekran.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "телефон включён"
+ },
+ "sekundomer": {
+  "file": "sekundomer.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "секундомер"
+ },
+ "bloknot": {
+  "file": "bloknot.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "список дел"
+ },
+ "dogovor": {
+  "file": "dogovor.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "договор с самим собой"
+ },
+ "list_zheltyi": {
+  "file": "list_zheltyi.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "жёлтый листок"
+ },
+ "karandash": {
+  "file": "karandash.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "карандаш"
+ },
+ "polotence": {
+  "file": "polotence.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "полотенце"
+ },
+ "svertok": {
+  "file": "svertok.png",
+  "from_": "нарисовано: videos/L06_proba/v3",
+  "what": "свёрток с бантом"
+ },
+ "kruzhka_sinyaya": {
+  "file": "kruzhka_sinyaya.png",
+  "from_": "комната кота: videos/L06_proba/v2/komnata.py",
+  "what": "синяя кружка"
+ },
+ "knigi": {
+  "file": "knigi.png",
+  "from_": "комната кота: videos/L06_proba/v2/komnata.py",
+  "what": "две книги"
+ },
+ "polka_kotik": {
+  "file": "polka_kotik.png",
+  "from_": "комната кота: videos/L06_proba/v2/komnata.py",
+  "what": "полка с цветком и котиком"
+ },
+ "snimki": {
+  "file": "snimki.png",
+  "from_": "комната кота: videos/L06_proba/v2/komnata.py",
+  "what": "снимки на скотче"
+ },
+ "taburet": {
+  "file": "taburet.png",
+  "from_": "комната кота: videos/L06_proba/v2/komnata.py",
+  "what": "табуретка"
+ }
+}
