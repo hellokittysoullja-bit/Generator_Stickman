@@ -9032,6 +9032,24 @@
   "source": "kartinki.py kot_ekran enot"
  },
  {
+  "file": "2026-12-30_gen_cx_gpt-image-2_5_10c7c3f8.png",
+  "sha256": "10c7c3f88d95522e42aac45569b15bac8fcbec7c6b9f3445ac854788c0479ebd",
+  "bytes": 2866985,
+  "size": [
+   1672,
+   941
+  ],
+  "date": "2026-12-30",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference image 1 is drawn by the hand this film is drawn by: take from it the pale sandy wood of the cabinet with small round dark-grey door knobs, the ink line, the fur and the amount of white. Reference image 2 is drawn by the same hand: take from it the wooden shelf, the dusty-blue cloth, how close things in a room are drawn. Reference image 3 is the main character: keep exactly its head, face, colors, markings and body proportions; change only pose, action and expression. Reference image 4 is the main character's phone: whenever a phone appears in the picture it is exactly this phone, the same model, colour, rounded shape and square three-lens camera block on the back; only the angle changes. There is only this one phone, never a push-button phone or any other model. Reference image 5 is only a rough layout plan in thin grey lines: put every thing at the place and in the size it has there, but draw it properly in the style of references 1 and 2; the thin grey lines themselves are not in the picture. Draw everything with exactly the same hand as these reference pictures, so that the new picture could hang next to them as one more page of the same book: the same dark ink pen line of one even medium weight, a little rough where it meets the paper grain, the same light watercolour washes with visible fine paper grain and small darker pools of paint at the edges, the same soft pale grey shadow behind and under every thing, the same pure white walls with a lot of air. Wood is always pale sandy beige, light and slightly greyish, never orange, never yellow, never dark brown. Cloth is dusty: dusty pink, dusty blue, sage green. Leaves are fresh green. Every thing stands or hangs in its natural place in the room, casts its soft shadow and belongs to the same room. SCENE: A wide low wardrobe of pale sandy wood stands at a white wall, seen straight from the front, both doors are wide open to the sides, each door with one small round dark-grey knob; it fills almost the whole picture. Behind it runs one thin floor line, the floor is white with a very soft pale wash and a soft shadow. Inside the wardrobe there is only a light soft grey-beige shade, so that every thing in it is clearly visible, the back wall is made of pale boards. On the upper shelf stand a straw basket and a folded dusty-blue blanket. Under the shelf on wooden hangers hang a dusty-blue jacket and a sage-green scarf at the left and a cream-coloured sweater at the right. On the bottom of the wardrobe between the clothes sits the main character, front view, big, with a dusty-pink towel around its shoulders like a warm cape; its whole head with both ears is uncovered. It holds the phone upright in both front paws in front of its chest: the back of the phone with the square three-lens camera block is turned to the viewer, the screen, turned to the character, lights its chin and cheeks from below with soft pale light. It has just been caught red-handed: it looks straight at the viewer, the eyes are wide open and round, the brows are up, the mouth is one tiny straight line. Its curled tail comes out from under the towel at the right side of the body and rises, the tip high in the air in front of the plain back wall with empty space all around the tip. Its ear on the viewer's left is folded down and its ear on the viewer's right stands up, exactly as in the reference image, whichever way it turns; when the character is seen from behind, the folded ear is on the viewer's right; it has exactly four legs, two front and two hind: a raised or holding paw is one of its two front legs, drawn as one continuous furry limb from the shoulder, so that same leg is never also standing on the ground. The tip of its curled tail is plain black fluffy fur: in this picture there is no flame, no fire, no sparks, no smoke and no glow on the tail (the flame is added later by the editor). Every surface is clean and unmarked: a blank white screen, blank paper, plain book covers. The picture is composed for a wide 16:9 film frame.",
+  "gen_size": "2048x1152",
+  "quality": "medium",
+  "price": 131700,
+  "source": "kartinki2.py shkaf"
+ },
+ {
   "file": "2026-12-30_gen_cx_gpt-image-2_5_1e03c8eb.png",
   "sha256": "1e03c8eb806a492756842012bd7236d81bfb2351d0b24fc1b7da431b9c34774f",
   "bytes": 2778351,
@@ -9048,6 +9066,24 @@
   "quality": "medium",
   "price": 131700,
   "source": "kartinki.py dvoe sverhu"
+ },
+ {
+  "file": "2026-12-30_gen_cx_gpt-image-2_5_266ce657.png",
+  "sha256": "266ce6575e049909fe20d429d6b24a8ce07edd6235809c412b8884f4a47219c1",
+  "bytes": 2235147,
+  "size": [
+   1672,
+   941
+  ],
+  "date": "2026-12-30",
+  "kind": "генерация",
+  "used_in": [],
+  "model": "cx/gpt-image-2.5",
+  "prompt": "Reference image 1 is the main character's room: this very room has to be drawn again, with the same shelf with the hanging green plant in a light-grey pot and the grey cat-shaped pot, the same two pictures taped to the wall, the same window with the sky and the green bushes, the same table wood, the same grey laptop, the same books. Reference image 2 is drawn by the same hand: take from it the table seen from the front with its thick pale legs, the wooden seat with the flat dusty-pink cushion and the thin line weight. Reference image 3 is drawn by the same hand: take from it how much white wall and air there is, how the floor and the soft shadow under furniture are drawn. Reference image 4 is only a rough layout plan in thin grey lines: put every thing at the place and in the size it has there, but draw it properly in the style of the first three references; the thin grey lines themselves are not in the picture. Draw everything with exactly the same hand as these reference pictures, so that the new picture could hang next to them as one more page of the same book: the same dark ink pen line of one even medium weight, a little rough where it meets the paper grain, the same light watercolour washes with visible fine paper grain and small darker pools of paint at the edges, the same soft pale grey shadow behind and under every thing, the same pure white walls with a lot of air. Wood is always pale sandy beige, light and slightly greyish, never orange, never yellow, never dark brown. Cloth is dusty: dusty pink, dusty blue, sage green. Leaves are fresh green. Every thing stands or hangs in its natural place in the room, casts its soft shadow and belongs to the same room. SCENE: The same room by daylight, seen straight from the front from a few steps away, with nobody in it. Across the picture stands the wide wooden work table, seen from the front, two thick legs at the left and at the right end. Exactly in the middle of the table stands the open grey laptop turned to the viewer: its big screen is one plain pure white rectangle seen straight from the front, below it a narrow strip of the grey keyboard. At the left end of the table lie two closed books, a dusty-blue one on a sand-coloured one, beside them one blank sheet of paper. Right of the laptop stands one dusty-blue mug. In front of the table, a little left of the middle, stands one low wooden stool with a flat dusty-pink cushion; between the cushion and the table edge there is white wall. On the wall at the left hangs the shelf with the hanging plant and the cat-shaped pot, next to it the two taped pictures: a green landscape and a grey paw print. On the wall at the right is the big window with two panes, one above the other, a pale wooden frame and a window sill: behind the clean glass a light-blue sky with white clouds and green round bushes below. Behind the table legs runs one thin floor line, the floor below it is white with a very soft pale beige-grey wash and soft shadows under the table and the stool. Every surface is clean and unmarked: a blank white screen, blank paper, plain book covers. The picture is composed for a wide 16:9 film frame.",
+  "gen_size": "2048x1152",
+  "quality": "medium",
+  "price": 131700,
+  "source": "kartinki2.py komnata"
  },
  {
   "file": "2026-12-30_gen_cx_gpt-image-2_5_4b85a334.png",

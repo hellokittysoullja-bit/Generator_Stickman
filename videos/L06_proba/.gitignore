@@ -2,6 +2,7 @@
 gen/
 x2/
 sloi/zv_*.png
+v2/sloi/
 __pycache__/
 # готовые ролики отдаются владельцу файлом, в git их нет (как videos/*/final.mp4)
 *.mp4

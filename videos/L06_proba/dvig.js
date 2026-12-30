@@ -9,7 +9,7 @@ const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)
 // значение по ключам [[t,v,ход],…]; ход относится к отрезку, который кончается этим ключом
 const kf=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const a=K[i-1],b=K[i],k=(b[2]||ss)((t-a[0])/(b[0]-a[0]));return Array.isArray(b[1])?b[1].map((v,j)=>lerp(a[1][j],v,k)):lerp(a[1],b[1],k)}return K[K.length-1][1]};
 const IMG={},MIP={},cx=c=>c.getContext('2d');
-async function load(n){if(IMG[n])return;const f=[D+'/sloi/'+n+'.png',D+'/x2/'+n+'.png',D+'/gen/'+n+'.png'].find(p=>fs.existsSync(p));if(!f)throw Error('нет слоя '+n);IMG[n]=await loadImage(f)}
+async function load(n){if(IMG[n])return;const f=[...(process.env.L06V=='2'?[D+'/v2/sloi/'+n+'.png']:[]),D+'/sloi/'+n+'.png',D+'/x2/'+n+'.png',D+'/gen/'+n+'.png'].find(p=>fs.existsSync(p));if(!f)throw Error('нет слоя '+n);IMG[n]=await loadImage(f)}
 // уменьшенные копии: рисунок не дребезжит на медленных наездах
 function mip(n,s){const im=IMG[n];if(!im)throw Error('не загружен '+n);const L=[1,.75,.5,.36,.25];let k=1;for(const l of L)if(l>=s*.98)k=l;if(k==1)return[im,1];const q=n+'@'+k;if(!MIP[q]){let src=im,w=im.width,h=im.height,g=1;while(g>k*1.6){g=Math.max(k,g*.62);const c=createCanvas(Math.round(im.width*g),Math.round(im.height*g)),x=cx(c);x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c}if(g>k){const c=createCanvas(Math.round(im.width*k),Math.round(im.height*k)),x=cx(c);x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c}MIP[q]=src}return[MIP[q],k]}
 const zt=c=>{const m=c.getTransform();return Math.hypot(m.a,m.b)};

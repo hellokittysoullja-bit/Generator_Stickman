@@ -82,4 +82,4 @@ function s18(c,T){bel(c);const ot=45.34,k=io(u(T,ot,ot+.34)),lic=eo(u(T,ot+.05,o
  // лапы кота
  const rp=eo(u(T,44.86,45.2)),ux=ei(u(T,ot+.12,ot+.5));if(rp>0&&ux<1){const y=lerp(2300,905,rp)+ux*1500,d=k*620;const f=1-rp;ruka(c,'lapa_kota',1560-d-f*160,y,.46-k*.2,.86,{py:55});ruka(c,'lapa_kota',1784+d+f*160,y,-.46+k*.2,.86,{py:55,fl:1})}
  c.restore();tint(c,'#dbe2f4',.62);svet(c,330,1060,900,'255,205,110',.2+.02*Math.sin(T*12));const be=ss(u(T,49.95,50.36));if(be>0){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(255,255,255,${be})`;c.fillRect(0,0,W,H);c.restore()}}
-module.exports={SL,s8,s9,s10,s11,s12,s13,s15,s16,s17,s18};
+module.exports={SL,s8,s9,s10,s11,s12,s13,s15,s16,s17,s18,ruka,TEL,spisok,chasy,stvorka,DELA};
