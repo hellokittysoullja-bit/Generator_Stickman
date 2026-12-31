@@ -2,7 +2,7 @@
 // Детали сцен: готовые куски, из которых собираются кадры. Первый параметр c — холст, T — время в секундах, k — ход 0…1.
 // Описание каждой — в README.md. Вынуты из сцен L05 без правок.
 const M=require('./mir.js'),fs=require('fs'),D={};
-const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,mip,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,rolik,lenta,vremya,tel,SLT,SLD,domoy,ikM,znachok,createCanvas,cx,lapa,cifer,strel,budil,konf,derzh,nad,krP,krug3,ovalP,uved,sred,POR}=M;
+const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,mip,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,rolik,lenta,vremya,tel,SLT,SLD,domoy,ikM,znachok,createCanvas,cx,lapa,cifer,strel,budil,konf,derzh,nad,krP,krug3,ovalP,uved,sred,POR,serd}=M;
 { // 0:02–0:14. «Дай мне шесть минут» … «и только из-за телефона»
  // тянучка от экрана A к лапе B: w — толщина, k — уже лопнула 0…1
  function tyan(c,A,B,w,k,q){if(k>=1)return;const e=k>0?ei(k):0,P=[lerp(A[0],B[0],e),lerp(A[1],B[1],e)],dx=B[0]-P[0],dy=B[1]-P[1],L=Math.hypot(dx,dy),pr=Math.hypot(B[0]-A[0],B[1]-A[1]);if(pr<6)return;

@@ -42,6 +42,15 @@ def smes(papka, do=None):
     cfg = json.load(open(os.path.join(papka, 'rolik.json'), encoding='utf-8'))
     Z = sorted(json.load(open(os.path.join(papka, 'zvuki.json'), encoding='utf-8')), key=lambda z: z[0])
     F = zvuki()
+    # у каждого перехода свой звук: он записан рядом с переходом в сценах (zv), сюда приходит сам
+    o = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rend.js'), papka, 'per'], capture_output=True, text=True)
+    for t, vid, q in json.loads(o.stdout) if o.returncode == 0 else []:
+        if q and q.get('zv'):
+            z = q['zv']
+            Z.append([t + (z[3] if len(z) > 3 else 0), z[0], z[1], z[2] if len(z) > 2 else None, 'переход ' + vid + ': ' + q.get('why', '')])
+        elif not any(abs(z[0] - t) < 0.3 for z in Z):
+            raise SystemExit(f'переход {vid} на {t} без звука')
+    Z.sort(key=lambda z: z[0])
     g = chit(os.path.join(papka, cfg['golos']))
     if do:
         g = g[: int(do * R)]

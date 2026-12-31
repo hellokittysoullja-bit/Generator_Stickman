@@ -12,11 +12,12 @@ const FA={};function kuski(f){if(FA[f])return FA[f];const L=fs.readFileSync(f,'u
 function tekst(f,nach){const {I}=kuski(f),V_=new Set(),Q=[nach],D=[];while(Q.length){const s=Q.pop();for(const m of s.matchAll(/[A-Za-z_$][\w$]*/g)){const b=I[m[0]];if(b&&!V_.has(b)){V_.add(b);D.push(b);Q.push(b)}}}return nach+D.sort().join('')}
 const razm=n=>{const e=SL.NABOR[n];if(e)return n+e.b+(e.ot||'');for(const x of ['.webp','.png'])try{const q=fs.statSync(dir+'/sloi/'+n+x);return n+q.size+Math.round(q.mtimeMs)}catch(_){ }return n};
 const DV=est('bez-dvizhka')?'':sha(fs.readdirSync(__dirname).filter(f=>/\.js$/.test(f)&&!/^(render|novyy)\.js$/.test(f)).sort().map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('')+['pozy','zrachki','lapy'].map(n=>fs.readFileSync(__dirname+'/../library/nabor/'+n+'.json','utf8')).join(''));
-const kod=n=>S[n]._k||(S[n]._k=sha(tekst(path.resolve(dir,S[n].f),S[n].fn.toString())+S[n].sl.map(razm).join()));
+const kod=n=>S[n]._k||(S[n]._k=sha(tekst(path.resolve(dir,S[n].f[0]),S[n].fn.toString())+S[n].f.slice(1).map(f=>fs.readFileSync(path.resolve(dir,f),'utf8')).join('')+S[n].sl.map(razm).join()));
 const PH=PER.length?require('./perehody.js'):null,KV=[process.env.CRF||'16',process.env.PRESET||'medium'].join();
+const nk=q=>[q[0],q[1],sha(q[2].toString()+(q[4]||'')+(q[3]||[]).map(razm).join())],nsc=i=>NAD.filter(q=>q.v===i).flatMap(nk);
 const plan=PL.map(([t,n],i)=>{const a=Math.max(K(t),K(OT)),b=K(Math.min(DO,i+1<PL.length?PL[i+1][0]:DO)),ta=a/FPS,tb=b/FPS;let k=[a,b,KV,DV,kod(n)];
- for(const p of PER){const [x,y]=PH.okno(p);if(x<tb&&y>ta){const j=V.nom(p[0]);k.push(JSON.stringify(p),kod(PL[j][1]),j?kod(PL[j-1][1]):'')}}
- for(const q of NAD)if(q[0]<tb&&q[1]>ta)k.push(q[0],q[1],sha(q[2].toString()+(q[4]||'')+(q[3]||[]).map(razm).join()));
+ for(const p of PER){const [x,y]=PH.okno(p);if(x<tb&&y>ta){const j=V.nom(p[0]);k.push(JSON.stringify([p[0],p[1],{...p[2],zv:0,why:0}]),kod(PL[j][1]),j?kod(PL[j-1][1]):'',...nsc(j),...nsc(j-1))}}
+ for(const q of NAD)if(q[0]<tb&&q[1]>ta)k.push(...nk(q));
  return{n,a,b,k:sha(k.join('|'))}}).filter(q=>q.b>q.a);
 const tol=opt('tolko','').split(',').filter(Boolean),nado=plan.filter(q=>est('zanovo')||tol.includes(q.n)||!fs.existsSync(`${KU}/${q.n}.mp4`)||!fs.existsSync(`${KU}/${q.n}.key`)||fs.readFileSync(`${KU}/${q.n}.key`,'utf8')!==q.k).sort((x,y)=>(y.b-y.a)-(x.b-x.a));
 console.log(`сцен ${plan.length}, считать ${nado.length}: ${nado.length>40?'…':nado.map(q=>q.n).join(' ')}`);

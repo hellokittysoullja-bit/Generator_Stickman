@@ -1,0 +1,3 @@
+// только ошибки, от которых сцена падает посреди ролика: npx eslint zhivoy videos/NN/*.js -c zhivoy/eslint.config.js
+const G={require:0,module:0,process:0,console:0,Buffer:0,__dirname:0,__filename:0,setTimeout:0,clearTimeout:0,setInterval:0,clearInterval:0,setImmediate:0,Path2D:0,URL:0};
+module.exports=[{files:['**/*.js'],languageOptions:{ecmaVersion:2023,sourceType:'commonjs',globals:Object.fromEntries(Object.keys(G).map(k=>[k,'readonly']))},rules:{'no-undef':'error','no-const-assign':'error','no-dupe-keys':'error','no-redeclare':'error','no-unreachable':'error','no-dupe-args':'error','no-func-assign':'error','no-use-before-define':'off'}}];
