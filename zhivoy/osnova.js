@@ -8,7 +8,7 @@ const back=(x,s=1.9)=>1+(s+1)*Math.pow(x-1,3)+s*Math.pow(x-1,2),spr=(d,f=3,k=6)=
 const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)},noise=(x,q=0)=>{const i=Math.floor(x),f=x-i;return lerp(hash(i+q*57.3),hash(i+1+q*57.3),ss(f))*2-1};
 // значение по ключам [[t,v,ход],…]; ход относится к отрезку, который кончается этим ключом
 const kf=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(t<K[i][0]){const a=K[i-1],b=K[i],k=(b[2]||ss)((t-a[0])/(b[0]-a[0]));return Array.isArray(b[1])?b[1].map((v,j)=>lerp(a[1][j],v,k)):lerp(a[1],b[1],k)}return K[K.length-1][1]};
-const IMG=SL.IMG,MIP={},cx=c=>c.getContext('2d'),load=SL.load;
+const IMG=SL.IMG,MIP=SL.kesh({}),cx=c=>c.getContext('2d'),load=SL.load;
 // уменьшенные копии: рисунок не дребезжит на медленных наездах
 function mip(n,s){const im=IMG[n];if(!im)throw Error('не загружен '+n);const L=[1,.75,.5,.36,.25];let k=1;for(const l of L)if(l>=s*.98)k=l;if(k==1)return[im,1];const q=n+'@'+k;if(!MIP[q]){let src=im,w=im.width,h=im.height,g=1;while(g>k*1.6){g=Math.max(k,g*.62);const c=createCanvas(Math.round(im.width*g),Math.round(im.height*g)),x=cx(c);x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c}if(g>k){const c=createCanvas(Math.round(im.width*k),Math.round(im.height*k)),x=cx(c);x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c}MIP[q]=src}return[MIP[q],k]}
 const zt=c=>{const m=c.getTransform();return Math.hypot(m.a,m.b)};
@@ -26,12 +26,22 @@ function smes(K,x,y){let dx=0,dy=0;for(const q of K){let w=1;if(q.c){const e=Mat
  else if(q.k=='ten'){const h=q.y-y;if(h>0){dx+=q.a*h}} // наклон всем телом от сиденья
  else if(q.k=='plam'){const h=clamp((q.y-y)/q.h),A=q.h;dx+=A*(.085*Math.pow(h,1.35)*Math.sin(q.T*7.1-h*4.4+q.q)+.04*h*h*Math.sin(q.T*12.9-h*7.5+q.q*2.3));dy+=A*h*(.05*Math.sin(q.T*9.3+q.q*1.7)+.03*Math.sin(q.T*15.1+q.q))}}
  return[dx,dy]}
-const GR=14;function gnut(B,S,K,k){const {w,h}=B,gw=Math.ceil(w/GR)+2,gh=Math.ceil(h/GR)+2,DX=new Float32Array(gw*gh),DY=new Float32Array(gw*gh);for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const d=smes(K,i*GR/k-PAD,j*GR/k-PAD);DX[j*gw+i]=d[0]*k;DY[j*gw+i]=d[1]*k}
- const x=cx(B.o);B.id=B.id||x.createImageData(w,h);const O=new Uint32Array(B.id.data.buffer,B.id.data.byteOffset,w*h),M=0xff00ff;O.fill(0);
- for(let y=0;y<h;y++){const gj=y/GR|0,fy=y/GR-gj,r0=gj*gw,r1=r0+gw;let o=y*w;for(let gi=0;gi*GR<w;gi++){const a=DX[r0+gi]*(1-fy)+DX[r1+gi]*fy,b=DX[r0+gi+1]*(1-fy)+DX[r1+gi+1]*fy,e=DY[r0+gi]*(1-fy)+DY[r1+gi]*fy,f=DY[r0+gi+1]*(1-fy)+DY[r1+gi+1]*fy,x0=gi*GR,n=Math.min(GR,w-x0);let sx=x0-a,sy=y-e;const px=1-(b-a)/GR,py=-(f-e)/GR;
-  for(let i=0;i<n;i++,o++,sx+=px,sy+=py){if(sx<0||sy<0||sx>=w-1||sy>=h-1)continue;const ix=sx|0,iy=sy|0,p=iy*w+ix,c0=S[p],c1=S[p+1],c2=S[p+w],c3=S[p+w+1];if(!(c0|c1|c2|c3))continue;if(c0===c1&&c0===c2&&c0===c3){O[o]=c0;continue}const fx=(sx-ix)*16|0,fz=(sy-iy)*16|0,w3=fx*fz,w1=fx*16-w3,w2=fz*16-w3,w0=256-w1-w2-w3;
-   const rb=(((c0&M)*w0+(c1&M)*w1+(c2&M)*w2+(c3&M)*w3+0x800080)>>>8)&M,ag=((((c0>>>8)&M)*w0+((c1>>>8)&M)*w1+((c2>>>8)&M)*w2+((c3>>>8)&M)*w3+0x800080)&0xff00ff00)>>>0;O[o]=(rb|ag)>>>0}}}
- const d=B.id.data;for(let i=0;i<O.length;i++){const a=O[i]>>>24;if(a&&a<255){const j=i*4,m=255/a;d[j]=d[j]*m;d[j+1]=d[j+1]*m;d[j+2]=d[j+2]*m}}x.putImageData(B.id,0,0);return B.o}
+const GR=14,obych=S=>{const O=new Uint32Array(S),d=new Uint8ClampedArray(O.buffer);for(let i=0;i<O.length;i++){const a=O[i]>>>24;if(a&&a<255){const j=i*4,m=255/a;d[j]=d[j]*m;d[j+1]=d[j+1]*m;d[j+2]=d[j+2]*m}}return O};
+// правка части рисунка (зрачки, веки): перерисовывается только прямоугольник вокруг глаз L=[[x,y,rx,ry],…], ris(x) рисует в точках слоя
+function pravka(B,k,L,ris){let a=1e9,b=1e9,c=-1e9,e=-1e9;for(const [x,y,rx,ry] of L){const R=Math.max(rx,ry)*2.4+14;a=Math.min(a,x-R);b=Math.min(b,y-R);c=Math.max(c,x+R);e=Math.max(e,y+R)}
+ const X=Math.max(0,Math.floor((a+PAD)*k)),Y=Math.max(0,Math.floor((b+PAD)*k)),w=Math.min(B.w,Math.ceil((c+PAD)*k))-X,h=Math.min(B.h,Math.ceil((e+PAD)*k))-Y,t=createCanvas(w,h),x=cx(t);x.translate(-X,-Y);x.drawImage(B.c,0,0);x.scale(k,k);x.translate(PAD,PAD);x.imageSmoothingQuality='high';ris(x);const S=pre(x.getImageData(0,0,w,h).data);return{X,Y,w,h,S,U:obych(S)}}
+// гнётся только то, до чего дотянулся сдвиг: остальные клетки копируются как есть (картинка та же, а рисуется втрое быстрее)
+function gnut(B,S,K,k,pr){const {w,h}=B,gw=Math.ceil(w/GR)+2,gh=Math.ceil(h/GR)+2,DX=new Float32Array(gw*gh),DY=new Float32Array(gw*gh);for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const d=smes(K,i*GR/k-PAD,j*GR/k-PAD);DX[j*gw+i]=d[0]*k;DY[j*gw+i]=d[1]*k}
+ const x=cx(B.o),nov=!B.id;B.id=B.id||x.createImageData(w,h);const d=B.id.data,O=new Uint32Array(d.buffer,d.byteOffset,w*h),M=0xff00ff,U=S===B.S?B.U||(B.U=obych(S)):obych(S),st=[];O.set(U);let x0_=w,y0_=h,x1_=0,y1_=0;
+ if(pr){for(let r=0;r<pr.h;r++){const o=(pr.Y+r)*w+pr.X;st.push(S.slice(o,o+pr.w));S.set(pr.S.subarray(r*pr.w,(r+1)*pr.w),o);O.set(pr.U.subarray(r*pr.w,(r+1)*pr.w),o)}x0_=pr.X;y0_=pr.Y;x1_=pr.X+pr.w;y1_=pr.Y+pr.h}
+ for(let gj=0;gj*GR<h;gj++)for(let gi=0;gi*GR<w;gi++){const r0=gj*gw+gi,r1=r0+gw;if(!(DX[r0]||DX[r0+1]||DX[r1]||DX[r1+1]||DY[r0]||DY[r0+1]||DY[r1]||DY[r1+1]))continue;const X0=gi*GR,n=Math.min(GR,w-X0),Y0=gj*GR,Y1=Math.min(h,Y0+GR);if(X0<x0_)x0_=X0;if(Y0<y0_)y0_=Y0;if(X0+n>x1_)x1_=X0+n;if(Y1>y1_)y1_=Y1;
+  for(let y=Y0;y<Y1;y++){const fy=y/GR-gj,a=DX[r0]*(1-fy)+DX[r1]*fy,b=DX[r0+1]*(1-fy)+DX[r1+1]*fy,e=DY[r0]*(1-fy)+DY[r1]*fy,f=DY[r0+1]*(1-fy)+DY[r1+1]*fy;let o=y*w+X0,sx=X0-a,sy=y-e;const px=1-(b-a)/GR,py=-(f-e)/GR;
+   for(let i=0;i<n;i++,o++,sx+=px,sy+=py){O[o]=0;if(sx<0||sy<0||sx>=w-1||sy>=h-1)continue;const ix=sx|0,iy=sy|0,p=iy*w+ix,c0=S[p],c1=S[p+1],c2=S[p+w],c3=S[p+w+1];if(!(c0|c1|c2|c3))continue;let v=c0;if(!(c0===c1&&c0===c2&&c0===c3)){const fx=(sx-ix)*16|0,fz=(sy-iy)*16|0,w3=fx*fz,w1=fx*16-w3,w2=fz*16-w3,w0=256-w1-w2-w3;
+     const rb=(((c0&M)*w0+(c1&M)*w1+(c2&M)*w2+(c3&M)*w3+0x800080)>>>8)&M,ag=((((c0>>>8)&M)*w0+((c1>>>8)&M)*w1+((c2>>>8)&M)*w2+((c3>>>8)&M)*w3+0x800080)&0xff00ff00)>>>0;v=(rb|ag)>>>0}
+    O[o]=v;const A=v>>>24;if(A&&A<255){const j=o*4,m=255/A;d[j]=d[j]*m;d[j+1]=d[j+1]*m;d[j+2]=d[j+2]*m}}}}
+ if(pr)st.forEach((q,r)=>S.set(q,(pr.Y+r)*w+pr.X));
+ // на холст кладётся только изменившееся: прошлый и нынешний прямоугольник
+ const q=[x0_,y0_,x1_,y1_],g=B.gr;if(nov||S!==B.S||B.chuzh)x.putImageData(B.id,0,0);else{const a=Math.min(q[0],g[0]),b=Math.min(q[1],g[1]),c=Math.max(q[2],g[2]),e=Math.max(q[3],g[3]);if(c>a&&e>b)x.putImageData(B.id,0,0,a,b,c-a,e-b)}B.gr=q;B.chuzh=S!==B.S;return B.o}
 // веки: настоящая шерсть со лба, край века тушью
 const CV={};function cvet(n,p,R=24){const q=n+p;if(!CV[q]){const m=2*R+1,c=createCanvas(m,m),x=cx(c);x.drawImage(IMG[n],p[0]-R,p[1]-R,m,m,0,0,m,m);const d=x.getImageData(0,0,m,m).data;let r=0,g=0,b=0,k=1.05/(m*m);for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}CV[q]=`rgb(${Math.min(255,r*k)|0},${Math.min(255,g*k)|0},${Math.min(255,b*k)|0})`}return CV[q]}
 function veki(x,n,P,m){const Z=IMG['zv_'+n];if(!Z)throw Error('нет слоя закрытых глаз '+n);for(const e of P.glaza){const [X,Y,rx,ry]=e,r=e[4]||0,top=e[5]??-1,k=clamp(m),zk=k>.93;
@@ -67,4 +77,6 @@ const put=(c,P)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(
 let PT=null;function akv(c,P,col,sil=1){put(c,P);c.fillStyle=col;c.fill();c.save();c.clip();c.globalCompositeOperation='multiply';c.globalAlpha*=sil;PT=PT||c.createPattern(IMG.bumaga,'repeat');c.fillStyle=PT;c.fill();c.restore()}
 function plash(c,x,y,w,h,r,o={}){const P=ugl(x,y,w,h,r);if(o.ten){c.save();c.globalAlpha*=.16;c.fillStyle='#3a3550';put(c,ugl(x+o.ten*.4,y+o.ten,w,h,r));c.filter=`blur(${o.ten*.5*zt(c)}px)`;c.fill();c.filter='none';c.restore()}akv(c,P,o.f||'#fff',o.sil??1);if(o.ink!==0)lin_(c,P,o.ink||6,o.tu||TU,o.q||1,true)}
 function txt(c,s,x,y,z,o={}){c.font=`${o.b?o.b+' ':''}${z}px ${o.f||'Shantell'}`;c.textAlign=o.al||'left';c.textBaseline=o.bl||'alphabetic';c.fillStyle=o.col||TU;if(o.r){c.save();c.translate(x,y);c.rotate(o.r);c.fillText(s,0,0);c.restore()}else c.fillText(s,x,y);return c.measureText(s).width}
-module.exports={createCanvas,W,H,FPS,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,lin,back,spr,sprs,hash,noise,kf,IMG,load,mip,pic,mul,kam,naezd,cx,zt,fig,ogon,dym,iskry,zvezda,lin_,ugl,put,akv,plash,txt,TU,POZ,smes,base,gnut,migk,tochki,veki,pre};
+// учёт надписей для проверки: когда UCH.L — список, надписи не рисуются, а записываются: слова и место на экране
+const UCH={L:null,K:null,P:null},uchet=(c,s,x0,y0,x1,y1,z,g)=>{if(UCH.K&&c.canvas!==UCH.K)return;const m=c.getTransform(),X=[],Y=[];for(const [a,b] of [[x0,y0],[x1,y0],[x0,y1],[x1,y1]]){X.push(m.a*a+m.c*b+m.e);Y.push(m.b*a+m.d*b+m.f)}UCH.L.push({s,x0:Math.min(...X),y0:Math.min(...Y),x1:Math.max(...X),y1:Math.max(...Y),z:z*Math.hypot(m.a,m.b),g:g?1:0})};
+module.exports={createCanvas,UCH,uchet,pravka,obych,W,H,FPS,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,lin,back,spr,sprs,hash,noise,kf,IMG,load,mip,pic,mul,kam,naezd,cx,zt,fig,ogon,dym,iskry,zvezda,lin_,ugl,put,akv,plash,txt,TU,POZ,smes,base,gnut,migk,tochki,veki,pre};

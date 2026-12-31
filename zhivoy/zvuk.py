@@ -1,6 +1,7 @@
 """Звук ролика: голос целиком и звуки владельца, без музыки. python3 zhivoy/zvuk.py ПАПКА [--do СЕК] → ПАПКА/kuski/zvuk.wav
 
-rolik.json: "golos" — путь к голосу от папки ролика. zvuki.json: [[секунда пика, звук, громкость к речи в дБ, где обрезать (с) или null, зачем], …]
+rolik.json: "golos" — путь к голосу от папки ролика.
+zvuki.json: [[секунда пика, звук, громкость к речи в дБ, где обрезать (с) или null, зачем], …]
 Имена звуков, где у них пик и что они значат — assets/sfx/reels/library.json; pencil_a, pencil_b — карандаш.
 Правила владельца: один и тот же звук не стоит дважды подряд; звук — на событии, а не на склейке ради склейки."""
 
@@ -28,12 +29,14 @@ def zvuki():
 
 
 def chit(p, af='anull'):
-    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', af, '-ac', '2', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-af', af, '-ac', '2', '-ar', str(R), '-f', 'f32le', '-'],
+                       capture_output=True, check=True).stdout
     return np.frombuffer(b, np.float32).reshape(-1, 2).copy()
 
 
 def izm(p, af='anull'):
-    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', af + ',ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', af + ',ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
     o = o[o.rindex('Integrated') :]
     return float(re.search(r'I:\s+(-?[\d.]+)', o)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', o)[1])
 
@@ -43,11 +46,13 @@ def smes(papka, do=None):
     Z = sorted(json.load(open(os.path.join(papka, 'zvuki.json'), encoding='utf-8')), key=lambda z: z[0])
     F = zvuki()
     # у каждого перехода свой звук: он записан рядом с переходом в сценах (zv), сюда приходит сам
-    o = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rend.js'), papka, 'per'], capture_output=True, text=True)
+    o = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rend.js'), papka, 'per'],
+                       capture_output=True, text=True)
     for t, vid, q in json.loads(o.stdout) if o.returncode == 0 else []:
         if q and q.get('zv'):
             z = q['zv']
-            Z.append([t + (z[3] if len(z) > 3 else 0), z[0], z[1], z[2] if len(z) > 2 else None, 'переход ' + vid + ': ' + q.get('why', '')])
+            Z.append([t + (z[3] if len(z) > 3 else 0), z[0], z[1], z[2] if len(z) > 2 else None,
+                      'переход ' + vid + ': ' + q.get('why', '')])
         elif not any(abs(z[0] - t) < 0.3 for z in Z):
             raise SystemExit(f'переход {vid} на {t} без звука')
     Z.sort(key=lambda z: z[0])

@@ -1,0 +1,55 @@
+'use strict';
+// Сцена из описания: где кот, что рядом, какие слова и на какой секунде. Остальное ставится само и в каждой сцене по-своему
+// (от её имени): дыхание, моргание, взгляд на предмет, тени, подскок, вылет предметов, дрейф камеры, дрожь на ударе.
+//   scena('s1', 0, 2.4, {…}) отдаёт готовую строку для PL. Точки — кадр 1920×1080, секунды — время ролика.
+//   fon   'bel' (сам) | 'stol' стол сверху | 'komnata' комната с ноутбуком (ekran — что на нём) | картина владельца ('z_kof', 'k_noch'…) | function(c,T)
+//   kam   [[сек,[x,y,z]],…] — ключи камеры; без него медленный наезд или отъезд;  udar [сек,…] — кадр вздрагивает
+//   kot   {n поза, x, y низ, rost высота, r наклон, ot откуда 'l r d u pop', t когда, do_ когда уходит, kuda, pryg [сек,…],
+//          gl взгляд: 'z' зритель | номер предмета | [x,y] | [[сек, цель],…], ogon 'n z g' или [[сек,'z'],…], pozy [[сек, поза],…]} или список котов
+//   p     предметы: {n имя из набора или d function(c,T) вокруг 0,0; x, y, h высота или w ширина, r, t, ot, do_, kuda, pryg, kach 0…1,
+//          stoit:1 — стоит, y это низ; sloi, nad function(c,T)};  zad:1 — позади кота
+//   nad   [[слова, x, y, кегль, {…}],…] как zag();  ruka [[текст, x, y, кегль, сек, {…}],…] как pometka()
+//   pod, dop  function(c,T) — своё рисование под котом и поверх;  sloi — слои для него
+const M=require('./mir.js'),P=require('./priemy.js');
+const {createCanvas,cx,W,H,TAU,clamp,lerp,u,ss,eo,ei,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,zt,kam,naezd,pic,kot,bel,ten,shtr,komnata,iskat}=M;
+const zerno=s=>{let h=7;for(const a of s)h=(h*31+a.charCodeAt(0))%9973;return h};
+const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
+// ---------- взгляд: где зрачки нарисованы и сколько у них места в глазу; цель — точка кадра или 'z' (на зрителя)
+const ZR={};function zrach(n){if(ZR[n]!==undefined)return ZR[n];const G=GLAZ[n],im=IMG['zr_'+n];if(!G||!im||!IMG[n+'_bz'])return ZR[n]=null;return ZR[n]=G.map(e=>{const R_=Math.ceil(Math.max(e[2],e[3])),x0=Math.floor(e[0]-R_),y0=Math.floor(e[1]-R_),w=2*R_,g=cx(createCanvas(w,w));g.drawImage(im,-x0,-y0);const d=g.getImageData(0,0,w,w).data;let s=0,X=0,Y=0;for(let i=0;i<w*w;i++)if(d[i*4+3]>40){s++;X+=i%w;Y+=i/w|0}return s<20?null:{x:x0+X/s,y:y0+Y/s,r:Math.sqrt(s/Math.PI)}})}
+function vzglyad(n,x,y,s,r,cel){const G=GLAZ[n],Z=zrach(n),p=POZ[n];if(!Z)return null;let vx=0,vy=.12;if(cel!=='z'){const dx=cel[0]-x,dy=cel[1]-y,X=(dx*Math.cos(r)+dy*Math.sin(r))/s+p.ax,Y=(dy*Math.cos(r)-dx*Math.sin(r))/s+p.ay,ex=G.reduce((a,e)=>a+e[0],0)/G.length,ey=G.reduce((a,e)=>a+e[1],0)/G.length,L=Math.hypot(X-ex,Y-ey)||1,k=Math.min(1,L/(G[0][2]*3.2));vx=(X-ex)/L*k;vy=(Y-ey)/L*k}
+ return G.map((e,i)=>{const z=Z[i];return z?[e[0]+vx*Math.max(0,e[2]-z.r*.8)*.86-z.x,e[1]+vy*Math.max(0,e[3]-z.r*.95)*.86-z.y]:[0,0]})}
+// моргания сцены: раз в 2–4 секунды, иногда двойное, и при переводе взгляда
+const morg=(q,a,b,gl)=>{const L=[];let t=a+.5+1.3*hash(q);for(let i=0;t<b;i++){L.push([t,.05+.02*hash(q+i)]);if(hash(q*3+i*7)<.2)L.push([t+.26,.05]);t+=2+2.1*hash(q+i*5.3)}for(const [t_] of gl.slice(1))L.push([t_-.02,.04]);return L};
+// ---------- приход и уход: сдвиг [x,y], масштаб и насколько поднят над полом
+const SB={l:[-1,0],r:[1,0],d:[0,1],u:[0,-1]};
+function hod(o,T,x,y,w,h){let X=0,Y=0,m=1,vis=0;const t=o.t??-9;if(o.ot&&T<t)return null;
+ if(o.ot=='pop')m=back(u(T,t,t+.24),1.7);else if(o.ot=='u'){const d=T-t,p=.24;if(d<p){Y=-(y+h*.2)*(1-(d/p)**2);vis=1-(d/p)**2}else{const e=d-p,b=Math.max(0,Math.sin(e/.26*Math.PI))*Math.exp(-e*7)*(e<.52?1:0);Y=-h*.13*b;vis=b*.4}}
+ else if(o.ot){const e=back(u(T,t,t+(o.za||.34)),1.2),[a,b]=SB[o.ot],D=o.ot=='l'?x+w*.6:o.ot=='r'?W-x+w*.6:H-y+h*1.05;X=a*D*(1-e);Y=b*D*(1-e)}
+ if(o.do_&&T>o.do_){const e=ei(u(T,o.do_,o.do_+.26));if(e>=1)return null;const k=o.kuda||'d';if(k=='pop')m*=1-e;else{const [a,b]=SB[k];X+=a*(k=='l'?x+w*.6:W-x+w*.6)*e;Y+=b*(k=='u'?y+h:H-y+h*1.05)*e}}
+ for(const q of o.pryg||[])Y-=(o.vpr||.05)*h*Math.max(0,Math.sin(Math.PI*u(T,q,q+.3)));return{X,Y,m,vis}}
+const poT=(L,T)=>{let r=L[0][1],t=-9,p=r;for(const q of L)if(T>=q[0]){p=r;r=q[1];t=q[0]}return[r,t,p]};
+// ---------- предмет
+function predmet(c,T,o){const im=o.n?IMG[o.n]:null;if(o.n&&!im)throw Error('нет слоя '+o.n);const w=o.w||(o.h&&im?o.h*im.width/im.height:im?im.width*.5:400),h=o.h||(im?w*im.height/im.width:400),q=hod(o,T,o.x,o.y,w,h);if(!q)return;const x=o.x+q.X,y=o.y+q.Y,r=(o.r||0)+(o.kach||0)*(.05*Math.sin(T*2.1+o.x)+.02*noise(T*1.3,o.x|0))+(o.ot=='u'&&T-o.t>.24?.04*sprs(T-o.t-.24,3,8):0)+(o.drozh&&T>o.drozh[0]&&T<o.drozh[1]?.02*Math.sin(T*70):0);
+ if(o.stoit)ten(c,x,o.y-2,w*.44*(1-.3*q.vis),Math.max(9,w*.055),.34*(1-.6*q.vis)*Math.min(1,q.m));c.save();c.translate(x,y);if(r)c.rotate(r);if(q.m!==1)c.scale(q.m,q.m);if(o.a!=null)c.globalAlpha*=typeof o.a=='function'?o.a(T):o.a;
+ if(o.d)o.d(c,T);else{if(!o.stoit&&o.ten!==0){const z=zt(c);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=20*z;c.shadowOffsetX=6*z;c.shadowOffsetY=14*z;pic(c,o.n,-w/2,-h/2,w,h);c.restore()}else pic(c,o.n,-w/2,o.stoit?-h:-h/2,w,h)}
+ if(o.nad)o.nad(c,T);c.restore();if(o.ot=='u'&&o.stoit){const k=u(T,o.t+.22,o.t+.5);for(const s of [-1,1])shtr(c,x+s*w*.5,o.y-8,14,90,4,s<0?Math.PI*.98:-.42,s<0?Math.PI*1.32:.02,k,9,s+3)}}
+// ---------- кот
+function kotik(c,T,o,S){const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const s=(o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0,sx:1,sy:1},x=o.x+q.X,y=y0+q.Y+hp.y,r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;
+ if(o.ten!==0)ten(c,x,y0-4,w*.36*(1-.25*q.vis),Math.max(12,w*.036),.32*(1-.6*q.vis)*Math.min(1,q.m));
+ const cel=g=>{if(typeof g=='number'&&!S.p[g])throw Error(`gl: ${g} — кот смотрит на предмет № ${g}, а предметов ${S.p.length} (счёт с нуля)`);return g==='z'?'z':typeof g=='number'?[S.p[g].x,S.p[g].stoit?S.p[g].y-(S.p[g].h||300)/2:S.p[g].y]:typeof g=='function'?g(T):g},GL=S.gl(o);let zr=o.zr?o.zr(T):undefined;
+ if(!zr&&GL.length&&GLAZ[n]){let i=GL.length-1;while(i>0&&T<GL[i][0])i--;const a=vzglyad(n,x,y,s,r,cel(GL[i][1]));if(a){const b=i?vzglyad(n,x,y,s,r,cel(GL[i-1][1])):a,k=eo(u(T,GL[i][0],GL[i][0]+.12)),d=GLAZ[n][0][2]*.022;zr=a.map((v,j)=>[lerp(b[j][0],v[0],k)+d*noise(T*1.3,S.q),lerp(b[j][1],v[1],k)+d*noise(T*1.1,S.q+5)])}}
+ const og=typeof o.ogon=='string'||!o.ogon?{[o.ogon||'n']:1}:(()=>{const [a,t,b]=poT([[-9,o.ogon[0][0]>S.t0+.05?'n':o.ogon[0][1]],...o.ogon],T),k=ss(u(T,t,t+.35));return a==b?{[a]:1}:{[a]:k,[b]:1-k}})();
+ kot(c,n,{x,y,s:sm,sx:hp.sx,sy:hp.sy,T,r,zr,ml:o.ml||S.ml(o),hv:o.hv||0,uh:o.uh,og:o.og===0||!p.hv?null:{h:o.ogh||.15,st:og},nad:o.nad?g=>o.nad(g,T):undefined})}
+// ---------- сцена целиком
+function scena(imya,t0,t1,o){const q=zerno(imya),K=[].concat(o.kot||[]),PR=o.p||[],napr=hash(q)<.5?1:-1,glK=new Map(),mlK=new Map();
+ const S={q,t0,t1,p:PR,gl:k=>{if(!glK.has(k)){const g=k.gl===undefined?(PR.length?0:'z'):k.gl;glK.set(k,Array.isArray(g)&&Array.isArray(g[0])?g:[[t0-1,g]])}return glK.get(k)},ml:k=>{if(!mlK.has(k))mlK.set(k,morg(q+K.indexOf(k)*11,t0,t1,S.gl(k)))
+  return mlK.get(k)}};
+ const KM=o.kam||(napr>0?[[t0,[960,540,1]],[t1,[960,530,1.045]]]:[[t0,[960,532,1.045]],[t1,[960,540,1]]]),kart=typeof o.fon=='string'&&!['bel','stol','komnata'].includes(o.fon)?o.fon:null;
+ const fn=(c,T)=>{bel(c);let i=1;while(i<KM.length-1&&T>=KM[i][0])i++;const a=KM[i-1]||KM[0],b=KM[i]||a,m=naezd(a[1],b[1],(b[2]||(KM.length>2?ss:x=>x))(u(T,a[0],b[0]))),d=(o.udar||[]).reduce((s,t)=>s+(T>t?spr(T-t,8,9)*12:0),0);c.save();kam(c,m[0],m[1]+d,m[2],m[3]||0);
+  if(typeof o.fon=='function')o.fon(c,T);else if(kart){const im=IMG[kart],s=W/im.width;if(POZ[kart])kot(c,kart,{x:W/2,y:H,s,T,dyh:0,ml:morg(q,t0,t1,[]),og:POZ[kart].hv&&o.og!==0?{h:o.ogh||.07,st:o.ogon||'n'}:null});else pic(c,kart,0,0,W,W*im.height/im.width)}
+  else if(o.fon=='stol')pic(c,'stol_sverhu',-294,-166);else if(o.fon=='komnata'){c.save();c.scale(W/3344,W/3344);komnata(c,o.ekran?g=>o.ekran(g,T):null,{});c.restore()}
+  if(o.pod)o.pod(c,T);for(const e of PR)if(e.zad)predmet(c,T,e);for(const k of K)if(k.zad)kotik(c,T,k,S);for(const e of PR)if(!e.zad&&!e.pered)predmet(c,T,e);for(const k of K)if(!k.zad)kotik(c,T,k,S);for(const e of PR)if(e.pered)predmet(c,T,e);if(o.dop)o.dop(c,T);c.restore();
+  for(const e of o.nad||[])P.zag(c,T,...e);for(const e of o.ruka||[])P.pometka(c,T,...e)};
+ const L=[...(o.sloi||[]),...K.flatMap(k=>[k.n,...(k.pozy||[]).map(p=>p[1])]).flatMap(KT),...PR.flatMap(e=>[...(e.n?[e.n]:[]),...(e.sloi||[])]),...(kart?KT(kart):[]),...(o.fon=='stol'?['stol_sverhu']:[]),...(o.fon=='komnata'?['komn','stena','nb_pered']:[]),'bumaga'];if(K.length||kart)L.push('ogon_n','ogon_z','ogon_g');
+ return[t0,imya,fn,[...new Set(L)].filter(iskat)]}
+module.exports={scena,predmet,kotik,vzglyad,morg,hod,KT,zerno};

@@ -9,4 +9,7 @@ async function load(n){if(IMG[n])return;const f=svoy(n);if(f){IMG[n]=await loadI
  const e=NABOR[n];if(!e)throw Error('нет слоя '+n);const im=await loadImage(NB+e.p+'/'+n+'.webp');if(!e.ot){IMG[n]=im;return}
  // заплатка: основной слой, а поверх — места, где этот отличается (закрытые глаза, без зрачков)
  await load(e.ot);const c=createCanvas(e.w,e.h),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(IMG[e.ot],0,0);let y=0;for(const [X,Y,w,h] of e.r){g.clearRect(X,Y,w,h);g.drawImage(im,0,y,w,h,X,Y,w,h);y+=h}IMG[n]=c}
-module.exports={IMG,POZ,GLAZ,LAPY,NABOR,load,gde,est};
+// проверка идёт по всему ролику в одном процессе: слои прошлых сцен и их уменьшенные копии отпускаем, иначе кончается память
+const KESH=[],kesh=m=>{KESH.push(m);return m},ves=()=>Object.values(IMG).reduce((s,i)=>s+i.width*i.height*4,0)/1e6;
+function zabyt(nuzhny,mb=600){if(ves()<=mb)return;const N=new Set(nuzhny);for(const n of Object.keys(IMG))if(!N.has(n)){delete IMG[n];for(const m of KESH)for(const k of Object.keys(m))if(k.startsWith(n+'@'))delete m[k]}}
+module.exports={IMG,POZ,GLAZ,LAPY,NABOR,load,gde,est,zabyt,kesh};
