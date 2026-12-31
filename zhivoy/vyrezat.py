@@ -1,6 +1,6 @@
 """Новый предмет в набор из картинки на белом листе.
 
-python3 zhivoy/vyrezat.py КАРТИНКА --spisok                 что на ней есть: лист с номерами кусков рядом с картинкой (…_kuski.jpg)
+python3 zhivoy/vyrezat.py КАРТИНКА --spisok                 что на ней есть: лист с номерами кусков, путь печатает
 python3 zhivoy/vyrezat.py КАРТИНКА ИМЯ --kusok 2 --opis "жёлтый карандаш" [--papka predmety] [--shchel 9]
       [--ramka x0,y0,x1,y1]   взять только это место      [--lasso x,y x,y …]  обвести: всё снаружи станет белым
       [--dyrki x,y …]         сквозные места (ручка кружки) [--bez-x2]          не увеличивать
@@ -39,6 +39,7 @@ def belo(a):
 
 
 def x2(a):
+    os.environ.setdefault('UPSCALE_THREADS', str(os.cpu_count()))
     import upscale as U
 
     h, w = a.shape[:2]
@@ -131,11 +132,8 @@ def main():
         x0, y0, x1, y1 = (int(v) for v in z.ramka.split(','))
         a = a[y0:y1, x0:x1].copy()
         dy = [(x - x0, y - y0) for x, y in dy]
-    k = 1
-    if not z.bez_x2 and not z.spisok:
-        a, k = x2(a), 2
-    o = alfa(a, [(x * k, y * k) for x, y in dy], z.shchel if k == 2 else max(2, z.shchel // 2))
-    B, lab = kuski(o, z.min * k * k)
+    o = alfa(a, dy, max(2, z.shchel // 2))
+    B, lab = kuski(o, z.min)
     if z.spisok or not z.imya:
         im = Image.fromarray(a)
         d = ImageDraw.Draw(im)
@@ -153,6 +151,13 @@ def main():
     if not z.opis:
         raise SystemExit('нужно --opis: по нему предмет потом находят')
     x, y, w, h, i = B[z.kusok - 1]
+    if not z.bez_x2:  # увеличивается только место самого предмета: на весь лист нейросети нужно больше минуты
+        X, Y = max(0, x - 48), max(0, y - 48)
+        b = x2(a[Y : y + h + 48, X : x + w + 48])
+        m = cv2.resize((lab[Y : y + h + 48, X : x + w + 48] == i).astype(np.uint8), b.shape[1::-1], interpolation=cv2.INTER_NEAREST) > 0
+        o = alfa(b, [((u - X) * 2, (v - Y) * 2) for u, v in dy if X <= u < x + w + 48 and Y <= v < y + h + 48], z.shchel)
+        B, lab = kuski(o, z.min)
+        x, y, w, h, i = max(B, key=lambda t: (m & (lab == t[4])).sum())
     q = o[y : y + h, x : x + w].copy()
     q[..., 3][lab[y : y + h, x : x + w] != i] = 0
     with tempfile.TemporaryDirectory() as t:
