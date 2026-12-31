@@ -1,5 +1,6 @@
 sloi/
+kuski/
 __pycache__/
 *.wav
 *.mp4
-*.zamok
+!L05_etalon.mp4

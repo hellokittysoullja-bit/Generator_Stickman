@@ -1,15 +1,9 @@
 'use strict';
 // 5:03–5:39. Первые три дня хуже: мозг злится и успокаивается; один вечер, тридцать дней, «до и после», четыре часа
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,serd,POR,strel,komnata,okno,lampa,LAM,okr}=M;
-const {pyl,puf}=require('./sceny_4.js'),{kartochka}=require('./sceny_6.js'),{bukvy,boksr}=require('./sceny_7.js'),{galka,chasy4}=require('./sceny_11.js'),{domik}=require('./sceny_10.js'),{tyan}=require('./sceny_2.js');
+const {listokO:listok,sled,pautina,pyl,puf,kartochka,boksr,galka,chasy4,domik,tyan}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat),SLK=['bumaga','stena','komn','skam','kot_spina','obl1','obl2','kusty','lampa','ogon_n','ogon_z'];
-// след лапки
-const sled=(c,x,y,s,col,r=0)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);c.fillStyle=col;for(const [X_,Y_,a,b,q] of [[-58,-14,19,26,-.5],[-22,-52,20,28,-.15],[22,-52,20,28,.15],[58,-14,19,26,.5]]){c.beginPath();c.ellipse(X_,Y_,a,b,q,0,TAU);c.fill()}c.beginPath();c.moveTo(0,-10);c.bezierCurveTo(34,-10,60,32,48,54);c.bezierCurveTo(38,72,16,60,0,60);c.bezierCurveTo(-16,60,-38,72,-48,54);c.bezierCurveTo(-60,32,-34,-10,0,-10);c.fill();c.restore()};
-// паутина из угла
-const pautina=(c,x,y,r,a0,a1,k=1,col='rgba(128,120,126,.85)',w=4)=>{if(k<=0)return;for(let i=0;i<5;i++){const a=lerp(a0,a1,i/4);lin_(c,[[x,y],[x+Math.cos(a)*r*.5*k,y+Math.sin(a)*r*.5*k],[x+Math.cos(a)*r*k,y+Math.sin(a)*r*k]],w,col,i)}for(let j=1;j<=3;j++){const P=[];for(let i=0;i<5;i++){const a=lerp(a0,a1,i/4),q=r*j/3.4*k;P.push([x+Math.cos(a)*q,y+Math.sin(a)*q]);if(i<4){const b=lerp(a0,a1,(i+.5)/4);P.push([x+Math.cos(b)*q*.86,y+Math.sin(b)*q*.86])}}lin_(c,P,w*.8,col,j)}};
-// отрывной календарь: число n, прежний лист улетает в t0
-function listok(c,x,y,s,n,T,t0){c.save();c.translate(x,y);c.scale(s,s);pic(c,'kalendar',-128,-160,256,319);const cf=(g,m)=>{g.textAlign='center';g.font='42px Ruka800';g.fillStyle=TU;g.fillText('день',6,-34);g.font='150px Ruka800';g.fillStyle='#e2433f';g.fillText(String(m),2,88)};cf(c,n);const k=u(T,t0,t0+.42);if(n>1&&k>0&&k<1){c.save();c.translate(-120*k,-330*eo(k));c.rotate(-1.1*k);c.globalAlpha=1-ei(k);put(c,[[-88,-92],[112,-96],[96,112],[-104,122]]);c.fillStyle='#fffaf3';c.fill();c.lineWidth=5;c.strokeStyle=TU;c.stroke();cf(c,n-1);c.restore()}c.restore()}
 const ark=(c,w,h)=>{c.moveTo(-w,4);c.lineTo(-w,-h*.42);c.bezierCurveTo(-w,-h*1.06,-w*.5,-h*1.13,0,-h*1.13);c.bezierCurveTo(w*.5,-h*1.13,w,-h*1.06,w,-h*.42);c.lineTo(w,4);c.closePath()};
 // ---- 50. «Только первые три дня будет хуже… И это хороший знак»
 const D50=[304.2,304.66,305.12],Z50=307.34;
@@ -136,4 +130,4 @@ function s54v(c,T){bel(c);const mi=20*ss(u(T,336.3,337.3)),d=T-S54,m=naezd([1560
 const BR=['mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','kalendar','ogon_n','bumaga'];
 const PL=[[303.5,'s50',s50,[...SLT,...BR,...KT('kn_a'),...KT('kn_b')]],[309.72,'s51a',s51a,[...SLT,...BR,...KT('kn_a'),...KT('kn_b'),...KT('k_boks'),'boks_ruka2']],[316.2,'s51b',s51b,[...SLT,...BR,'v_magnit','k_magnit','k_kolpak']],[318.72,'s52a',s52a,['v_karta2','lapa_kota','bumaga']],[320.4,'s52b',s52b,[...SLT,...BR,'ogon_g','boks_ruka2',...KT('k_boks'),...KT('kot_dumaet'),...KT('k_pech'),...KT('kot_otdyh')]],
  [323.15,'s53a',s53a,[...SLT,...SLK,...X.SL,'k_magnit',...KT('k_upal')]],[327.0,'s53b',s53b,['bumaga','ogon_n','ogon_g',...KT('k_shag'),...KT('kot_otdyh')]],[329.3,'s53v',s53v,['z_ust',...KT('z_bodr'),'lapa_kota']],[333.35,'s54a',s54a,['lapa_kota','bumaga']],[334.66,'s54b',s54b,['d_nast','ogon_n','ogon_g',...KT('z_nau')]],[336.02,'s54v',s54v,['d_nast','ogon_n','tel_zad','nbt_lapa',...KT('z_nbt')]]];
-module.exports={PL,sled,pautina,listok};
+module.exports={PL};

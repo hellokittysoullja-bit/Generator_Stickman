@@ -1,0 +1,6 @@
+{
+  "name": "zhivoy",
+  "private": true,
+  "description": "Движок живых рисованных роликов: кот, предметы, экраны, надписи, графики — всё кодом",
+  "dependencies": { "@napi-rs/canvas": "1.2.1" }
+}

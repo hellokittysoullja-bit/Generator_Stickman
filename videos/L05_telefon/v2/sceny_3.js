@@ -1,12 +1,11 @@
 'use strict';
 // 0:14–0:36. Шестнадцать часов за ноутбуком, три с половиной — работа, остальное в телефоне; что будет за шесть минут
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,naezd,zt,ogon,dym,lin_,ugl,put,txt,pic,kot,hop,bel,svet,ten,shtr,nadst,mip,R,TU,X,EW,EH,lenta,tel,SLT,SLV,komnata,skam,okno,lampa,lapa,SID,cifer,budil,konf,derzh,strel,vremya,krP}=M;
+const {spina,K7,T6,stol7,shlag}=require('../../../zhivoy/detali.js');
 // ---- 5а. «…с девяти утра до часу ночи»: день пролетает за окном, на стене бегут часы, на столе копятся кружки
 const CH5=[1795,262],KRU=[['stakan_kofe',2450,1094,1.0,16.5],['kruzhka_lapka',1130,1098,.68,16.62],['banka',2570,1090,1.05,16.72],['kruzhka_lapka',2680,1102,.68,16.82],['stakan_kofe',960,1092,1.0,16.92],['kruzhka_sinyaya',2226,930,.86,17.02]];
 const chas5=T=>T<16.42?8.35+.65*io(u(T,13.67,15.94)):9+16*io(u(T,16.42,17.26));
-// кот со спины с отдельной головой: gr — поворот в градусах, gx, gy — сдвиг в точках рисунка
-const spina=(c,o)=>kot(c,'sp_telo',{...o,uh:null,nad:g=>kot(g,'sp_gol',{x:745+(o.gx||0),y:800+(o.gy||0),s:1,r:(o.gr||0)*Math.PI/180,T:o.T,uh:o.uh,dyh:0})});
 function s5a(c,T){bel(c);const h=chas5(T),g=u(h,9,25),d=T-17.26,sp=T>16.42&&T<17.26?Math.sin(Math.PI*u(T,16.42,17.26)):0,k=ss(u(T,14.1,15.9)),z=lerp(.86,.7,k)*(1+.02*u(T,15.9,17.85)),noch=u(g,.66,.95);
  c.save();kam(c,lerp(1600,1930,k),lerp(960,790,k)+spr(d,7,10)*7*(d>0?1:0),z);komnata(c,q=>X.ekr(q,T,{chas:noch>.5?null:'1120'}),{okno:()=>okno(c,T,g,{dx:1500*g+(T-13.67)*14})});
  if(noch>0){c.save();c.globalCompositeOperation='multiply';c.globalAlpha=noch;c.fillStyle='#c3c4e2';c.fillRect(-3400,-1700,10100,5300);c.restore();svet(c,1663,760,760,'190,215,255',.34*noch)}
@@ -27,26 +26,6 @@ function s5b(c,T){bel(c);const z=lerp(.66,.76,ss(u(T,17.85,19.34))),mr=.5+.5*noi
 function s6a(c,T){bel(c);const z=lerp(1.12,1.24,u(T,19.34,20.6)),d=T-19.36,ch=Math.sin(T*TAU*6)*(1-u(T,20.1,20.3));c.save();kam(c,960,470,z);ten(c,940,1006,360,30,.34);kot(c,'k_cheshet',{x:930,y:1000,s:.64,T,r:.02+.011*ch,sy:1-.025*spr(d,3,7),zr:[kf(T,[[19.34,-8],[19.7,-8],[19.82,14,eo],[20.2,14],[20.3,-12,eo]]),kf(T,[[19.34,-10],[19.7,-10],[19.82,-18,eo],[20.2,-18],[20.3,-6,eo]])],uh:[3*ch,-5*spr(T-20.2,3,5)*(T>20.2?1:0)],ml:[[19.72,.05],[20.22,.05]],og:{h:.12,st:'n'}});
  for(const [t,q] of [[19.4,1],[19.62,4],[19.84,7],[20.04,2]])shtr(c,585,220,60,130,3,Math.PI*.8,Math.PI*1.35,u(T,t,t+.2),8,q);c.restore()}
 // ---- 6б и 7. Стол сверху: шестнадцать будильников; три с половиной — к ноутбуку, остальное засасывает телефон
-const K7=[2270,412,.62],CP=i=>[1120+(i%8)*226,1092+(i/8|0)*300],T6=i=>20.7+i*.083,TR=[23.4,23.74,24.06],RB=[[935,652],[1160,640],[1385,655],[1600,642]],T8=j=>25.72+j*.074;
-// половинка будильника: st −1 левая, 1 правая, трещина зигзагом
-function polov(c,T,x,y,s,r,st,cf){c.save();c.translate(x,y);c.rotate(r);c.beginPath();const Z=[[0,-280],[-16,-220],[14,-170],[-12,-118],[16,-66],[-8,-16],[4,30]].map(p=>[p[0]*s/.33,p[1]*s/.33]);Z.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.lineTo(st*260,60);c.lineTo(st*260,-340);c.closePath();c.clip();budil(c,T,0,0,s,0,{cf});c.restore();c.save();c.translate(x,y);c.rotate(r);lin_(c,[[Z[1][0]*.2+4*s,-186*s/.33],...Z.slice(2,6)],7,TU,3);c.restore()}
-function stol7(c,T){pic(c,'stol_sverhu');let n=0;for(let j=0;j<13;j++)if(T>T8(j)+.3)n=j+1;const ch=n?n-.5:0,sos=T8(0),tr=T>sos&&T<27?Math.sin(T*TAU*13)*3:0,v=n?spr(T-T8(n-1)-.3,5,10)*.05:0,ek=u(T,sos-.12,sos);
- tel(c,K7[0]+tr,K7[1],K7[2]*(1+v),.05,g=>{if(ek<1)lenta(g,T,[21.4,22.6,23.5,24.4,25.2],{i0:1});else vremya(g,T,T<27?ch:12.5,u(T,27.0,27.5))},{ten:1});
- const cf=i=>({ch:(9+i)/12,mn:0,cm:TU});
- // стоят на столе
- for(let i=0;i<16;i++){const [x,y]=CP(i),t=T6(i),p=u(T,t,t+.15);if(p<=0)continue;let X_=x,Y_=y,r=(hash(i*3.3)-.5)*.1,vy=1-p*p,s=.33*(1+.45*vy);const d=T-t-.15;if(d>0){r+=.05*sprs(d,3,8);if(T>22.2&&T<23.36){const q=T-(22.3+(i%8)*.13);if(i<8&&q>0)Y_-=22*Math.max(0,Math.sin(u(q,0,.16)*Math.PI))}}
-  if(i<3){const q=io(u(T,TR[i],TR[i]+.24));X_=lerp(x,RB[i][0],q);Y_=lerp(y,RB[i][1],q);r+=.2*Math.sin(q*Math.PI)}
-  if(i==3&&T>=24.9){const q=io(u(T,24.98,25.3)),o=eo(u(T,24.9,25.0));polov(c,T,lerp(x-10*o,RB[3][0],q),lerp(y,RB[3][1],q),.33,-.12*o,-1,cf(3));if(T<T8(0))polov(c,T,x+12*o,y,.33,.12*o,1,cf(3));continue}
-  if(i>=4){const j=i-3,w=T-T8(j);if(w>.3)continue;if(w>0)continue}
-  if(vy<1)budil(c,T,X_,Y_,s,r,{ten:1,vys:1.1*vy,cf:cf(i)})}
- // летят в телефон
- for(let j=0;j<13;j++){const w=(T-T8(j))/.3;if(w<=0||w>=1)continue;const i=j+3,[x,y]=CP(i),e=w*w*(3-2*w),q=Math.pow(w,1.7),X_=lerp(x,K7[0],q)+Math.sin(e*Math.PI)*(i%2?120:-120)*(1-w),Y_=lerp(y-120,K7[1],q),s=.33*(1-.86*q);if(!j)polov(c,T,X_,Y_+120*s/.33,s,w*3,1,cf(3));else budil(c,T,X_,Y_+130*s/.33,s,w*5*(i%2?1:-1),{cf:cf(i)})}
- if(T>sos&&T<27)for(let i=0;i<9;i++){const p=(T*2.4+i/9)%1,a=i*TAU/9+.6,r0=lerp(620,240,p),r1=r0-70;lin_(c,[[K7[0]+Math.cos(a+p*.5)*r0,K7[1]+Math.sin(a+p*.5)*r0],[K7[0]+Math.cos(a+p*.5+.06)*r1,K7[1]+Math.sin(a+p*.5+.06)*r1]],7*Math.sin(p*Math.PI)+.5,'#5b87d8',i)}
- // лапа: пересчитывает, отодвигает рабочие, рубит пополам
- let q=null;if(T>22.05&&T<23.36){const p=u(T,22.3,23.24);q=[lerp(1120,2700,p),1190-26*Math.abs(Math.sin((T-22.3)/.13*Math.PI))*(p>0&&p<1?1:0),-.1,.3];if(T<22.3){const e=eo(u(T,22.05,22.3));q=[lerp(1000,1120,e),lerp(1900,1190,e),-.1,1-.7*e]}if(T>23.2){const e=ss(u(T,23.2,23.36));q=[lerp(2560,1240,e),lerp(1190,1300,e),-.1,.6]}}
- if(T>=23.36&&T<24.36){const n_=TR.findIndex((t,i)=>T<t+.28)<0?2:TR.findIndex(t=>T<t+.28),t=TR[n_],e=io(u(T,t,t+.24)),[x,y]=CP(n_),p0=n_?RB[n_-1]:[1240,1300],k=ss(u(T,(n_?TR[n_-1]+.24:23.3),t));q=T<t?[lerp(p0[0]+20,x+20,k),lerp(p0[1]+60,y+70,k)-90*Math.sin(k*Math.PI),-.16,.5*Math.sin(k*Math.PI)]:[lerp(x+20,RB[n_][0]+20,e),lerp(y+70,RB[n_][1]+70,e),-.16,0]}
- if(T>=24.36&&T<25.6){const [x,y]=CP(3);q=kf(T,[[24.36,[1405,725,-.16,.2]],[24.6,[x+10,y-250,.0,1.5],ss],[24.8,[x+10,y-290,.04,1.9]],[24.9,[x+6,y-70,0,.1],ei],[24.98,[x-20,y+60,-.1,0]],[25.3,[RB[3][0]+20,RB[3][1]+70,-.16,0],io],[25.36,[RB[3][0]+20,RB[3][1]+70,-.16,.1]],[25.6,[1300,1900,-.2,1],ei]])}
- if(q)lapa(c,q[0],q[1],q[2],q[3],{s:.86});shtr(c,CP(3)[0],CP(3)[1]-130,130,240,10,0,TAU*.9,u(T,24.9,25.16),12,4)}
 const kam7=T=>naezd([1960,800,.775*(1+.02*u(T,20.6,25.7))],[K7[0],K7[1]+6,1.82],io(u(T,26.86,27.28)));
 function s67(c,T){bel(c);const m=kam7(T);let tr=0;for(let i=0;i<16;i++){const d=T-T6(i)-.15;if(d>0&&d<.3)tr+=spr(d,9,14)*4}const d=T-24.9;if(d>0)tr+=spr(d,8,9)*12;c.save();kam(c,m[0],m[1]+tr,m[2]*(1+.012*u(T,27.24,27.9)));stol7(c,T);c.restore()}
 // ---- 8а. «За шесть минут покажу…»: выныривает из-за стола к будильнику
@@ -71,7 +50,6 @@ function s8c(c,T){bel(c);const t0=32.24,p=u(T,t0-.2,t0),d=T-t0,z=lerp(1.0,1.07,s
  const yk=p<1?lerp(-820,0,p*p):0;if(p>0){c.save();c.translate(TX,TY+34+yk);c.rotate(d>0?.012*sprs(d,3,7):-.06*(1-p));pic(c,'d_kolp',-300*.92,-600*.92,600*.92,700*.92);c.restore()}shtr(c,TX,TY+30,260,370,6,-.35,.35,u(d,0,.26),13,3);shtr(c,TX,TY+30,260,370,6,Math.PI-.35,Math.PI+.35,u(d,0,.26),13,8);
  kot(c,'k_kolpak',{x:X_-700*(1-vh),y:1000-(d>0?14*Math.max(0,sprs(d,2,7)):0),s:.47,T,r:lerp(-.05,.0,nk)+(d>0?-.02*spr(d,3,6):0),hv:6*Math.sin(T*3)+(d>0?9*spr(d,2.6,5):0),uh:[d>0?-5*spr(d,3,4):0,d>0?5*spr(d,3,4):0],og:{h:.15,st:'n'}});c.restore()}
 // ---- 8г. «…и что делать, когда он уже в руке»: шлагбаум падает поперёк ленты
-function shlag(c,x,y,s,a,o={}){c.save();c.translate(x,y);c.scale(s,s);if(o.st!==0)pic(c,'d_shl_s',-119,-76,260,560);c.save();c.rotate(a);pic(c,'d_shl_b',-930,-60,1010,120);c.restore();pic(c,'d_shl_o',-70,-70,140,140);c.restore()}
 function s8d(c,T){bel(c);const t0=34.74,p=u(T,t0-.16,t0),d=T-t0,a=p<1?lerp(1.42,0,p*p):-.05*Math.abs(sprs(d,2.6,8)),z=lerp(1.02,1.1,ss(u(T,33.35,35.7))),tr=d>0?spr(d,8,10)*10:0;c.save();c.translate(960,540);c.scale(.95,.95);c.translate(-1597,-592);komnata(c,g=>{g.fillStyle='#eef3fb';g.fillRect(-20,-20,1960,1340)},{n:'komn_bk'});c.restore();c.fillStyle='rgba(255,252,246,.42)';c.fillRect(0,0,W,H);
  c.save();kam(c,960,560+tr,z,-.006*Math.sin(T*1.3));const y=500+4*Math.sin(T*2.1),r=.02+.006*Math.sin(T*1.7),SW=[33.62,34.04,34.42];svet(c,960,y,820,'170,210,255',.22);tel(c,960,y,1.24,r,g=>lenta(g,T,SW,{i0:0,d:.24}),{ten:1,vys:.6});derzh(c,960,y,1.24,r,{kto:['lp_l']});
  // лапа листает, после шлагбаума упирается в него
@@ -80,4 +58,4 @@ function s8d(c,T){bel(c);const t0=34.74,p=u(T,t0-.16,t0),d=T-t0,a=p<1?lerp(1.42,
 const SLK=['bumaga','stena','komn','skam','sp_telo','sp_gol','obl1','obl2','kusty','lampa','ogon_n','ogon_z'];
 const PL=[[13.67,'s5a',s5a,[...X.SL,...SLK,'d_nast','stakan_kofe','kruzhka_lapka','banka','kruzhka_sinyaya']],[17.85,'s5b',s5b,['k_noch','k_noch_bz','zr_k_noch','zv_k_noch','ogon_n']],[19.34,'s6a',s6a,['k_cheshet','k_cheshet_bz','zr_k_cheshet','zv_k_cheshet','ogon_n']],[20.6,'s67',s67,[...SLT,...SLV,'stol_sverhu','lapa_kota','v_bud','d_cif']],
  [27.9,'s8a',s8a,['tyl_b3','stol_sverhu','kot_kosit','kot_kosit_bz','zr_kot_kosit','zv_kot_kosit','v_bud','d_cif','ogon_n']],[29.25,'s8b',s8b,['k_magnit','v_magnit','ogon_n']],[31.15,'s8c',s8c,['k_kolpak','d_stolik','d_kolp','v_tlezh','uv_video','uv_kto','uv_skid','ogon_n']],[33.35,'s8d',s8d,[...SLT,'stena','komn_bk','nb_pered','lp_l','lp_r','lapa_kota','d_shl_b','d_shl_s','d_shl_o']]];
-module.exports={PL,shlag,stol7,spina};
+module.exports={PL};

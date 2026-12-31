@@ -1,15 +1,9 @@
 'use strict';
 // 2:06–2:39. «Представь»: очередь со спины, рука в зелёном рукаве забирает телефон, вопрос на экране, «нет», то же самое за работой
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,komnata,skam,SID,okno}=M;
-const {spina}=require('./sceny_3.js'),{pyl,naEkr}=require('./sceny_4.js'),{okno5,kartochka}=require('./sceny_6.js'),{tucha,bukvy}=require('./sceny_7.js');
+const {lyudi,ruka,chert,vopros,spina,pyl,tucha}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
-// рука в зелёном рукаве: x,y — центр телефона в ней, s — размер руки (телефон ×.753), a — поворот от наклона .26; ekr — лицо экрана, zad — задняя сторона, ob 0…1 разворот
-const RC=[255,535];
-function ruka(c,T,x,y,s,a,o={}){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.translate(-RC[0],-RC[1]);if(o.rukav!==0){const g=c.createLinearGradient(0,-40,0,420);g.addColorStop(0,'#b3bf92');g.addColorStop(.5,'#a7b385');g.addColorStop(1,'#93a072');const P=[[990,20],[1700,-80],[2700,-150],[2700,560],[1700,440],[990,358]];akv(c,P,g,1.0);lin_(c,[[1004,17],[1700,-80],[2700,-150]],9,TU,3);lin_(c,[[1004,359],[1700,440],[2700,560]],9,TU,4);for(const [a,b,d,e] of [[1120,330,1190,190],[1420,-20,1370,130],[1560,400,1640,250],[1880,-60,1820,90],[2050,440,2140,300]])lin_(c,[[a,b],[(a+d)/2+10,(b+e)/2],[d,e]],5,'#6d7a50',a)}
- if(o.pust)pic(c,'r_pust');else if(!o.ekr&&!o.ob)pic(c,'r_tel');else{const k=o.ob??1,f=Math.cos(Math.PI*k);pic(c,'r_pust');c.save();c.translate(...RC);c.rotate(.262);c.scale(Math.max(.04,Math.abs(f)),1);c.rotate(-.262);c.translate(-RC[0],-RC[1]);if(f>0)pic(c,'r_zad');else{c.save();c.translate(...RC);tel(c,0,0,.753,.262,o.ekr,{});c.restore()}c.restore();pic(c,'r_bol')}c.restore()}
-// у людей с картинки видно только до колен — ниже отдельный слой с продолжением брюк (lyudi7.py)
-function lyudi(c,n,x,y,s,r,k=1){const im=IMG[n];c.save();c.translate(x+im.width*s/2,y+im.height*s);c.rotate(r);c.scale(s,s*k);pic(c,n+'_n',-im.width/2,-2);pic(c,n,-im.width/2,-im.height);c.restore()}
 // ---- 26а. «Ты в очереди, открываешь ролики»: из-за плеча кота, впереди спины, в лапе лента
 function s26a(c,T,vn){if(!vn)bel(c);const q=ss(u(T,128.9,131.1)),m=naezd([1330,1010,.68],[1290,960,.80],q),SW=[130.05,130.5,130.86,131.14],hv=ss(u(T,131.2,131.72)),ot=ei(u(T,131.86,132.05));c.save();kam(c,...(vn?[1330,1010,.68]:m));
  // касса и люди далеко впереди
@@ -26,7 +20,6 @@ function s25(c,T){bel(c);const q=x=>x*x*(3-2*x),k=q(u(T,127.62,128.94)),p=back(u
 // ---- 26б. «кто-то забирает его у тебя. Всего на пятнадцать секунд»: рука уводит телефон, вокруг него пятнадцать чёрточек
 const T26=131.96,NR=133.86;
 function rasst(T,t0,n=15){return clamp(n-Math.floor((T-t0)/1),0,n)}
-function chert(c,x,y,rx,ry,r,k,ost,T){c.save();c.translate(x,y);c.rotate(r);for(let i=0;i<15;i++){const e=back(u(k,i*.045,i*.045+.3),2);if(e<=0)continue;const a=-Math.PI/2+(i+.5)/15*TAU,d=Math.hypot(Math.cos(a)*ry,Math.sin(a)*rx),q=rx*ry/d,on=i<ost,L=on?70:44;lin_(c,[[Math.cos(a)*q,Math.sin(a)*q],[Math.cos(a)*(q+L*e),Math.sin(a)*(q+L*e)]],on?24:12,TU,i);lin_(c,[[Math.cos(a)*(q+3),Math.sin(a)*(q+3)],[Math.cos(a)*(q+(L-6)*e),Math.sin(a)*(q+(L-6)*e)]],on?13:4,on?'#ff8a3c':'#e9dfd6',i)}c.restore()}
 function s26b(c,T){bel(c);const d=T-T26,k=eo(u(T,T26,T26+.42)),pd=ss(u(T,131.5,T26)),z=lerp(1.02,1.07,u(T,131.5,135.5));c.save();kam(c,960,560,z);
  pic(c,'m_polka',-30,20,1146*.62,774*.62);const kx=560,ky=1040,s=.56;ten(c,kx+20,1044,330,26,.34);
  // телефон у кота в лапе → в руке
@@ -35,8 +28,6 @@ function s26b(c,T){bel(c);const d=T-T26,k=eo(u(T,T26,T26+.42)),pd=ss(u(T,131.5,T
  else{const pr=26*Math.abs(Math.sin((T-T26)*TAU*1.15))*(T<133.6?1:.25);shtr(c,A[0]+40,A[1],110,210,8,-2.6,.6,u(d,0,.24),12,5);kot(c,'k_magaz',{x:kx-10,y:ky-pr,s:s*.98,T,r:-.03+.03*Math.sin(d*7)*Math.exp(-d*1.2),zr:[10,-12],hv:9*Math.sin(T*5),uh:[-4*spr(d,3,4),4*spr(d,3,4)],ml:[[132.9,.05],[134.4,.05]],og:{h:.12,st:'n'}});}
  if(d>=0){const kk=u(T,NR-.06,NR+.6);if(T>NR-.1){c.save();c.translate(pp[0],pp[1]);c.restore()}ruka(c,T,pp[0],pp[1],sz,na);if(T>NR-.1){chert(c,pp[0],pp[1],250,352,.262+na,u(T,NR-.06,NR+.5),15-Math.floor(Math.max(0,T-134.5)),T);c.save();c.translate(pp[0]-10,pp[1]+78);c.rotate(.262+na);const e=back(u(T,NR,NR+.18),2.2);if(e>0){c.scale(e,e);nad(c,'15',0,34,210,{al:'center',ob:30});c.font='58px Ruka800';nad(c,'секунд',0,104,64,{al:'center',ob:14})}c.restore()}}c.restore()}
 // ---- 27. «спрашивает только одно: тебе правда сейчас туда надо?»: разворот экраном, слова встают по голосу
-const S27=[['Тебе',138.68,0],['правда',139.1,1],['сейчас',139.34,2],['туда',139.66,3],['надо?',139.9,4]];
-function vopros(g,T,t){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#7cc4ff');b.addColorStop(1,'#4d86f0');g.fillStyle=b;g.fillRect(0,0,EW,EH);for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,.09)';g.beginPath();g.arc((i*137)%EW,(i*211+T*14)%EH,30+i*7,0,TAU);g.fill()}g.save();g.translate(203,150);g.scale(1.6,1.6);znachok(g,12,{bez:1});g.restore();{const k=back(u(t,137.06,137.26),1.7)*(1-ei(u(t,138.5,138.64)));if(k>0){g.save();g.translate(203,424);g.scale(k,k);put(g,ugl(-104,-50,208,100,50));g.fillStyle='#fff';g.fill();g.lineWidth=7;g.strokeStyle=TU;g.stroke();for(let i=0;i<3;i++){const p=(T*1.5-i*.16)%1;g.beginPath();g.arc(-50+i*50,-(p>0&&p<.45?20*Math.sin(p/.45*Math.PI):0),14,0,TAU);g.fillStyle='#4d86f0';g.fill()}g.restore()}}S27.forEach(([s,a,i])=>{const k=u(t,a-.03,a+.12);if(k<=0)return;const e=back(k,2);g.save();g.translate(203,352+i*93);g.scale(e,e);g.rotate((hash(i*3.1)-.5)*.05);nad(g,s,0,28,i==3?96:88,{al:'center',ob:20,col:i==3?'#ffe04a':'#fff'});g.restore()})}
 function s27(c,T){bel(c);const ob=io(u(T,136.7,137.12)),q=ss(u(T,136.6,138.5)),m=naezd([980,560,1.05],[1040,506,1.22],q),x=1190,y=500,d=T-137.0;c.save();kam(c,m[0],m[1],m[2]*(1+.02*u(T,138.5,140.8)));
  ten(c,470,1050,300,26,.34);kot(c,'k_magaz',{x:460,y:1046,s:.5,T,r:-.02,zr:[14,-14+3*Math.sin(T*2)],hv:5*Math.sin(T*2.6),uh:[-4*spr(T-137,3,5)*(d>0?1:0),4*spr(T-137,3,5)*(d>0?1:0)],ml:[[136.3,.05],[137.9,.05],[140.3,.06]],og:{h:.12,st:'n'}});
  svet(c,x,y,700,'150,205,255',.26*ob);ruka(c,T,x,y,1.06,-.2+.016*Math.sin(T*2.1)+.03*spr(d,3,5)*(d>0?1:0),{ekr:g=>vopros(g,T,T),ob});c.restore()}
@@ -63,4 +54,4 @@ function s28b(c,T){bel(c);let n=0;while(n<3&&T>=UD[n])n++;const d=n?T-UD[n-1]:9,
  for(let i=0;i<n;i++){const k=eo(u(T-UD[i],0,.12)),L=[[[640,0],[590,22],[566,58],[520,78]],[[1390,0],[1440,26],[1452,62],[1510,90]],[[1010,4],[990,40],[1030,70],[1010,112]]][i];lin_(c,L.map(q=>[q[0],POL+q[1]]),7,TU,3+i,false,k)}
  c.restore()}
 const PL=[[126.22,'s25',s25,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_muzh_n','l_zhen','l_zhen_n','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[128.95,'s26a',s26a,['bumaga',...SLT,'sp_telo','sp_gol','l_muzh','l_muzh_n','l_zhen','l_zhen_n','l_kass','m_polka','m_mon','lapa_kota','ogon_n']],[131.5,'s26b',s26b,[...SLT,...KT('k_ochered'),...KT('k_magaz'),'m_polka','bumaga','r_tel','r_pust','r_zad','r_bol','ogon_n']],[135.5,'s27',s27,[...SLT,...KT('k_magaz'),'ik_tt','bumaga','r_tel','r_pust','r_zad','r_bol','ogon_n']],[140.85,'s28',s28,[...KT('k_dumal'),'v_tucha','ogon_n']],[144.2,'s28b',s28b,['lapa_kota','tel_zad','v_tucha']]];
-module.exports={PL,ruka,chert,vopros,lyudi};
+module.exports={PL};

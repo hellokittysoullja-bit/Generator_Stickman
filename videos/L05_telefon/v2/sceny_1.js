@@ -1,6 +1,6 @@
 'use strict';
 // Первая минута, 0:00–1:07. Каждая сцена — на своих словах голоса (время слов — slova.json из speech_timing)
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,POZ,kam,naezd,cx,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,pom3,kot,hop,bel,svet,ten,shtr,nadst,mip,R,TU,X,nad,krP,serd,EW,EH,rolik,lenta,tel,uved,sred,POR,ROL,SLT,komnata,skam,okno,lampa,lapa,golova,SID,okr}=M;
 // холсты для частей кадра: рисуем отдельно, потом кладём с маской
 const HL={},holst=(n,w=W,h=H)=>{const q=HL[n]||(HL[n]=createCanvas(w,h)),c=cx(q);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);return[q,c]};

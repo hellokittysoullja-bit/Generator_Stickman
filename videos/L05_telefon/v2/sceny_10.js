@@ -1,8 +1,8 @@
 'use strict';
 // 2:26–2:39 и 3:07–3:23. За работой та же рука, «нет» и двадцать секунд, мозг жмёт кнопку, дело прямо перед тобой
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd,POR}=M;
-const {pyl}=require('./sceny_4.js'),{okno5,kartochka}=require('./sceny_6.js'),{bukvy}=require('./sceny_7.js'),{ruka,vopros,chert}=require('./sceny_8.js');
+const {domik,KOL,komnatka,okno5,bukvy,ruka}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 29. «За работой то же самое»: телефон выезжает из-под стола, та же рука забирает его прямо из лапы
 const G29=151.52,FC=[1092,1226],FS=.784,NK=.44,FA=NK-.262;
@@ -35,30 +35,6 @@ function s30(c,T){bel(c);const d=T-N30,uh_=ei(u(T,155.62,156.0)),m=T<157.5?naezd
   if(d>0)shtr(c,bx,by,150,230,9,0,TAU,u(d,0,.24),9,6)}
  c.restore()}
 // ---- 35. Внутри головы: мозг-домик, кот жмёт кнопку, выскакивают ролики; потом колпак
-const NZ=[189.98,190.36,190.7,191.02,191.32,191.6,191.88,192.5,192.98],KOL=193.72;
-function komnatka(c,T){// координаты картинки с кнопкой (×2)
- const d=T-KOL,nz=NZ.some(t=>T>=t&&T<t+.15)&&T<KOL,pos=nz||T>192.98&&T<193.1,kn=NZ.reduce((s,t)=>Math.max(s,T>=t?1-u(T,t+.1,t+.22):0),0)*(T<KOL?1:0),ot=d>0?eo(u(d,0,.16)):0;
- // телефонная лента, куда мозг смотрит: лоток, откуда вылетает удовольствие
- ten(c,1040,1884,480,26,.34);ten(c,1840,1890,460,26,.34);pic(c,'kn_stul',630,1030);
- // карточки-удовольствия выпрыгивают из-за тумбочки
- NZ.forEach((t0,i)=>{const p=T-t0-.03;if(p<0||p>1.5||T>KOL+.7&&p>1.2)return;const k=u(p,0,.2),x=1980+i%3*70+p*210+hash(i*3)*60,y=1330-620*Math.sin(Math.min(Math.PI*.5,p*4.4))+(p>.36?1300*(p-.36)**2:0),r=(hash(i*5.1)-.5)*.5+p*.5;c.save();c.globalAlpha=1-u(p,1.1,1.5);kartochka(c,POR[(i*2+1)%POR.length],x,y,.34*back(k,1.7),r,{ten:1});c.restore();if(i%2==0)for(let j=0;j<3;j++){const q=u(p,.08+j*.06,.95);if(q>0&&q<1)serd(c,1690+j*90+Math.sin(q*7+j)*24,1120-q*430-j*30,(1.5+.5*hash(i+j))*Math.sin(Math.PI*Math.min(1,q*1.4+.1)),1-ei(q),'#ff4d6d')}});
- pic(c,'kn_tumba',1430,1240);c.save();c.beginPath();c.moveTo(1500,900);c.lineTo(2200,900);c.lineTo(2200,1284);c.lineTo(1986,1284);c.quadraticCurveTo(1838,1318,1690,1284);c.lineTo(1500,1284);c.closePath();c.clip();pic(c,'kn_kup',1680,1190+20*kn);c.restore();
- const zv=T<189.7?[0,0]:[0,0],hv=5*Math.sin(T*(T<KOL?7:2.4)),uh=[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0];
- if(pos)kot(c,'kn_a',{x:1157,y:1500,s:1,T,dyh:.3,zr:zv,hv,uh,og:{h:.2,st:'n'}});
- else{const h=d>0?hop(T,KOL+.02,40):{y:0,sy:1,sx:1};kot(c,'kn_b',{x:1180-46*ot,y:1490+h.y,s:1,sy:h.sy,sx:h.sx,r:-.05*ot,T,dyh:.4,zr:d>0?[kf(T,[[KOL,0],[KOL+.15,8,eo]]),kf(T,[[KOL,0],[KOL+.15,-16,eo],[194.4,-16],[194.7,14,ss]])]:zv,hv,uh,ml:[[189.3,.05],[194.15,.05]],og:{h:d>0?lerp(.2,.12,ot):.17,st:'n'}})}
- // стеклянный колпак
- if(d>-.16){const f=Math.min(1,(d+.16)/.16),y=lerp(-900,0,f*f),s=.98;if(d>0){for(const q of [0,1])shtr(c,1838,1330,330,470,7,q?-.5:Math.PI-.5,q?.5:Math.PI+.5,u(d,0,.26),15,q)}c.save();c.translate(1838,1462+y);c.rotate(d>0?.014*sprs(d,3,7):0);pic(c,'d_kolp',-300*s,-600*s-10,600*s,700*s);c.restore();if(d>0)pyl(c,T,KOL,1838,1450,12,{r:26,v:300,w:300})}
- if(d>.1){const k=back(u(d,.1,.3),2);c.save();c.translate(1838,740);c.scale(k,k);nad(c,'15 секунд',0,0,130,{al:'center',ob:30});c.restore()}}
-function domik(c,T,s,otkr){// домик-мозг: x,y — середина пола
- c.save();c.scale(s,s);c.shadowColor='rgba(74,44,32,.3)';c.save();pic(c,'mozg_dom',-880,-1106);c.restore();
- const AR=(q)=>{const w=486-q,h=606-q;c.beginPath();c.moveTo(-w,4);c.lineTo(-w,-h*.42);c.bezierCurveTo(-w,-h*1.06,-w*.5,-h*1.14,0,-h*1.14);c.bezierCurveTo(w*.5,-h*1.14,w,-h*1.06,w,-h*.42);c.lineTo(w,4);c.closePath()};
- AR(-26);c.fillStyle='#e58a90';c.fill();c.lineWidth=9;c.strokeStyle=TU;c.stroke();AR(0);const g=c.createLinearGradient(0,-800,0,0);g.addColorStop(0,'#ffe9d2');g.addColorStop(1,'#fff6ea');c.fillStyle=g;c.fill();c.save();AR(0);c.clip();
- // пол
- c.fillStyle='#f0a7a4';c.fillRect(-700,-96,1400,120);lin_(c,[[-700,-96],[700,-96]],5,'#9c4e55',3);
- c.save();c.translate(-588,-46-1884*.42+8);c.scale(.42,.42);komnatka(c,T);c.restore();
- // створки
- if(otkr<1){const w=510*(1-otkr);for(const zn of [-1,1]){c.save();c.translate(zn*(510-w/2),0);c.scale(w/590,1);c.fillStyle='#f3b57c';c.fillRect(-295,-840,590,860);for(let i=1;i<5;i++)lin_(c,[[-295+i*118,-840],[-295+i*118,10]],5,'#a5683a',i);lin_(c,[[-295,-840],[-295,10],[295,10],[295,-840]],9,TU,2);c.beginPath();c.arc(-zn*230,-330,24,0,TAU);c.fillStyle='#ffd23f';c.fill();c.lineWidth=7;c.strokeStyle=TU;c.stroke();c.restore()}}
- c.restore();AR(0);c.lineWidth=9;c.strokeStyle=TU;c.stroke();lin_(c,[[-900,4],[900,4]],8,TU,6);c.restore()}
 function s35a(c,T){bel(c);const p=back(u(T,186.85,187.22),1.6),o=io(u(T,187.7,188.12)),q=io(u(T,188.35,189.75)),z=lerp(.93,2.1,q),d=T-187.74,X_=lerp(960,900,q),Y_=lerp(1046,1046+560,q);c.save();c.translate(X_,Y_);c.scale(z*Math.max(.02,p),z*Math.max(.02,p));if(d>0&&d<.6)c.rotate(.012*spr(d,6,8));ten(c,0,8,900,34,.3);domik(c,T,1,o);
  for(const zn of [-1,1])shtr(c,zn*760,-900,120,250,4,zn>0?-1.1:Math.PI-.1,zn>0?.1:Math.PI+1.1,u(T,187.2,187.5),13,zn+3);c.restore()}
 function s35b(c,T){// та же комната крупно: стены розовые, как внутри домика
@@ -82,4 +58,4 @@ c.save();c.translate(hx,hy+20);c.scale(.84,.84);pic(c,'d_kolp',-300,-600,600,700
  for(let i=0;i<12;i++){const t0=200.6+i*.21,k=u(T,t0,t0+1.1);if(k<=0||k>=1)continue;zvezda(c,880+hash(i*3.1)*640,1760-hash(i*1.7)*40-k*260,(12+12*hash(i))*Math.sin(Math.PI*k),i%3?'#ffd23f':'#fff3c4')}c.restore()}
 const PL=[[145.72,'s29',s29,[...KT('z_nbt'),'nbt_lapa','tel_zad','bumaga','r_tel','r_pust','r_bol','ogon_n',...X.SL]],[152.94,'s30',s30,[...SLT,...X.SL,'nb_pered','bumaga','ik_tt','r_tel','r_pust','r_bol','lapa_kota','ogon_n',...Array.from({length:20},(_,i)=>'ek_s'+i)]],
  [186.95,'s35a',s35a,[...SLT,...KT('kn_a'),...KT('kn_b'),'mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','ogon_n']],[189.75,'s35b',s35b,[...SLT,...KT('kn_a'),...KT('kn_b'),'mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','ogon_n']],[194.92,'s36',s36,[...KT('z_okno'),'d_kolp','v_tlezh','ogon_n','ogon_z']]];
-module.exports={PL,domik,komnatka};
+module.exports={PL};

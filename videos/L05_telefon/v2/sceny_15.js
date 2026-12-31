@@ -1,13 +1,10 @@
 'use strict';
 // 5:38–6:21. Три часа в день, дела сделались, пропущенный праздник, «Напарник», домино, «шесть минут прошли», мысли убегают
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,POZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,serd,POR,budil,okr}=M;
-const {pyl}=require('./sceny_4.js'),{kartochka}=require('./sceny_6.js'),{bukvy}=require('./sceny_7.js'),{ruka}=require('./sceny_8.js'),{galka,chasy4}=require('./sceny_11.js'),{sled,pautina}=require('./sceny_14.js');
+const {sdel,seans,SEK0,pyl,kartochka,bukvy,galka,chasy4,pautina}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // кот «Напарника» с сайта: хвост и уши живые, огонёк свой
-POZ.np_kot={ax:400,ay:640,q:.33,hv:{p:[560,560],o:[722,320],c:[740,440],r:[150,170],L:330},ushi:[{p:[260,130],c:[190,90],r:[110,100]},{p:[540,130],c:[560,70],r:[90,110]}]};
-// зелёная печать «сделано»
-function sdel(c,x,y,s,T,t0){const d=T-t0,k=back(u(T,t0-.05,t0+.13),2.2);if(k<=0)return;c.save();c.translate(x,y);c.rotate(-.1);c.scale(s*k,s*k);c.beginPath();c.arc(0,0,100,0,TAU);c.fillStyle='#5fcf5a';c.fill();c.lineWidth=9;c.strokeStyle=TU;c.stroke();galka(c,-1,5,2.6,u(T,t0,t0+.16),'#fff');c.restore();shtr(c,x,y,124*s,210*s,12,0,TAU,u(d,0,.26),11,x|0)}
 const listya=(c,T,n,x0,x1,y0,y1,vx)=>{for(let i=0;i<n;i++){const p=(T*.16+hash(i*3.3))%1,x=lerp(x0,x1,hash(i*7.1))+vx*p+60*Math.sin(p*9+i),y=lerp(y0,y1,p);c.save();c.globalAlpha=clamp(p*8)*clamp((1-p)*6);c.translate(x,y);c.rotate(p*7+i);c.scale(1,.55+.4*Math.sin(p*14+i*2));put(c,[[-26,0],[-8,-15],[14,-13],[30,0],[14,13],[-8,15]]);c.fillStyle=['#8fc84a','#b6d85a','#e9b949'][i%3];c.fill();c.lineWidth=4.5;c.strokeStyle=TU;c.stroke();lin_(c,[[-26,0],[0,1],[22,0]],3,TU,i);c.restore()}};
 // ---- 55а. «У меня освободилось около трёх часов в день»: прогулка, часы вместо шарика
 function s55a(c,T){bel(c);const f=(T-338.75)*2.3,sk=Math.abs(Math.sin(f*Math.PI)),x=lerp(2090,1470,u(T,338.6,341.7)),y=1838-30*sk,r=.04*Math.sin(f*Math.PI),d=T-340.32;c.save();kam(c,lerp(1610,1560,ss(u(T,338.7,341.6))),1190,.665*(1+.0*u(T,0,1)));pic(c,'z_park',0,0,3072,2048);
@@ -72,14 +69,6 @@ function s57a(c,T){bel(c);const q=io(u(T,354.38,355.0)),m=naezd([2196,1200,1.10]
  const vg=T<355.25?[24,8]:[lerp(24,0,ss(u(T,355.25,355.4))),lerp(8,0,ss(u(T,355.25,355.4)))];kot(c,'z_057',{x:1536,y:2048,s:1,T,dyh:0,mig:0,zr:vg,hv:5*Math.sin(T*2.4),uh:[4*spr(T-354.66,3,4)*(T>354.66?1:0),-4*spr(T-354.66,3,4)*(T>354.66?1:0)],ml:[[355.32,.05],[356.05,.06]],og:{h:.11,st:'g'}});
  strochki(c,u(T,352.9,356.4)*.8);kist(c,T,1);
  const d=T-356.17;if(d>-.3){bukvy(c,'Напарник',1640,600,146,T,355.95,{dt:.045,ob:30});const k=u(d,.0,.24);if(k>0){const P=[[1600,650],[1570,750],[1430,810],[1240,786]],n=Math.max(2,Math.round(20*k)),A=Array.from({length:n+1},(_,j)=>{const t=j/20,a=1-t;return[a**3*P[0][0]+3*a*a*t*P[1][0]+3*a*t*t*P[2][0]+t**3*P[3][0],a**3*P[0][1]+3*a*a*t*P[1][1]+3*a*t*t*P[2][1]+t**3*P[3][1]]});lin_(c,A,13,'#ff8a3c',2);if(k>=1){lin_(c,[[1294,744],[1266,766],[1238,786]],13,'#ff8a3c',3);lin_(c,[[1290,838],[1264,812],[1238,786]],13,'#ff8a3c',4)}}}c.restore()}
-// экран сессии «Напарника»: ночь, кольцо, кот в середине, время
-const SEK0=357.48;
-function seans(g,T,o={}){pic(g,'np_fon',0,0,EW,EH);g.fillStyle='rgba(8,12,24,.26)';g.fillRect(0,0,EW,EH);const id=T>=SEK0,s=Math.max(0,T-SEK0),ost=Math.max(0,1500-Math.floor(s)-(id?1:0)),R_=136,X0=EW/2,Y0=360;g.save();g.textAlign='center';g.font='30px Ruka800';g.fillStyle='#fff';g.fillText('дописать отчёт',X0,140);
- g.lineCap='round';g.beginPath();g.arc(X0,Y0,R_,0,TAU);g.lineWidth=11;g.strokeStyle='rgba(255,255,255,.16)';g.stroke();const k=id?1-(s*.012+.02*eo(u(s,0,.5))):eo(u(T,357.0,357.3)),a1=-Math.PI/2+TAU*k;if(k>0){g.save();g.shadowColor='rgba(157,240,76,.8)';g.shadowBlur=16*zt(g);g.beginPath();g.arc(X0,Y0,R_,-Math.PI/2,a1);g.strokeStyle='#9df04c';g.stroke();g.restore();zvezda(g,X0+Math.cos(a1)*R_,Y0+Math.sin(a1)*R_,id?19+4*Math.sin(T*8):0,'#f4ffd8')}
- if(!o.bez)pic(g,'np_kot_c',X0-104,Y0-88+2*Math.sin(T*2.4),208,152);
- g.font='76px Ruka800';g.fillStyle='#fff';g.fillText(Math.floor(ost/60)+':'+String(ost%60).padStart(2,'0'),X0,588);g.font='23px Ruka600';g.fillStyle='rgba(255,255,255,.75)';g.fillText('я рядом, пока ты делаешь',X0,630);
- if(!id){const p=T>SEK0-.12?.93:1+.02*Math.sin(T*6);g.save();g.translate(X0,738);g.scale(p,p);put(g,ugl(-136,-40,272,80,40));g.fillStyle='#b8f25a';g.fill();g.font='38px Ruka800';g.fillStyle='#17210d';g.fillText('Начали',0,13);g.restore()}
- else{const e=back(u(s,.05,.3),1.6);for(const [x,t] of [[82,'+5'],[203,'II'],[324,'…']]){g.save();g.translate(x,738);g.scale(e,e);g.beginPath();g.arc(0,0,41,0,TAU);g.fillStyle='rgba(255,255,255,.15)';g.fill();g.lineWidth=2.5;g.strokeStyle='rgba(255,255,255,.4)';g.stroke();g.fillStyle='#fff';if(t=='II'){g.fillRect(-11,-15,8,30);g.fillRect(4,-15,8,30)}else{g.font='32px Ruka800';g.fillText(t,0,t=='+5'?11:4)}g.restore()}}g.restore()}
 const J57=358.27;
 function s57b(c,T){bel(c);const p=eo(u(T,356.86,357.16)),d=T-J57,q=u(d,-.1,.36),z=1+.035*u(T,356.9,358.9),dn=T-SEK0;c.save();kam(c,960,548+(d>.36?spr(d-.36,8,11)*9:0),z);c.fillStyle='#fbe3c0';c.fillRect(-200,930,2400,300);lin_(c,[[-200,930],[2200,930]],8,TU,2);
  ten(c,620,944,240,26,.4*p);const ty=lerp(1300,0,p);tel(c,620,512+ty+(dn>0?spr(dn,7,12)*8:0),.98,-.02,g=>seans(g,T,{bez:d>-.1}),{ten:0});
@@ -161,4 +150,4 @@ function s60(c,T){bel(c);const t2=380.36,d=T-t2,k=back(u(T,375.95,376.25),1.4),F
 const PL=[[338.75,'s55a',s55a,['z_park','d_nast','ogon_n','ogon_g',...KT('k_park')]],[341.6,'s55b',s55b,['kalendar','vedro','kot_tel2','zv_kot_tel2','ogon_n'].filter(iskat)],[343.8,'s55v1',s55v1,['ogon_n','ogon_g',...KT('k_shv')]],[344.48,'s55v2',s55v2,['ogon_n','ogon_g',...KT('z_pos')]],[345.1,'s55v3',s55v3,['ogon_n','ogon_g',...KT('z_stik')]],
  [345.88,'s56',s56,[...SLT,'o56_fon','o56_lisa','o56_zayats','o56_enot','o56_ezh','ogon_n','ogon_z',...KT('z_056')]],[352.7,'s57a',s57a,['p57_fon','p57_ruka','ogon_n','ogon_g',...KT('z_057')]],[356.86,'s57b',s57b,['tel5','np_fon','np_kot','np_kot_c','lapa_kota','ogon_n','ogon_g']],[358.86,'s57b2',s57b2,['tel5','np_fon','np_kot_c','p57_fon','p57_ruka','ogon_n','ogon_g',...KT('z_057')]],[360.34,'s57v',s57v,['tel5','kot_lico','v_birka','v_karta2','ogon_n','ogon_g',...KT('kot_lapa')]],
  [364.62,'s58a',s58a,['ogon_n','k_magnit']],[367.4,'s58b',s58b,['lapa_kota','ogon_n','ogon_g',...KT('k_ruka')]],[370.02,'s59a',s59a,['ogon_n','ogon_g','v_bud','d_cif',...KT('k_chasy0')]],[372.2,'s59b',s59b,['tel5',...KT('lico5'),'lapa_kota']],[375.24,'s60',s60,['ogon_n','ogon_g',...KT('k_zap'),...KT('k_ruka')]]];
-module.exports={PL,seans,sdel};
+module.exports={PL};

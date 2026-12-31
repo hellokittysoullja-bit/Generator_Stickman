@@ -1,8 +1,8 @@
 'use strict';
 // 1:07–2:06. «За один вечер», схема, все шаги, «почему залипаешь», файл и 25 секунд, очередь, скука, «забить», советы и бокс
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,domoy,ikM,znachok,createCanvas,cx,lapa,cifer,strel,nad,krP,uved,konf,komnata,okno,lampa,iskat,ramka,derzh,LAM}=M;
-const {pyl,naEkr,puf}=require('./sceny_4.js');
+const {pyl,puf}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 15а. «за один вечер перестал залипать»: вечер, книга; телефон зовёт — взгляд на него и обратно в книгу
 function s15a(c,T){bel(c);const q=ss(u(T,68.75,69.5)),m=naezd([1240,1180,.80],[1440,1190,.93],q),zv=u(T,69.02,69.08)*(1-u(T,69.62,69.74)),jx=Math.sin(T*TAU*19)*3*zv;c.save();kam(c,m[0]+8*Math.sin(T),m[1],m[2]*(1+.03*u(T,66.91,68.7)));

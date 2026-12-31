@@ -1,10 +1,9 @@
 'use strict';
 // 4:07–4:47. Телефон закатан в полотенце, шкаф, шлагбаум, «Ван сек», вторая пауза, Гейдельберг и каждый третий
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,domoy,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
-const {pyl}=require('./sceny_4.js'),{bukvy}=require('./sceny_7.js'),{galka,golova,glUch}=require('./sceny_11.js');
+const {tenPod:tpod,stvorkaS:stvorka,vansek,pyl,bukvy,galka,golovaM:golova,glUch}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
-const tpod=(c,P,a=.4)=>{c.save();c.globalCompositeOperation='multiply';c.filter=`blur(${9*zt(c)}px)`;put(c,P);c.fillStyle=`rgba(116,86,70,${a})`;c.fill();c.restore()};
 // ---- 43а. «Перед работой телефон заворачивается в полотенце»: вид сверху, полотенце одно и то же
 const PX=2040,PS=.9,PW=840*PS,PH=1300*PS,YT=262,SGB=1052,OTV=380,TX=2186,TY=884,TS=.70;
 const Q1=[249.30,249.58],Q2=[249.72,250.02];
@@ -48,7 +47,6 @@ function s43v(c,T){const t0=254.8,l=255.22,d=T-l,z=.595*(1+.03*u(T,t0,256.2));be
  const k=io(u(T,255.6,255.98));if(k>0){const a=94*(1-k)*R,L=1288,q=1/(1+L*Math.sin(a)/4850),xs=1680-(1285-L*Math.cos(a))*q,V=[1082-957*q,1082+553*q],t=.06+.3*k;c.save();c.beginPath();c.rect(400,122,2560,1510);c.clip();stvorka(c,404,xs,[125,1635],V,{im:'dver_vn',t});stvorka(c,2956,3360-xs,[125,1635],V,{im:'dver_vn',t});c.restore();c.save();put(c,[[380,650],[395,700],[420,850],[449,1000],[452,1130],[470,1300],[462,1332],[380,1350]]);c.clip();pic(c,'shk3_ram');c.restore()}
  if(T>=255.02){ten(c,1640,1838,640,40,.45*(1+Yb/214));sv()}
  c.restore();const f=u(T,255.82,256.02);if(f>0){c.fillStyle=`rgba(36,24,20,${f*.95})`;c.fillRect(0,0,W,H)}}
-function stvorka(c,x0,x1,h0,h1,o={}){const zer=x1<x0,D=Math.abs(x1-x0);if(D<2)return;const im=IMG[o.im],kos=Math.abs((h1[1]-h0[1])-(h1[0]-h0[0])),n=Math.min(700,Math.max(8,Math.ceil(D/10),Math.ceil(kos*zt(c)*1.4))),w=im.width/n;c.save();c.imageSmoothingQuality='high';c.translate(x0,0);if(zer)c.scale(-1,1);for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,t=lerp(h0[0],h1[0],a),t2=lerp(h0[0],h1[0],b),d=lerp(h0[1],h1[1],a),d2=lerp(h0[1],h1[1],b);c.save();c.transform(1,(t2-t)/(D/n),0,1,D*a,t);c.drawImage(im,i*w,0,w,im.height,-.5,0,D/n+1.2,(d+d2)/2-(t+t2)/2);c.restore()}if(o.t>0){put(c,[[0,h0[0]],[D,h1[0]],[D,h1[1]],[0,h0[1]]]);c.globalCompositeOperation='multiply';c.fillStyle='#6a4a3c';c.globalAlpha*=o.t;c.fill()}c.restore()}
 // ---- 44. «Шаг второй: барьер на те моменты, когда телефон всё-таки в руке»: картинка владельца со шлагбаумом
 const B44=257.46;
 function s44(c,T){bel(c);const d=T-B44,m=naezd([1500,1055,.555],[1540,1045,.585],ss(u(T,256.9,258.2))),m2=naezd(m,[1560,1035,.612],ss(u(T,258.9,260.4))),nz=ss(u(T,259.05,259.3))*(1-ss(u(T,259.62,259.8)))+ss(u(T,260.05,260.24));c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,11)*14:0),m2[2]);
@@ -67,13 +65,6 @@ function s44(c,T){bel(c);const d=T-B44,m=naezd([1500,1055,.555],[1540,1045,.585]
  if(T>256.18){const t2=256.5,p=u(T,t2-.2,t2),d2=T-t2,y=lerp(-520,316,p*p),sq=d2>0?spr(d2,5,8)*.12:0;bukvy(c,'Шаг',398,396,230,T,256.2,{dt:.045,ob:40});if(p>0){c.save();c.translate(872,y+(d2>0?-50*Math.abs(Math.sin(u(d2,0,.3)*Math.PI)):0));c.rotate(d2>0?.05*sprs(d2,2,4):-.2);c.scale(1.2*(1+sq),1.2*(1-sq));pic(c,'v_kr2',-160,-165,320,330);c.restore()}if(d2>0)shtr(c,872,316,205,300,9,0,TAU,u(d2,0,.26),15,5)}
  c.restore()}
 // ---- 45. «Ван сек»: экран дыхания вместо ленты
-// волна дыхания: k — уровень 0…1, tx — надпись, n — секунды
-function vansek(g,T,k,tx,n,o={}){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#1d2a5e');b.addColorStop(1,'#2f3f86');g.fillStyle=b;g.fillRect(0,0,EW,EH);for(let i=0;i<16;i++){g.fillStyle='rgba(255,255,255,'+(.25+.25*Math.sin(T*2+i))+')';g.beginPath();g.arc((i*97)%EW,(i*151)%EH,1.6+i%3,0,TAU);g.fill()}
- const y0=EH*(1-k*1.06);for(const [dy,am,fz,cl] of [[-26,15,1.9,'#4fb6f0'],[0,18,2.5,'#6fd0ff'],[26,13,3.1,'#98e2ff']]){g.beginPath();g.moveTo(0,EH+4);for(let x=0;x<=EW;x+=14)g.lineTo(x,y0+dy+am*Math.sin(x/62+T*fz+dy));g.lineTo(EW,EH+4);g.closePath();g.fillStyle=cl;g.fill();if(dy==-26){g.lineWidth=6;g.strokeStyle=TU;g.stroke()}}
- for(let i=0;i<7;i++){const p=(T*.35+i*.143)%1,y=lerp(EH,y0+40,p);g.beginPath();g.arc(50+i*52+8*Math.sin(T*3+i),y,5+i%3*3,0,TAU);g.lineWidth=4;g.strokeStyle='rgba(255,255,255,.8)';if(y>y0+50)g.stroke()}
- if(o.nm)nad(g,'Ван сек',203,130,62,{al:'center',ob:15});if(tx)nad(g,tx,203,300,o.tz||86,{al:'center',ob:o.tz?15:20});if(n!=null){const tn=o.tn||0,z=T<tn?1:1+.12*Math.exp(-(T-tn)*8);g.save();g.translate(203,500);g.scale(z,z);nad(g,String(n),0,0,190,{al:'center',ob:32});g.restore();nad(g,'секунд',203,580,54,{al:'center',ob:14})}
- // ползунок 15–40
- if(o.pz!=null){const x=lerp(74,332,o.pz);lin_(g,[[62,690],[344,690]],22,TU,2);lin_(g,[[62,690],[344,690]],11,'#fff',2);lin_(g,[[62,690],[x,690]],11,'#ffb03a',2);g.beginPath();g.arc(x,690,27,0,TAU);g.fillStyle='#ffb03a';g.fill();g.lineWidth=7;g.strokeStyle=TU;g.stroke();nad(g,'15',66,765,46,{al:'center',ob:12});nad(g,'40',340,765,46,{al:'center',ob:12})}}
 // список приложений: чужих имён нет, видно только то, что выбрал
 function spisok(g,T,vyb){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#eef4ff');b.addColorStop(1,'#dbe6fb');g.fillStyle=b;g.fillRect(0,0,EW,EH);g.fillStyle=TU;g.font='54px Ruka800';g.textAlign='center';g.fillText('Пауза',203,120);const sm=-170*io(u(T,261.5,262.2))-0;g.save();g.beginPath();g.rect(0,150,EW,EH);g.clip();g.translate(0,sm);
  for(let i=0;i<7;i++){const y=230+i*150,me=i==3,k=me?vyb:0;g.save();g.translate(203,y);g.scale(1+.05*k,1+.05*k);put(g,ugl(-180,-62,360,124,28));g.fillStyle=k>0?'#fff1c9':'#fff';g.fill();lin_(g,ugl(-180,-62,360,124,28),k>0?7:5,k>0?'#ff8a3c':TU,i,true);put(g,ugl(-162,-42,84,84,22));const cl=['#ffb1c1','#b9e3a6','#ffd98a','#2f3f86','#c9b6ff','#9fd8ff','#ffc39f'][i];g.fillStyle=cl;g.fill();if(me){g.save();g.clip();g.beginPath();g.moveTo(-170,50);for(let x=-170;x<=-70;x+=8)g.lineTo(x,2+7*Math.sin(x/12+T*4));g.lineTo(-70,50);g.fillStyle='#6fd0ff';g.fill();g.restore()}else{g.beginPath();g.arc(-120,0,20,0,TAU);g.fillStyle='rgba(255,255,255,.75)';g.fill()}lin_(g,ugl(-162,-42,84,84,22),5,TU,i+3,true);if(me){g.font='48px Ruka800';g.textAlign='left';g.fillStyle=TU;g.fillText('Ван сек',-56,16)}else{g.fillStyle='#d5dced';for(const [yy,w] of [[-20,150+i*9],[14,100]]){g.beginPath();g.roundRect(-56,yy-8,w,18,9);g.fill()}}g.restore()}g.restore()}
@@ -131,4 +122,4 @@ function s47c(c,T){bel(c);const nd=clamp(Math.floor((T-283.24)/.36)+1,0,6)*(T>28
  for(let i=0;i<6;i++){const on=i<nd,k=u(T,283.24+i*.36,283.38+i*.36),x=1400+(i%3)*128,y=112+Math.floor(i/3)*128;c.save();c.translate(x,y);c.scale(1+.25*Math.sin(Math.PI*k),1+.25*Math.sin(Math.PI*k));put(c,ugl(-56,-56,112,112,20));c.fillStyle=on?'#6fd36f':'#f3ede8';c.fill();lin_(c,ugl(-56,-56,112,112,20),6,on?TU:'#cbbfb6',i,true);if(on)galka(c,0,4,1.3,k,'#fff');c.restore()}
  if(T>283.2){const k=back(u(T,283.22,283.42),2);c.save();c.translate(1528,378);c.scale(k,k);nad(c,'6 недель',0,0,98,{al:'center',ob:26});c.restore()}if(d>-.04){const k=back(u(d,-.04,.16),2);c.save();c.translate(424,190);c.scale(k,k);c.rotate(-.05);nad(c,'на треть',0,0,128,{al:'center',ob:30});nad(c,'реже',0,124,128,{al:'center',ob:34});c.restore()}c.restore()}
 const PL=[[247.18,'s43a',s43a,[...SLT,'stol_sverhu','p_flat','p_roll','lapa_kota','golova_kota','tel_zad']],[250.5,'s43b',s43b,['z_043',...KT('z_043'),'ogon_n']],[254.8,'s43v',s43v,[...X.SL,'shk3_ram',...KT('shk_kot'),'p_rulon','dver_vn','ogon_n']],[256.1,'s44',s44,[...SLT,...KT('k_bar'),'shl_ruka','shl_tumba','v_kr2','ogon_n']],[260.88,'s45',s45,[...SLT,...SLD,...KT('kot_tel2'),'lapa_kota','ogon_n']],[265.9,'s45b',s45b,[...SLT,...KT('k_dysh'),'ogon_n']],[269.05,'s46',s46,[...SLT,'lapa_kota']],[272.72,'s47a',s47a,[...SLT,'uf_n','zru_l','zru_r','v_zamok']],[278.3,'s47b',s47b,SLT],[282.9,'s47c',s47c,[...SLT,'lapa_dl']]];
-module.exports={PL,vansek,stvorka,tpod};
+module.exports={PL};

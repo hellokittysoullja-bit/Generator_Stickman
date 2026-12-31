@@ -1,13 +1,9 @@
 'use strict';
 // 1:24–1:47. По привычке, «Сохранить» и 25 секунд, полчаса в шортсах, файл давно сохранён, очередь за продуктами
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,domoy,ikM,znachok,createCanvas,cx,lapa,cifer,strel,nad,krP,uved,konf,iskat,ramka,derzh,POR}=M;
-const {pyl,naEkr}=require('./sceny_4.js');
+const {okno5,kartochka,naEkr}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
-// карточка ролика: один раз рисуется в запас, дальше летает картинкой
-const KAR={};function kartochka(c,n,x,y,s,r=0,o={}){let k=KAR[n];if(!k){k=KAR[n]=createCanvas(446,906);const g=cx(k);g.translate(20,20);g.save();put(g,ugl(0,0,EW,EH,44));g.clip();rolik(g,n,3.1);g.restore();lin_(g,ugl(0,0,EW,EH,44),13,TU,3,true)}c.save();c.translate(x,y);c.rotate(r);c.scale(s*(o.sx??1),s);if(o.ten){const z=zt(c);c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=22*z;c.shadowOffsetY=16*z}c.imageSmoothingQuality='high';c.drawImage(k,-223,-453);c.restore()}
-// окно загрузки с экрана ноутбука отдельной вещью: x,y — центр
-function okno5(c,T,x,y,s,r,o){c.save();c.translate(x,y);if(r)c.rotate(r);c.scale(s,s);c.translate(-X.WX-X.WW/2,-X.WY-X.WH/2);X.okoshko(c,T,o);c.restore()}
 // ---- 18а. «Ты берёшь его по привычке»: лапа сама проходит мимо тетради к телефону
 function s18a(c,T){bel(c);const t1=84.66,t2=85.2,k=ss(u(T,t1+.12,t2)),SW=[85.5,85.76,86.0],fl=t=>{const q=T-t;return q<-.1||q>.2?0:q<0?ei(u(q,-.1,0)):1-eo(u(q,0,.2))},f=SW.reduce((a,t)=>a+fl(t),0),z=lerp(1,1.05,u(T,84.25,86.2)),P=[lerp(1470,1090,k),lerp(390,548,k),lerp(.42,-.03,k),lerp(.62,.98,k)];c.save();kam(c,960,540,z);
  nadst(c,'bloknot',560,560,-.07,.52,{vys:0});nadst(c,'karand',930,640,.32,.52,{vys:0});
@@ -63,4 +59,4 @@ function s21(c,T){bel(c);const q=ss(u(T,101.5,103.5)),q2=ss(u(T,104.6,106.2));le
  const on=u(T,105.76,105.9);if(on>0)shtr(c,1210,1020,210,280,6,-2.6,-.6,u(T,105.78,106.02),14,2);kot(c,'k_ochered',{x:205+740,y:411+1546+6*sk,s:1,T,r:.01*Math.sin(T*1.4)-.012*sk,zr:[lerp(0,-20,sk),lerp(0,-4,sk)],hv:3*Math.sin(T*1.5),uh:[-4*sk,4*sk],ml:[[103.7,.06],[104.5,.3],[105.7,.06],[106.7,.05]],og:{h:.115,st:{n:1-u(T,103.9,104.6),z:u(T,103.9,104.6)}}});if(sk>.2)dym(c,900,900,110*sk,T*2,.8*sk,2);
  if(on>0){svet(c,1020,980,420,'150,205,255',on*(.34+.1*noise(T*9,4)))}c.restore()}
 const PL=[[84.3,'s18a',s18a,[...SLT,'bloknot','karand','lapa_kota']],[86.18,'s18b',s18b,[...X.SL,'ogon_n']],[90.35,'s19a',s19a,[...X.SL,...SLT,...KT('kot_skuka'),...KT('kot_kosit'),...SLD,'uv_video','uv_video2','ogon_n','ogon_z']],[93.05,'s19b',s19b,[...X.SL,...SLT,...SLD,'lp_l','lapa_kota','ogon_n']],[94.7,'s20a',s20a,[...SLT,...KT('k_podush'),'podushka','d_nast','ogon_n','ogon_z']],[98.95,'s20b',s20b,[...X.SL,'v_pautina','ek_ch_1501']],[101.35,'s21',s21,[...SLT,...KT('k_ochered'),'m_polka','l_kass','l_zhen','l_zhen_n','l_muzh','l_muzh_n','m_mon','bumaga','ogon_n','ogon_z']]];
-module.exports={PL,kartochka,okno5};
+module.exports={PL};

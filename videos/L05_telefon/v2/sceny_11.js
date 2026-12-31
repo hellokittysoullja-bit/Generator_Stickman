@@ -1,12 +1,9 @@
 'use strict';
 // 3:23–4:01. Неделя злит, шаг первый, телефона нет рядом, исследование в Техасе и трое учеников
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
-const {pyl}=require('./sceny_4.js'),{bukvy}=require('./sceny_7.js'),{vopros,chert}=require('./sceny_8.js');
+const {pauza,chasy4,golovaM:golova,glUch,uchenik,galka,pyl,bukvy}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
-const golova=(c,x,y,r)=>nadst(c,'golova_kota',x,y+800,r,.9,{px:585,py:40+800/.9,vys:.5,a:.36});
-// экран паузы: вместо ленты — вопрос, лента просвечивает в конце отсчёта
-function pauza(g,T,k){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#7cc4ff');b.addColorStop(1,'#4d86f0');g.fillStyle=b;g.fillRect(0,0,EW,EH);g.save();g.translate(203,120);g.scale(1.25,1.25);znachok(g,12,{bez:1});g.restore();g.save();g.translate(203,430);for(let i=0;i<15;i++){const a=-Math.PI/2+i/15*TAU,on=i/15<k;g.save();g.rotate(a);g.beginPath();g.roundRect(112,-13,44,26,13);g.fillStyle=on?'#ffb03a':'rgba(255,255,255,.35)';g.fill();if(on){g.lineWidth=5;g.strokeStyle=TU;g.stroke()}g.restore()}nad(g,String(Math.max(0,Math.ceil(15*k-.001))),0,44,124,{al:'center',ob:20});g.restore();nad(g,'подожди',203,700,62,{al:'center',ob:15})}
 // ---- 37. «Через неделю меня начало раздражать само желание открыть ленту, потому что сначала придётся ждать»
 const D37=i=>203.5+i*.19,G37=[204.98,206.62,208.86];
 function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=T-208.86,m=naezd([960,560,1],[950,600,1.10],ss(u(T,204.9,205.4))),m2=naezd(m,[940,600,1.16],ss(u(T,208.5,209.0)));c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,12)*7:0)+(d3>0?spr(d3,8,12)*5:0),m2[2]);
@@ -24,8 +21,6 @@ function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=
  c.restore()}
 // ---- 38. «Шаг первый, с него я начинаю каждый рабочий день»: утро, кофе, конверт с обещанием
 const KON=[[2184,1806],[2395,1618],[2942,1642],[2834,1848]];
-function chasy4(c,T,x,y,s,h,sek){c.save();c.translate(x,y);c.scale(s,s);pic(c,'d_nast',-230,-230,460,460);const C=[0,0];if(sek>0){c.save();c.globalAlpha=.8;c.beginPath();c.moveTo(-5,-8);const a0=-Math.PI/2+9/12*TAU;c.arc(-5,-8,150,a0,a0+sek/12*TAU);c.closePath();c.fillStyle='#ffb03a';c.fill();c.lineWidth=5;c.strokeStyle='#d9772a';c.stroke();c.restore()}
- const st=(a,l,w,col)=>{c.save();c.translate(-5,-8);c.rotate(a);c.beginPath();c.roundRect(-w/2,-l,w,l+22,w/2);c.fillStyle=col;c.fill();c.restore()};st(h/12*TAU,88,15,TU);st(h%1*TAU,136,10,TU);c.beginPath();c.arc(-5,-8,13,0,TAU);c.fillStyle='#e2433f';c.fill();c.lineWidth=4;c.strokeStyle=TU;c.stroke();c.restore()}
 function s38(c,T){bel(c);const A=[1690,930,.60],B=[2560,1540,1.60],C=[1672,936,.578],q=io(u(T,213.2,213.86)),q2=io(u(T,214.7,215.36)),m=q2>0?naezd(B,C,q2):q>0?naezd(naezd(A,[1690,940,.63],ss(u(T,209.6,213.2))),B,q):naezd(A,[1690,940,.63],ss(u(T,209.6,213.2)));const d=T-210.2;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*9:0),m[2]);
  const ut=1-ss(u(T,215.3,216.4));svet(c,-100,200,1900,'255,214,120',.42*ut);
  const h4=4*io(u(T,215.42,216.5)),hh=T<215.42?lerp(8.95,9,u(T,209.6,211))+(T>211?(T-211)/90:0):9+h4;
@@ -55,13 +50,7 @@ function s39(c,T){bel(c);const d=T-N39,m=naezd([1900,1128,.72],[1960,1200,.85],s
  lapa(c,L1[0],L1[1],-.02+(L1[0]-1700)*.0006,L1[2]);lapa(c,L2[0],L2[1],-.08,L2[2],{fl:1});for(const t of [223.78,224.12,224.52]){const [x,y]=t<224?[1890,1170]:t<224.3?[1930,1120]:[2040,1105];shtr(c,x,y,120,190,7,-2.8,-.3,u(T,t,t+.2),11,3)}
  golova(c,1990,1590,kf(T,[[217.3,0],[219.0,.05],[220.5,-.05],[221.74,-.02],[221.9,.09,eo],[222.7,-.04,ss],[224.1,-.07,ss],[225.3,.02,ss]])+.008*Math.sin(T*2.2));c.restore()}
 // ---- 41–42. Техас, почти восемьсот человек, трое учеников
-const TR=[[2060,0,'u_1'],[4060,1,'u_2'],[6060,2,'u_3']],GL={u_1:[[416,338,20,22],[534,366,20,19]],u_2:[[398,420,20,22],[515,428,20,24]],u_3:[[393,434,20,20],[507,455,20,20]]};
-// живой ученик: карандаш пишет, глаза следят (gx, gy — сдвиг зрачков)
-const BEL_={u_1:[[425,313,42,43],[553,350,36,39]],u_2:[[386,398,34,43],[532,411,39,43]],u_3:[[384,413,36,40],[526,443,35,34]]};
-function uchenik(c,n,x,y,s,T,o={}){c.save();c.translate(x,y);c.scale(s,s);pic(c,'uf_'+n[2],0,0);if(n=='u_3')lin_(c,[[1268,28],[1268,470],[1267,933]],5,TU,3);const g=o.gl||[0,0];if(g[0]||g[1])BEL_[n].forEach(([ex,ey,rx,ry],i)=>{const [px,py,a,b]=GL[n][i];c.save();c.beginPath();c.ellipse(ex,ey,rx-3.5,ry-3.5,0,0,TAU);c.clip();c.fillStyle='#fdf6ee';c.beginPath();c.ellipse(px,py,a+3.5,b+3.5,0,0,TAU);c.fill();c.beginPath();c.ellipse(px+g[0],py+g[1],a,b,.1,0,TAU);c.fillStyle='#2b2324';c.fill();c.beginPath();c.arc(px+g[0]+5,py+g[1]-9,4,0,TAU);c.fillStyle='#fff';c.fill();c.restore()});c.restore()}
-const galka=(c,x,y,s,k,col='#35b55f')=>{if(k<=0)return;lin_(c,[[x-22*s,y],[x-5*s,y+18*s],[x+26*s,y-24*s]],13*s,TU,3,false,k);lin_(c,[[x-22*s,y],[x-5*s,y+18*s],[x+26*s,y-24*s]],7.5*s,col,3,false,k)};
-// зрачки учёной — отдельные слои, ездят внутри белка: g = [вбок, вниз], каждый от -1 до 1
-function glUch(c,g){[['zru_l',493.7,429.9,54.2,52.6,26.4,39],['zru_r',670.2,384,39.2,47.4,22.2,37.4]].forEach(([n,ex,ey,rx,ry,a,b])=>{const im=IMG[n];c.save();c.translate(-440,-1870);c.beginPath();c.ellipse(ex,ey,rx,ry,0,0,TAU);c.clip();c.drawImage(im,ex+g[0]*(rx-a+3)-im.width/2,ey+g[1]*(ry-b+7)-im.height/2);c.restore()})}
+const TR=[[2060,0,'u_1'],[4060,1,'u_2'],[6060,2,'u_3']];
 function s41a(c,T){bel(c);const d=T-227.2,m=naezd([960,540,1],[990,540,1.05],u(T,226.8,230.3)),d2=T-228.6;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*6:0),m[2]);
  const p=back(u(T,227.06,227.28),1.6);if(p>0){c.save();c.translate(620,470);c.scale(p*1.12,p*1.12);c.rotate(-.03+.012*Math.sin(T*1.7));pic(c,'v_tehas',-385,-370,770,740);c.restore();shtr(c,620,470,470,590,12,0,TAU,u(d,0,.26),14,5)}
  bukvy(c,'Техас',500,1000,140,T,227.3,{dt:.05,ob:26});bukvy(c,'2017',960,1000,140,T,228.6,{dt:.09,ob:26,col:'#e2433f'});
@@ -98,4 +87,4 @@ function s42b(c,T){bel(c);const [x,y]=[0,0],d=T-245.86,gt=ss(u(T,244.3,244.5))*(
  if(d>-.06){const k=u(d,0,.24);lin_(c,[[424,768],[540,712]],13,TU,7,false,k);lin_(c,[[424,768],[540,712]],7.5,'#e2433f',7,false,k)}
  c.restore()}
 const PL=[[203.25,'s37',s37,[...SLT,...SLD,...KT('kot_tel1'),'v_ped','ogon_n']],[209.62,'s38',s38,[...KT('z_kof'),'v_kr1','d_nast','ogon_n']],[217.28,'s39',s39,[...SLT,...SLD,'stol_sverhu','lapa_kota','golova_kota']],[225.22,'s41a',s41a,['uf_n','zru_l','zru_r','v_tehas']],[230.0,'s41b',s41b,['uf_1','uf_2','uf_3',...Array.from({length:8},(_,i)=>'um_'+i)]],[238.08,'s42a',s42a,['uf_1','uf_2','uf_3','kubok']],[243.78,'s42b',s42b,['uf_1',...SLT,...SLD]]];
-module.exports={glUch,PL,uchenik,galka,golova,chasy4,pauza};
+module.exports={PL};

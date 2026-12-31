@@ -1,8 +1,8 @@
 'use strict';
 // 4:47–5:03. «Что легче: закончить работу или идти в коридор…»: карта, где до работы один шаг, а до телефона целая дорога
-const M=require('./mir.js');
+const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
-const {pyl,puf}=require('./sceny_4.js'),{bukvy}=require('./sceny_7.js'),{chert}=require('./sceny_8.js'),{pesok}=require('./sceny_9.js'),{galka}=require('./sceny_11.js');
+const {pyl,puf,bukvy,chert,pesok,galka}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // дорога: 13 камней до поворота, поворот, обратно
 const KAM=[];for(let i=0;i<13;i++)KAM.push([440+i*272,1010+16*Math.sin(i*1.7)]);KAM.push([3985,1190],[4090,1450],[3985,1710]);for(let i=0;i<15;i++)KAM.push([3720-i*272,1890+16*Math.sin(i*1.9)]);
