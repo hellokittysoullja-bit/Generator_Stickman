@@ -6,7 +6,7 @@ module.exports=A=>{const S=n=>A[n][2],SLO=n=>A[n][3];
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(M.iskat);
 const sdv=(n,x,y,z=1,k)=>(c,T)=>{const q=k?k(T):1;bel(c);c.save();c.translate(x*q,y*q);const s=lerp(1,z,q);c.scale(s,s);S(n)(c,T);c.restore()};
 // ---- 1:19,9–1:21,7. «Но сначала о главном»: лестница позади размывается, кот выходит к зрителю; дальше камера ныряет ему в глаз
-function s17v(c,T){vedushchiy(c,T,79.84,99,g=>S('s16v')(g,79.9+(T-79.93)*.2),{x:520,kiv:[80.9],nad:g=>zag(g,T,[[['О ГЛАВНОМ',81.22]]],1400,430,128)})}
+function s17v(c,T){vedushchiy(c,T,79.84,99,g=>S('s16v')(g,79.9+(T-79.93)*.2),{x:520,kiv:[80.9],nad:g=>zag(g,T,[[['СНАЧАЛА',81.12]],[['О ГЛАВНОМ',81.24]]],1420,298,124)})}
 // сцена идёт чуть быстрее, чтобы надпись в её конце успели прочитать: d секунд набегает от a до b
 const ran=(n,a,b,d)=>(c,T)=>S(n)(c,T+d*ss(u(T,a,b)));
 return{

@@ -95,7 +95,8 @@ def proverka_nadpisey(N):
         elif kr[len(kr) // 2] < 30:
             vni.append(f'{mmss(t)} надпись «{s}» близко к краю: {kr[len(kr) // 2]} px (сцена {im})')
         T = [q['tush'] for q in L]
-        if max(T) > 0.12 and min(T) < 0.6:
+        # от 3 % — надпись уже задевает предмет краем: так «one sec» стояла на рамке телефона (01.01)
+        if max(T) > 0.03 and min(T) < 0.6:
             vni.append(f'{mmss(L[int(np.argmax(T))]["t"])} под надписью «{s}» рисунок: {max(T):.0%} (сцена {im})')
         if max(q['z'] for q in L) < 40:
             vni.append(f'{mmss(t)} мелкая надпись «{s}»: {max(q["z"] for q in L)} px (сцена {im})')
