@@ -37,7 +37,7 @@ function s51a(c,T){steny(c);const q=ss(u(T,312.6,313.5)),d=T-K51,bk=T>315.2,m=na
   if(nz)kot(c,'kn_a',{x:1157,y:1500,s:1,T,dyh:.3,hv,og:{h:.2,st:'n'}});else kot(c,'kn_b',{x:1180-46*ot,y:1490+h.y,s:1,sy:h.sy,sx:h.sx,r:-.05*ot+zl*.01*Math.sin(T*50),T,dyh:.4,zr:d>0?[kf(T,[[K51,0],[K51+.15,8,eo],[314.3,8],[314.45,-6,eo],[314.9,-6],[315.0,12,eo]]),kf(T,[[K51,0],[K51+.15,-16,eo],[314.3,-16],[314.45,16,ss],[314.9,16],[315.0,2,eo]])]:[0,0],hv,uh:[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0],ml:[[310.05,.05],[314.6,.05]],og:{h:lerp(d>0?.12:.17,.24,zl),st:'n'}})}
  else{const bl=t=>{const d=T-t;return d<-.16||d>.28?0:d<-.06?-.5*ss(u(d,-.16,-.06)):d<0?lerp(-.5,1,u(d,-.06,0)):1-ss(u(d,.05,.24))},v=U51.reduce((a,t)=>a+bl(t),0),h=hop(T,315.22,50);ten(c,760,1884,520,28,.36);
   for(const t of U51)shtr(c,1560,1290,120,270,10,1.6,4.7,u(T,t,t+.2),16,t*7|0,'#ff8a2b');
-  kot(c,'k_boks',{x:714+v*66,y:1880+h.y,s:.66,T,r:.05*v-.01,sy:h.sy,sx:h.sx,hv:10*Math.sin(T*8),uh:[-3*v,3*v],og:{h:.21,st:'n'},nad:g=>{boksr(g,v)}});
+  kot(c,'k_boks',{x:752+v*60,y:1880+h.y,s:.62,T,r:.05*v-.01,sy:h.sy,sx:h.sx,hv:10*Math.sin(T*8),uh:[-3*v,3*v],og:{h:.21,st:'n'},nad:g=>{boksr(g,v)}});
   dym(c,520,900,330,T*1.8,.6,1);dym(c,960,860,330,T*1.8,.6,2.4)}
  c.restore()}
 // ---- 51б. «К телефону тянет ещё сильнее»: магнит, лапы скребут пол
@@ -77,14 +77,14 @@ function s53a(c,T){bel(c);const k=kf(T,[[323.15,.18],[325.0,1,x=>x*x*(3-2*x)]]),
  c.restore()}
 // ---- 53б. «Тридцать дней»: кот пробегает месяц, на каждом дне след
 const K30=[327.12,328.78],CW=196,CH=150,X30=374,Y30=270;
-function s53b(c,T){bel(c);const f=lerp(0,30,u(T,...K30)),n=Math.floor(f),d=T-K30[1],z=1.0+.05*u(T,327,329.4);c.save();kam(c,960,545+(d>0?spr(d,8,12)*9:0),z);
+function s53b(c,T){bel(c);const f=lerp(0,30,u(T,...K30)),n=Math.floor(f),d=T-K30[1],z=.93+.02*u(T,327,329.4);c.save();kam(c,1075,552+(d>0?spr(d,8,12)*9:0),z);
  c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=34*z;c.shadowOffsetY=16*z;put(c,ugl(X30-46,Y30-196,CW*6+92,CH*5+240,34));c.fillStyle='#fffdf8';c.fill();c.restore();c.save();put(c,ugl(X30-46,Y30-196,CW*6+92,CH*5+240,34));c.clip();c.fillStyle='#ff7a66';c.fillRect(X30-60,Y30-210,CW*6+120,170);c.restore();lin_(c,ugl(X30-46,Y30-196,CW*6+92,CH*5+240,34),9,TU,2,true);lin_(c,[[X30-44,Y30-40],[X30+CW*6+44,Y30-40]],7,TU,3);
  for(let i=0;i<7;i++){const x=X30+60+i*(CW*6-120)/6;lin_(c,[[x,Y30-226],[x,Y30-160]],20,TU,i);lin_(c,[[x,Y30-226],[x,Y30-160]],9,'#dfe5ee',i)}
  c.font='110px Ruka800';c.textAlign='center';c.fillStyle='#fff';c.fillText('30 дней',960,Y30-74);
  for(let i=0;i<30;i++){const x=X30+(i%6)*CW,y=Y30+Math.floor(i/6)*CH,on=i<f-.3,p=u(f,i+.3,i+1.6);put(c,ugl(x+10,y+8,CW-20,CH-16,18));c.fillStyle=on?['#ffe9c4','#d8f3cc','#d8ebff'][Math.floor(i/6)%3]:'#f6f1ec';c.fill();lin_(c,ugl(x+10,y+8,CW-20,CH-16,18),4.5,on?TU:'#cfc4bb',i,true);c.font='44px Ruka800';c.textAlign='left';c.fillStyle=on?'#7a6a60':'#a99d94';c.fillText(String(i+1),x+26,y+54);if(on){const e=back(p,2.4);sled(c,x+CW*.6,y+CH*.56,.62*e,'#ff8a3c',(hash(i*2.7)-.5)*.5)}}
  // кот бежит по строкам
  if(f<30){const r=Math.floor(f/6),q=f-r*6,x=X30+(q+.1)*CW,y=Y30+(r+1)*CH-14,sk=Math.abs(Math.sin(f*Math.PI));kot(c,'k_shag',{x,y:y-46*sk,s:.135,T,r:-.08*Math.cos(f*Math.PI*2),hv:8*Math.sin(T*20),uh:[4*Math.sin(T*26),-4*Math.sin(T*26)],og:{h:.17,st:'n'}})}
- else{const h=hop(T,K30[1]+.04,34);shtr(c,X30+CW*6+134,860,250,350,12,0,TAU,u(d,0,.26),13,4);ten(c,X30+CW*6+134,1052,220,20,.3);puf(c,X30+CW*6+134,1056,.52,'#8fb7ea');kot(c,'kot_otdyh',{x:X30+CW*6+134,y:1000+h.y,s:.42,sy:h.sy,sx:h.sx,T,hv:6*Math.sin(T*3),og:{h:.16,st:'g'}});konf(c,T,K30[1],X30+CW*5.6,Y30+CH*4.4,26,{v:900,sh:1})}
+ else{const h=hop(T,K30[1]+.04,34);shtr(c,X30+CW*6+206,830,250,350,12,0,TAU,u(d,0,.26),13,4);ten(c,X30+CW*6+206,1052,220,20,.3);const sid=puf(c,X30+CW*6+196,1058,.5);kot(c,'kot_otdyh',{x:X30+CW*6+210,y:sid+h.y,s:.41,sy:h.sy,sx:h.sx,T,hv:6*Math.sin(T*3),og:{h:.16,st:'g'}});konf(c,T,K30[1],X30+CW*5.6,Y30+CH*4.4,26,{v:900,sh:1})}
  c.restore()}
 // веки уставшего кота: верхняя линия глаза и нижняя — по рисунку
 const VEKI=[[[[1286,1362],[1350,1351],[1400,1345],[1450,1341],[1506,1338]],[[1290,1364],[1300,1390],[1320,1407],[1350,1418],[1385,1422],[1420,1419],[1455,1408],[1480,1390],[1502,1346]]],[[[1662,1335],[1720,1336],[1760,1338],[1800,1342],[1850,1351],[1891,1361]],[[1667,1342],[1675,1370],[1695,1392],[1725,1408],[1760,1415],[1790,1416],[1825,1411],[1855,1399],[1887,1364]]]];
@@ -129,5 +129,5 @@ function s54v(c,T){bel(c);const mi=20*ss(u(T,336.3,337.3)),d=T-S54,m=naezd([1560
 
 const BR=['mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','kalendar','ogon_n','bumaga'];
 const PL=[[303.5,'s50',s50,[...SLT,...BR,...KT('kn_a'),...KT('kn_b')]],[309.72,'s51a',s51a,[...SLT,...BR,...KT('kn_a'),...KT('kn_b'),...KT('k_boks'),'boks_ruka2']],[316.2,'s51b',s51b,[...SLT,...BR,'v_magnit','k_magnit','k_kolpak']],[318.72,'s52a',s52a,['v_karta2','lapa_kota','bumaga']],[320.4,'s52b',s52b,[...SLT,...BR,'ogon_g','boks_ruka2',...KT('k_boks'),...KT('kot_dumaet'),...KT('k_pech'),...KT('kot_otdyh')]],
- [323.15,'s53a',s53a,[...SLT,...SLK,...X.SL,'k_magnit',...KT('k_upal')]],[327.0,'s53b',s53b,['bumaga','ogon_n','ogon_g',...KT('k_shag'),...KT('kot_otdyh')]],[329.3,'s53v',s53v,['z_ust',...KT('z_bodr'),'lapa_kota']],[333.35,'s54a',s54a,['lapa_kota','bumaga']],[334.66,'s54b',s54b,['d_nast','ogon_n','ogon_g',...KT('z_nau')]],[336.02,'s54v',s54v,['d_nast','ogon_n','tel_zad','nbt_lapa',...KT('z_nbt')]]];
+ [323.15,'s53a',s53a,[...SLT,...SLK,...X.SL,'k_magnit',...KT('k_upal')]],[327.0,'s53b',s53b,['podushka','bumaga','ogon_n','ogon_g',...KT('k_shag'),...KT('kot_otdyh')]],[329.3,'s53v',s53v,['z_ust',...KT('z_bodr'),'lapa_kota']],[333.35,'s54a',s54a,['lapa_kota','bumaga']],[334.66,'s54b',s54b,['d_nast','ogon_n','ogon_g',...KT('z_nau')]],[336.02,'s54v',s54v,['d_nast','ogon_n','tel_zad','nbt_lapa',...KT('z_nbt')]]];
 module.exports={PL};

@@ -39,11 +39,30 @@ def node(*a, **env):
     return r.stdout
 
 
-def nadpisi(papka, n=4):
+def nadpisi(papka, dlina, n=4):
     with cf.ThreadPoolExecutor(n) as e:
-        L = [json.loads(o) for o in e.map(lambda i: node(papka, 'nadpisi', i, n, UCHET='1'), range(n))]
-    N = sorted((q for x in L for q in x['nadpisi']), key=lambda q: q['t'])
-    return N, sorted(q for x in L for q in x['priemy'])
+        L = [json.loads(o) for o in e.map(lambda i: node(papka, 'nadpisi', i, n, UCHET='1', DO=str(dlina)), range(n))]
+    N, K = (sorted((q for x in L for q in x[v]), key=lambda q: q['t']) for v in ('nadpisi', 'koty'))
+    return N, sorted(q for x in L for q in x['priemy']), K
+
+
+def kot_v_kadre(K, mozhno):
+    """Край кадра не режет кота: хвост, пламя и уши видны целиком. Снизу можно — это крупный план. Кот, который входит, уходит
+    или мелькает, пока летит камера, не считается: режет — это полсекунды и дольше. mozhno — {сцена: почему так надо},
+    поле kray в rolik.json."""
+    D = collections.defaultdict(list)
+    for q in K:
+        x = {'слева': q['lev'], 'справа': q['prav'], 'сверху': q['verh'], 'пламя': q.get('og', -1)}
+        gde = max(x, key=x.get)
+        if x[gde] > 10 and q['rost'] > 170 and 0 < q['dolya'] < 0.5 and q['im'] not in mozhno:
+            D[q['im'], q['n']].append((q['t'], x[gde], gde))
+    for (im, n), L in sorted(D.items(), key=lambda q: q[1][0]):
+        R = [[L[0]]]
+        for q in L[1:]:
+            R[-1].append(q) if q[0] - R[-1][-1][0] < 0.6 else R.append([q])
+        for r in (r for r in R if len(r) > 1):
+            _, px, gde = max(r, key=lambda q: q[1])
+            vni.append(f'{mmss(r[0][0])}–{mmss(r[-1][0])} край кадра режет кота {n} {gde}: {px} px (сцена {im})')
 
 
 def proverka_nadpisey(N):
@@ -153,7 +172,8 @@ def main():
     PL = [(float(a), b) for a, b in (x.split(' ') for x in node(papka, 'list').strip().split('\n'))]
     PER = json.loads(node(papka, 'per'))
     dlina = cfg.get('dlina') or PL[-1][0] + 5
-    N, PR = nadpisi(papka)
+    N, PR, KT = nadpisi(papka, dlina)
+    kot_v_kadre(KT, cfg.get('kray', {}))
     D = proverka_nadpisey(N)
     chitaetsya(papka, D)
     est = collections.OrderedDict((v, [t for t, p in PR if S & set(p)]) for v, S in VIDY.items())

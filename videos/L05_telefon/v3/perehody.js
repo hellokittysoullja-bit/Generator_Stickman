@@ -29,7 +29,7 @@ module.exports=[
 [66.91,'razrez',{zv:['swoosh_deep',D],why:'«и даже так»: беда обрывается'}],
 [74.0,'rasfokus',{zv:['fast_whoosh',-14],why:'сегодня вечером'}],
 [76.3,'tolchok',{kuda:'d',zv:['swoosh_deep',D],why:'поднимаемся по ступеням'}],
-[81.72,'naezd',{x:592,y:300,zv:['swoosh_deep',-10],why:'ныряем коту в глаз'}],
+[82.1,'naezd',{x:526,y:600,zv:['swoosh_deep',-10],why:'ныряем коту в глаз'}],
 [84.3,'krug',{x:960,y:540,zv:['swoosh',D],why:'из зрачка обратно на стол'}],
 [90.35,'tolchok',{kuda:'u',zv:['swoosh',D],why:'ждать скучно'}],
 [94.7,'rasfokus',{zv:['swoosh_deep',-13],why:'полчаса растворились'}],

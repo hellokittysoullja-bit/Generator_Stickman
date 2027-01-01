@@ -24,12 +24,12 @@ const KB=[270,430,1.53],NOR=[[180,206],[450,206],[720,206],[290,104],[610,104]],
 const TT=[[1,112.05,113.9,0],[0,113.55,114.36,0],[4,114.5,114.86,0],[2,115.0,116.33,1],[0,115.3,116.6,1],[4,115.45,116.84,1],[1,115.6,117.05,1],[3,115.75,117.26,1]],UD=[[2,116.33],[0,116.6],[4,116.84],[1,117.05],[3,117.26]];
 function s23(c,T){bel(c);const z=lerp(1,1.05,u(T,111.75,118.3)),tr=UD.reduce((a,q)=>a+(T>q[1]?spr(T-q[1],8,13)*11:0),0);c.save();kam(c,960,560+tr,z);ten(c,960,1090,820,40,.34);
  const GDE_=[[111.75,1],[112.7,1],[113.6,0],[114.5,4],[115.06,2],[115.8,2],[116.3,2],[116.5,0],[116.76,4],[117.0,1],[117.2,3],[117.5,1]],gi=GDE_.filter(q=>T>=q[0]),gk=eo(u(T,gi[gi.length-1][0],gi[gi.length-1][0]+.12)),gz=i=>{const [x,y]=NP(i);return[clamp((x-960)/17,-28,28),lerp(6,17,u(y,560,760))]},ga=gz((gi[gi.length-2]||gi[0])[1]),gb=gz(gi[gi.length-1][1]),up=T>115.66&&T<116.2?1:0;
- kot(c,'kot_kosit',{x:950,y:NP(3)[1]-52-tr*.6,s:.47,T,zr:[lerp(ga[0],gb[0],gk)+up*16,lerp(ga[1],gb[1],gk)-up*24],hv:5*Math.sin(T*2.4)+tr*.8,uh:[-tr*.4,tr*.4],ml:[[112.66,.05],[114.44,.05],[115.72,.06],[117.9,.05]],og:{h:.14,st:'n'}});
+ kot(c,'kot_kosit',{x:950,y:NP(3)[1]-52-tr*.6,s:.42,T,zr:[lerp(ga[0],gb[0],gk)+up*16,lerp(ga[1],gb[1],gk)-up*24],hv:5*Math.sin(T*2.4)+tr*.8,uh:[-tr*.4,tr*.4],ml:[[112.66,.05],[114.44,.05],[115.72,.06],[117.9,.05]],og:{h:.14,st:'n'}});
  pic(c,'v_korob',KB[0],KB[1],900*KB[2],470*KB[2]);
  const vylez=i=>TT.filter(q=>q[0]==i).forEach(([n,a,b,hl],j)=>{const k=back(u(T,a,a+.2),1.7)*(1-(hl?ei(u(T,b,b+.07)):ei(u(T,b,b+.1))));if(k<=0||T<a)return;const [x,y]=NP(n),zad=n>2,s=zad?.5:.68,sq=hl&&T>b-.03?.7:1;c.save();c.beginPath();c.rect(x-300,-200,600,y+200);c.ellipse(x,y,(zad?82:100)*KB[2]-6,(zad?25:33)*KB[2]-4,0,0,TAU);c.clip();const sm=n==1&&T<113.9;tucha(c,T,x,y+lerp(190,-86,k)*s/.68,s,{q:n,sy:sq,vk:hl&&T>b-.24?.05:sm&&T>112.8?.3:.46,gl:sm?[lerp(9,-9,ss(u(T,112.7,112.9))*(1-ss(u(T,113.3,113.5)))),-5]:hl&&T>b-.24?[0,-14]:[T<115?-9:9,-6],rot:hl&&T>b-.24?'o':n==4&&T<115?'u':'n',r:.04*Math.sin(T*3+n)});c.restore()});
  vylez(3);vylez(4);
  // чем только не бьют: ведёрко и мяч — мимо
- const mim=(n,t,tn,s,r0)=>{const p=u(T,t-.3,t);if(p<=0)return;const [x,y]=NP(tn),d=T-t,e=p*p,vb=d>0?u(d,0,.62):0,X_=x+(tn?1:-1)*vb*620,Y_=(d>0?y-70-520*vb*(1-vb)*1.6+vb*vb*620:lerp(-260,y-70,e));if(vb>=1)return;shtr(c,x,y-50,120,200,7,-2.9,-.25,u(d,0,.2),11,tn+2);c.save();c.translate(X_,Y_);c.rotate(r0*(1-e)+(d>0?(tn?1:-1)*d*8:0));const im=IMG[n],w=im.width*s,h=im.height*s;pic(c,n,-w/2,-h/2,w,h);c.restore()};
+ const mim=(n,t,tn,s,r0)=>{const p=u(T,t-.3,t);if(p<=0)return;const [x,y]=NP(tn),d=T-t,e=p*p,vb=d>0?u(d,0,.62):0,X_=x+(tn?1:-1)*vb*620,Y_=(d>0?y-70-520*vb*(1-vb)*1.6+vb*vb*620:lerp(-260,y-70,e));if(vb>=1)return;shtr(c,x,y-50,120,200,7,-2.9,-.25,u(d,0,.2),11,tn+2);c.save();c.translate(X_,Y_);c.rotate(r0*(1-e)+(d>0?(tn?1:-1)*d*8:0));const im=IMG[n],w=im.width*s/2,h=im.height*s/2;pic(c,n,-w/2,-h/2,w,h);c.restore()};
  for(const i of [0,1,2])vylez(i);mim('popkorn',114.38,0,1.25,-.5);mim('myach',114.88,4,1.2,.7);
  for(const [n,t] of UD){const [x,y]=NP(n);shtr(c,x,y-20,190,310,10,-Math.PI*1.05,.05*Math.PI,u(T,t,t+.2),14,n+3,n%2?'#e2433f':TU)}
  // телефон-колотушка в лапе
@@ -37,16 +37,16 @@ function s23(c,T){bel(c);const z=lerp(1,1.05,u(T,111.75,118.3)),tr=UD.reduce((a,
  c.restore()}
 // ---- 24а. «методы, которые советуют в интернете, не работают»: наклейки лепят на телефон — и все отваливаются
 const N24=[['v_sov1',-250,-170,-.12,119.1],['v_sov2',255,-60,.1,119.62],['v_sov3',-215,110,.08,120.1],['v_sov4',215,240,-.09,120.62]];
-function s24a(c,T){bel(c);const t0=122.28,z=lerp(1,1.06,ss(u(T,118.35,121.2))),x=1230,y=545,s=1.06,dr=T>121.7&&T<t0+.1?Math.sin(T*TAU*17)*u(T,121.7,t0)*.022:0,sb=T>t0?.05*spr(T-t0,3,6):0,ud=N24.reduce((a,q)=>a+(T>q[4]?spr(T-q[4],6,12)*.012:0),0);c.save();kam(c,960,540,z);
+function s24a(c,T){bel(c);const t0=122.28,z=lerp(1,1.05,ss(u(T,118.35,121.2))),x=1322,y=545,s=1.06,dr=T>121.7&&T<t0+.1?Math.sin(T*TAU*17)*u(T,121.7,t0)*.022:0,sb=T>t0?.05*spr(T-t0,3,6):0,ud=N24.reduce((a,q)=>a+(T>q[4]?spr(T-q[4],6,12)*.012:0),0);c.save();kam(c,960,540,z);
  tel(c,x,y,s,.015+dr+sb+ud,g=>lenta(g,T,[119.9,121.3,122.4,122.72],{i0:7}),{ten:1,vys:.5});
  N24.forEach(([n,dx,dy,r,t],i)=>{const k=u(T,t-.16,t);if(k<=0)return;const f=T-(t0+.05*i),im=IMG[n],w=im.width/2*1.12,h=im.height/2*1.12,e=1-k*k,X_=x+dx+(dx<0?-1:1)*(f>0?f*160:0),Y_=y+dy-e*60+(f>0?-150*f+1700*f*f:0),R_=r+dr*1.6+(f>0?(i%2?1:-1)*f*2.6:0)+(k>=1?.02*spr(T-t,4,9):0);if(Y_>1500)return;const ug=T>121.2&&f<0?.06*u(T,121.2+i*.1,122.2):0;c.save();c.translate(X_,Y_);c.rotate(R_+ug);c.scale(1+e*.7,1+e*.7);c.globalAlpha=clamp(k*3);pic(c,n,-w/2,-h/2,w,h);c.restore();shtr(c,x+dx,y+dy,w*.52,w*.72,8,0,TAU*.9,u(T,t,t+.18),8,i+2)});
  // кот лепит, потом разводит лапами
  const p2=122.42,h=hop(T,p2,26);ten(c,430,1012,330,28,.34);if(T<p2)kot(c,'kot_dumaet',{x:410,y:1006,s:.62,T,r:.01*Math.sin(T*2),zr:[lerp(8,26,ss(u(T,118.6,118.9))),4-8*Math.sin(T*1.3)],hv:4*Math.sin(T*2),uh:[0,3*ud*60],ml:[[119.12,.05],[120.64,.05],[121.6,.06]],og:{h:.12,st:'n'}});else kot(c,'k_ruki',{x:520,y:1008+h.y,s:.55,T,sy:h.sy,sx:h.sx,hv:5*Math.sin(T*3),uh:[5*spr(T-p2,3,5),-5*spr(T-p2,3,5)],og:{h:.12,st:'z'}});c.restore()}
 // ---- 24б. «Они воюют с телефоном, а дело в скуке»: бьёт телефон на верёвке, камера уходит к туче
 const U24=[123.36,123.84,124.3];
-function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[606,470,1.37],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);
+function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[716,470,1.335],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);
  // телефон вместо груши
- c.save();c.translate(1560,-120);c.rotate(-kac);lin_(c,[[0,0],[2,160],[0,330]],13,TU,2);lin_(c,[[0,0],[2,160],[0,330]],7,'#e8b26a',2);tel(c,0,330+448*.8,.8,0,g=>lenta(g,T,U24,{i0:5}),{ten:0});c.restore();
+ c.save();c.translate(1560+340*q,-120);c.rotate(-kac);lin_(c,[[0,0],[2,160],[0,330]],13,TU,2);lin_(c,[[0,0],[2,160],[0,330]],7,'#e8b26a',2);tel(c,0,330+448*.8,.8,0,g=>lenta(g,T,U24,{i0:5}),{ten:0});c.restore();
  const bl=t=>{const d=T-t;return d<-.2||d>.3?0:d<-.07?-.5*ss(u(d,-.2,-.07)):d<0?lerp(-.5,1,u(d,-.07,0)):1-ss(u(d,.05,.3))},v=U24.reduce((a,t)=>a+bl(t),0),X_=800+v*46,Y_=1010;ten(c,820,1016,420,30,.36);
  for(const t of U24)shtr(c,1335,560,96,216,9,-1.5,1.5,u(T,t,t+.22),15,t*7|0,'#ff8a2b');
  kot(c,'k_boks',{x:X_,y:Y_,s:.5,T,r:.05*v-.01,zr:[-78*q,-34*q],hv:10*Math.sin(T*8)*(1-q)+3*Math.sin(T*2.4)*q,uh:[-3*v,3*v],og:{h:.13,st:'n'},nad:g=>{boksr(g,v)}});

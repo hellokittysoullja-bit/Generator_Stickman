@@ -30,7 +30,7 @@ function karta(c,T,o={}){const kk=i=>o.vse?1:u(T,289.7+i*.035,289.95+i*.035);
  stolik(c,T,o.gl||0);
  {const k=st(290.7);c.save();c.translate(TL[0],TL[1]);c.scale(k,k);svet(c,0,-260,430,'150,205,255',.5);ten(c,0,10,150,22,.4);tel(c,0,-262,.56,-.04,g=>lenta(g,T,Math.floor(T*.8),{i0:4,d:1}),{ten:1});c.restore()}}
 function ukaz(c,T,k,ml,mr){if(k<=0)return;c.save();c.translate(312,1000);c.scale(k,k);ten(c,0,8,120,16,.35);pic(c,'v_uk_stolb',-60,-1010,120,1022);c.save();c.translate(0,-905);c.rotate(.02+ml*.05);pic(c,'v_uk_l',-470,-95,520,190);c.restore();c.save();c.translate(0,-722);c.rotate(-.02-mr*.05);pic(c,'v_uk_r',-50,-95,580,190);c.restore();c.restore()}
-function s48(c,T){bel(c);const g=gde(T),A=[170,545,.98],LV=[-530,640,.88];let m=naezd([150,560,.94],A,ss(u(T,287,289.6)));const q1=io(u(T,290.35,291.05)),q2=io(u(T,292.75,293.4));if(q1>0)m=naezd(A,LV,q1);if(q2>0)m=naezd(LV,[520,640,.80],q2);
+function s48(c,T){bel(c);const g=gde(T),A=[352,545,.98],LV=[-256,560,.858];let m=naezd([368,560,.955],A,ss(u(T,287,289.6)));const q1=io(u(T,290.35,291.05)),q2=io(u(T,292.75,293.4));if(q1>0)m=naezd(A,LV,q1);if(q2>0)m=naezd(LV,[520,640,.80],q2);
  // дальше камера едет за котом
  if(T>293.3){const F=t=>{const p=gde(t),r2=p.y>1300;return[p.x+(r2?-40:260),r2?1490:690]};let sx=0,sy=0,n=0;for(let i=-9;i<=9;i++){const t=T+i*.045,w=1-Math.abs(i)/10,p=F(t);sx+=p[0]*w;sy+=p[1]*w;n+=w}const w=ss(u(T,293.3,293.75));m=[lerp(m[0],sx/n,w),lerp(m[1],sy/n,w),lerp(m[2],.80,w)]}
  const ot=io(u(T,300.02,300.62));if(ot>0)m=naezd(m,[1420,1150,.325],ot);
@@ -64,10 +64,10 @@ function s49(c,T){bel(c);const G=302.3,d=T-G,q=io(u(T,301.75,302.55)),m=naezd([1
  for(const i of [18,27]){chert(c,KAM[i][0],KAM[i][1]-250,330,330,0,1,15,T);nad(c,'15',KAM[i][0],KAM[i][1]-196,200,{al:'center',ob:38})}
  const a=1-ei(u(T,301.7,301.95));if(a>0){c.save();c.globalAlpha=a;c.save();c.translate(-760,-70);nad(c,'1 шаг',0,0,262,{al:'center',ob:50});c.restore();c.save();c.translate(2206,1520);nad(c,KAM.length+' шаг',0,0,252,{al:'center',ob:48});c.restore();c.restore()}
  // один прыжок через один камень
- const p1=u(T,301.86,302.06),p2=u(T,302.08,G),x=p2>0?lerp(-440,-560,p2):lerp(0,-440,p1),y=p2>0?lerp(1010,1006,p2)-120*Math.sin(Math.PI*p2):1006-230*Math.sin(Math.PI*p1),gt=T>=302.08;
- puf(c,-546,1016,.60,'#8fb7ea');ten(c,x,1018,170,22,.35);if(!gt)kot(c,'kot_plechi',{x,y,s:.62,T,zr:[T<301.2?34*ss(u(T,300.8,300.95)):lerp(34,-40,eo(u(T,301.2,301.35))),0],hv:5*Math.sin(T*3),ml:[[301.15,.05]],og:{h:.12,st:'n'}});
- else{const h=d>0?hop(T,G,24):{y:0,sy:1,sx:1};kot(c,'kot_otdyh',{x:-440-70*p2,y:y+h.y,s:.60,sy:h.sy,sx:h.sx,T,hv:5*Math.sin(T*3.4),uh:[d>0?5*spr(d,3,4):0,d>0?-5*spr(d,3,4):0],og:{h:.15,st:'g'}})}
+ const p1=u(T,301.86,302.06),p2=u(T,302.08,G),x=p2>0?lerp(-440,-500,p2):lerp(0,-440,p1),y=p2>0?lerp(994,990,p2)-120*Math.sin(Math.PI*p2):lerp(1006,994,p1)-230*Math.sin(Math.PI*p1),gt=T>=302.08;
+ const sid=puf(c,-500,1082,.72);ten(c,x,1018,170,22,.35);if(!gt)kot(c,'kot_plechi',{x,y,s:.62,T,zr:[T<301.2?34*ss(u(T,300.8,300.95)):lerp(34,-40,eo(u(T,301.2,301.35))),0],hv:5*Math.sin(T*3),ml:[[301.15,.05]],og:{h:.12,st:'n'}});
+ else{const h=d>0?hop(T,G,24):{y:0,sy:1,sx:1};kot(c,'kot_otdyh',{x:-474,y:p2<1?y+h.y:sid+h.y,s:.60,sy:h.sy,sx:h.sx,T,hv:5*Math.sin(T*3.4),uh:[d>0?5*spr(d,3,4):0,d>0?-5*spr(d,3,4):0],og:{h:.15,st:'g'}})}
  if(d>.3){const k=u(T,302.72,302.92);if(k>0){c.save();c.translate(-1210,190);c.scale(1+.3*Math.sin(Math.PI*k),1+.3*Math.sin(Math.PI*k));c.beginPath();c.arc(0,0,120,0,TAU);c.fillStyle='#5fcf5a';c.fill();c.lineWidth=11;c.strokeStyle=TU;c.stroke();galka(c,0,6,3.1,k,'#fff');c.restore();konf(c,T,302.76,-1210,190,30,{v:1100,sh:1.1});shtr(c,-1210,190,155,250,12,0,TAU,u(T,302.76,303.02),15,4)}}
  c.restore()}
-const PL=[[286.95,'s48',s48,[...SLT,'dv_kom','shk3_fon','d_stolik','nb_bok','v_uk_stolb','v_uk_l','v_uk_r','p_rulon','v_tlezh','pes','bumaga','ogon_n',...KT('kot_plechi'),...KT('k_shag'),...KT('k_pech'),...KT('k_dysh')]],[300.72,'s49',s49,[...SLT,'dv_kom','shk3_fon','d_stolik','nb_bok','v_uk_stolb','v_uk_l','v_uk_r','pes','bumaga','ogon_n','ogon_g',...KT('kot_plechi'),...KT('kot_otdyh')]]];
+const PL=[[286.95,'s48',s48,[...SLT,'dv_kom','shk3_fon','d_stolik','nb_bok','v_uk_stolb','v_uk_l','v_uk_r','p_rulon','v_tlezh','pes','bumaga','ogon_n',...KT('kot_plechi'),...KT('k_shag'),...KT('k_pech'),...KT('k_dysh')]],[300.72,'s49',s49,[...SLT,'podushka','dv_kom','shk3_fon','d_stolik','nb_bok','v_uk_stolb','v_uk_l','v_uk_r','pes','bumaga','ogon_n','ogon_g',...KT('kot_plechi'),...KT('kot_otdyh')]]];
 module.exports={PL};

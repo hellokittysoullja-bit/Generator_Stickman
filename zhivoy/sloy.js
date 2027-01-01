@@ -5,6 +5,8 @@ const NABOR=ch(NB+'nabor.json'),IMG={},POZ=ch(NB+'pozy.json'),GLAZ=ch(NB+'zrachk
 // папка ролика со своими слоями: name.png или name.webp, рядом pozy.json и zrachki.json, если есть новые коты
 const gde=d=>{SVOI.unshift(d);Object.assign(POZ,ch(d+'/pozy.json'));Object.assign(GLAZ,ch(d+'/zrachki.json'));Object.assign(LAPY,ch(d+'/lapy.json'))};
 const svoy=n=>{for(const d of SVOI)for(const x of ['.webp','.png'])if(fs.existsSync(d+'/'+n+x))return d+'/'+n+x},est=n=>!!(IMG[n]||svoy(n)||NABOR[n]);
+// все слои кота: рисунок, глаз без зрачков, зрачки, закрытые глаза; у ведущего ещё тело и своё пламя
+const semya=n=>[n,n+'_bz','zr_'+n,'zv_'+n,...(POZ[n]&&POZ[n].telo?[POZ[n].telo,POZ[POZ[n].telo].plamya]:[])].filter(x=>x&&est(x));
 async function load(n){if(IMG[n])return;const f=svoy(n);if(f){IMG[n]=await loadImage(f);return}
  const e=NABOR[n];if(!e)throw Error('нет слоя '+n);const im=await loadImage(NB+e.p+'/'+n+'.webp');if(!e.ot){IMG[n]=im;return}
  // заплатка: основной слой, а поверх — места, где этот отличается (закрытые глаза, без зрачков)
@@ -12,4 +14,4 @@ async function load(n){if(IMG[n])return;const f=svoy(n);if(f){IMG[n]=await loadI
 // проверка идёт по всему ролику в одном процессе: слои прошлых сцен и их уменьшенные копии отпускаем, иначе кончается память
 const KESH=[],kesh=m=>{KESH.push(m);return m},ves=()=>Object.values(IMG).reduce((s,i)=>s+i.width*i.height*4,0)/1e6;
 function zabyt(nuzhny,mb=600){if(ves()<=mb)return;const N=new Set(nuzhny);for(const n of Object.keys(IMG))if(!N.has(n)){delete IMG[n];for(const m of KESH)for(const k of Object.keys(m))if(k.startsWith(n+'@'))delete m[k]}}
-module.exports={IMG,POZ,GLAZ,LAPY,NABOR,load,gde,est,zabyt,kesh};
+module.exports={IMG,POZ,GLAZ,LAPY,NABOR,load,gde,est,semya,zabyt,kesh};

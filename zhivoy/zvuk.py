@@ -57,8 +57,14 @@ def smes(papka, do=None):
             raise SystemExit(f'переход {vid} на {t} без звука')
     Z.sort(key=lambda z: z[0])
     g = chit(os.path.join(papka, cfg['golos']))
-    if do:
-        g = g[: int(do * R)]
+    dl = do or cfg.get('dlina')
+    if dl:  # звук ровно такой же длины, как картинка: лишний голос срезается, нехватка — тишина
+        n, k = round(dl * R), int(0.03 * R)
+        if len(g) > n:
+            g = g[:n].copy()
+            g[-k:] *= np.linspace(1, 0, k)[:, None]
+        else:
+            g = np.concatenate([g, np.zeros((n - len(g), 2), np.float32)])
     a = np.abs(g).max(1)
     v = g[a > 10 ** (-38 / 20)]
     gl = 20 * np.log10(np.sqrt((v**2).mean()) + 1e-9)
@@ -67,7 +73,7 @@ def smes(papka, do=None):
         if im == im2:
             raise SystemExit(f'два одинаковых звука подряд: {im} на {t} и {t2}')
     for t, im, db, cut, _ in Z:
-        if do and t > do:
+        if dl and t > dl:
             continue
         if im not in F:
             raise SystemExit(f'нет звука {im}; есть: {" ".join(sorted(F))}')
@@ -96,7 +102,7 @@ def smes(papka, do=None):
         up += LUFS - i2
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', kuda + '.tmp.wav', '-af', af, '-ar', str(R), kuda], check=True)
     os.remove(kuda + '.tmp.wav')
-    n = len([z for z in Z if not do or z[0] <= do])
+    n = len([z for z in Z if not dl or z[0] <= dl])
     print(f'голос {gl:.1f} дБ, звуков {n} ({n / (len(M) / R) * 10:.1f} на 10 с), {i2} LUFS, пик {p2}')
 
 

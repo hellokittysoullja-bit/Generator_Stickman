@@ -95,7 +95,10 @@ def main():
             w = im.size
         G.setdefault((papka(s, op), w), []).append((s, f))
     # внутри размера — семьями: сначала сам рисунок, потом без зрачков и с закрытыми глазами
-    klyuch = lambda s: (re.sub(r'^(zv_|zr_)|_bz$|\d+$', '', re.sub(r'_bz$', '', s)), s.startswith('zr_'), s.startswith('zv_'), s.endswith('_bz'), s)
+    def klyuch(s):
+        osn = re.sub(r'^(zv_|zr_)|_bz$|\d+$', '', re.sub(r'_bz$', '', s))
+        return osn, s.startswith('zr_'), s.startswith('zv_'), s.endswith('_bz'), s
+
     Z = []
     for (g, _), L in G.items():
         L.sort(key=lambda q: klyuch(q[0]))

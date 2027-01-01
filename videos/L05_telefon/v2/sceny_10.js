@@ -6,7 +6,7 @@ const {domik,KOL,komnatka,okno5,bukvy,ruka}=require('../../../zhivoy/detali.js')
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 29. «За работой то же самое»: телефон выезжает из-под стола, та же рука забирает его прямо из лапы
 const G29=151.52,FC=[1092,1226],FS=.784,NK=.44,FA=NK-.262;
-function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1015,.63],[1360,900,.80],ss(u(T,148.55,149.35))):naezd([1360,900,.80],[1440,860,.86],ss(u(T,150.4,151.5))),tr=d>0?spr(d,8,10)*6:0;c.save();kam(c,m[0],m[1]+tr,m[2]);
+function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1015,.63],[1330,834,.79],ss(u(T,148.55,149.35))):naezd([1330,834,.79],[1326,826,.81],ss(u(T,150.4,151.5))),tr=d>0?spr(d,8,10)*6:0;c.save();kam(c,m[0],m[1]+tr,m[2]);
  const vy=eo(u(T,148.72,149.12)),d1=T-149.1,sv=ss(u(T,149.3,149.6))*(d<0?1:0),gl=ss(u(T,148.5,148.72)),cl=ss(u(T,150.55,150.8)),h=d>0?hop(T,G29+.02,26):{y:0,sy:1,sx:1};
  const kk=eo(u(T,G29,G29+.62)),TP=[lerp(FC[0],2360,kk),lerp(FC[1],210,kk)-150*Math.sin(Math.PI*kk)];
  // взгляд: ноутбук → вниз на телефон → рука → вслед телефону
@@ -15,7 +15,7 @@ function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1015,.63],[1360,90
  kot(c,'z_nbt',{x:1535,y:2048,s:1,T,dyh:0,mig:0,zr:[zx,zy],hv:d>0?9*spr(d,2,3)+4*Math.sin(T*3):4*Math.sin(T*1.8),uh:[(d1>0?3*spr(d1,3,5):0)+(d>0?-6*spr(d,3,4):0),d>0?6*spr(d,3,4):0],ml:[[146.9,.05],[150.0,.06],[152.35,.05]],og:{h:.15,st:'n'}});
  if(sv>0)svet(c,1190,1010,330,'150,205,255',.22*sv);
  // окно «Сохраняю файл» над ноутбуком
- const p=back(u(T,147.5,147.68),1.8);if(p>0){c.save();c.translate(2150,430+(1-p)*120);c.scale(.94*Math.max(.02,p),.94*Math.max(.02,p));okno5(c,T,0,0,1,.012*Math.sin(T*2),{pr:u(T,147.7,170)*.95+.04,sek:20,t0:Math.min(T,147.7)});c.restore()}
+ const p=back(u(T,147.5,147.68),1.8);if(p>0){c.save();c.translate(2085,420+(1-p)*120);c.scale(.88*Math.max(.02,p),.88*Math.max(.02,p));okno5(c,T,0,0,1,.012*Math.sin(T*2),{pr:u(T,147.7,170)*.95+.04,sek:20,t0:Math.min(T,147.7)});c.restore()}
  // телефон в лапе: из-под стола
  if(vy>0&&d<0){const s=236/642,l=330*(1-vy),nk=lerp(.13,NK,ss(u(T,149.05,149.5))),dr=.012*Math.sin(T*9)*(1-u(T,149.2,149.6));c.save();c.beginPath();c.rect(600,600,1100,799);c.clip();c.translate(FC[0]-20*(1-u(T,149.05,149.5))-Math.sin(.13)*l,FC[1]+13*(1-u(T,149.05,149.5))+Math.cos(.13)*l);c.rotate(nk+dr);c.scale(s,s);pic(c,'tel_zad',-321,-588);c.restore();pic(c,'nbt_lapa',854,1189)}
  if(T>150.42&&d<.75){const e=eo(u(T,150.5,G29-.04));if(d<0){const P=[lerp(3300,FC[0],e),lerp(1500,FC[1],e)];ruka(c,T,P[0],P[1],FS,FA,{pust:1})}else{ruka(c,T,TP[0]+ei(u(d,.4,.75))*1500,TP[1]-ei(u(d,.4,.75))*300,lerp(FS,.95,kk),lerp(FA,-.3,kk));if(d<.12)pic(c,'nbt_lapa',854,1189)}}

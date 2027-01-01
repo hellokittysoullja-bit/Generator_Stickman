@@ -13,12 +13,13 @@ function s31a(c,T){bel(c);const p=back(u(T,158.98,159.4),1.5),d=T-160.3,mot=.05*
 // ---- 31б. «пятнадцать секунд дыхания, один глубокий вдох и выдох»: кот и рыбка дышат вместе
 function s31b(c,T){bel(c);const vd=kf(T,[[VD-.04,0],[VY-.1,1,ss],[VY+.5,0,eo]]),z=lerp(1.0,1.1,ss(u(T,162.2,166.6))),ds=.012*Math.sin((T-162)*2.1);c.save();kam(c,960,560,z);
  const kx=560,ky=1010;ten(c,kx+30,1016,420,30,.34);const S=.52*(1+.045*vd+ds*.35);kot(c,'k_dysh',{x:kx,y:ky,s:S,T,dyh:0,hv:4*Math.sin(T*1.3),uh:[4*vd,-4*vd],og:{h:lerp(.13,.2,ss(u(T,163,166.5))),st:'n'}});
- // табурет и аквариум
- const ax=1470;ten(c,ax,1012,250,22,.32);const ta=IMG.taburet;c.drawImage(ta,ax-250,1012-500*ta.height/ta.width,500,500*ta.height/ta.width);const Y=1012-500*ta.height/ta.width+42;akvarium(c,T,ax,Y,.67);
- // пятнадцать чёрточек вокруг аквариума; на выдохе улетают, как пух
+ // пятнадцать чёрточек вокруг аквариума — за ним и за табуретом; на выдохе улетают, как пух
+ const ax=1470,ta=IMG.taburet,Y=1012-500*ta.height/ta.width+42;ten(c,ax,1012,250,22,.32);
  for(let i=0;i<15;i++){const e=back(u(T,162.98+i*.052,163.18+i*.052),2);if(e<=0)continue;const a=-Math.PI/2+(i+.5)/15*TAU,q0=[ax+Math.cos(a)*340,Y-240+Math.sin(a)*322],f=u(T,VY+.02+hash(i*2.3)*.16,VY+.95+hash(i*2.3)*.2),v=eo(f);if(f>=1)continue;const s=vd*(T<VY?1:0),X_=q0[0]-Math.cos(a)*30*s+v*(520+hash(i)*420),Y_=q0[1]-Math.sin(a)*30*s-v*(160+hash(i*5.1)*330)+Math.sin(f*8+i)*26*f;c.save();c.translate(X_,Y_);c.rotate(a+f*4*(hash(i*7.7)-.3));c.globalAlpha=1-ei(f);lin_(c,[[-30*e,0],[30*e,0]],24,TU,i);lin_(c,[[-26*e,0],[26*e,0]],13,'#ff8a3c',i);c.restore()}
- // вдох — воздух тянется к носу, выдох — уходит струйками
- const nos=[kx+(640-680)*S+16,ky+(560-1690)*S+30];for(let i=0;i<7;i++){const a=-.62+i*.2,ku=u(T,VD+i*.03,VD+.5+i*.03),kd=u(T,VY+i*.02,VY+.7+i*.03);const st=(r0,r1,al,w)=>{c.save();c.globalAlpha=al;const P=[];for(let j=0;j<=8;j++){const r=lerp(r0,r1,j/8);P.push([nos[0]+Math.cos(a)*r,nos[1]+Math.sin(a)*r+Math.sin(j*1.2+i*2+T*5)*9])}lin_(c,P,w,'#8fc4ea',i);c.restore()};if(ku>0&&ku<1)st(lerp(640,330,ku),lerp(520,300,ku),Math.sin(Math.PI*ku)*.95,8);if(kd>0&&kd<1)st(lerp(300,620,kd),lerp(320,860,eo(kd)),Math.sin(Math.PI*kd)*.95,9)}
+ // табурет и аквариум
+ c.drawImage(ta,ax-250,1012-500*ta.height/ta.width,500,500*ta.height/ta.width);akvarium(c,T,ax,Y,.67);
+ // вдох — воздух тянется к носу, выдох — уходит струйками; все выше огонька: на хвост не ложатся
+ const nos=[kx+(640-680)*S+16,ky+(560-1690)*S+30];for(let i=0;i<7;i++){const a=-.52+i*.078,ku=u(T,VD+i*.03,VD+.5+i*.03),kd=u(T,VY+i*.02,VY+.7+i*.03);const st=(r0,r1,al,w)=>{c.save();c.globalAlpha=al;const P=[];for(let j=0;j<=8;j++){const r=lerp(r0,r1,j/8);P.push([nos[0]+Math.cos(a)*r,nos[1]+Math.sin(a)*r+Math.sin(j*1.2+i*2+T*5)*9])}lin_(c,P,w,'#8fc4ea',i);c.restore()};if(ku>0&&ku<1)st(lerp(640,330,ku),lerp(520,300,ku),Math.sin(Math.PI*ku)*.95,8);if(kd>0&&kd<1)st(lerp(300,620,kd),lerp(320,860,eo(kd)),Math.sin(Math.PI*kd)*.95,9)}
  c.restore()}
 // ---- 32. «есть одна вещь, без которой ни один шаг не сработает»: доска выпадает прямо под лапой
 const MX=[300,60],D0=167.82;
@@ -60,9 +61,9 @@ function s33b(c,T){bel(c);const m0=naezd([556,372,2.02],[960,540,1.02],io(u(T,17
 // ---- 34. «Нужно что-то снаружи, что на пятнадцать секунд отрезает тебя от телефона»: рука ставит песочные часы стеной
 const P0=184.84;
 function s34(c,T){bel(c);const d=T-P0,f=ei(u(T,184.36,P0)),tr=d>0?spr(d,9,8)*16:0,z=lerp(1.0,1.07,ss(u(T,182.1,184.8)))+(d>0?.05*eo(u(d,0,.12)):0),otv=d>0?ss(u(T,185.7,186.3)):0;c.save();kam(c,960,560+tr,z);
- const kx=430,ky=1010,tx=1530,ty=600,h=d>0?hop(T,P0+.02,42):{y:0,sy:1,sx:1};
+ const kx=474,ky=1010,tx=1530,ty=600,h=d>0?hop(T,P0+.02,42):{y:0,sy:1,sx:1};
  ten(c,tx,1016,230,22,.34);svet(c,tx,ty,620,'160,208,255',.34);tel(c,tx,ty+26,.88,.05+.012*Math.sin(T*2.2),g=>lenta(g,T,[182.6,183.3,184.0,184.7,185.4,186.1],{i0:1}),{ten:1,vys:.2});
- ten(c,kx,1016,320,26,.34);const tn=d<0?ss(u(T,182.5,184.6))*46:0;kot(c,'k_pech',{x:kx+tn,y:ky+h.y,s:.54,T,sy:h.sy,sx:h.sx,r:d<0?.05*ss(u(T,182.5,184.6)):-.02,zr:d<0?[14,-4]:[kf(T,[[P0,14],[P0+.16,4,eo]]),kf(T,[[P0,-4],[P0+.16,-24,eo],[185.6,-24],[186.0,10,ss]])],hv:d>0?9*spr(d,2,3)+3*Math.sin(T*2):5*Math.sin(T*3.4),uh:[d>0?-7*spr(d,3,4):0,d>0?7*spr(d,3,4):4*Math.sin(T*7)*.3],ml:[[183.2,.05],[185.5,.07]],og:{h:.14,st:'n'}});
+ ten(c,kx,1016,280,26,.34);const tn=d<0?ss(u(T,182.5,184.6))*46:0;kot(c,'k_pech',{x:kx+tn,y:ky+h.y,s:.46,T,sy:h.sy,sx:h.sx,r:d<0?.05*ss(u(T,182.5,184.6)):-.02,zr:d<0?[14,-4]:[kf(T,[[P0,14],[P0+.16,4,eo]]),kf(T,[[P0,-4],[P0+.16,-24,eo],[185.6,-24],[186.0,10,ss]])],hv:d>0?9*spr(d,2,3)+3*Math.sin(T*2):5*Math.sin(T*3.4),uh:[d>0?-7*spr(d,3,4):0,d>0?7*spr(d,3,4):4*Math.sin(T*7)*.3],ml:[[183.2,.05],[185.5,.07]],og:{h:.14,st:'n'}});
  // приманки летят от телефона к коту; после удара бьются о часы и сползают
  for(let i=0;i<15;i++){const t0=182.25+i*.27,p=T-t0;if(p<0)continue;const L=1.15,yy=ty-40+(hash(i*3.3)-.5)*260,x0=tx-150,x1=kx+440,st=t0+L*.36>P0;let x,y,a=1,ro=Math.sin(p*5+i)*.25,sz=(38+hash(i*1.9)*16)*back(u(p,0,.2),1.8);if(!st){const k=p/L;if(k>1)continue;x=lerp(x0,x1,k);y=yy+Math.sin(k*5+i)*36;a=1-u(k,.86,1);sz*=1-.55*u(k,.8,1)}else{const xs=1150,ts=L*(x0-xs)/(x0-x1);if(p<ts){x=lerp(x0,xs,p/ts);y=yy}else{const q=p-ts;x=xs+90*(1-Math.exp(-q*5));y=yy+900*q*q;ro=q*5;if(y>985){y=985;a=1-u(q,.5,.9)}}}if(a<=0)continue;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(i%3?clamp(ro,-.3,.3):ro);if(i%3==1){c.scale(sz/34,sz/34);znachok(c,12,{bez:1})}else if(i%3==0)serd(c,0,0,sz/20,1,'#ff4d6d');else{c.beginPath();c.arc(0,0,sz*.9,0,TAU);c.fillStyle='#ff8a3c';c.fill();c.lineWidth=6;c.strokeStyle=TU;c.stroke();c.beginPath();c.moveTo(-sz*.28,-sz*.42);c.lineTo(sz*.5,0);c.lineTo(-sz*.28,sz*.42);c.closePath();c.fillStyle='#fff';c.fill()}c.restore()}
  // часы с рукой

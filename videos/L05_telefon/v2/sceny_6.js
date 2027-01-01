@@ -16,13 +16,13 @@ function s18b(c,T){bel(c);const q=ss(u(T,87.0,87.6)),q2=ss(u(T,88.3,88.95)),d=T-
  const kx=kf(T,[[86.15,[1190,600]],[86.54,[1640,184],io],[86.95,[1640,184]],[87.5,[1520,850],ss],[90.4,[1540,866]]]),sk=T<88.52?null:25-Math.floor(T-88.52);
  X.ekr(c,T,{pech:1,kn:T>KL8&&T<KL8+.16,kur:kx,chas:'1431',ok:T>87.0?{k:u(T,87.0,87.24),pr:.02+.055*u(T,87.8,90.5),sek:sk,t0:88.52+Math.floor(Math.max(0,T-88.52))}:null});ramka(c,1541,172,262,74,18,u(T,KL8,KL8+.3),'#e2433f',10);pic(c,'nb_pered',-220,-130,2360,1760);c.restore()}
 // ---- 19а. «Какой смысл ждать…»: кот висит на окне загрузки, рядом выпрыгивает телефон
-function s19a(c,T){bel(c);const t1=92.2,d=T-t1,z=lerp(1,1.05,u(T,90.3,93.05)),S=1.6,YO=812,KR_=YO-165*S+16,p=back(u(T,t1-.1,t1+.2),1.7);c.save();kam(c,960,540,z);ten(c,960,1072,640,24,.26);
- const PH=[1530,lerp(KR_+330,KR_-150,p),.1+.03*Math.sin(T*46)*(d>.2&&d<.7?1:0)];if(T>t1-.1)tel(c,PH[0],PH[1],.5,PH[2],g=>{domoy(g,T,{});uved(g,'uv_video',330,u(T,t1+.12,t1+.3));uved(g,'uv_video2',470,u(T,t1+.34,t1+.52))},{ten:1,vys:.4});
+function s19a(c,T){bel(c);const t1=92.2,d=T-t1,z=lerp(1,1.05,u(T,90.3,93.05)),S=1.45,YO=800,KR_=YO-165*S+16,p=back(u(T,t1-.1,t1+.2),1.7);c.save();kam(c,960,540,z);ten(c,960,1072,640,24,.26);
+ const PH=[1470,lerp(KR_+330,KR_-150,p),.1+.03*Math.sin(T*46)*(d>.2&&d<.7?1:0)];if(T>t1-.1)tel(c,PH[0],PH[1],.5,PH[2],g=>{domoy(g,T,{});uved(g,'uv_video',330,u(T,t1+.12,t1+.3));uved(g,'uv_video2',470,u(T,t1+.34,t1+.52))},{ten:1,vys:.4});
  const v=ss(u(T,90.75,91.2))*(1-ss(u(T,91.3,91.7)));
- if(T<t1)kot(c,'kot_skuka',{x:880,y:KR_+5*v,s:.6,T,uh:[-3*v,3*v],hv:-4,ml:[[90.62,.08],[91.0,.36]],og:{h:lerp(.17,.12,u(T,90.3,92)),st:'n'}});
- else{const h=hop(T,t1,24);kot(c,'kot_kosit',{x:880,y:KR_+h.y,s:.52,T,sy:h.sy,sx:h.sx,zr:[lerp(-14,16,eo(u(T,t1,t1+.14))),lerp(4,-4,eo(u(T,t1,t1+.14)))],uh:[4*spr(d,4,6),-4*spr(d,4,6)],hv:7*spr(d,2.2,4),ml:[[92.72,.05]],og:{h:.14,st:'n'}})}
+ if(T<t1)kot(c,'kot_skuka',{x:880,y:KR_+5*v,s:.53,T,uh:[-3*v,3*v],hv:-4,ml:[[90.62,.08],[91.0,.36]],og:{h:lerp(.17,.12,u(T,90.3,92)),st:'n'}});
+ else{const h=hop(T,t1,24);kot(c,'kot_kosit',{x:880,y:KR_+h.y,s:.455,T,sy:h.sy,sx:h.sx,zr:[lerp(-14,16,eo(u(T,t1,t1+.14))),lerp(4,-4,eo(u(T,t1,t1+.14)))],uh:[4*spr(d,4,6),-4*spr(d,4,6)],hv:7*spr(d,2.2,4),ml:[[92.72,.05]],og:{h:.14,st:'n'}})}
  if(v>.15)dym(c,884,KR_-120,70*v,T*2.2,.8*v,2);
- okno5(c,T,960,YO,S,0,{pr:.075+.02*(T-90.3),sek:25-Math.floor(T-88.52),t0:88.52+Math.floor(T-88.52)});shtr(c,1530,KR_-160,240,320,7,-2.7,-.45,u(T,t1+.02,t1+.28),11,5);c.restore()}
+ okno5(c,T,960,YO,S,0,{pr:.075+.02*(T-90.3),sek:25-Math.floor(T-88.52),t0:88.52+Math.floor(T-88.52)});shtr(c,1470,KR_-160,240,320,7,-2.7,-.45,u(T,t1+.02,t1+.28),11,5);c.restore()}
 // ---- 19б. «…если можно взять телефон и открыть ролики?»: тычет в TikTok, окно загрузки осталось позади
 function s19b(c,T){bel(c);const tp=93.34,x=1090,y=548,s=1.06,r=.02,z=lerp(1,1.07,ss(u(T,93.05,94.7))),SW=[94.1,94.42],I=ikM(12),P=naEkr(x,y,s,r,...I),go=T>tp+.05,k=eo(u(T,tp+.05,tp+.32)),f=SW.reduce((a,t)=>a+Math.max(0,1-Math.abs(T-t)/.14),0);c.save();kam(c,lerp(900,1010,u(T,93.05,94.7)),540,z);
  okno5(c,T,400,330,.82,-.05,{pr:.13+.02*(T-93),sek:Math.max(20,25-Math.floor(T-88.52)),t0:88.52+Math.min(5,Math.floor(T-88.52))});
@@ -30,14 +30,14 @@ function s19b(c,T){bel(c);const tp=93.34,x=1090,y=548,s=1.06,r=.02,z=lerp(1,1.07
  derzh(c,x,y,s,r,{kto:['lp_l']});const q=kf(T,[[93.0,[1500,1290,.9]],[tp,[P[0]+6,P[1]+36,0],io],[tp+.12,[P[0]+6,P[1]+36,0]],[93.9,[x+150,y+330,.35],ss],[94.7,[x+150,y+330,.35]]]);lapa(c,q[0],q[1]-190*f,-.16,q[2]+.2*f,{fl:1,s:.9});shtr(c,P[0],P[1],60,120,6,-2.9,-.2,u(T,tp,tp+.2),8,3);c.restore()}
 // ---- 20а. «Через тридцать минут ты ловишь себя на том, что всё ещё листаешь шортсы»: гора просмотренного растёт
 const CB=[1508,312,1.02],T20=[95.02,95.95],K20=(()=>{const a=[];let t=94.72,i=0;while(t<98.95){a.push(t);t+=t<T20[0]-.05?.26:t<T20[1]-.05?.062:t<97.7?(t<96.2?.32:.5):.27;i++;if(i>60)break}return a})(),
- KUCH=i=>{const r=i%2?1:-1,j=i>>1,ryad=j%6,sl=Math.floor(j/6);return[r<0?120+ryad*78-sl*16:1290+ryad*92+sl*12,1010-sl*46-26*hash(i*1.7)-(r<0?14*(5-Math.abs(ryad-2)):14*(5-Math.abs(ryad-2))),(hash(i*2.9)-.5)*1.5]};
-function s20a(c,T){bel(c);const z=lerp(1,1.07,ss(u(T,95.9,98.95))),b=ss(u(T,...T20)),bg=T>T20[0]&&T<T20[1]?Math.sin(Math.PI*u(T,...T20)):0,x=880,y=968,s=.7,lov=eo(u(T,96.05,96.2))*(1-ss(u(T,97.25,97.5))),kl=K20.reduce((a,t)=>a+Math.max(0,1-Math.abs(T-t)/.11)*(T<T20[0]||T>T20[1]?1:.5),0);c.save();kam(c,960,540,z);
+ KUCH=i=>{const r=i%2?1:-1,j=i>>1,ryad=j%6,sl=Math.floor(j/6);return[r<0?120+ryad*78-sl*16:1290+ryad*92+sl*12,966-sl*46-26*hash(i*1.7)-(r<0?14*(5-Math.abs(ryad-2)):14*(5-Math.abs(ryad-2))),(hash(i*2.9)-.5)*1.5]};
+function s20a(c,T){bel(c);const z=lerp(1,1.07,ss(u(T,95.9,98.95))),b=ss(u(T,...T20)),bg=T>T20[0]&&T<T20[1]?Math.sin(Math.PI*u(T,...T20)):0,x=880,y=880,s=.62,lov=eo(u(T,96.05,96.2))*(1-ss(u(T,97.25,97.5))),kl=K20.reduce((a,t)=>a+Math.max(0,1-Math.abs(T-t)/.11)*(T<T20[0]||T>T20[1]?1:.5),0);c.save();kam(c,960,540,z);
  // часы: прошло полчаса
  c.save();c.translate(CB[0],CB[1]);c.rotate(.03*(T>T20[1]?spr(T-T20[1],3,5):0));c.scale(CB[2],CB[2]);pic(c,'d_nast',-230,-226,460,460);const mn=.05+.5*b;if(b>0){c.save();c.globalCompositeOperation='multiply';c.beginPath();c.moveTo(0,0);c.arc(0,0,158,(.05-.25)*TAU,(mn-.25)*TAU);c.closePath();c.fillStyle='#ffb3a6';c.fill();c.restore()}if(bg>.05){c.save();c.globalAlpha=.4*bg;const g=c.createConicGradient(mn*TAU-Math.PI/2,0,0);g.addColorStop(0,'rgba(60,44,40,0)');g.addColorStop(.55,'rgba(60,44,40,0)');g.addColorStop(1,'rgba(60,44,40,.7)');c.fillStyle=g;c.beginPath();c.arc(0,0,150,0,TAU);c.fill();c.restore()}strel(c,.215+.042*b,84,15);strel(c,mn,134,10);c.beginPath();c.arc(0,0,13,0,TAU);c.fillStyle=TU;c.fill();c.restore();
  shtr(c,CB[0],CB[1],240,300,10,0,TAU*.9,u(T,T20[1],T20[1]+.26),11,3);
  const PH=[x+(1340-800)*s,y+(925-1310)*s];K20.forEach((t,i)=>{const p=u(T,t,t+.5);if(p<1||i>70)return;const [kx,ky,kr]=KUCH(i);kartochka(c,POR[(i+2)%10],kx,ky,.27,kr,{ten:1})});
  const let_=l=>K20.forEach((t,i)=>{const p=u(T,t,t+.5);if(p<=0||p>=1)return;const [kx,ky,kr]=KUCH(i),e=p;if((kx<900)!==l)return;kartochka(c,POR[(i+2)%10],lerp(PH[0]+30,kx,e),lerp(PH[1],ky,e)-(1500*e*(1-e))*(kx>900?.62:.86),lerp(.12,.27,Math.min(1,p*2.4)),lerp(.3,kr,e))});let_(true);
- ten(c,x+30,1032,560,34,.4);pic(c,'podushka',x-(800-105)*s,y+(1139-1310)*s,1484*s,395*s);
+ ten(c,x+30,1016,560,34,.4);pic(c,'podushka',x-(800-105)*s,y+(1139-1310)*s,1484*s,395*s);
  kot(c,'k_podush',{x,y,s,T,r:.006*Math.sin(T*2)+.012*lov,zr:[lerp(10,24,lov),lerp(2,-26,lov)],hv:4*Math.sin(T*1.6),uh:[-4*lov,4*lov],ml:[[95.4,.06],[96.02,.06],[97.4,.07],[98.3,.05]],og:{h:lerp(.13,.085,b),st:{n:1-b,z:b}},nad:g=>{g.save();g.transform(176/438,-15/438,-168/898,332/898,1322,918);tel(g,0,0,1,0,e=>lenta(e,T,K20,{i0:2,d:T>T20[0]&&T<T20[1]?.06:.2}));g.restore();g.save();put(g,[[1347,981],[1350,972],[1359,962],[1373,956],[1390,953],[1408,956],[1420,967],[1424,981],[1420,1002],[1415,1019],[1406,1040],[1389,1063],[1366,1079],[1344,1083],[1327,1078],[1317,1069],[1313,1056],[1315,1045],[1326,1037],[1324,1027],[1324,1016],[1331,1004],[1348,996]]);g.clip();pic(g,'k_podush',0,0);g.restore()}});
  svet(c,PH[0],PH[1],300,'170,212,255',.2+.05*noise(T*8,1));
  let_(false);c.restore()}

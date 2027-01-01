@@ -23,7 +23,8 @@ function okno(c,T,k,o={}){let i=0;while(i<NEBO.length-2&&k>NEBO[i+1][0])i++;cons
 // лампа-кот на столе у окна: выключена — чуть темнее, включена — тёплый свет
 const LAM=[2800,1100],lampa=(c,k)=>{const w=322,h=w*568/548,[x,y]=LAM;ten(c,x,y-6,150,20,.4);svet(c,x,y-h*.6,760,'255,206,112',.5*k);pic(c,'lampa',x-w/2,y-h,w,h);if(k<1){c.save();c.globalAlpha=1-k;c.imageSmoothingQuality='high';c.drawImage(okr('lampa','#d6cdc6'),x-w/2,y-h,w,h);c.restore()}};
 const ovalP=(x,y,rx,ry,q=0)=>{const P=[];for(let i=0;i<=34;i++){const a=-2.3+i/34*TAU*1.08,k=1+.05*Math.sin(a*2+q)+.05*i/34;P.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}return P};
-const lapa=(c,x,y,a,v,o={})=>nadst(c,'lapa_kota',x,y-v*46,a,(o.s||.82)*(1+.13*v),{px:222,py:176,vys:v,fl:o.fl,a:.4});
+// o.dl — длинная лапа (слой lapa_dl): конец всегда за краем кадра или под головой, ровного обрыва не видно
+const lapa=(c,x,y,a,v,o={})=>nadst(c,o.dl?'lapa_dl':'lapa_kota',x,y-v*46,a,(o.s||.82)*(1+.13*v),{px:222,py:176,vys:v,fl:o.fl,a:.4});
 const golova=(c,x,y,r)=>nadst(c,'golova_kota',x,y+800,r,.9,{px:585,py:40+800/.9,vys:.5,a:.36});
 function stvorka(c,x0,x1,h0,h1,o={}){const zer=x1<x0,D=Math.abs(x1-x0);if(D<2)return;const im=mip(o.im,D/IMG[o.im].width*zt(c)),kos=Math.abs((h1[1]-h0[1])-(h1[0]-h0[0])),n=Math.min(700,Math.max(8,Math.ceil(D/10),Math.ceil(kos*zt(c)*1.4))),w=im.width/n;c.save();c.imageSmoothingQuality='high';c.translate(x0,0);if(zer)c.scale(-1,1);for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,t=lerp(h0[0],h1[0],a),t2=lerp(h0[0],h1[0],b),d=lerp(h0[1],h1[1],a),d2=lerp(h0[1],h1[1],b);c.save();c.transform(1,(t2-t)/(D/n),0,1,D*a,t);c.drawImage(im,i*w,0,w,im.height,-.5,0,D/n+1.2,(d+d2)/2-(t+t2)/2);c.restore()}if(o.t>0){put(c,[[0,h0[0]],[D,h1[0]],[D,h1[1]],[0,h0[1]]]);c.globalCompositeOperation='multiply';c.fillStyle='#6a4a3c';c.globalAlpha*=o.t;c.fill()}c.restore()}
 const shnur=(c,P,k)=>{if(k<=0)return;lin_(c,P,29,'#1d1716',3,false,k);lin_(c,P,20,'#f8e0ae',3,false,k)};

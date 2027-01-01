@@ -71,9 +71,9 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
  // лапа сверху держит карандаш, остриё в x,y; v — поднята
  function lapaKar(c,x,y,v){const r=2.52,D=196,S=.98*(1+.13*v),a=-.4,V=v*46,G=[x+Math.sin(r)*D,y-Math.cos(r)*D],q=[(97-222)*S,(128-176)*S],X_=G[0]-(q[0]*Math.cos(a)-q[1]*Math.sin(a)),Y_=G[1]-(q[0]*Math.sin(a)+q[1]*Math.cos(a));lapa(c,X_,Y_+V,a,v,{s:.98});nadst(c,'karand_z',x,y,r,.76,{w:120,h:720,px:60,py:706,vys:.12+v,a:.3});
  c.save();c.translate(X_,Y_);c.rotate(a);c.scale(S,S);c.beginPath();[[86,40],[88,96],[97,132],[112,172],[121,196],[128,250],[60,420],[60,1168],[445,1168],[445,-10],[86,-10]].forEach((p,i)=>i?c.lineTo(p[0]-222,p[1]-176):c.moveTo(p[0]-222,p[1]-176));c.closePath();c.save();c.clip();pic(c,'lapa_kota',-222,-176);c.restore();lin_(c,[[104,150],[113,176],[121,198],[128,250],[126,272]].map(p=>[p[0]-222,p[1]-176]),8,TU,3);c.restore()}
- // пуфик под сидячую позу
- function puf(c,x,y,s,col='#ef8077'){const w=350*s,h=78*s,Y=y-46*s,P=[];for(let i=0;i<44;i++){const a=i/44*TAU,cs=Math.cos(a),sn=Math.sin(a);P.push([x+w*Math.sign(cs)*Math.pow(Math.abs(cs),.42),Y+h*Math.sign(sn)*Math.pow(Math.abs(sn),.62)])}akv(c,P,col,1);const V=[];for(let i=0;i<=16;i++){const t=i/8-1;V.push([x+w*.95*t,Y-h*.42+h*.34*(1-t*t)])}lin_(c,V,7*s+1,TU,4);for(const [q,l] of [[-.72,.5],[-.36,.62],[.1,.66],[.5,.6],[.8,.44]]){const t=q,Y0=Y-h*.42+h*.34*(1-t*t);lin_(c,[[x+w*q,Y0+2],[x+w*(q+.02),Y0+h*l*.5],[x+w*(q+.01),Y0+h*l]],5*s+1,'rgba(60,24,26,.55)',i_(q))}lin_(c,P,9*s+2,TU,5,true)}
- const i_=q=>Math.round(q*10+20);
+ // подушка под сидящим котом — настоящая, из набора (слой podushka в sloi сцены): низ её на y, ширина 760*s, цвет col — если не голубая.
+ // Возвращает опору для лап: kot(…,{y:puf(…)})
+ function puf(c,x,y,s,col){const w=760*s,h=w*395/1484,n=col?'podushka'+col:'podushka';if(!IMG[n]){const im=IMG.podushka;if(!im)throw Error('puf: добавь podushka в sloi сцены');const k=createCanvas(im.width,im.height),g=cx(k);g.drawImage(im,0,0);g.globalCompositeOperation='color';g.fillStyle=col;g.fillRect(0,0,k.width,k.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);IMG[n]=k}pic(c,n,x-w/2,y-h,w,h);return y-h*.54}
  Object.assign(D,{pyl,naEkr,puf,shema,akk,lapaKar,T11,K2});
 }
 { // 1:24–1:47. По привычке, «Сохранить» и 25 секунд, полчаса в шортсах, файл давно сохранён, очередь за продуктами
@@ -211,5 +211,20 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
  if(!id){const p=T>SEK0-.12?.93:1+.02*Math.sin(T*6);g.save();g.translate(X0,738);g.scale(p,p);put(g,ugl(-136,-40,272,80,40));g.fillStyle='#b8f25a';g.fill();g.font='38px Ruka800';g.fillStyle='#17210d';g.fillText('Начали',0,13);g.restore()}
  else{const e=back(u(s,.05,.3),1.6);for(const [x,t] of [[82,'+5'],[203,'II'],[324,'…']]){g.save();g.translate(x,738);g.scale(e,e);g.beginPath();g.arc(0,0,41,0,TAU);g.fillStyle='rgba(255,255,255,.15)';g.fill();g.lineWidth=2.5;g.strokeStyle='rgba(255,255,255,.4)';g.stroke();g.fillStyle='#fff';if(t=='II'){g.fillRect(-11,-15,8,30);g.fillRect(4,-15,8,30)}else{g.font='32px Ruka800';g.fillText(t,0,t=='+5'?11:4)}g.restore()}}g.restore()}
  Object.assign(D,{seans,sdel,SEK0});
+}
+{ // ноутбук спереди с живым экраном и браузер на нём
+ // ноутбук: x,y — середина, w — ширина; f(g) рисует экран 1920×1296, рамка ложится сверху и закрывает края, внизу мягкая тень
+ function nout(c,x,y,w,f){const k=w/2360;c.save();c.translate(x,y);c.scale(k,k);c.translate(-960,-750);ten(c,960,1566,1120,34,.34);c.save();c.beginPath();c.rect(-4,-4,1928,1304);c.clip();f(c);c.restore();c.beginPath();c.rect(-230,-140,2380,1704);c.clip();pic(c,'nb_pered',-220,-130,2360,1760);c.restore()}
+ const BR=372,CVK=['#ff9d4d','#5b9bf0','#e2433f','#ffd35c','#2fa84f','#c58bff','#5ac8c0','#f28bb5'];
+ // браузер: вкладки прибывают и сжимаются до одних значков; t — секунды, когда открылась каждая, последняя открытая — белая; str(g) — страница под ними, 1920×924
+ function brauzer(g,T,t,str){const k=t.map((a,i)=>i?eo(u(T,a,a+.22)):1),w1=Math.min(600,1872/k.reduce((a,b)=>a+b,0)),Y=44,N=BR-152;let x=24;const L=k.map((v,i)=>{const q=[x,w1*v,i];x+=q[1];return q}).filter(q=>q[1]>6),akt=L[L.length-1];
+  g.fillStyle='#fff';g.fillRect(-4,-4,1928,1304);if(str){g.save();g.beginPath();g.rect(-4,BR,1928,1304-BR);g.clip();g.translate(0,BR);str(g);g.restore()}
+  g.fillStyle='#cfdcf0';g.fillRect(-4,-4,1928,N+4);
+  const vk=([X,w,i],a)=>{const A=X+4,B=X+w-4,r=Math.min(28,w*.3),z=Math.min(92,w*.6),cx_=w>210?A+38+z/2:(A+B)/2,cy=Y+92,P=[[A,N+4],[A,Y+r],[A+r*.3,Y+r*.3],[A+r,Y],[B-r,Y],[B-r*.3,Y+r*.3],[B,Y+r],[B,N+4]];if(B-A<8)return;put(g,[...P,[B,N+16],[A,N+16]]);g.fillStyle=a?'#fff':'#eef2f8';g.fill();lin_(g,P,9,TU,i+2);
+   if(z>14){const f=i%3?ugl(cx_-z/2,cy-z/2,z,z,z*.24):krP(cx_,cy,z*.52);akv(g,f,CVK[i%8],1);lin_(g,f,7,TU,i+5,true);g.fillStyle='#fff';if(i%3==1){put(g,[[cx_-z*.16,cy-z*.24],[cx_+z*.26,cy],[cx_-z*.16,cy+z*.24]]);g.fill()}else if(i%3==2){for(const d of [-.2,0,.2]){put(g,ugl(cx_-z*.27,cy+z*d-z*.055,z*(d>.1?.34:.54),z*.11,z*.05));g.fill()}}else{put(g,krP(cx_,cy,z*.2));g.fill()}}
+   if(w>330)lin_(g,[[A+66+z,cy],[B-96,cy]],16,'rgba(60,50,46,.34)',i);if(w>270)for(const d of [-1,1])lin_(g,[[B-62,cy-15*d],[B-32,cy+15*d]],8,'rgba(60,50,46,.6)',i+d)};
+  for(const q of L)if(q!==akt)vk(q);g.fillStyle='#fff';g.fillRect(-4,N,1928,152);lin_(g,[[-20,N],[1940,N]],9,TU,7);vk(akt,1);
+  const s=N+78;lin_(g,[[92,s-26],[62,s],[92,s+26]],10,TU,3);lin_(g,[[158,s-26],[188,s],[158,s+26]],10,'rgba(60,50,46,.4)',4);const f=ugl(262,s-46,1560,92,46);akv(g,f,'#f3eee4',1);lin_(g,f,7,TU,6,true);put(g,krP(318,s,17));g.fillStyle='#2fa84f';g.fill();lin_(g,[[366,s],[980,s]],15,'rgba(60,50,46,.3)',5);lin_(g,[[-20,BR],[1940,BR]],6,'rgba(60,50,46,.3)',9)}
+ Object.assign(D,{nout,brauzer,BR},require('./multik.js'));
 }
 module.exports=D;

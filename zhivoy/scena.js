@@ -13,11 +13,11 @@
 const M=require('./mir.js'),P=require('./priemy.js');
 const {createCanvas,cx,W,H,TAU,clamp,lerp,u,ss,eo,ei,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,zt,kam,naezd,pic,kot,bel,ten,shtr,komnata,iskat}=M;
 const zerno=s=>{let h=7;for(const a of s)h=(h*31+a.charCodeAt(0))%9973;return h};
-const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
+const KT=M.semya;
 // ---------- взгляд: где зрачки нарисованы и сколько у них места в глазу; цель — точка кадра или 'z' (на зрителя)
 const ZR={};function zrach(n){if(ZR[n]!==undefined)return ZR[n];const G=GLAZ[n],im=IMG['zr_'+n];if(!G||!im||!IMG[n+'_bz'])return ZR[n]=null;return ZR[n]=G.map(e=>{const R_=Math.ceil(Math.max(e[2],e[3])),x0=Math.floor(e[0]-R_),y0=Math.floor(e[1]-R_),w=2*R_,g=cx(createCanvas(w,w));g.drawImage(im,-x0,-y0);const d=g.getImageData(0,0,w,w).data;let s=0,X=0,Y=0;for(let i=0;i<w*w;i++)if(d[i*4+3]>40){s++;X+=i%w;Y+=i/w|0}return s<20?null:{x:x0+X/s,y:y0+Y/s,r:Math.sqrt(s/Math.PI)}})}
-function vzglyad(n,x,y,s,r,cel){const G=GLAZ[n],Z=zrach(n),p=POZ[n];if(!Z)return null;let vx=0,vy=.12;if(cel!=='z'){const dx=cel[0]-x,dy=cel[1]-y,X=(dx*Math.cos(r)+dy*Math.sin(r))/s+p.ax,Y=(dy*Math.cos(r)-dx*Math.sin(r))/s+p.ay,ex=G.reduce((a,e)=>a+e[0],0)/G.length,ey=G.reduce((a,e)=>a+e[1],0)/G.length,L=Math.hypot(X-ex,Y-ey)||1,k=Math.min(1,L/(G[0][2]*3.2));vx=(X-ex)/L*k;vy=(Y-ey)/L*k}
- return G.map((e,i)=>{const z=Z[i];return z?[e[0]+vx*Math.max(0,e[2]-z.r*.8)*.86-z.x,e[1]+vy*Math.max(0,e[3]-z.r*.95)*.86-z.y]:[0,0]})}
+function vzglyad(n,x,y,s,r,cel){const G=GLAZ[n],Z=zrach(n),p=POZ[n],zk=p.zk||.86;if(!Z)return null;if(cel==='z'&&p.vz)return G.map(()=>[0,0]);let vx=0,vy=.12;if(cel!=='z'){const dx=cel[0]-x,dy=cel[1]-y,X=(dx*Math.cos(r)+dy*Math.sin(r))/s+p.ax,Y=(dy*Math.cos(r)-dx*Math.sin(r))/s+p.ay,ex=G.reduce((a,e)=>a+e[0],0)/G.length,ey=G.reduce((a,e)=>a+e[1],0)/G.length,L=Math.hypot(X-ex,Y-ey)||1,k=Math.min(1,L/(G[0][2]*3.2));vx=(X-ex)/L*k;vy=(Y-ey)/L*k}
+ return G.map((e,i)=>{const z=Z[i];return z?[e[0]+vx*Math.max(0,e[2]-z.r*.8)*zk-z.x,e[1]+vy*Math.max(0,e[3]-z.r*.95)*zk-z.y]:[0,0]})}
 // моргания сцены: раз в 2–4 секунды, иногда двойное, и при переводе взгляда
 const morg=(q,a,b,gl)=>{const L=[];let t=a+.5+1.3*hash(q);for(let i=0;t<b;i++){L.push([t,.05+.02*hash(q+i)]);if(hash(q*3+i*7)<.2)L.push([t+.26,.05]);t+=2+2.1*hash(q+i*5.3)}for(const [t_] of gl.slice(1))L.push([t_-.02,.04]);return L};
 // ---------- приход и уход: сдвиг [x,y], масштаб и насколько поднят над полом
@@ -34,12 +34,12 @@ function predmet(c,T,o){const im=o.n?IMG[o.n]:null;if(o.n&&!im)throw Error('не
  if(o.d)o.d(c,T);else{if(!o.stoit&&o.ten!==0){const z=zt(c);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=20*z;c.shadowOffsetX=6*z;c.shadowOffsetY=14*z;pic(c,o.n,-w/2,-h/2,w,h);c.restore()}else pic(c,o.n,-w/2,o.stoit?-h:-h/2,w,h)}
  if(o.nad)o.nad(c,T);c.restore();if(o.ot=='u'&&o.stoit){const k=u(T,o.t+.22,o.t+.5);for(const s of [-1,1])shtr(c,x+s*w*.5,o.y-8,14,90,4,s<0?Math.PI*.98:-.42,s<0?Math.PI*1.32:.02,k,9,s+3)}}
 // ---------- кот
-function kotik(c,T,o,S){const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const s=(o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0,sx:1,sy:1},x=o.x+q.X,y=y0+q.Y+hp.y,r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;
- if(o.ten!==0)ten(c,x,y0-4,w*.36*(1-.25*q.vis),Math.max(12,w*.036),.32*(1-.6*q.vis)*Math.min(1,q.m));
+function kotik(c,T,o,S){if(M.FL.bezk>=1)return;const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const s=(o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0,sx:1,sy:1},x=o.x+q.X,y=y0+q.Y+hp.y,r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;
+ if(o.ten!==0)ten(c,x,y0-4,w*.36*(1-.25*q.vis),Math.max(12,w*.036),.32*(1-.6*q.vis)*Math.min(1,q.m)*(1-M.FL.bezk));
  const cel=g=>{if(typeof g=='number'&&!S.p[g])throw Error(`gl: ${g} — кот смотрит на предмет № ${g}, а предметов ${S.p.length} (счёт с нуля)`);return g==='z'?'z':typeof g=='number'?[S.p[g].x,S.p[g].stoit?S.p[g].y-(S.p[g].h||300)/2:S.p[g].y]:typeof g=='function'?g(T):g},GL=S.gl(o);let zr=o.zr?o.zr(T):undefined;
  if(!zr&&GL.length&&GLAZ[n]){let i=GL.length-1;while(i>0&&T<GL[i][0])i--;const a=vzglyad(n,x,y,s,r,cel(GL[i][1]));if(a){const b=i?vzglyad(n,x,y,s,r,cel(GL[i-1][1])):a,k=eo(u(T,GL[i][0],GL[i][0]+.12)),d=GLAZ[n][0][2]*.022;zr=a.map((v,j)=>[lerp(b[j][0],v[0],k)+d*noise(T*1.3,S.q),lerp(b[j][1],v[1],k)+d*noise(T*1.1,S.q+5)])}}
  const og=typeof o.ogon=='string'||!o.ogon?{[o.ogon||'n']:1}:(()=>{const [a,t,b]=poT([[-9,o.ogon[0][0]>S.t0+.05?'n':o.ogon[0][1]],...o.ogon],T),k=ss(u(T,t,t+.35));return a==b?{[a]:1}:{[a]:k,[b]:1-k}})();
- kot(c,n,{x,y,s:sm,sx:hp.sx,sy:hp.sy,T,r,zr,ml:o.ml||S.ml(o),hv:o.hv||0,uh:o.uh,og:o.og===0||!p.hv?null:{h:o.ogh||.15,st:og},nad:o.nad?g=>o.nad(g,T):undefined})}
+ kot(c,n,{x,y,s:sm,sx:hp.sx,sy:hp.sy,T,r,zr,ml:o.ml||S.ml(o),hv:o.hv||0,uh:o.uh,gr:o.gr?o.gr(T):p.telo?M.R*(2.2*Math.sin(T*TAU/2.9+S.q)+.8*noise(T*.8,S.q)):0,og:o.og===0||!(p.hv||p.telo)?null:{h:o.ogh||.15,st:og},nad:o.nad?g=>o.nad(g,T):undefined})}
 // ---------- сцена целиком
 function scena(imya,t0,t1,o){const q=zerno(imya),K=[].concat(o.kot||[]),PR=o.p||[],napr=hash(q)<.5?1:-1,glK=new Map(),mlK=new Map();
  const S={q,t0,t1,p:PR,gl:k=>{if(!glK.has(k)){const g=k.gl===undefined?(PR.length?0:'z'):k.gl;glK.set(k,Array.isArray(g)&&Array.isArray(g[0])?g:[[t0-1,g]])}return glK.get(k)},ml:k=>{if(!mlK.has(k))mlK.set(k,morg(q+K.indexOf(k)*11,t0,t1,S.gl(k)))

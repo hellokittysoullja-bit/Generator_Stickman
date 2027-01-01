@@ -6,7 +6,7 @@ const {pauza,chasy4,golovaM:golova,glUch,uchenik,galka,pyl,bukvy}=require('../..
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 37. «Через неделю меня начало раздражать само желание открыть ленту, потому что сначала придётся ждать»
 const D37=i=>203.5+i*.19,G37=[204.98,206.62,208.86];
-function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=T-208.86,m=naezd([960,560,1],[950,600,1.10],ss(u(T,204.9,205.4))),m2=naezd(m,[940,600,1.16],ss(u(T,208.5,209.0)));c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,12)*7:0)+(d3>0?spr(d3,8,12)*5:0),m2[2]);
+function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=T-208.86,m=naezd([960,560,1],[940,590,1.07],ss(u(T,204.9,205.4))),m2=naezd(m,[925,596,1.11],ss(u(T,208.5,209.0)));c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,12)*7:0)+(d3>0?spr(d3,8,12)*5:0),m2[2]);
  // телефон крупно: каждый день одно и то же — вопрос и отсчёт
  const tz=T>206.3?ss(u(T,206.3,206.6)):0,k=T<204.86?((T-203.5)%.19)/.19:0,Q=T<204.86?1-k*.5:T<206.57?.5-.25*u(T,204.9,206.5):T<208.8?1:1-.12*u(T,208.95,209.6),sh=d>0&&d<1.5?Math.sin(T*46)*3.2*(1-u(d,.5,1.5)):0;
  tel(c,1420+sh,610,.93,.05+.01*Math.sin(T*1.7),g=>{if(T>206.62&&T<208.74){lenta(g,T,(T-206.62)*.0,{i0:3,d:2});}else pauza(g,T,Q);if(T>206.62&&T<206.8){g.fillStyle='rgba(255,255,255,'+(1-u(T,206.62,206.8))+')';g.fillRect(0,0,EW,EH)}if(T>208.62&&T<208.86){const e=u(T,208.62,208.86);g.save();g.translate(0,-EH*(1-e*e));pauza(g,T,1);g.restore()}},{ten:1});
@@ -15,13 +15,13 @@ function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=
  const uv=ei(u(T,205.0,205.35));if(uv<1){c.save();c.translate(0,-uv*420);
  for(let i=0;i<7;i++){const t=D37(i),e=u(T,t-.06,t+.1);if(e<=0)continue;const q=back(e,1.8),x=150+i*150,y=142+8*Math.sin(i*2.1);c.save();c.translate(x,y);c.rotate((hash(i*7.7)-.5)*.12);c.scale(q*1.28,q*1.28);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=9;c.shadowOffsetY=6;put(c,ugl(-52,-62,104,124,14));c.fillStyle='#fffdf8';c.fill();c.restore();c.save();put(c,ugl(-52,-62,104,124,14));c.clip();c.fillStyle=i>4?'#ff7a72':'#6fb2ff';c.fillRect(-52,-62,104,38);c.restore();lin_(c,ugl(-52,-62,104,124,14),5,TU,i,true);c.font='30px Ruka800';c.textAlign='center';c.fillStyle='#fff';c.fillText(['пн','вт','ср','чт','пт','сб','вс'][i],0,-33);const pk=back(u(T,t+.03,t+.15),2);if(pk>0){c.save();c.translate(0,20);c.scale(pk*.115,pk*.115);pic(c,'v_ped',-157,-272);c.restore()}c.restore()}c.restore()}
  // кот: с каждым днём мрачнее, потом из ушей пар
- const h=hop(T,G37[0],26),tr=d>0&&d<1.5?Math.sin(T*52)*2.6*(1-u(d,.4,1.5)):0;ten(c,560,1016,330,28,.42);
- kot(c,'kot_tel1',{x:560+tr,y:1012+h.y,s:.76,sy:h.sy,sx:h.sx,T,zr:null,hv:(zl?7:3)*Math.sin(T*(zl?9:2.2)),uh:[-7*zl-3*sprs(d,3,5),7*zl+3*sprs(d,3,5)],ml:[[204.2,.05],[206.2,.05],[207.7,.05],[209.05,.045],[209.2,.045]],og:{h:lerp(.13,.24,zl)+.05*(d3>0?spr(d3,3,3):0),st:'n'}});
+ const h=hop(T,G37[0],26),tr=d>0&&d<1.5?Math.sin(T*52)*2.6*(1-u(d,.4,1.5)):0;ten(c,590,1016,310,28,.42);
+ kot(c,'kot_tel1',{x:590+tr,y:1012+h.y,s:.70,sy:h.sy,sx:h.sx,T,zr:null,hv:(zl?7:3)*Math.sin(T*(zl?9:2.2)),uh:[-7*zl-3*sprs(d,3,5),7*zl+3*sprs(d,3,5)],ml:[[204.2,.05],[206.2,.05],[207.7,.05],[209.05,.045],[209.2,.045]],og:{h:lerp(.13,.24,zl)+.05*(d3>0?spr(d3,3,3):0),st:'n'}});
  if(d>.02)for(const q of [0,1])for(let i=0;i<5;i++){const t0=205.0+i*.17+(i>2?3.55:0),e=u(T,t0,t0+.75);if(e<=0||e>=1)continue;const x=(q?700:352)+(q?1:-1)*(20+e*230),y=400-e*150-20*Math.sin(e*7+i);c.save();c.globalAlpha=Math.min(1,e*8)*(1-e*e);for(const [ax,ay,r] of [[0,0,1],[q?-34:34,14,.7],[q?20:-20,-24,.62]]){c.beginPath();c.arc(x+ax*(1+e),y+ay*(1+e),(24+46*e)*r,0,TAU);c.lineWidth=11;c.strokeStyle='#8f94a6';c.stroke()}for(const [ax,ay,r] of [[0,0,1],[q?-34:34,14,.7],[q?20:-20,-24,.62]]){c.beginPath();c.arc(x+ax*(1+e),y+ay*(1+e),(24+46*e)*r,0,TAU);c.fillStyle='#eef1f7';c.fill()}c.restore()}
  c.restore()}
 // ---- 38. «Шаг первый, с него я начинаю каждый рабочий день»: утро, кофе, конверт с обещанием
 const KON=[[2184,1806],[2395,1618],[2942,1642],[2834,1848]];
-function s38(c,T){bel(c);const A=[1690,930,.60],B=[2560,1540,1.60],C=[1672,936,.578],q=io(u(T,213.2,213.86)),q2=io(u(T,214.7,215.36)),m=q2>0?naezd(B,C,q2):q>0?naezd(naezd(A,[1690,940,.63],ss(u(T,209.6,213.2))),B,q):naezd(A,[1690,940,.63],ss(u(T,209.6,213.2)));const d=T-210.2;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*9:0),m[2]);
+function s38(c,T){bel(c);const A=[1672,935,.576],A1=[1672,935,.584],B=[2560,1540,1.60],C=[1672,936,.578],q=io(u(T,213.2,213.86)),q2=io(u(T,214.7,215.36)),m=q2>0?naezd(B,C,q2):q>0?naezd(naezd(A,A1,ss(u(T,209.6,213.2))),B,q):naezd(A,A1,ss(u(T,209.6,213.2)));const d=T-210.2;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*9:0),m[2]);
  const ut=1-ss(u(T,215.3,216.4));svet(c,-100,200,1900,'255,214,120',.42*ut);
  const h4=4*io(u(T,215.42,216.5)),hh=T<215.42?lerp(8.95,9,u(T,209.6,211))+(T>211?(T-211)/90:0):9+h4;
  const zg=T<213.0?[lerp(0,46,ss(u(T,210.15,210.4)))*(1-ss(u(T,211.6,211.9))),lerp(0,-46,ss(u(T,210.15,210.4)))*(1-ss(u(T,211.6,211.9)))]:T<215.2?[lerp(0,70,ss(u(T,213.1,213.4))),lerp(0,46,ss(u(T,213.1,213.4)))]:[lerp(70,-74,ss(u(T,215.3,215.5))),lerp(46,34,ss(u(T,215.3,215.5)))];
@@ -69,7 +69,7 @@ function s41b(c,T){bel(c);const A=[4560,330,.322],B=TR.map(([x,i])=>[x+[700,790,
  if(o1<1){const k=back(u(T,230.78,231.0),1.6),q=1-ei(u(T,232.0,232.24));if(k>0&&q>0){c.save();c.globalAlpha=q;c.translate(960,150);c.scale(k,k);const n=Math.round(lerp(120,800,eo(u(T,230.7,231.5))));nad(c,'почти '+(n>780?800:n),0,60,190,{al:'center',ob:40});c.restore()}}}
 // ---- 42а. Лучше всех справился тот, у кого телефон в другой комнате
 const OC=[4,6,11],TR2=[[60,0,'u_1'],[1330,1,'u_2'],[2800,2,'u_3']];
-function s42a(c,T){bel(c);const K=242.98,d=T-K,m=naezd([1930,905,.434],[1935,900,.444],u(T,238.1,242.2)),m2=naezd(m,[2880,1040,.575*(1+.02*u(T,243,243.8))],io(u(T,242.3,242.98)));c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,12)*12:0),m2[2]);
+function s42a(c,T){bel(c);const K=242.98,d=T-K,m=naezd([1916,905,.418],[1916,902,.424],u(T,238.1,242.2)),m2=naezd(m,[2880,1040,.575*(1+.02*u(T,243,243.8))],io(u(T,242.3,242.98)));c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,12)*12:0),m2[2]);
  bukvy(c,'внимание',1240,60,230,T,239.56,{dt:.04,ob:0});bukvy(c,'память',2680,60,230,T,240.24,{dt:.05,ob:0});if(T>240.0){const k=back(u(T,240.0,240.2),2);c.save();c.translate(2058,-10);c.scale(k,k);nad(c,'+',0,40,200,{al:'center',ob:0,col:'#e2433f'});c.restore()}
  TR2.forEach(([x,i,n],j)=>{const y=n=='u_1'?720:640,wn=j==2&&d>0,h=wn?hop(T,K+.02,46):{y:0};c.save();uchenik(c,n,x,y+h.y,1,T,{gl:wn?[14*ss(u(d,.1,.25)),-26*ss(u(d,.1,.25))]:j<2&&d>.35?[24*ss(u(d,.35,.5)),-8*ss(u(d,.35,.5))]:[3*Math.sin(T*3+j*2),0]});c.restore();
   // стопка галочек растёт: больше всего у того, чей телефон за дверью
