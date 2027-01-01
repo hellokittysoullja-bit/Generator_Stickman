@@ -1,6 +1,6 @@
 'use strict';
 // Комната кота: рисунок 3344×1882 со столом и ноутбуком, окно (день — закат — ночь), лампа, скамейка, вид сверху на стол
-const E=require('./kot.js');
+const E=require('./kot.js'),SJ=require('./strazh.js');
 const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,cx,zt,dym,zvezda,lin_,ugl,put,akv,txt,TU,pic,kus,svet,ten,nadst,mip,R}=E;
 // ---------- комната: рисунок 3344×1882, экран ноутбука, стёкла окна, высота сиденья
 const L2={x:1311,y:525,k:704/1920},PAN=[[2322,122,776,344],[2322,518,776,316]],SID=1516;
@@ -23,8 +23,11 @@ function okno(c,T,k,o={}){let i=0;while(i<NEBO.length-2&&k>NEBO[i+1][0])i++;cons
 // лампа-кот на столе у окна: выключена — чуть темнее, включена — тёплый свет
 const LAM=[2800,1100],lampa=(c,k)=>{const w=322,h=w*568/548,[x,y]=LAM;ten(c,x,y-6,150,20,.4);svet(c,x,y-h*.6,760,'255,206,112',.5*k);pic(c,'lampa',x-w/2,y-h,w,h);if(k<1){c.save();c.globalAlpha=1-k;c.imageSmoothingQuality='high';c.drawImage(okr('lampa','#d6cdc6'),x-w/2,y-h,w,h);c.restore()}};
 const ovalP=(x,y,rx,ry,q=0)=>{const P=[];for(let i=0;i<=34;i++){const a=-2.3+i/34*TAU*1.08,k=1+.05*Math.sin(a*2+q)+.05*i/34;P.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}return P};
-// o.dl — длинная лапа (слой lapa_dl): конец всегда за краем кадра или под головой, ровного обрыва не видно
-const lapa=(c,x,y,a,v,o={})=>nadst(c,o.dl?'lapa_dl':'lapa_kota',x,y-v*46,a,(o.s||.82)*(1+.13*v),{px:222,py:176,vys:v,fl:o.fl,a:.4});
+// Ровный конец лапы в кадр не попадает никогда. Короткой (lapa_kota) не хватило до края кадра — движок сам берёт длинную (lapa_dl), не хватило
+// и её — ошибка. Повод: лапа над будильниками в L05 (0:24) кончалась ровным срезом в двадцати точках от низа. o.dl — сразу длинная;
+// o.pod:1 — конец спрятан под головой или предметом, он и не должен доходить до края.
+const LX=222,LY=176,konec=(c,n,x,y,a,s,fl)=>{const t=c.getTransform(),{width:w,height:h}=c.canvas,C=Math.cos(a),S=Math.sin(a),v=(IMG[n].height-LY)*s;return[-.36,.36].some(q=>{const g=q*IMG[n].width*s*(fl?-1:1),X=x+g*C-v*S,Y=y+g*S+v*C,px=t.a*X+t.c*Y+t.e,py=t.b*X+t.d*Y+t.f;return px>1&&px<w-1&&py>1&&py<h-1})};
+function lapa(c,x,y,a,v,o={}){const s=(o.s||.82)*(1+.13*v),Y=y-v*46,vid=n=>!o.pod&&c.globalAlpha>.02&&konec(c,n,x,Y,a,s,o.fl),n=o.dl||vid('lapa_kota')?'lapa_dl':'lapa_kota';if(n=='lapa_dl'&&vid(n))SJ.stoy('лапа кончается ровным срезом посреди кадра: её конец должен уходить за край (или помечай pod:1, если он под головой или предметом)');nadst(c,n,x,Y,a,s,{px:LX,py:LY,vys:v,fl:o.fl,a:.4})}
 const golova=(c,x,y,r)=>nadst(c,'golova_kota',x,y+800,r,.9,{px:585,py:40+800/.9,vys:.5,a:.36});
 function stvorka(c,x0,x1,h0,h1,o={}){const zer=x1<x0,D=Math.abs(x1-x0);if(D<2)return;const im=mip(o.im,D/IMG[o.im].width*zt(c)),kos=Math.abs((h1[1]-h0[1])-(h1[0]-h0[0])),n=Math.min(700,Math.max(8,Math.ceil(D/10),Math.ceil(kos*zt(c)*1.4))),w=im.width/n;c.save();c.imageSmoothingQuality='high';c.translate(x0,0);if(zer)c.scale(-1,1);for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,t=lerp(h0[0],h1[0],a),t2=lerp(h0[0],h1[0],b),d=lerp(h0[1],h1[1],a),d2=lerp(h0[1],h1[1],b);c.save();c.transform(1,(t2-t)/(D/n),0,1,D*a,t);c.drawImage(im,i*w,0,w,im.height,-.5,0,D/n+1.2,(d+d2)/2-(t+t2)/2);c.restore()}if(o.t>0){put(c,[[0,h0[0]],[D,h1[0]],[D,h1[1]],[0,h0[1]]]);c.globalCompositeOperation='multiply';c.fillStyle='#6a4a3c';c.globalAlpha*=o.t;c.fill()}c.restore()}
 const shnur=(c,P,k)=>{if(k<=0)return;lin_(c,P,29,'#1d1716',3,false,k);lin_(c,P,20,'#f8e0ae',3,false,k)};

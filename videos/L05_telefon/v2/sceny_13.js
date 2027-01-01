@@ -29,7 +29,7 @@ function karta(c,T,o={}){const kk=i=>o.vse?1:u(T,289.7+i*.035,289.95+i*.035);
  kamen(c,-440,1010,3,o.vse?1:1,1);
  stolik(c,T,o.gl||0);
  {const k=st(290.7);c.save();c.translate(TL[0],TL[1]);c.scale(k,k);svet(c,0,-260,430,'150,205,255',.5);ten(c,0,10,150,22,.4);tel(c,0,-262,.56,-.04,g=>lenta(g,T,Math.floor(T*.8),{i0:4,d:1}),{ten:1});c.restore()}}
-function ukaz(c,T,k,ml,mr){if(k<=0)return;c.save();c.translate(312,1000);c.scale(k,k);ten(c,0,8,120,16,.35);pic(c,'v_uk_stolb',-60,-1010,120,1022);c.save();c.translate(0,-905);c.rotate(.02+ml*.05);pic(c,'v_uk_l',-470,-95,520,190);c.restore();c.save();c.translate(0,-722);c.rotate(-.02-mr*.05);pic(c,'v_uk_r',-50,-95,580,190);c.restore();c.restore()}
+function ukaz(c,T,k,ml,mr){if(k<=0)return;c.save();c.translate(312,1000);c.scale(k,k);ten(c,0,8,120,16,.35);pic(c,'v_uk_stolb',-80,-1010,161);c.save();c.translate(0,-905);c.rotate(.02+ml*.05);pic(c,'v_uk_l',-470,-95,520,190);c.restore();c.save();c.translate(0,-722);c.rotate(-.02-mr*.05);pic(c,'v_uk_r',-50,-95,580,190);c.restore();c.restore()}
 // пятнадцать чёрточек — дугой над камнем: на сами камни не ложатся
 const DG=.6;
 function s48(c,T){bel(c);const g=gde(T),A=[352,526,.98],LV=[-256,560,.858];let m=naezd([368,541,.955],A,ss(u(T,287,289.6)));const q1=io(u(T,290.35,291.05)),q2=io(u(T,292.75,293.4));if(q1>0)m=naezd(A,LV,q1);if(q2>0)m=naezd(LV,[520,640,.80],q2);
@@ -53,8 +53,8 @@ function s48(c,T){bel(c);const g=gde(T),A=[352,526,.98],LV=[-256,560,.858];let m
  // кот
  const nd=T<293.2?0:1,DY=(T>296.72&&T<298.0)||T>299.5,W8=T>298.4&&T<299.26,vz=DY?Math.sin((T-296.72)*TAU*.75)*.5+.5:0;
  ten(c,g.x,(T<293.2?1000:lerp(g.y,TK(g.n)[1],1))+6,150,20,.32);
- if(!nd){const h=hop(T,289.62,20);kot(c,'kot_plechi',{x:0,y:1006+h.y,s:.62,sy:h.sy,sx:h.sx,T,zr:[kf(T,[[287,0],[288.0,0],[288.15,26,eo],[288.7,26],[288.85,0,eo],[289.62,0],[289.75,-34,eo],[289.98,-34],[290.1,34,eo],[290.3,34],[290.5,-40,eo],[292.8,-40],[293.0,34,eo]]),kf(T,[[287,0],[288.0,0],[288.15,-26,eo],[288.7,-26],[288.85,0,eo],[289.62,-14],[290.5,6,ss],[292.8,6]])],hv:5*Math.sin(T*2.2),uh:[5*lg,5*pg],ml:[[287.5,.05],[288.8,.05],[291.4,.06],[292.6,.05]],og:{h:.12,st:'n'}})}
- else if(DY)kot(c,'k_dysh',{x:g.x,y:g.y+4,s:.27+.004*vz,T,dyh:.2,sy:1+.03*vz,sx:1+.015*vz,hv:3*Math.sin(T*2),og:{h:.13,st:'n'}});
+ if(!nd){const h=hop(T,289.62,20);kot(c,'kot_plechi',{x:0,y:1006+h.y,s:.62,T,zr:[kf(T,[[287,0],[288.0,0],[288.15,26,eo],[288.7,26],[288.85,0,eo],[289.62,0],[289.75,-34,eo],[289.98,-34],[290.1,34,eo],[290.3,34],[290.5,-40,eo],[292.8,-40],[293.0,34,eo]]),kf(T,[[287,0],[288.0,0],[288.15,-26,eo],[288.7,-26],[288.85,0,eo],[289.62,-14],[290.5,6,ss],[292.8,6]])],hv:5*Math.sin(T*2.2),uh:[5*lg,5*pg],ml:[[287.5,.05],[288.8,.05],[291.4,.06],[292.6,.05]],og:{h:.12,st:'n'}})}
+ else if(DY)kot(c,'k_dysh',{x:g.x,y:g.y+4,s:.27+.004*vz,T,dyh:.2,hv:3*Math.sin(T*2),og:{h:.13,st:'n'}});
  else if(W8)kot(c,'k_pech',{x:g.x,y:g.y+4,s:.30,T,zr:[-34,20],hv:3*Math.sin(T*3),ml:[[298.7,.08],[299.0,.08]],og:{h:.11,st:'n'}});
  else kot(c,T>296.2?'k_pech':'k_shag',{x:g.x,y:g.y+4,s:T>296.2?.30:.31,T,r:g.dv?.05*Math.sin(T*30):0,hv:9*Math.sin(T*12),uh:[4*Math.sin(T*18),-4*Math.sin(T*18)],og:{h:.13,st:'n'}});
  if(ot>.4){const k=back(u(T,300.4,300.6),2);c.save();c.translate(-760,-70);c.scale(k,k);nad(c,'1 шаг',0,0,262,{al:'center',ob:50});c.restore();c.save();c.translate(2206,1520);c.scale(k,k);nad(c,KAM.length+' шаг',0,0,252,{al:'center',ob:48});c.restore()}
@@ -68,7 +68,7 @@ function s49(c,T){bel(c);const G=302.3,d=T-G,q=io(u(T,301.75,302.55)),m=naezd([1
  // один прыжок через один камень
  const p1=u(T,301.86,302.06),p2=u(T,302.08,G),x=p2>0?lerp(-440,-500,p2):lerp(0,-440,p1),y=p2>0?lerp(994,990,p2)-120*Math.sin(Math.PI*p2):lerp(1006,994,p1)-230*Math.sin(Math.PI*p1),gt=T>=302.08;
  const sid=puf(c,-500,1082,.72);ten(c,x,1018,170,22,.35);if(!gt)kot(c,'kot_plechi',{x,y,s:.62,T,zr:[T<301.2?34*ss(u(T,300.8,300.95)):lerp(34,-40,eo(u(T,301.2,301.35))),0],hv:5*Math.sin(T*3),ml:[[301.15,.05]],og:{h:.12,st:'n'}});
- else{const h=d>0?hop(T,G,24):{y:0,sy:1,sx:1};kot(c,'kot_otdyh',{x:-474,y:p2<1?y+h.y:sid+h.y,s:.60,sy:h.sy,sx:h.sx,T,hv:5*Math.sin(T*3.4),uh:[d>0?5*spr(d,3,4):0,d>0?-5*spr(d,3,4):0],og:{h:.15,st:'g'}})}
+ else{const h=d>0?hop(T,G,24):{y:0};kot(c,'kot_otdyh',{x:-474,y:p2<1?y+h.y:sid+h.y,s:.60,T,hv:5*Math.sin(T*3.4),uh:[d>0?5*spr(d,3,4):0,d>0?-5*spr(d,3,4):0],og:{h:.15,st:'g'}})}
  if(d>.3){const k=u(T,302.72,302.92);if(k>0){c.save();c.translate(-1210,190);c.scale(1+.3*Math.sin(Math.PI*k),1+.3*Math.sin(Math.PI*k));c.beginPath();c.arc(0,0,120,0,TAU);c.fillStyle='#5fcf5a';c.fill();c.lineWidth=11;c.strokeStyle=TU;c.stroke();galka(c,0,6,3.1,k,'#fff');c.restore();konf(c,T,302.76,-1210,190,30,{v:1100,sh:1.1});shtr(c,-1210,190,155,250,12,0,TAU,u(T,302.76,303.02),15,4)}}
  c.restore()}
 const PL=[[286.95,'s48',s48,[...SLT,'dv_kom','shk3_fon','d_stolik','nb_bok','v_uk_stolb','v_uk_l','v_uk_r','p_rulon','v_tlezh','pes','bumaga','ogon_n',...KT('kot_plechi'),...KT('k_shag'),...KT('k_pech'),...KT('k_dysh')]],[300.72,'s49',s49,[...SLT,'podushka','dv_kom','shk3_fon','d_stolik','nb_bok','v_uk_stolb','v_uk_l','v_uk_r','pes','bumaga','ogon_n','ogon_g',...KT('kot_plechi'),...KT('kot_otdyh')]]];

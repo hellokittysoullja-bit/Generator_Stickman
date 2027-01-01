@@ -7,7 +7,7 @@ const {tyan,KB,sdat,listokD:listok}=require('../../../zhivoy/detali.js');
 function s2(c,T){bel(c);const b=u(T,1.9,2.4),x=lerp(-560,800,1-Math.pow(1-b,1.7)),sk=Math.abs(Math.sin(b*Math.PI*2.5))*(b<1?1:0),d=T-2.4,zz=T-3.12,h=hop(T,3.12,26),p=ss(u(T,2.5,2.86)),cam=naezd([960,540,1],[872,338,1.8],p),z=cam[2]*(1+.03*u(T,2.86,4.08)),tr=zz>0&&zz<.62?Math.sin(zz*TAU*11)*4*(1-zz/.62):0;
  c.save();kam(c,cam[0]+tr,cam[1],z);const y=1018-sk*92+(b>=1?h.y:0),r=b<1?.07*Math.sin(b*TAU*2.5):-.03*spr(d,2.6,6);ten(c,x+20,1022,330*(1-.35*sk),30,.34*(1-.5*sk));
  const zv=u(zz,0,.04)*(1-u(zz,.5,.66)),sek=.1*eo(u(T,2.5,3.04));
- kot(c,'k_chasy0',{x,y,s:.46,T,r,sy:h.sy,sx:h.sx,hv:b<1?-10:9*spr(d,2,4),uh:[5*spr(zz,4,4)*(zz>0?1:0),-5*spr(zz,4,4)*(zz>0?1:0)],og:{h:.15,st:'n'},pod:g=>{g.save();g.translate(1240+306,766);budil(g,T,0,0,1,0,{zv,cf:{sek,mn:sek,cs:'#ff7f6e',nad:q=>{const k=back(u(T,2.8,3.0),2);if(k>0){q.save();q.translate(8,92);q.scale(k,k);q.font='74px Ruka800';q.textAlign='center';q.fillStyle='#e2433f';q.fillText('6 мин',0,0);q.restore()}}}});g.restore()}});
+ kot(c,'k_chasy0',{x,y,s:.46,T,r,hv:b<1?-10:9*spr(d,2,4),uh:[5*spr(zz,4,4)*(zz>0?1:0),-5*spr(zz,4,4)*(zz>0?1:0)],og:{h:.15,st:'n'},pod:g=>{g.save();g.translate(1240+306,766);budil(g,T,0,0,1,0,{zv,cf:{sek,mn:sek,cs:'#ff7f6e',nad:q=>{const k=back(u(T,2.8,3.0),2);if(k>0){q.save();q.translate(8,92);q.scale(k,k);q.font='74px Ruka800';q.textAlign='center';q.fillStyle='#e2433f';q.fillText('6 мин',0,0);q.restore()}}}});g.restore()}});
  // звонок: дрожащие дуги у чашек
  if(zz>0)for(const [t0,q] of [[0,1],[.2,5]]){shtr(c,960,120,40,120,5,Math.PI*.92,Math.PI*1.5,u(zz,t0,t0+.24),8,q);shtr(c,1200,120,40,120,5,-Math.PI*.5,.12,u(zz,t0,t0+.24),8,q+3)}c.restore()}
 // ---- 3. «…и ты перестанешь залипать»: лапа прилипла к экрану, тянет — и отлипает
@@ -23,21 +23,21 @@ function s3(c,T){bel(c);const rv=kf(T,[[4.08,0],[4.3,0],[4.44,58,eo],[4.6,0,ei],
 // ---- 4а. «Недавно я доделал…»: кнопка «Сдать» на экране ноутбука
 function s4a(c,T){bel(c);const t0=7.85,k=ss(u(T,7.12,7.8)),d=T-t0,z=lerp(1.12,1.42,k)*(1+.03*spr(d,5,9)*(d>0?1:0)),kx=kf(T,[[7.12,[1480,1010]],[7.68,[KB[0]+196,KB[1]+66],io],[8.0,[KB[0]+196,KB[1]+66]],[8.25,[KB[0]+260,KB[1]+130],ss]]);c.save();kam(c,lerp(960,985,k),lerp(660,628,k),z);X.ekr(c,T,{nad:g=>sdat(g,T,t0),kur:[kx[0],kx[1]+(d>0&&d<.13?5:0)]});pic(c,'nb_pered',-220,-130,2360,1760);M.ramka(c,KB[0]+150,KB[1]+60,300,112,30,u(d,0,.15),'#2fa84f',12);c.restore()}
 // ---- 4б. «…большой проект»: подпрыгнул на скамейке, огонёк золотой, бумажки
-function s4b(c,T){bel(c);const t0=8.3,pr=u(T,t0,t0+.42),y=-150*4*pr*(1-pr),d=T-t0-.42,h=d>0?hop(T,t0+.42,16):{y:0,sy:1,sx:1},z=lerp(.74,.79,u(T,8.25,9.4)),Q=1420;c.save();kam(c,1560,950+spr(d,6,9)*9*(d>0?1:0),z);komnata(c,g=>X.ekr(g,T,{nad:q=>sdat(q,T,0)}));svet(c,Q+380,820,820,'255,206,110',.16);skam(c,Q,{sid:y<-40?0:1});
+function s4b(c,T){bel(c);const t0=8.3,pr=u(T,t0,t0+.42),y=-150*4*pr*(1-pr),d=T-t0-.42,h=d>0?hop(T,t0+.42,16):{y:0},z=lerp(.74,.79,u(T,8.25,9.4)),Q=1420;c.save();kam(c,1560,950+spr(d,6,9)*9*(d>0?1:0),z);komnata(c,g=>X.ekr(g,T,{nad:q=>sdat(q,T,0)}));svet(c,Q+380,820,820,'255,206,110',.16);skam(c,Q,{sid:y<-40?0:1});
  konf(c,T,8.28,Q-520,1180,26,{q:3,v:2100,sh:1.0,r:36});konf(c,T,8.34,Q+560,1180,26,{q:9,v:2100,sh:1.0,r:36});
  konf(c,T,8.36,Q,900,20,{q:21,v:2000,sh:2.4,r:36});
- kot(c,'kot_otdyh',{x:Q-10,y:SID+58+y+h.y,s:.95,T,sy:h.sy,sx:h.sx,r:.05*Math.sin(pr*Math.PI)*(pr<1?1:0)+.012*Math.sin(T*5),hv:-12*pr*(1-pr)*4+7*spr(d,2,3)*(d>0?1:0),uh:[-5*Math.sin(pr*Math.PI),5*Math.sin(pr*Math.PI)],og:{h:.16*(1+.25*spr(T-t0,2.2,3)),st:'g'}});
+ kot(c,'kot_otdyh',{x:Q-10,y:SID+58+y+h.y,s:.95,T,r:.05*Math.sin(pr*Math.PI)*(pr<1?1:0)+.012*Math.sin(T*5),hv:-12*pr*(1-pr)*4+7*spr(d,2,3)*(d>0?1:0),uh:[-5*Math.sin(pr*Math.PI),5*Math.sin(pr*Math.PI)],og:{h:.16*(1+.25*spr(T-t0,2.2,3)),st:'g'}});
 c.restore()}
 // ---- 4в. «Но завалил две недели работы»: четырнадцать дней слетают по одному, кот не видит
 const T4=Array.from({length:14},(_,i)=>10.06+i*.115-(i*i)*.0016),K4=[82,6,1.28];
-const PO=i=>i%3==1?[1480+hash(i*4.7+2)*270,946+hash(i*2.9)*36,(hash(i*8.3)-.5)*2.2]:[470+((i*.618+.2)%1)*560,956+hash(i*2.9)*54,(hash(i*8.3)-.5)*2.2];
+const PO=i=>i%3==1?[1480+hash(i*4.7+2)*270,946+hash(i*2.9)*36,(hash(i*8.3)-.5)*2.2]:[660+((i*.618+.2)%1)*400,956+hash(i*2.9)*54,(hash(i*8.3)-.5)*2.2];
 function s4c(c,T){bel(c);const z=1+.03*u(T,9.4,11.95),rv=T4.reduce((s,t)=>s+(T>t?spr(T-t,6,16):0),0);c.save();kam(c,960,540,z);const [kx,ky,ks]=K4,cx_=kx+206*ks,cy_=ky+(118+185-8)*ks;
  c.save();c.translate(kx+206*ks,ky+30*ks);c.rotate(.012*rv);c.translate(-kx-206*ks,-ky-30*ks);pic(c,'d_kal',kx,ky,420*ks,520*ks);
  for(let i=13;i>=0;i--)if(T<T4[i]&&(i==0||T>=T4[Math.max(0,i-2)]))listok(c,i+1,cx_,cy_,0,ks,1);pic(c,'d_skoba',kx,ky+64*ks,420*ks,120*ks);c.restore();
  const Q=1210,Y=1000,let_=i=>{const p=u(T,T4[i],T4[i]+.78),F=PO(i),e=1-Math.pow(1-p,1.5);return[lerp(cx_,F[0],e),lerp(cy_,F[1],p*p)-240*Math.sin(Math.PI*Math.pow(p,.8))*(1-p*.4),lerp(0,F[2]+(i%2?5:-5),e),lerp(ks,.6,1-Math.pow(1-p,3)),p<.86?lerp(1,.75+.25*Math.cos(p*11+i),Math.min(1,p*5)):lerp(.6,.42,u(p,.86,1)),p]};
  // сначала упавшие за котом, потом кот, потом те, что перед ним
  const V=[];for(let i=0;i<14;i++)if(T>=T4[i])V.push([i,let_(i)]);for(const [i,q] of V)if(i%3==1||PO(i)[1]<Y&&q[5]>=1)listok(c,i+1,q[0],q[1],q[2],q[3],q[4]);
- ten(c,Q-30,Y+6,560,34,.34);const vz=ss(u(T,11.5,11.62)),d0=T-9.44;kot(c,'k_zaval',{x:Q,y:Y,s:.7,T,sy:1-.02*spr(d0,3,7),r:.006*Math.sin(T*2),zr:[lerp(5*Math.sin(T*7),-26,vz),lerp(3*Math.cos(T*5),-34,vz)],hv:-4+8*spr(T-11.5,2.4,4)*(T>11.5?1:0),uh:[T>11.5?5*spr(T-11.5,4,5):0,T>11.5?-5*spr(T-11.5,4,5):0],ml:[[9.8,.06],[11.46,.05]],og:{h:lerp(.15,.09,u(T,10.06,11.6)),st:{n:1-u(T,10.4,11.4),z:u(T,10.4,11.4)},dy:10}});
+ ten(c,Q-30,Y+6,560,34,.34);const vz=ss(u(T,11.5,11.62)),d0=T-9.44;kot(c,'k_zaval',{x:Q,y:Y,s:.7,T,r:.006*Math.sin(T*2),zr:[lerp(5*Math.sin(T*7),-26,vz),lerp(3*Math.cos(T*5),-34,vz)],hv:-4+8*spr(T-11.5,2.4,4)*(T>11.5?1:0),uh:[T>11.5?5*spr(T-11.5,4,5):0,T>11.5?-5*spr(T-11.5,4,5):0],ml:[[9.8,.06],[11.46,.05]],og:{h:lerp(.15,.09,u(T,10.06,11.6)),st:{n:1-u(T,10.4,11.4),z:u(T,10.4,11.4)},dy:10}});
  for(const [i,q] of V)if(i%3!=1&&PO(i)[1]>=Y&&q[5]>=1)listok(c,i+1,q[0],q[1],q[2],q[3],q[4]);for(const [i,q] of V)if(i%3!=1&&q[5]<1)listok(c,i+1,q[0],q[1],q[2],q[3],q[4]);c.restore()}
 // ---- 4г. «…и только из-за телефона»: телефон в лапах, лента летит
 const SW4=[12.2,12.62,12.98,13.3];

@@ -2,7 +2,8 @@
 
 python3 library/nabor/upakovat.py СПИСОК.json      [{"s": имя, "f": путь к PNG}, …]; описания — opis.json
 Точка в точку: где слой непрозрачен хоть немного, цвет и прозрачность те же, что в исходном PNG (проверяется сразу).
-Новые слои дописываются, старые не трогаются (--zanovo — переписать)."""
+Новые слои дописываются, старые не трогаются (--zanovo — переписать). Новый или изменённый слой движок не возьмёт, пока его не
+посмотрели: дальше osmotr.py --list, глазами, --prinyat."""
 
 import json
 import os
@@ -15,6 +16,8 @@ from PIL import Image
 
 D = os.path.dirname(os.path.abspath(__file__))
 Image.MAX_IMAGE_PIXELS = None
+J = os.path.join(D, 'nabor.json')
+STAR = json.load(open(J, encoding='utf-8')) if os.path.exists(J) else {}
 
 
 def chit(p):
@@ -73,6 +76,11 @@ def odna(z):
         else:
             polnye.append((s, a))
             im = a
+        # те же точки — тот же файл: отпечаток не меняется, и осмотренный слой остаётся принятым (dopusk.json)
+        st = STAR.get(s, {})
+        if os.path.exists(p) and all(st.get(k) == e.get(k) for k in ('p', 'w', 'h', 'ot', 'r')) and np.array_equal(chit(p), im):
+            out.append((s, st))
+            continue
         Image.fromarray(im).save(p, lossless=True, quality=75, method=4)
         q = np.array(Image.open(p).convert('RGBA'))
         q[q[..., 3] == 0] = 0
@@ -84,8 +92,7 @@ def odna(z):
 
 def main():
     op = json.load(open(os.path.join(D, 'opis.json'), encoding='utf-8'))
-    J = os.path.join(D, 'nabor.json')
-    N = json.load(open(J, encoding='utf-8')) if os.path.exists(J) else {}
+    N = dict(STAR)
     S = [(q['s'], q['f']) for q in json.load(open(sys.argv[1]))]
     if '--zanovo' not in sys.argv:
         S = [(s, f) for s, f in S if s not in N]

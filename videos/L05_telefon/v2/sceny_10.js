@@ -7,7 +7,7 @@ const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 29. «За работой то же самое»: телефон выезжает из-под стола, та же рука забирает его прямо из лапы
 const G29=151.52,FC=[1092,1226],FS=.784,NK=.44,FA=NK-.262;
 function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1000,.63],[1330,798,.79],ss(u(T,148.55,149.35))):naezd([1330,798,.79],[1326,788,.81],ss(u(T,150.4,151.5))),tr=d>0?spr(d,8,10)*6:0;c.save();kam(c,m[0],m[1]+tr,m[2]);
- const vy=eo(u(T,148.72,149.12)),d1=T-149.1,sv=ss(u(T,149.3,149.6))*(d<0?1:0),gl=ss(u(T,148.5,148.72)),cl=ss(u(T,150.55,150.8)),h=d>0?hop(T,G29+.02,26):{y:0,sy:1,sx:1};
+ const vy=eo(u(T,148.72,149.12)),d1=T-149.1,sv=ss(u(T,149.3,149.6))*(d<0?1:0),gl=ss(u(T,148.5,148.72)),cl=ss(u(T,150.55,150.8)),h=d>0?hop(T,G29+.02,26):{y:0};
  const kk=eo(u(T,G29,G29+.62)),TP=[lerp(FC[0],2360,kk),lerp(FC[1],210,kk)-150*Math.sin(Math.PI*kk)];
  // взгляд: ноутбук → вниз на телефон → рука → вслед телефону
  const zx=d>0?lerp(-30,26,kk):lerp(lerp(0,-58,gl),16,cl*.6),zy=d>0?lerp(30,-52,kk):lerp(lerp(4,52,gl),6,cl*.6);
@@ -56,6 +56,6 @@ c.save();c.translate(hx,hy+20);c.scale(.84,.84);pic(c,'d_kolp',-300,-600,600,700
  // лист: «Отчёт» ложится на бумагу в её же наклоне
  c.save();put(c,[[772,1742],[1225,1682],[1640,1852],[1580,1890],[1026,1890]]);c.clip();if(sv>0){c.fillStyle='rgba(255,236,170,'+(.55*sv)+')';c.fillRect(700,1650,1000,260)}c.setTransform(...(()=>{const t=c.getTransform(),A=[.991,-.131],B=[.926*1.25,.379*1.25];return[t.a*A[0]+t.c*A[1],t.b*A[0]+t.d*A[1],t.a*B[0]+t.c*B[1],t.b*B[0]+t.d*B[1],t.a*772+t.c*1742+t.e,t.b*772+t.d*1742+t.f]})());bukvy(c,'Отчёт',226,112,112,T,200.86,{al:'c',dt:.05,ob:0,col:'#3b2d2a'});for(let i=0;i<4;i++)lin_(c,[[50,158+i*34],[50+350*u(T,201.2+i*.14,201.5+i*.14),158+i*34]],6,'#b7a89c',i);c.restore();
  for(let i=0;i<12;i++){const t0=200.6+i*.21,k=u(T,t0,t0+1.1);if(k<=0||k>=1)continue;zvezda(c,880+hash(i*3.1)*640,1760-hash(i*1.7)*40-k*260,(12+12*hash(i))*Math.sin(Math.PI*k),i%3?'#ffd23f':'#fff3c4')}c.restore()}
-const PL=[[145.72,'s29',s29,[...KT('z_nbt'),'nbt_lapa','tel_zad','bumaga','r_tel','r_pust','r_bol','ogon_n',...X.SL]],[152.94,'s30',s30,[...SLT,...X.SL,'nb_pered','bumaga','ik_tt','r_tel','r_pust','r_bol','lapa_kota','ogon_n',...Array.from({length:20},(_,i)=>'ek_s'+i)]],
+const PL=[[145.72,'s29',s29,[...KT('z_nbt'),'nbt_lapa','tel_zad','bumaga','r_tel','r_pust','r_bol','r_rukav','ogon_n',...X.SL]],[152.94,'s30',s30,[...SLT,...X.SL,'nb_pered','bumaga','ik_tt','r_tel','r_pust','r_bol','r_rukav','lapa_kota','ogon_n',...Array.from({length:20},(_,i)=>'ek_s'+i)]],
  [186.95,'s35a',s35a,[...SLT,...KT('kn_a'),...KT('kn_b'),'mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','ogon_n']],[189.75,'s35b',s35b,[...SLT,...KT('kn_a'),...KT('kn_b'),'mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','ogon_n']],[194.92,'s36',s36,[...KT('z_okno'),'d_kolp','v_tlezh','ogon_n','ogon_z']]];
 module.exports={PL};

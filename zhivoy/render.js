@@ -12,7 +12,8 @@ const cfg=fs.existsSync(dir+'/rolik.json')?JSON.parse(fs.readFileSync(dir+'/roli
 const FA={};function kuski(f){if(FA[f])return FA[f];const L=fs.readFileSync(f,'utf8').split('\n'),B=[];for(const l of L){if(/^\S/.test(l)&&!/^\/\//.test(l)&&!/^[}\])]/.test(l))B.push(l);else if(B.length&&!/^\/\//.test(l))B[B.length-1]+='\n'+l}
  const I={};for(const b of B){const m=b.match(/^(?:async\s+)?function\s+([\w$]+)/);if(m)I[m[1]]=b;else if(/^(const|let|var)\b/.test(b))for(const q of b.matchAll(/(?:^(?:const|let|var)\s+|[,}\]\)'"\d\s])([A-Za-z_$][\w$]*)\s*=(?![=>])/g))I[q[1]]=I[q[1]]||b}return FA[f]={B,I}}
 function tekst(f,nach){const {I}=kuski(f),V_=new Set(),Q=[nach],D=[];while(Q.length){const s=Q.pop();for(const m of s.matchAll(/[A-Za-z_$][\w$]*/g)){const b=I[m[0]];if(b&&!V_.has(b)){V_.add(b);D.push(b);Q.push(b)}}}return nach+D.sort().join('')}
-const razm=n=>{const e=SL.NABOR[n];if(e)return n+e.b+(e.ot||'');for(const x of ['.webp','.png'])try{const q=fs.statSync(dir+'/sloi/'+n+x);return n+q.size+Math.round(q.mtimeMs)}catch(_){ }return n};
+// слой — по отпечатку его байтов, а не по размеру файла: правка, не изменившая размер, раньше оставляла в ролике старый рисунок
+const OTP={},razm=n=>{const b=SL.osn(n);return n+(OTP[b]??=SL.otpechatok(b))};
 // отпечаток движка: только те файлы, которые ролик загрузил; из rend.js — только рисование кадра, без команд
 const chast=(f,s)=>/rend\.js$/.test(f)?s.slice(s.indexOf('function rolik'),s.indexOf('// проверочные кадры')):s;
 const DV=(V.PER.length&&require('./perehody.js'),sha(Object.keys(require.cache).filter(f=>f.startsWith(__dirname+path.sep)&&!/node_modules|render\.js$/.test(f)).sort().map(f=>chast(f,fs.readFileSync(f,'utf8'))).join('')+['pozy','zrachki','lapy'].map(n=>fs.readFileSync(__dirname+'/../library/nabor/'+n+'.json','utf8')).join('')));

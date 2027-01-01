@@ -10,7 +10,7 @@ function s37(c,T){S('s37')(c,T);const p=back(u(T,205.5,205.75),1.4);if(p<=0)retu
 // ---- 3:37–3:45. «Ответь на один вопрос»: стол размыт, кот смотрит на зрителя; уходит — и на столе видно, о чём вопрос
 function s39(c,T){vedushchiy(c,T,217.2,219.46,g=>S('s39')(g,T),{x:520,kiv:[218.02,218.68],nad:g=>zag(g,T,[[['ОДИН',218.58]],[['ВОПРОС',218.7]]],1420,390,140,{do_:219.42})})}
 // ---- 3:45–3:50. «Это проверяли в исследовании»: на стол ложится сама статья, потом она уезжает и вырастает Техас
-function s41a(c,T){bel(c);const uh=ei(u(T,226.98,227.26)),k=eo(u(T,225.26,225.6)),d=T-225.54;if(T>226.9)S('s41a')(c,T);else{const h=hop(T,225.3,20);c.save();kam(c,960,540+(d>0?spr(d,8,12)*5:0),1);c.save();c.translate(1330+600*(1-0)-lerp(0,600,0)+lerp(500,0,eo(u(T,225.15,225.6))),0);c.save();c.translate(230-600,1400+h.y);c.rotate(.012*Math.sin(T*1.5));c.scale(.74,.74);pic(c,'uf_n',-440,-1870);glUch(c,kf(T,[[225.2,[-.9,.1]],[226.3,[-.9,.1]],[226.42,[0,.05],eo]]));c.restore();c.restore();c.restore()}
+function s41a(c,T){bel(c);const uh=ei(u(T,226.98,227.26)),k=eo(u(T,225.26,225.6)),d=T-225.54;c.save();if(d>0&&T<227)c.translate(0,-5*spr(d,8,12));S('s41a')(c,T);c.restore();
  if(uh<1&&T>225.2){c.save();c.translate(-1500*uh,-140*uh);statya(c,'ward2017',lerp(-900,620,k),640,.70,-.035-.12*(1-k)-.1*uh,{vid:'stopka',vys:1-k});c.restore()}
  zag(c,T,[['ИССЛЕДОВАНИЕ',226.17],['2017',226.5]],598,170,94,{do_:227.0})}
 // ---- 3:58–4:04. Три стопки ответов подписаны: у кого где лежал телефон
@@ -25,7 +25,7 @@ function s42b(c,T){bel(c);const k=io(u(T,243.78,243.8));c.save();c.translate(190
 function s47a(c,T){S('s47a')(c,T+.5*ss(u(T,276.2,277)))}
 function s47s(c,T){bel(c);const k=eo(u(T,272.78,273.1)),d=T-273.1;c.save();kam(c,960,540+(d>0?spr(d,8,12)*5:0),1+.03*u(T,272.7,274.4));statya(c,'gruning2023',960,lerp(1500,640,k),1.04,.02+.1*(1-k),{vid:'lenta',vys:1-k});c.restore();zag(c,T,[['ЭТО',272.92],['ТОЖЕ',273.24],['ПРОВЕРЯЛИ',273.46]],960,150,104)}
 // ---- 4:38–4:43. «В каждом третьем случае»: строка из статьи над рядом телефонов
-function s47b(c,T){S('s47b')(c,T);const e=eo(u(T,278.5,278.8));if(e>0)poloska(c,'gruning2023','on average 36% of the times participants attempted opening a target app, they closed that app again',960,lerp(-200,126,e),.80,.008,ss(u(T,279.0,281.4)),{w:1900,z:66})}
+function s47b(c,T){S('s47b')(c,T);const e=eo(u(T,278.5,278.8));if(e>0)poloska(c,'gruning2023','on average 36% of the times participants attempted opening a target app, they closed that app again',960,lerp(-200,142,e),.80,.008,ss(u(T,279.0,281.4)),{w:1900,z:66})}
 // ---- 4:43–4:47. «За шесть недель — на треть реже»: лапы отстают от телефона, на листе падает линия
 const LP=[-66,-114,5,33,61.5,90,118.5,147,175].map(a=>a*R),OTST=[1,3,7];
 function s47c(c,T){bel(c);const nd=clamp(Math.floor((T-283.24)/.36)+1,0,6)*(T>283.24?1:0),d=T-286.0,z=lerp(1.0,1.04,u(T,282.9,287));c.save();kam(c,960,540+(d>0?spr(d,8,12)*7:0),z);svet(c,960,600,560,'255,214,110',.3);
@@ -35,7 +35,7 @@ function s47c(c,T){bel(c);const nd=clamp(Math.floor((T-283.24)/.36)+1,0,6)*(T>28
  const e=eo(u(T,283.0,283.3));klet(c,lerp(-500,404,e),262,680,440,-.02,{len:'zh',lx:.5,kl:40,d:g=>{grafik(g,T,86,350,520,280,[[.04,.87],[.23,.83],[.42,.76],[.61,.69],[.8,.62],[.98,.58]],283.3,285.6,{col:'#35b55f',zal:'rgba(120,214,122,.22)'});bukvy(g,'открывают ленту',360,60,46,T,283.2,{ob:0,dt:.02});for(let i=0;i<6;i++)bukvy(g,String(i+1),107+i*98,404,44,T,283.24+i*.36,{ob:0});
   // насколько упало: ровная черта от начала и стрелка вниз на треть
   const s1=u(T,285.8,286.1);if(s1>0){g.save();g.setLineDash([12,12]);lin_(g,[[107,106],[lerp(107,612,s1),106]],5,'#8a8078',0);g.restore()}strelka(g,[[612,112],[614,150],[612,190]],u(T,286.02,286.3),{w:8,col:'#e2433f'});
-  bukvy(g,'на треть',330,262,82,T,285.62,{ob:14,col:'#e2433f'});bukvy(g,'реже',330,334,82,T,285.98,{ob:14,col:'#e2433f'})}});
+  bukvy(g,'на треть',330,248,76,T,285.62,{ob:14,col:'#e2433f'});bukvy(g,'реже',330,317,76,T,285.98,{ob:14,col:'#e2433f'})}});
  // шесть недель квадратиками
  for(let i=0;i<6;i++){const on=i<nd,k=u(T,283.24+i*.36,283.38+i*.36),x=1420+(i%3)*128,y=112+Math.floor(i/3)*128;c.save();c.translate(x,y);c.scale(1+.25*Math.sin(Math.PI*k),1+.25*Math.sin(Math.PI*k));put(c,ugl(-56,-56,112,112,20));c.fillStyle=on?'#6fd36f':'#f3ede8';c.fill();lin_(c,ugl(-56,-56,112,112,20),6,on?TU:'#cbbfb6',i,true);if(on)galka(c,0,4,1.3,k,'#fff');c.restore()}
  if(T>283.2)bukvy(c,'6 недель',1548,384,92,T,283.24,{ob:20});c.restore()}

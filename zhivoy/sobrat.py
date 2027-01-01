@@ -1,8 +1,10 @@
 """Весь ролик одной командой: python3 zhivoy/sobrat.py ПАПКА [--imya ролик.mp4] [--mb 95] [--bez-proverki]
 
-1. считает сцены, которые изменились (render.js), и рядом — звук (zvuk.py);
-2. склеивает: куски уже сжаты в качестве сдачи, поэтому это секунды и без второго сжатия;
-3. проверяет готовый файл (proverka.py).
+1. страж (strazh.js) осматривает каждую сцену и переход: сплющенное, отражённое, слишком мелкое, непросмотренный слой, лапа с обрубком;
+   за ним proverka.py --sceny: надписи, срезы, край кадра, лучи. Нашли — сборка встаёт до рендера;
+2. считает сцены, которые изменились (render.js), и рядом — звук (zvuk.py); страж стоит и здесь, на каждом кадре;
+3. склеивает: куски уже сжаты в качестве сдачи, поэтому это секунды и без второго сжатия;
+4. проверяет готовый файл (proverka.py --kadry).
 --mb N — ещё и копия не больше N МБ, ИМЯ_malyy.mp4: в GitHub не проходит файл больше 100 МБ."""
 
 import argparse
@@ -28,6 +30,14 @@ def kadrov(f):
     o = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', f],
                        capture_output=True, text=True, check=True).stdout
     return int(o.strip().rstrip(','))
+
+
+def strazh(d, k=3):
+    """Осмотр всех сцен до рендера, в k процессов (больше трёх — не хватит памяти на большом ролике)."""
+    sr = {**os.environ, 'DO': str(json.load(open(d + '/rolik.json', encoding='utf-8'))['dlina'])}
+    P = [subprocess.Popen(['node', Z + '/rend.js', d, 'proba', str(i), str(k)], env=sr) for i in range(k)]
+    if any([p.wait() for p in P]):
+        raise SystemExit('✗ остановился до рендера: страж не пропустил то, что выше. Чинить сцену или слой, не стража')
 
 
 def skleit(spisok, zvuk, kuda):
@@ -72,6 +82,12 @@ def main():
     ku, t0 = d + '/kuski', time.time()
     kuda = os.path.join(d, z.imya or json.load(open(d + '/rolik.json', encoding='utf-8'))['nazvanie'] + '.mp4')
     os.makedirs(ku, exist_ok=True)
+    strazh(d)
+    print(f'страж: замечаний нет, {time.time() - t0:.0f} с', flush=True)
+    if not z.bez_proverki:
+        if subprocess.run([sys.executable, Z + '/proverka.py', d, '--sceny']).returncode:
+            raise SystemExit('✗ остановился до рендера: исправить сцены выше или записать в rolik.json, почему так задумано')
+        print(f'сцены проверены, {time.time() - t0:.0f} с', flush=True)
     zv = subprocess.Popen([sys.executable, Z + '/zvuk.py', d])
     r = subprocess.run(['node', Z + '/render.js', d, '--bez-skleyki']).returncode
     if zv.wait() or r:
@@ -86,7 +102,7 @@ def main():
     os.replace(vrem, kuda)
     mb = os.path.getsize(kuda) / 1e6
     print(f'готово: {kuda}, {mb:.0f} МБ, кадров {n}; сцены и звук {t1 - t0:.0f} с, склейка {time.time() - t1:.0f} с', flush=True)
-    kod = 0 if z.bez_proverki else subprocess.run([sys.executable, Z + '/proverka.py', d, kuda]).returncode
+    kod = 0 if z.bez_proverki else subprocess.run([sys.executable, Z + '/proverka.py', d, kuda, '--kadry']).returncode
     if z.mb:
         malaya(ku, ku + '/spisok.txt', ku + '/zvuk.wav', kuda[:-4] + '_malyy.mp4', z.mb)
     sys.exit(kod)

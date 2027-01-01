@@ -16,7 +16,7 @@ function s43a(c,T){bel(c);const pd=u(T,247.28,247.56),d0=T-247.56,tf=u(T,248.26,
  else if(!kr){flat(c,0,ot>0?SGB:1900)}else flat(c,0,yr);
  if(d0>0&&d0<.5)pyl(c,T,247.56,PX,YT+PH-60,10,{r:30,v:420,w:620});
  // телефон: лежит поперёк, нижний край торчит наружу
- const kon=(cs,zad,al)=>{c.save();c.translate(TX,kr?yr:TY);c.scale(1,cs);c.beginPath();c.rect(PX+PW/2-TX-2,-400,500,800);c.clip();if(zad){c.rotate(-Math.PI/2);pic(c,'tel_zad',-321*TS*.71,-588*TS*.775,642*TS*.71,1176*TS*.775)}else tel(c,0,0,TS,-Math.PI/2,g=>ek(g,T),{ten:0});c.restore()};
+ const kon=(cs,zad,al)=>{c.save();c.translate(TX,kr?yr:TY);c.scale(1,cs);c.beginPath();c.rect(PX+PW/2-TX-2,-400,500,800);c.clip();if(zad){c.rotate(-Math.PI/2);pic(c,'tel_zad',-321*TS*.742,-588*TS*.742,642*TS*.742)}else tel(c,0,0,TS,-Math.PI/2,g=>ek(g,T),{ten:0,persp:1});c.restore()};
  const ek=(g,T)=>{lenta(g,T,Math.max(0,(T-248.4)*1.1),{i0:5,d:1});const k=1-u(T,250.02,250.16);if(k<1){g.save();g.globalAlpha=1-k;g.fillStyle='#17161c';g.fillRect(0,0,EW,EH);g.restore()}};
  if(tf>0&&!kr){const e=tf*tf,s=lerp(1.55,1,e);c.save();c.translate(lerp(TX+420,TX,eo(tf)),lerp(TY-260,TY,e));tel(c,0,0,TS*s,-Math.PI/2+(1-e)*.5,g=>ek(g,T),{ten:1,vys:.2+(1-e)*2});c.restore();if(dt>0)shtrP(c,TX,TY,920*TS,464*TS,u(dt,0,.24),{n:16,w:13,dl:46,otst:16,q:7})}
  // нижний край накрывает телефон
@@ -42,7 +42,7 @@ function s43b(c,T){bel(c);const A=[2122,700,1.06],B=[576,1010,1.68],C=[1340,1010
 // ---- 43в. «глубоко в шкафу»: изнутри
 function s43v(c,T){const t0=254.8,l=255.22,d=T-l,z=.595*(1+.03*u(T,t0,256.2));bel(c);c.save();kam(c,1680,945+spr(d,6,9)*10*(d>0?1:0),z);pic(c,'shk3_ram');c.save();c.beginPath();c.rect(1370,572,604,410);c.clip();c.translate(1369,571);c.scale(606/1920,606/1920);X.ekr(c,T,{chas:'1120'});c.restore();
  const Y=T<255.02?lerp(980,-130,eo(u(T,t0-.06,255.02))):T<l?lerp(-130,0,Math.pow(u(T,255.02,l),2)):0,Yb=T<255.02?lerp(980,-214,eo(u(T,t0-.06,255.02))):T<l?lerp(-214,0,Math.pow(u(T,255.02,l),2)):0,uh=ss(u(T,255.55,255.8)),Q=1663,pol=()=>{c.save();c.beginPath();c.rect(400,128,2560,1504);c.clip()},sv=()=>pic(c,'p_rulon',1660-630*1.02,1846+Yb-524*1.02,1320*1.02,600*1.02);
- pol();kot(c,'shk_kot',{x:Q,y:1601+Y+uh*26,s:.93,T,sy:d>0?1-.012*spr(d,3.6,7):1,uh:[d>0?5*spr(d,4,6):0,d>0?-5*spr(d,4,6):0],ml:[[255.48,.05]],og:{h:.205,st:'n'}});if(T<255.02)sv();c.restore();
+ pol();kot(c,'shk_kot',{x:Q,y:1601+Y+uh*26,s:.93,T,uh:[d>0?5*spr(d,4,6):0,d>0?-5*spr(d,4,6):0],ml:[[255.48,.05]],og:{h:.205,st:'n'}});if(T<255.02)sv();c.restore();
  if(d>0){shtr(c,1660,1800,690,850,5,Math.PI*.95,Math.PI*1.12,u(d,0,.24),18,2);shtr(c,1660,1800,690,850,5,-.38,.16,u(d,0,.24),18,6)}
  const k=io(u(T,255.6,255.98));if(k>0){const a=94*(1-k)*R,L=1288,q=1/(1+L*Math.sin(a)/4850),xs=1680-(1285-L*Math.cos(a))*q,V=[1082-957*q,1082+553*q],t=.06+.3*k;c.save();c.beginPath();c.rect(400,122,2560,1510);c.clip();stvorka(c,404,xs,[125,1635],V,{im:'dver_vn',t});stvorka(c,2956,3360-xs,[125,1635],V,{im:'dver_vn',t});c.restore();c.save();put(c,[[380,650],[395,700],[420,850],[449,1000],[452,1130],[470,1300],[462,1332],[380,1350]]);c.clip();pic(c,'shk3_ram');c.restore()}
  if(T>=255.02){ten(c,1640,1838,640,40,.45*(1+Yb/214));sv()}
@@ -54,10 +54,10 @@ function s44(c,T){bel(c);const d=T-B44,m=naezd([1500,1055,.555],[1540,1045,.585]
  // телефон в рост кота, лента живая; барьер упал — лента замерла и поблёкла
  const zm=ss(u(T,B44,B44+.2)),pp=(Math.min(T,B44)-256)*1.15;tel(c,1822,1086,1.74,0,g=>{lenta(g,Math.min(T,B44+.05),pp-Math.floor(pp)<.35?Math.floor(pp)+io((pp%1)/.35):Math.floor(pp)+1,{i0:1,d:1});if(zm>0){g.fillStyle='rgba(30,34,60,'+(.42*zm)+')';g.fillRect(0,0,EW,EH)}},{ten:1});
  // кот тянется, получает по лапе, пробует ещё раз
- const h=d>0?hop(T,B44,44):{y:0,sy:1,sx:1},ot=d>0?-74*Math.exp(-d*3.2)*Math.cos(d*7)*(d<1.2?1:0):0,x=865+58*ss(u(T,256.6,257.3))*(d<0?1:0)+ot+38*nz;
+ const h=d>0?hop(T,B44,44):{y:0},ot=d>0?-74*Math.exp(-d*3.2)*Math.cos(d*7)*(d<1.2?1:0):0,x=865+58*ss(u(T,256.6,257.3))*(d<0?1:0)+ot+38*nz;
  // штрихи удара — за котом: на морду не ложатся
  if(d>0){shtr(c,1520,1260,110,250,8,-2.4,-.7,u(d,0,.24),19,4);shtr(c,1520,1290,110,250,8,.7,2.4,u(d,0,.24),19,6)}for(const t of [259.3,260.24])if(T>t)shtr(c,1500,1262,90,170,6,-2.6,-.5,u(T,t,t+.2),14,2);
- kot(c,'k_bar',{x,y:1905+h.y,s:1,sy:h.sy,sx:h.sx,r:.02*nz-(d>0?.03*spr(d,2.4,5):0),T,zr:[d>0?kf(T,[[B44,8],[B44+.1,34,eo],[258.6,34],[258.8,-18,eo],[259.0,16,eo]]):12,d>0?kf(T,[[B44,0],[B44+.1,24,eo],[258.6,24],[258.8,2,eo],[259.0,8,eo]]):-10],hv:6*Math.sin(T*(d<0?6:2.4)),uh:[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0],ml:[[256.7,.05],[258.7,.05],[259.9,.06]],og:{h:d>0?.12:.17,st:'n'}});
+ kot(c,'k_bar',{x,y:1905+h.y,s:1,r:.02*nz-(d>0?.03*spr(d,2.4,5):0),T,zr:[d>0?kf(T,[[B44,8],[B44+.1,34,eo],[258.6,34],[258.8,-18,eo],[259.0,16,eo]]):12,d>0?kf(T,[[B44,0],[B44+.1,24,eo],[258.6,24],[258.8,2,eo],[259.0,8,eo]]):-10],hv:6*Math.sin(T*(d<0?6:2.4)),uh:[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0],ml:[[256.7,.05],[258.7,.05],[259.9,.06]],og:{h:d>0?.12:.17,st:'n'}});
  // шлагбаум
  const a=d<0?-1.36*(1-Math.pow(u(T,257.2,B44),2.2))-(T<257.2?.012*Math.sin(T*9):0):-.06*Math.abs(Math.sin(d*17))*Math.exp(-d*6)+(nz>0?.012*Math.sin(T*50)*nz:0);
  c.save();c.translate(2550,1255);c.rotate(-a);pic(c,'shl_ruka',1499-2550,1177-1255);c.restore();pic(c,'shl_tumba',2391,1079);c.save();c.beginPath();c.arc(2550,1255,72,0,TAU);c.clip();c.translate(2550,1255);c.rotate(-a);pic(c,'shl_ruka',1499-2550,1177-1255);c.restore();
@@ -72,7 +72,7 @@ const V45=263.5,OT=265.2,TEX=1262;
 function s45(c,T){bel(c);const q=ss(u(T,262.9,263.5))*(1-ss(u(T,264.3,264.7))),m=naezd([1000,560,1],[984,560,1.08],q),m2=naezd(m,[1052,555,1.05],ss(u(T,265.3,266.6))),d=T-V45,d2=T-OT;c.save();kam(c,m2[0],m2[1]+(d>0?spr(d,8,12)*3:0),m2[2]);
  const vd=T<266.2?eo(u(T,265.42,265.9))*.3:lerp(.3,1,ss(u(T,266.2,267.5)))*(1-.55*ss(u(T,268.1,269.05))),gr=T>265.5?Math.max(0,vd-.3)/.7:0;
  // кот дышит вместе с экраном
- const ud=T<262.9;ten(c,596,1024,325,28,.4);kot(c,'kot_tel2',{x:596,y:1020,s:.74,T,dyh:.25+gr*.9,sy:1+.022*gr,sx:1+.012*gr,hv:4*Math.sin(T*2.1),uh:[d2>0?5*spr(d2,3,5):0,d2>0?-5*spr(d2,3,5):0],ml:[[262.2,.05],[264.8,.05],[266.9,.25]],og:{h:.13+.03*gr,st:'n'}});
+ const ud=T<262.9;ten(c,596,1024,325,28,.4);kot(c,'kot_tel2',{x:596,y:1020,s:.74*(1+.016*gr),T,dyh:.25+gr*.9,hv:4*Math.sin(T*2.1),uh:[d2>0?5*spr(d2,3,5):0,d2>0?-5*spr(d2,3,5):0],ml:[[262.2,.05],[264.8,.05],[266.9,.25]],og:{h:.13+.03*gr,st:'n'}});
  const pin=T>265.42;tel(c,TEX,560,1.02,.03+.008*Math.sin(T*1.8),g=>{if(T<264.42)spisok(g,T,T>V45?back(u(T,V45,V45+.18),2):0);else if(!pin){domoy(g,T,{});const n=back(u(T,OT,OT+.12),2);if(d2>0&&d2<.22){g.fillStyle='rgba(0,0,0,'+(.5*n)+')';g.fillRect(0,0,EW,EH)}}
   else{const n=T<266.92?null:T<267.7?15:Math.round(lerp(15,40,io(u(T,267.72,268.0))));const pz=T>266.9?T<267.72?0:io(u(T,267.72,268.0)):null;vansek(g,T,vd,T<266.24?null:T<268.1?'вдох':'выдох',n,{nm:1,pz,tn:T<267.72?266.92:268.0})}},{ten:1});
  // лапа жмёт
