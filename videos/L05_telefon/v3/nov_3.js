@@ -14,8 +14,8 @@ function s41a(c,T){bel(c);const uh=ei(u(T,226.98,227.26)),k=eo(u(T,225.26,225.6)
  if(uh<1&&T>225.2){c.save();c.translate(-1500*uh,-140*uh);statya(c,'ward2017',lerp(-900,620,k),640,.70,-.035-.12*(1-k)-.1*uh,{vid:'stopka',vys:1-k});c.restore()}
  zag(c,T,[['ИССЛЕДОВАНИЕ',226.17],['2017',226.5]],598,170,94,{do_:227.0})}
 // ---- 3:58–4:04. Три стопки ответов подписаны: у кого где лежал телефон
-function s42a(c,T){S('s42a')(c,T);const m=naezd([1916,905,.418],[1916,902,.424],u(T,238.1,242.2)),m2=naezd(m,[2880,1040,.575],io(u(T,242.3,242.98)));if(T>242.5)return;c.save();c.globalAlpha=1-u(T,242.3,242.5);kam(c,...m2);
- [['на столе',470,238.5],['в сумке',1790,238.72],['за дверью',3236,238.94]].forEach(([s,x,t],i)=>bukvy(c,s,x,470,150,T,t,{ob:0,dt:.02,col:i==2?'#2fa84f':'#e2433f'}));c.restore()}
+function s42a(c,T){S('s42a')(c,T);const m=naezd([1916,905,.418],[1916,902,.424],u(T,238.1,242.2)),m2=naezd(m,[2876,1040,.535],io(u(T,242.3,242.98)));if(T>242.5)return;c.save();c.globalAlpha=1-u(T,242.3,242.5);kam(c,...m2);
+ [['на столе',470,238.5],['в сумке',1790,238.72],['за дверью',3330,238.94]].forEach(([s,x,t],i)=>bukvy(c,s,x,470,150,T,t,{ob:0,dt:.02,col:i==2?'#2fa84f':'#e2433f'}));c.restore()}
 // ---- 4:04–4:07. «Даже выключенный телефон мешал»: полоска из статьи, строка под маркером и перевод от руки
 function s42b(c,T){bel(c);const k=io(u(T,243.78,243.8));c.save();c.translate(190,262);c.scale(.8,.8);S('s42b')(c,T);c.restore();
  const e=eo(u(T,243.84,244.12));if(e>0){poloska(c,'ward2017','the mere presence of these devices reduces available cognitive capacity',960,lerp(-160,118,e),.86,-.012,ss(u(T,244.2,245.5)),{w:1950,z:62});lentochka(c,250,lerp(-200,42,e),150,42,-.3,'zh');lentochka(c,1680,lerp(-200,36,e),150,42,.22,'zh')}

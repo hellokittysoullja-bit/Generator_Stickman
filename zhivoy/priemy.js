@@ -3,7 +3,7 @@
 // кот-ведущий перед размытой сценой, шкала времени, термометр, человечки, стрелка с подписью от руки.
 // Первый параметр c — холст, T — время ролика, t0 — когда начать, k — ход 0…1. Всё в координатах кадра 1920×1080.
 const M=require('./mir.js'),D=require('./detali.js'),fs=require('fs'),{GlobalFonts}=require('./holst.js');
-const {createCanvas,cx,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,zt,lin_,ugl,put,akv,pic,kot,ten,shtr,TU,R,krP,IMG,ogon}=M,SH=__dirname+'/../assets/fonts/';
+const {createCanvas,cx,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,zt,lin_,ugl,put,akv,pic,kot,ten,shtr,TU,R,krP,IMG,ogon}=M,{NABOR}=require('./sloy.js'),SH=__dirname+'/../assets/fonts/';
 GlobalFonts.registerFromPath(__dirname+'/shrift/Onest900.ttf','Onest900');for(const [f,n] of [['anchors/RubikSprayPaint-Regular','Sprey'],['quote/STIXGeneral','Stix'],['quote/STIXGeneralBol','StixB'],['quote/STIXGeneralItalic','StixI']])GlobalFonts.registerFromPath(SH+f+'.ttf',n);
 const mer=createCanvas(8,8).getContext('2d'),shir=(s,f)=>{mer.font=f;return mer.measureText(s).width};
 // ---------- крупная надпись: слова встают на свои слова голоса
@@ -60,10 +60,10 @@ const KS=[];function kartochka(c,T,f,x,y,w,r,o={}){const m=w/1920,h=w*9/16,p=o.p
 const RZ=[createCanvas(W,H),createCanvas(480,270),createCanvas(480,270)];function razmyt(c,f,k,o={}){if(k<=0){f(c);return}const g=cx(RZ[0]);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.save();g.fillStyle='#fff';g.fillRect(0,0,W,H);f(g);g.restore();const a=cx(RZ[1]),b=cx(RZ[2]);a.imageSmoothingQuality='high';a.drawImage(RZ[0],0,0,480,270);b.filter=`blur(${((o.r||5.4)*k).toFixed(2)}px)`;const q=.025*k;b.drawImage(RZ[1],-480*q,-270*q,480*(1+2*q),270*(1+2*q));b.filter='none';c.imageSmoothingQuality='high';if(k<.25)c.drawImage(RZ[0],-W*q,-H*q,W*(1+2*q),H*(1+2*q));c.save();c.globalAlpha*=Math.min(1,k/.25);c.drawImage(RZ[2],20*0,0,480,270,0,0,W,H);c.restore();c.fillStyle=`rgba(255,255,255,${(o.bel??.34)*k})`;c.fillRect(0,0,W,H)}
 // ---------- кот-ведущий — всегда наша кукла (kot_ved, эталон канала), другого ведущего нет. Сцена f размывается (кот из неё
 // уходит: skotom:1 — остаётся), ведущий вырастает от ног с перелётом и садится, дёргает ушами, машет хвостом, качает головой и говорит зрителю; в t1 уходит вниз, сцена снова резкая
-// o: x, y — где ноги, rost; kiv [сек,…] — кивки на словах; vopros сек — наклон головы на вопросе; vzg [[сек,'z'|[x,y]],…] — куда смотрит; nad(c) — слова
+// o: x, y — где ноги (хвост с огнём всегда в кадре: слишком крайний x сам сдвинется), rost; kiv [сек,…] — кивки на словах; vopros сек — наклон головы на вопросе; vzg [[сек,'z'|[x,y]],…] — куда смотрит; nad(c) — слова
 const ROSTV=t=>t<.4?.04+1.24*eo(u(t,0,.4)):1.28-.28*(.5-.5*Math.cos(Math.PI*u(t,.4,.95))),SEL=1.07,FLIK=t=>t<0||t>.35?0:t<.1?Math.sin(.5*Math.PI*t/.1):Math.exp(-(t-.1)/.07)*Math.cos(TAU*(t-.1)/.3);
 function vedushchiy(c,T,t0,t1,f,o={}){if(o.n&&o.n!='kot_ved')throw Error(`ведущий — только наша кукла kot_ved, а здесь «${o.n}»`);const k=T<t1?ss(u(T,t0,t0+.34)):1-ss(u(T,t1,t1+.3));razmyt(c,g=>{const q=M.FL.bezk;M.FL.bezk=o.skotom?0:T<t1?u(T,t0,t0+.14):1-u(T,t1,t1+.14);try{f(g,T)}finally{M.FL.bezk=q}},k,o);const t=T-t0-.12,uh=ei(u(T,t1-.04,t1+.26));if(t<=0||uh>=1)return;
- const n='kot_ved',S=require('./scena.js'),m=ROSTV(t),rost=o.rost||800,x=o.x??1230,y=(o.y??1036)+uh*1150,s=rost/M.POZ[n].ay*m,zh=u(t,.4,.7);let gr=zh*(2.2*Math.sin(TAU*t/2.9)+.7*noise(t*.9,3));
+ const n='kot_ved',S=require('./scena.js'),m=ROSTV(t),rost=o.rost||800,P0=M.POZ[n],s0=rost/P0.ay,x=clamp(o.x??1230,P0.ax*s0+16,W-(NABOR[n].w-P0.ax)*s0-20),y=(o.y??1036)+uh*1150,s=rost/M.POZ[n].ay*m,zh=u(t,.4,.7);let gr=zh*(2.2*Math.sin(TAU*t/2.9)+.7*noise(t*.9,3));
  (o.kiv||[]).forEach((q,i)=>{const a=T-q+.04;if(a>0&&a<.35)gr+=(i%2?-1:1)*2*Math.sin(Math.PI*a/.35)});if(o.vopros!=null)gr+=6.5*eo(u(T,o.vopros-.12,o.vopros+.35));
  const V=o.vzg||[[t0,'z']],g=q=>S.vzglyad(n,x,y,s,0,q);let i=V.length-1;while(i>0&&T<V[i][0])i--;const a=g(V[i][1]),b=i?g(V[i-1][1]):a,kk=eo(u(T,V[i][0],V[i][0]+.12)),zr=a.map((v,j)=>[lerp(b[j][0],v[0],kk)+4*noise(T*1.3,2),lerp(b[j][1],v[1],kk)+4*noise(T*1.1,7)]);
  if(uh<=0)ten(c,x,y-8,rost*.4*m,rost*.045*m,.3);

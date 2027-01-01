@@ -6,7 +6,7 @@ const {domik,KOL,komnatka,okno5,bukvy,ruka}=require('../../../zhivoy/detali.js')
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 29. «За работой то же самое»: телефон выезжает из-под стола, та же рука забирает его прямо из лапы
 const G29=151.52,FC=[1092,1226],FS=.784,NK=.44,FA=NK-.262;
-function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1015,.63],[1330,834,.79],ss(u(T,148.55,149.35))):naezd([1330,834,.79],[1326,826,.81],ss(u(T,150.4,151.5))),tr=d>0?spr(d,8,10)*6:0;c.save();kam(c,m[0],m[1]+tr,m[2]);
+function s29(c,T){bel(c);const d=T-G29,m=T<149.36?naezd([1545,1000,.63],[1330,798,.79],ss(u(T,148.55,149.35))):naezd([1330,798,.79],[1326,788,.81],ss(u(T,150.4,151.5))),tr=d>0?spr(d,8,10)*6:0;c.save();kam(c,m[0],m[1]+tr,m[2]);
  const vy=eo(u(T,148.72,149.12)),d1=T-149.1,sv=ss(u(T,149.3,149.6))*(d<0?1:0),gl=ss(u(T,148.5,148.72)),cl=ss(u(T,150.55,150.8)),h=d>0?hop(T,G29+.02,26):{y:0,sy:1,sx:1};
  const kk=eo(u(T,G29,G29+.62)),TP=[lerp(FC[0],2360,kk),lerp(FC[1],210,kk)-150*Math.sin(Math.PI*kk)];
  // взгляд: ноутбук → вниз на телефон → рука → вслед телефону
@@ -26,7 +26,7 @@ function voprosN(g,T){const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,
  const n=T>N30,k=n?1-.09*Math.max(0,1-(T-N30)*7):1;for(const [t,y,c1,on] of [['Да',594,'#e8edf6',0],['Нет',724,n?'#41c96a':'#ffffff',1]]){g.save();g.translate(203,y);if(on)g.scale(k,k);g.beginPath();g.roundRect(-150,-52,300,104,40);g.fillStyle=c1;g.globalAlpha=on||!n?1:.6;g.fill();g.lineWidth=7;g.strokeStyle=TU;g.stroke();g.font='62px Ruka800';g.textAlign='center';g.fillStyle=on&&n?'#fff':TU;g.fillText(t,0,22);g.restore()}}
 function s30(c,T){bel(c);const d=T-N30,uh_=ei(u(T,155.62,156.0)),m=T<157.5?naezd([960,610,1.5],[985,610,1.86],ss(u(T,155.6,156.3))):naezd([985,610,1.86],[985,712,1.86],ss(u(T,157.66,158.1))),ZK=157.2;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,14)*3:0),m[2]*(1+.02*u(T,156.3,158.7)));
  const pr=T<155.9?.22+.02*(T-153):lerp(.28,1,u(T,155.9,157.12)),se=Math.max(0,Math.round(20*(1-u(T,155.9,157.12))));
- X.ekr(c,T,{pech:T>157.95?(T-157.95)*1.9:0,kn:0,chas:'1431',ok:T<ZK+.22?{k:1-ei(u(T,ZK,ZK+.2)),pr,sek:se,t0:100}:null,got:T>ZK?1-u(T,157.72,157.84):0,kur:T>157.5?[lerp(1240,1010,io(u(T,157.8,158.1))),lerp(690,860,io(u(T,157.8,158.1)))]:null});pic(c,'nb_pered',-220,-130,2360,1760);
+ X.ekr(c,T,{pech:T>157.95?(T-157.95)*1.9:0,kn:0,chas:'1431',ok:T<ZK+.22?{k:1-ei(u(T,ZK,ZK+.2)),pr,sek:se,t0:100}:null,got:T>ZK?1-u(T,157.72,157.84):0,kur:T>157.5?[lerp(1240,893,io(u(T,157.8,158.1))),lerp(690,860,io(u(T,157.8,158.1)))]:null});pic(c,'nb_pered',-220,-130,2360,1760);
  if(T>157.12&&T<157.6)for(let i=0;i<9;i++){const a=i/9*TAU,e=eo(u(T,157.14,157.5));zvezda(c,960+Math.cos(a)*(120+330*e),590+Math.sin(a)*(60+210*e),20*Math.sin(Math.PI*u(T,157.14,157.58)),i%2?'#ffd23f':'#41c96a')}
  // рука с вопросом и лапа, которая жмёт «Нет»
  if(uh_<1){const p=eo(u(T,152.9,153.3)),x=lerp(1500,960,p)+uh_*500,y=lerp(-300,560,p)-uh_*1150,s=.92,a=-.262+.012*Math.sin(T*2.2);ruka(c,T,x,y,s,a,{ekr:g=>voprosN(g,T),ob:1});
@@ -44,7 +44,7 @@ function s35b(c,T){// та же комната крупно: стены розо
  c.fillStyle='#f0a7a4';c.fillRect(-400,1800,3600,500);lin_(c,[[-400,1800],[3200,1800]],7,'#9c4e55',3);
  komnatka(c,T);c.restore()}
 // ---- 36. «Пятнадцать секунд он ищет… и находит то, что лежит прямо перед тобой»
-function s36(c,T){bel(c);const f=T-198.24,q=ss(u(T,198.2,199.3)),q2=ss(u(T,199.9,200.9)),m=q2>0?naezd([1330,1290,.90],[1270,1500+18*u(T,200.9,203.2),1.42+.07*u(T,200.9,203.2)],q2):naezd([1672,936,.58],[1330,1290,.90],q),sv=ss(u(T,200.3,201.1));c.save();kam(c,...m);
+function s36(c,T){bel(c);const f=T-198.24,q=ss(u(T,198.2,199.3)),q2=ss(u(T,199.9,200.9)),m=q2>0?naezd([1330,1234,.84],[1270,1500+18*u(T,200.9,203.2),1.42+.07*u(T,200.9,203.2)],q2):naezd([1672,936,.58],[1330,1234,.84],q),sv=ss(u(T,200.3,201.1));c.save();kam(c,...m);
  const Z=[[194.9,40,20],[196.0,40,20],[196.12,-46,-52],[196.75,-46,-52],[196.9,30,-60],[197.35,30,-60],[197.5,58,-22],[198.05,58,-22],[198.24,-40,58],[203.2,-40,58]];const zr=[kf(T,Z.map((e,i)=>i?[e[0],e[1],eo]:[e[0],e[1]])),kf(T,Z.map((e,i)=>i?[e[0],e[2],eo]:[e[0],e[2]]))];
  kot(c,'z_okno',{x:1672,y:1882,s:1,T,dyh:0,mig:0,zr:[zr[0]*.62,zr[1]*.62],hv:4*Math.sin(T*(T<198.2?1.6:4)),uh:[f>0?6*spr(f,3,4):0,f>0?-6*spr(f,3,4):0],ml:[[195.5,.12],[196.82,.05],[199.2,.06],[201.6,.06]],og:{h:lerp(.13,.22,sv),st:{n:1,z:0}}});
  // телефон под колпаком на краю стола: туда нельзя

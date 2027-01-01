@@ -36,7 +36,7 @@ function s43a(c,T){bel(c);const pd=u(T,247.28,247.56),d0=T-247.56,tf=u(T,248.26,
  lapa(c,L[0],L[1]+up*500,.04,L[2],{dl:1});lapa(c,P_[0],P_[1]+up*500,-.04,P_[2],{fl:1,dl:1});golova(c,PX,hy+up*380,.05*Math.sin(T*3)*(1-u(T,248.8,249))+.03*Math.sin(p1*Math.PI)-.03*Math.sin(p2*Math.PI));
  for(const t of [250.15,250.25])shtr(c,PX,yr-20,150,250,6,-2.7,-.45,u(T,t,t+.2),13,4);c.restore()}
 // ---- 43б. «…уходит подальше: работаешь в спальне, значит, телефон в коридоре»: картинка владельца, камера идёт по квартире
-function s43b(c,T){bel(c);const A=[2180,700,1.06],B=[646,1010,1.48],C=[1340,1010,.80],D=[2290,560,1.42],q1=io(u(T,251.5,252.36)),q2=io(u(T,253.24,254.06)),q3=io(u(T,254.3,254.8));let m=naezd([2190,720,1.0],A,ss(u(T,250.5,251.5)));if(q1>0)m=naezd(A,B,q1);if(q1>=1)m=[B[0]+14*(T-252.36),B[1],B[2]*(1+.02*(T-252.36))];if(q2>0)m=naezd([B[0]+12,B[1],B[2]*1.018],C,q2);if(q3>0)m=naezd(C,D,q3);if(q1>0&&q1<1)m[2]*=1-.14*Math.sin(Math.PI*q1);const d=T-250.78;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*5:0),m[2]);
+function s43b(c,T){bel(c);const A=[2122,700,1.06],B=[576,1010,1.68],C=[1340,1010,.80],D=[2290,560,1.42],q1=io(u(T,251.5,252.36)),q2=io(u(T,253.24,254.06)),q3=io(u(T,254.3,254.8));let m=naezd([2132,720,1.0],A,ss(u(T,250.5,251.5)));if(q1>0)m=naezd(A,B,q1);if(q1>=1)m=[B[0]+14*(T-252.36),B[1],B[2]*(1+.02*(T-252.36))];if(q2>0)m=naezd([B[0]+12,B[1],B[2]*1.018],C,q2);if(q3>0)m=naezd(C,D,q3);if(q1>0&&q1<1)m[2]*=1-.14*Math.sin(Math.PI*q1);const d=T-250.78;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*5:0),m[2]);
  const pt=T<250.78?-9+9*ei(u(T,250.5,250.78)):1.6*spr(d,3,5);kot(c,'z_043',{x:1536+pt,y:2048,s:1,T,dyh:0,mig:0,hv:5*Math.sin(T*2.2)+(d>0?5*spr(d,2,4):0),uh:[d>0?4*spr(d,3,4):0,d>0?-4*spr(d,3,4):0],og:{h:.12,st:'n'}});
  dym(c,318,930,120,T*1.2,.6,3);if(d>0)shtr(c,2420,470,320,430,9,-2.9,-.2,u(d,0,.25),12,5);c.restore()}
 // ---- 43в. «глубоко в шкафу»: изнутри
@@ -62,7 +62,7 @@ function s44(c,T){bel(c);const d=T-B44,m=naezd([1500,1055,.555],[1540,1045,.585]
  const a=d<0?-1.36*(1-Math.pow(u(T,257.2,B44),2.2))-(T<257.2?.012*Math.sin(T*9):0):-.06*Math.abs(Math.sin(d*17))*Math.exp(-d*6)+(nz>0?.012*Math.sin(T*50)*nz:0);
  c.save();c.translate(2550,1255);c.rotate(-a);pic(c,'shl_ruka',1499-2550,1177-1255);c.restore();pic(c,'shl_tumba',2391,1079);c.save();c.beginPath();c.arc(2550,1255,72,0,TAU);c.clip();c.translate(2550,1255);c.rotate(-a);pic(c,'shl_ruka',1499-2550,1177-1255);c.restore();
  // «Шаг 2» с карточки
- if(T>256.18){const t2=256.5,p=u(T,t2-.2,t2),d2=T-t2,y=lerp(-520,316,p*p),sq=d2>0?spr(d2,5,8)*.12:0;bukvy(c,'Шаг',398,396,230,T,256.2,{dt:.045,ob:40});if(p>0){c.save();c.translate(872,y+(d2>0?-50*Math.abs(Math.sin(u(d2,0,.3)*Math.PI)):0));c.rotate(d2>0?.05*sprs(d2,2,4):-.2);c.scale(1.2*(1+sq),1.2*(1-sq));pic(c,'v_kr2',-160,-165,320,330);c.restore()}if(d2>0)shtr(c,872,316,205,300,9,0,TAU,u(d2,0,.26),15,5)}
+ if(T>256.18){const t2=256.5,p=u(T,t2-.2,t2),d2=T-t2,y=lerp(-520,402,p*p),sq=d2>0?spr(d2,5,8)*.12:0;bukvy(c,'Шаг',420,476,208,T,256.2,{dt:.045,ob:40});if(p>0){c.save();c.translate(872,y+(d2>0?-50*Math.abs(Math.sin(u(d2,0,.3)*Math.PI)):0));c.rotate(d2>0?.05*sprs(d2,2,4):-.2);c.scale(1.06*(1+sq),1.06*(1-sq));pic(c,'v_kr2',-160,-165,320,330);c.restore()}if(d2>0)shtr(c,872,402,190,278,9,0,TAU,u(d2,0,.26),15,5)}
  c.restore()}
 // ---- 45. «Ван сек»: экран дыхания вместо ленты
 // список приложений: чужих имён нет, видно только то, что выбрал

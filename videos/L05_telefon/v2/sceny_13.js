@@ -30,7 +30,9 @@ function karta(c,T,o={}){const kk=i=>o.vse?1:u(T,289.7+i*.035,289.95+i*.035);
  stolik(c,T,o.gl||0);
  {const k=st(290.7);c.save();c.translate(TL[0],TL[1]);c.scale(k,k);svet(c,0,-260,430,'150,205,255',.5);ten(c,0,10,150,22,.4);tel(c,0,-262,.56,-.04,g=>lenta(g,T,Math.floor(T*.8),{i0:4,d:1}),{ten:1});c.restore()}}
 function ukaz(c,T,k,ml,mr){if(k<=0)return;c.save();c.translate(312,1000);c.scale(k,k);ten(c,0,8,120,16,.35);pic(c,'v_uk_stolb',-60,-1010,120,1022);c.save();c.translate(0,-905);c.rotate(.02+ml*.05);pic(c,'v_uk_l',-470,-95,520,190);c.restore();c.save();c.translate(0,-722);c.rotate(-.02-mr*.05);pic(c,'v_uk_r',-50,-95,580,190);c.restore();c.restore()}
-function s48(c,T){bel(c);const g=gde(T),A=[352,545,.98],LV=[-256,560,.858];let m=naezd([368,560,.955],A,ss(u(T,287,289.6)));const q1=io(u(T,290.35,291.05)),q2=io(u(T,292.75,293.4));if(q1>0)m=naezd(A,LV,q1);if(q2>0)m=naezd(LV,[520,640,.80],q2);
+// пятнадцать чёрточек — дугой над камнем: на сами камни не ложатся
+const DG=.6;
+function s48(c,T){bel(c);const g=gde(T),A=[352,526,.98],LV=[-256,560,.858];let m=naezd([368,541,.955],A,ss(u(T,287,289.6)));const q1=io(u(T,290.35,291.05)),q2=io(u(T,292.75,293.4));if(q1>0)m=naezd(A,LV,q1);if(q2>0)m=naezd(LV,[520,640,.80],q2);
  // дальше камера едет за котом
  if(T>293.3){const F=t=>{const p=gde(t),r2=p.y>1300;return[p.x+(r2?-40:260),r2?1490:690]};let sx=0,sy=0,n=0;for(let i=-9;i<=9;i++){const t=T+i*.045,w=1-Math.abs(i)/10,p=F(t);sx+=p[0]*w;sy+=p[1]*w;n+=w}const w=ss(u(T,293.3,293.75));m=[lerp(m[0],sx/n,w),lerp(m[1],sy/n,w),lerp(m[2],.80,w)]}
  const ot=io(u(T,300.02,300.62));if(ot>0)m=naezd(m,[1420,1150,.325],ot);
@@ -44,10 +46,10 @@ function s48(c,T){bel(c);const g=gde(T),A=[352,545,.98],LV=[-256,560,.858];let m
  // кружок пятнадцати секунд, дважды; пять минут песка
  const r1=u(T,296.6,297.0),o1=15-Math.floor(15*u(T,297.02,297.95)),r2=u(T,299.36,299.66),o2=15-Math.floor(15*u(T,299.64,300.5));
  const KA=KAM[18],KB=KAM[23],KC=KAM[27];
- if(r1>0&&T<298.3){c.save();c.globalAlpha=1-u(T,298.0,298.2);chert(c,KA[0],KA[1]-250,330,330,0,r1,o1,T);c.restore();if(T>296.9&&T<298.1){const n=o1;c.save();c.translate(KA[0]+470,KA[1]-420);nad(c,String(n),0,0,190,{al:'center',ob:34});c.restore()}}
+ if(r1>0&&T<298.3){c.save();c.globalAlpha=1-u(T,298.0,298.2);chert(c,KA[0],KA[1]-250,330,330,0,r1,o1,T,DG);c.restore();if(T>296.9&&T<298.1){const n=o1;c.save();c.translate(KA[0]+470,KA[1]-420);nad(c,String(n),0,0,190,{al:'center',ob:34});c.restore()}}
  {const k=o_(T,290.4);c.save();c.translate(KB[0]-330,KB[1]+20);c.scale(k,k);pesok2(c,T);c.restore()}
  if(T>298.4&&T<299.26){const mi=5*(1-u(T,298.5,299.12));c.save();c.globalAlpha=1-u(T,299.16,299.26);c.translate(KB[0]-330,KB[1]-560);nad(c,Math.floor(mi)+':'+String(Math.floor(mi%1*60)).padStart(2,'0'),0,0,150,{al:'center',ob:30});c.restore()}
- if(r2>0){chert(c,KC[0],KC[1]-250,330,330,0,r2,o2,T);if(T>299.5&&T<300.3){c.save();c.translate(KC[0]+470,KC[1]-420);nad(c,String(o2),0,0,190,{al:'center',ob:34});c.restore()}}
+ if(r2>0){chert(c,KC[0],KC[1]-250,330,330,0,r2,o2,T,DG);if(T>299.5&&T<300.3){c.save();c.translate(KC[0]+470,KC[1]-420);nad(c,String(o2),0,0,190,{al:'center',ob:34});c.restore()}}
  // кот
  const nd=T<293.2?0:1,DY=(T>296.72&&T<298.0)||T>299.5,W8=T>298.4&&T<299.26,vz=DY?Math.sin((T-296.72)*TAU*.75)*.5+.5:0;
  ten(c,g.x,(T<293.2?1000:lerp(g.y,TK(g.n)[1],1))+6,150,20,.32);
@@ -60,8 +62,8 @@ function s48(c,T){bel(c);const g=gde(T),A=[352,545,.98],LV=[-256,560,.858];let m
 const o_=(T,t)=>back(u(T,t,t+.22),1.5);
 const pesok2=(c,T)=>{const t=T>298.4&&T<299.3?T*1:T;pesok(c,t,0,0,.62,0)};
 // ---- 49. «Согласись, легче доделать работу»
-function s49(c,T){bel(c);const G=302.3,d=T-G,q=io(u(T,301.75,302.55)),m=naezd([1420,1150,.325*(1+.03*u(T,300.7,301.8))],[-318,574,.80],q);c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*8:0),m[2]);karta(c,T,{vse:1,gl:.4+.6*u(d,0,.2)});{c.save();c.translate(KAM[23][0]-330,KAM[23][1]+20);pesok2(c,T);c.restore()}ukaz(c,T,1,0,0);
- for(const i of [18,27]){chert(c,KAM[i][0],KAM[i][1]-250,330,330,0,1,15,T);nad(c,'15',KAM[i][0],KAM[i][1]-196,200,{al:'center',ob:38})}
+function s49(c,T){bel(c);const G=302.3,d=T-G,q=io(u(T,301.75,302.55)),m=naezd([1420,1150,.325*(1+.03*u(T,300.7,301.8))],[-337,574,.80],q);c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*8:0),m[2]);karta(c,T,{vse:1,gl:.4+.6*u(d,0,.2)});{c.save();c.translate(KAM[23][0]-330,KAM[23][1]+20);pesok2(c,T);c.restore()}ukaz(c,T,1,0,0);
+ if(q<.9)for(const i of [18,27]){c.globalAlpha=1-ss(u(q,.5,.9));chert(c,KAM[i][0],KAM[i][1]-250,330,330,0,1,15,T,DG);nad(c,'15',KAM[i][0],KAM[i][1]-196,200,{al:'center',ob:38});c.globalAlpha=1}
  const a=1-ei(u(T,301.7,301.95));if(a>0){c.save();c.globalAlpha=a;c.save();c.translate(-760,-70);nad(c,'1 шаг',0,0,262,{al:'center',ob:50});c.restore();c.save();c.translate(2206,1520);nad(c,KAM.length+' шаг',0,0,252,{al:'center',ob:48});c.restore();c.restore()}
  // один прыжок через один камень
  const p1=u(T,301.86,302.06),p2=u(T,302.08,G),x=p2>0?lerp(-440,-500,p2):lerp(0,-440,p1),y=p2>0?lerp(994,990,p2)-120*Math.sin(Math.PI*p2):lerp(1006,994,p1)-230*Math.sin(Math.PI*p1),gt=T>=302.08;

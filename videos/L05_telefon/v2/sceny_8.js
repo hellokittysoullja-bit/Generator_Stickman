@@ -23,7 +23,7 @@ function rasst(T,t0,n=15){return clamp(n-Math.floor((T-t0)/1),0,n)}
 function s26b(c,T){bel(c);const d=T-T26,k=eo(u(T,T26,T26+.42)),pd=ss(u(T,131.5,T26)),z=lerp(1.02,1.07,u(T,131.5,135.5));c.save();kam(c,960,560,z);
  pic(c,'m_polka',-30,20,1146*.62,774*.62);const kx=560,ky=1040,s=.56;ten(c,kx+20,1044,330,26,.34);
  // телефон у кота в лапе → в руке
- const A=[kx+(1040-740)*s,ky+(830-1546)*s],B=[1260,452],pp=[lerp(A[0],B[0],k),lerp(A[1],B[1],k)-120*Math.sin(Math.PI*k)],sz=lerp(.62,.92,k),na=lerp(-.02,-.09,k)+.02*Math.sin(T*2.4)*k;
+ const A=[kx+(1040-740)*s,ky+(830-1546)*s],B=[1312,448],pp=[lerp(A[0],B[0],k),lerp(A[1],B[1],k)-120*Math.sin(Math.PI*k)],sz=lerp(.62,.92,k),na=lerp(-.02,-.09,k)+.02*Math.sin(T*2.4)*k;
  if(d<0){kot(c,'k_ochered',{x:kx,y:ky,s,T,zr:[lerp(0,6,pd),lerp(0,-10,pd)],hv:3*Math.sin(T*2),uh:[0,5*pd],og:{h:.12,st:'n'}});c.save();c.translate(lerp(900,0,pd),lerp(-460,0,pd));ruka(c,T,A[0],A[1],.62,-.02,{pust:1});c.restore()}
  else{const pr=26*Math.abs(Math.sin((T-T26)*TAU*1.15))*(T<133.6?1:.25);shtr(c,A[0]+40,A[1],110,210,8,-2.6,.6,u(d,0,.24),12,5);kot(c,'k_magaz',{x:kx-10,y:ky-pr,s:s*.98,T,r:-.03+.03*Math.sin(d*7)*Math.exp(-d*1.2),zr:[10,-12],hv:9*Math.sin(T*5),uh:[-4*spr(d,3,4),4*spr(d,3,4)],ml:[[132.9,.05],[134.4,.05]],og:{h:.12,st:'n'}});}
  if(d>=0){const kk=u(T,NR-.06,NR+.6);if(T>NR-.1){c.save();c.translate(pp[0],pp[1]);c.restore()}ruka(c,T,pp[0],pp[1],sz,na);if(T>NR-.1){chert(c,pp[0],pp[1],250,352,.262+na,u(T,NR-.06,NR+.5),15-Math.floor(Math.max(0,T-134.5)),T);c.save();c.translate(pp[0]-10,pp[1]+78);c.rotate(.262+na);const e=back(u(T,NR,NR+.18),2.2);if(e>0){c.scale(e,e);nad(c,'15',0,34,210,{al:'center',ob:30});c.font='58px Ruka800';nad(c,'секунд',0,104,64,{al:'center',ob:14})}c.restore()}}c.restore()}

@@ -1,9 +1,7 @@
 'use strict';
 // Мир канала: кот, комната, живой телефон с лентой и главным экраном, часы, конфетти. Сцена берёт всё нужное отсюда
 const E=require('./kot.js'),X=require('./ekran.js'),KOMN=require('./komnata.js'),MU=require('./multik.js'),{LAPY:LP,load,est:iskat,semya}=require('./sloy.js');
-const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,kam,naezd,cx,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,kot,hop,bel,svet,ten,nadst,mip,R}=E,TU='#1d1716';
-// штрихи удара: к концу тают по толщине, а не остаются чёрными точками
-const shtr=(c,x,y,r0,r1,n,a0,a1,k,w=8,q=1,col=TU)=>{if(k<=0||k>=1)return;const e=eo(k),w_=w*(1-k*.5)*Math.min(1,(1-k)*3);if(w_<1.6)return;for(let i=0;i<n;i++){const a=lerp(a0,a1,n>1?i/(n-1):.5),L=(r1-r0)*(.75+.5*hash(i+q)),s=r0+L*Math.max(0,e*1.25-.35),f=r0+L*e;if(f-s<2)continue;lin_(c,[[x+Math.cos(a)*s,y+Math.sin(a)*s],[x+Math.cos(a)*f,y+Math.sin(a)*f]],w_,col,i+q)}};
+const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,kam,naezd,cx,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,kot,hop,bel,svet,ten,shtr,nadst,mip,R}=E,TU='#1d1716';
 // надпись белым с тушью: подписи внутри роликов
 const nad=(c,s,x,y,z,o={})=>{c.save();c.font=`${z}px ${o.f||'Ruka800'}`;c.textAlign=o.al||'left';c.lineJoin='round';if(o.ob!==0){c.lineWidth=o.ob||z*.2;c.strokeStyle=o.tu||TU;c.strokeText(s,x,y)}c.fillStyle=o.col||'#fffdf8';c.fillText(s,x,y);c.restore()};
 const krP=(x,y,r,n=40)=>Array.from({length:n+1},(_,i)=>[x+Math.cos(i/n*TAU)*r,y+Math.sin(i/n*TAU)*r]);
@@ -64,4 +62,4 @@ function vremya(c,T,ch,sp=1){pic(c,'te_vremya',0,0,EW,EH);const hh=Math.floor(ch
 const SLV=['te_vremya','ik_tt','ik_yt','ik_insta','ik_tg'],SLT=['tel5','kot_plechi','sh_ui','sh_solnce','sh_volna','sh_nosok','sg_ryba','sg_mysh','sg_mysh1',...MU.SLM,'sg_popkorn2','sg_myach2','sg_klubok','sg_klubok1','sg_pech','sg_park',...['ryba','mysh','igra','popkorn','more','gol','klubok','noski','pech'].map(n=>'sh_f_'+n)],SLD=['te_dom','tel5',...IK.map(q=>'ik_'+q[0])];
 // «выпрыгивание»: до начала строго ноль — иначе остаток округления рисовал точки и раздувал цифры до своего времени
 const back0=(x,s)=>x<=0?0:x>=1?1:back(x,s);
-module.exports={...E,...KOMN,shtr,back:back0,X,TU,IK,ikM,IKR,znachok,domoy,SLD,load,iskat,semya,nad,krP,serd,EW,EH,ROL,POR,rolik,lenta,tel,uved,sred,SLT,strel,ostalos,cifer,budil,konf,derzh,vremya,SLV,ramka};
+module.exports={...E,...KOMN,back:back0,X,TU,IK,ikM,IKR,znachok,domoy,SLD,load,iskat,semya,nad,krP,serd,EW,EH,ROL,POR,rolik,lenta,tel,uved,sred,SLT,strel,ostalos,cifer,budil,konf,derzh,vremya,SLV,ramka};

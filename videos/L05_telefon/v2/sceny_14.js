@@ -9,13 +9,13 @@ const ark=(c,w,h)=>{c.moveTo(-w,4);c.lineTo(-w,-h*.42);c.bezierCurveTo(-w,-h*1.0
 const D50=[304.2,304.66,305.12],Z50=307.34;
 function s50(c,T){bel(c);const n=T<D50[0]?0:T<D50[1]?1:T<D50[2]?2:3,tn=n?D50[n-1]:303,dn=T-tn,o=io(u(T,308.05,308.42)),q=io(u(T,308.62,309.72)),dz=T-Z50,us=ss(u(T,307.5,308.5)),sil=[0,1,2,3.4][n]*(1-us);
  const kr=n?lerp([0,.3,.6][n-1],[.3,.6,1][n-1],ss(u(dn,0,.22)))*(1-us):0,tr=sil*4.5*Math.sin(T*TAU*(5+n*1.7)),h=n?hop(T,tn,18+16*n):hop(T,303.5,16);
- const m=naezd([950,552,1+.02*u(T,303.5,307)],[1150,792,2.62],q);c.save();kam(c,m[0],m[1]+(dz>0?spr(dz,8,12)*8:0)*(1-q),m[2]);
+ const m=naezd([950,552,1+.02*u(T,303.5,307)],[1196,792,2.62],q);c.save();kam(c,m[0],m[1]+(dz>0?spr(dz,8,12)*8:0)*(1-q),m[2]);
  for(let i=0;i<n*2;i++){const zn=i%2?1:-1;dym(c,1150+zn*(470+30*i),640-60*i,240+40*n,T*1.6,.5*(1-us)+.02,i*1.7)}
  ten(c,1150,1022,700,30,.3);c.save();c.translate(1150+tr,1014+h.y);c.rotate(tr*.0012);domik(c,T,.74*h.sy,o);if(kr>0){c.save();c.scale(.74*h.sy,.74*h.sy);c.beginPath();c.rect(-1000,-1200,2000,1260);ark(c,512,632);c.clip('evenodd');c.globalAlpha=.8*kr;c.imageSmoothingQuality='high';c.drawImage(okr('mozg_dom','#ff5f4a'),-880,-1106);c.restore()}c.restore();
  D50.forEach((t,i)=>{for(const zn of [-1,1])shtr(c,1150+zn*600,560,70,190+50*i,5,zn>0?-.9:Math.PI-.9,zn>0?.7:Math.PI+.7,u(T,t,t+.26),13+2*i,i*2+zn+3)});if(n==3&&T<307.4)for(let j=0;j<4;j++){const t=305.5+j*.46;for(const zn of [-1,1])shtr(c,1150+zn*600,560,80,220,5,zn>0?-.9:Math.PI-.9,zn>0?.7:Math.PI+.7,u(T,t,t+.24),13,j+zn)}
  if(T>D50[0]-.16){const k=back(u(T,D50[0]-.16,D50[0]+.04),1.8);listok(c,262,392,1.5*k,Math.max(1,n),T,tn)}
  // знак втыкается в пол
- if(T>Z50-.3){const p=u(T,Z50-.26,Z50),x=650,y=1040+lerp(-1300,0,p*p);c.save();c.translate(x,y);c.rotate(dz>0?.06*sprs(dz,2.6,4.5):-.05);ten(c,0,2,110,16,.4*p);put(c,ugl(-17,-440,34,440,8));c.fillStyle='#d8c0a0';c.fill();c.lineWidth=7;c.strokeStyle=TU;c.stroke();c.beginPath();c.arc(0,-560,178,0,TAU);c.fillStyle='#4cc45c';c.fill();c.lineWidth=11;c.stroke();c.beginPath();c.arc(0,-560,150,0,TAU);c.lineWidth=10;c.strokeStyle='#fff';c.stroke();sled(c,0,-566,1.45,'#fff');c.restore();if(dz>0){pyl(c,T,Z50,x,1040,9,{r:28,v:320,w:360});shtr(c,x,480,205,300,12,0,TAU,u(dz,0,.26),14,3)}}
+ if(T>Z50-.3){const p=u(T,Z50-.26,Z50),x=650,y=1040+lerp(-1300,0,p*p);c.save();c.translate(x,y);c.rotate(dz>0?.06*sprs(dz,2.6,4.5):-.05);ten(c,0,2,110,16,.4*p);put(c,ugl(-17,-440,34,440,8));c.fillStyle='#d8c0a0';c.fill();c.lineWidth=7;c.strokeStyle=TU;c.stroke();c.beginPath();c.arc(0,-560,178,0,TAU);c.fillStyle='#4cc45c';c.fill();c.lineWidth=11;c.stroke();c.beginPath();c.arc(0,-560,150,0,TAU);c.lineWidth=10;c.strokeStyle='#fff';c.stroke();sled(c,0,-566,1.45,'#fff');c.restore();if(dz>0){pyl(c,T,Z50,x,1040,9,{r:28,v:320,w:360});shtr(c,x,480,205,300,10,-2.35,2.35,u(dz,0,.26),14,3)}}
  c.restore()}
 // ---- комната мозга: стены в складках, пол, пульт под колпаком
 function steny(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe9d2');g.addColorStop(1,'#fff6ea');c.fillStyle=g;c.fillRect(0,0,W,H)}

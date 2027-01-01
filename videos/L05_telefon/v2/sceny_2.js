@@ -4,7 +4,7 @@ const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,kam,naezd,zt,ogon,lin_,ugl,put,txt,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,tel,SLT,komnata,skam,lapa,SID,cifer,budil,konf,derzh}=M;
 const {tyan,KB,sdat,listokD:listok}=require('../../../zhivoy/detali.js');
 // ---- 2. «Дай мне ровно шесть минут!» Кот вбегает с будильником, на циферблате — шесть минут, звонок
-function s2(c,T){bel(c);const b=u(T,1.9,2.4),x=lerp(-560,800,1-Math.pow(1-b,1.7)),sk=Math.abs(Math.sin(b*Math.PI*2.5))*(b<1?1:0),d=T-2.4,zz=T-3.12,h=hop(T,3.12,26),p=ss(u(T,2.5,2.86)),cam=naezd([960,540,1],[872,356,1.8],p),z=cam[2]*(1+.03*u(T,2.86,4.08)),tr=zz>0&&zz<.62?Math.sin(zz*TAU*11)*4*(1-zz/.62):0;
+function s2(c,T){bel(c);const b=u(T,1.9,2.4),x=lerp(-560,800,1-Math.pow(1-b,1.7)),sk=Math.abs(Math.sin(b*Math.PI*2.5))*(b<1?1:0),d=T-2.4,zz=T-3.12,h=hop(T,3.12,26),p=ss(u(T,2.5,2.86)),cam=naezd([960,540,1],[872,338,1.8],p),z=cam[2]*(1+.03*u(T,2.86,4.08)),tr=zz>0&&zz<.62?Math.sin(zz*TAU*11)*4*(1-zz/.62):0;
  c.save();kam(c,cam[0]+tr,cam[1],z);const y=1018-sk*92+(b>=1?h.y:0),r=b<1?.07*Math.sin(b*TAU*2.5):-.03*spr(d,2.6,6);ten(c,x+20,1022,330*(1-.35*sk),30,.34*(1-.5*sk));
  const zv=u(zz,0,.04)*(1-u(zz,.5,.66)),sek=.1*eo(u(T,2.5,3.04));
  kot(c,'k_chasy0',{x,y,s:.46,T,r,sy:h.sy,sx:h.sx,hv:b<1?-10:9*spr(d,2,4),uh:[5*spr(zz,4,4)*(zz>0?1:0),-5*spr(zz,4,4)*(zz>0?1:0)],og:{h:.15,st:'n'},pod:g=>{g.save();g.translate(1240+306,766);budil(g,T,0,0,1,0,{zv,cf:{sek,mn:sek,cs:'#ff7f6e',nad:q=>{const k=back(u(T,2.8,3.0),2);if(k>0){q.save();q.translate(8,92);q.scale(k,k);q.font='74px Ruka800';q.textAlign='center';q.fillStyle='#e2433f';q.fillText('6 мин',0,0);q.restore()}}}});g.restore()}});
@@ -29,8 +29,8 @@ function s4b(c,T){bel(c);const t0=8.3,pr=u(T,t0,t0+.42),y=-150*4*pr*(1-pr),d=T-t
  kot(c,'kot_otdyh',{x:Q-10,y:SID+58+y+h.y,s:.95,T,sy:h.sy,sx:h.sx,r:.05*Math.sin(pr*Math.PI)*(pr<1?1:0)+.012*Math.sin(T*5),hv:-12*pr*(1-pr)*4+7*spr(d,2,3)*(d>0?1:0),uh:[-5*Math.sin(pr*Math.PI),5*Math.sin(pr*Math.PI)],og:{h:.16*(1+.25*spr(T-t0,2.2,3)),st:'g'}});
 c.restore()}
 // ---- 4в. «Но завалил две недели работы»: четырнадцать дней слетают по одному, кот не видит
-const T4=Array.from({length:14},(_,i)=>10.06+i*.115-(i*i)*.0016),K4=[70,-20,1.34];
-const PO=i=>i%3==1?[1500+hash(i*4.7+2)*330,948+hash(i*2.9)*40,(hash(i*8.3)-.5)*2.2]:[470+(i*.618%1)*560,968+hash(i*2.9)*84,(hash(i*8.3)-.5)*2.2];
+const T4=Array.from({length:14},(_,i)=>10.06+i*.115-(i*i)*.0016),K4=[82,6,1.28];
+const PO=i=>i%3==1?[1480+hash(i*4.7+2)*270,946+hash(i*2.9)*36,(hash(i*8.3)-.5)*2.2]:[470+((i*.618+.2)%1)*560,956+hash(i*2.9)*54,(hash(i*8.3)-.5)*2.2];
 function s4c(c,T){bel(c);const z=1+.03*u(T,9.4,11.95),rv=T4.reduce((s,t)=>s+(T>t?spr(T-t,6,16):0),0);c.save();kam(c,960,540,z);const [kx,ky,ks]=K4,cx_=kx+206*ks,cy_=ky+(118+185-8)*ks;
  c.save();c.translate(kx+206*ks,ky+30*ks);c.rotate(.012*rv);c.translate(-kx-206*ks,-ky-30*ks);pic(c,'d_kal',kx,ky,420*ks,520*ks);
  for(let i=13;i>=0;i--)if(T<T4[i]&&(i==0||T>=T4[Math.max(0,i-2)]))listok(c,i+1,cx_,cy_,0,ks,1);pic(c,'d_skoba',kx,ky+64*ks,420*ks,120*ks);c.restore();

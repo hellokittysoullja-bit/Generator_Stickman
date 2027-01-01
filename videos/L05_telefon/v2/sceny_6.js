@@ -5,8 +5,8 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ
 const {okno5,kartochka,naEkr}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 18а. «Ты берёшь его по привычке»: лапа сама проходит мимо тетради к телефону
-function s18a(c,T){bel(c);const t1=84.66,t2=85.2,k=ss(u(T,t1+.12,t2)),SW=[85.5,85.76,86.0],fl=t=>{const q=T-t;return q<-.1||q>.2?0:q<0?ei(u(q,-.1,0)):1-eo(u(q,0,.2))},f=SW.reduce((a,t)=>a+fl(t),0),z=lerp(1,1.05,u(T,84.25,86.2)),P=[lerp(1470,1090,k),lerp(390,548,k),lerp(.42,-.03,k),lerp(.62,.98,k)];c.save();kam(c,960,540,z);
- nadst(c,'bloknot',560,560,-.07,.52,{vys:0});nadst(c,'karand',930,640,.32,.52,{vys:0});
+function s18a(c,T){bel(c);const t1=84.66,t2=85.2,k=ss(u(T,t1+.12,t2)),SW=[85.5,85.76,86.0],fl=t=>{const q=T-t;return q<-.1||q>.2?0:q<0?ei(u(q,-.1,0)):1-eo(u(q,0,.2))},f=SW.reduce((a,t)=>a+fl(t),0),z=lerp(1,1.03,u(T,84.25,86.2)),P=[lerp(1470,1090,k),lerp(390,548,k),lerp(.42,-.03,k),lerp(.62,.98,k)];c.save();kam(c,960,540,z);
+ nadst(c,'bloknot',608,560,-.07,.52,{vys:0});nadst(c,'karand',1610,858,-1.12,.42,{vys:0});
  const von=T>t2-.06,g0=von?1-eo(u(T,t2-.06,t2+.12)):1;tel(c,P[0],P[1],P[3],P[2],g=>lenta(g,T,SW,{i0:1}),{ten:1,vys:.2+.5*Math.sin(Math.PI*k),gas:g0*.96});
  const q=kf(T,[[84.25,[560,1230,.5]],[t1,[P[0]-0,P[1]+90,.0],io]]),L=T<t1?q:[P[0]+lerp(0,60,k),P[1]+lerp(90,300,k)-150*f,.08+.35*f];const w=T<t1?.75*Math.sin(Math.PI*u(T,84.25,t1)):L[2];lapa(c,L[0],L[1],lerp(.3,.05,ss(u(T,84.3,t2))),w,{s:1.02});
  shtr(c,1470,300,170,240,6,-2.6,-.4,u(T,t1,t1+.22),9,4);c.restore()}
@@ -24,8 +24,8 @@ function s19a(c,T){bel(c);const t1=92.2,d=T-t1,z=lerp(1,1.05,u(T,90.3,93.05)),S=
  if(v>.15)dym(c,884,KR_-120,70*v,T*2.2,.8*v,2);
  okno5(c,T,960,YO,S,0,{pr:.075+.02*(T-90.3),sek:25-Math.floor(T-88.52),t0:88.52+Math.floor(T-88.52)});shtr(c,1470,KR_-160,240,320,7,-2.7,-.45,u(T,t1+.02,t1+.28),11,5);c.restore()}
 // ---- 19б. «…если можно взять телефон и открыть ролики?»: тычет в TikTok, окно загрузки осталось позади
-function s19b(c,T){bel(c);const tp=93.34,x=1090,y=548,s=1.06,r=.02,z=lerp(1,1.07,ss(u(T,93.05,94.7))),SW=[94.1,94.42],I=ikM(12),P=naEkr(x,y,s,r,...I),go=T>tp+.05,k=eo(u(T,tp+.05,tp+.32)),f=SW.reduce((a,t)=>a+Math.max(0,1-Math.abs(T-t)/.14),0);c.save();kam(c,lerp(900,1010,u(T,93.05,94.7)),540,z);
- okno5(c,T,400,330,.82,-.05,{pr:.13+.02*(T-93),sek:Math.max(20,25-Math.floor(T-88.52)),t0:88.52+Math.min(5,Math.floor(T-88.52))});
+function s19b(c,T){bel(c);const tp=93.34,x=1090,y=572,s=1.06,r=.02,z=lerp(1,1.05,ss(u(T,93.05,94.7))),SW=[94.1,94.42],I=ikM(12),P=naEkr(x,y,s,r,...I),go=T>tp+.05,k=eo(u(T,tp+.05,tp+.32)),f=SW.reduce((a,t)=>a+Math.max(0,1-Math.abs(T-t)/.14),0);c.save();kam(c,lerp(900,965,u(T,93.05,94.7)),540,z);
+ okno5(c,T,446,330,.78,-.05,{pr:.13+.02*(T-93),sek:Math.max(20,25-Math.floor(T-88.52)),t0:88.52+Math.min(5,Math.floor(T-88.52))});
  tel(c,x,y,s,r+.008*(T>tp?spr(T-tp,5,9):0),g=>{domoy(g,T,{mod:i=>i==12?{s:T<tp?1+.06*Math.sin((T-93)*18):.9,bezt:1}:null});if(go){g.save();if(k<1){g.beginPath();g.arc(...I,k*960,0,TAU);g.clip()}lenta(g,T,SW,{i0:4});g.restore();if(k<1){g.beginPath();g.arc(...I,k*960,0,TAU);g.lineWidth=12*(1-k);g.strokeStyle='#fff';g.stroke()}}},{ten:1,vys:.5});
  derzh(c,x,y,s,r,{kto:['lp_l']});const q=kf(T,[[93.0,[1500,1290,.9]],[tp,[P[0]+6,P[1]+36,0],io],[tp+.12,[P[0]+6,P[1]+36,0]],[93.9,[x+150,y+330,.35],ss],[94.7,[x+150,y+330,.35]]]);lapa(c,q[0],q[1]-190*f,-.16,q[2]+.2*f,{fl:1,s:.9});shtr(c,P[0],P[1],60,120,6,-2.9,-.2,u(T,tp,tp+.2),8,3);c.restore()}
 // ---- 20а. «Через тридцать минут ты ловишь себя на том, что всё ещё листаешь шортсы»: гора просмотренного растёт

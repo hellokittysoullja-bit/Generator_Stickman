@@ -44,7 +44,7 @@ function s24a(c,T){bel(c);const t0=122.28,z=lerp(1,1.05,ss(u(T,118.35,121.2))),x
  const p2=122.42,h=hop(T,p2,26);ten(c,430,1012,330,28,.34);if(T<p2)kot(c,'kot_dumaet',{x:410,y:1006,s:.62,T,r:.01*Math.sin(T*2),zr:[lerp(8,26,ss(u(T,118.6,118.9))),4-8*Math.sin(T*1.3)],hv:4*Math.sin(T*2),uh:[0,3*ud*60],ml:[[119.12,.05],[120.64,.05],[121.6,.06]],og:{h:.12,st:'n'}});else kot(c,'k_ruki',{x:520,y:1008+h.y,s:.55,T,sy:h.sy,sx:h.sx,hv:5*Math.sin(T*3),uh:[5*spr(T-p2,3,5),-5*spr(T-p2,3,5)],og:{h:.12,st:'z'}});c.restore()}
 // ---- 24б. «Они воюют с телефоном, а дело в скуке»: бьёт телефон на верёвке, камера уходит к туче
 const U24=[123.36,123.84,124.3];
-function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[716,470,1.335],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);
+function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[748,470,1.31],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);
  // телефон вместо груши
  c.save();c.translate(1560+340*q,-120);c.rotate(-kac);lin_(c,[[0,0],[2,160],[0,330]],13,TU,2);lin_(c,[[0,0],[2,160],[0,330]],7,'#e8b26a',2);tel(c,0,330+448*.8,.8,0,g=>lenta(g,T,U24,{i0:5}),{ten:0});c.restore();
  const bl=t=>{const d=T-t;return d<-.2||d>.3?0:d<-.07?-.5*ss(u(d,-.2,-.07)):d<0?lerp(-.5,1,u(d,-.07,0)):1-ss(u(d,.05,.3))},v=U24.reduce((a,t)=>a+bl(t),0),X_=800+v*46,Y_=1010;ten(c,820,1016,420,30,.36);

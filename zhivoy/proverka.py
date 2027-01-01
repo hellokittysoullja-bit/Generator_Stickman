@@ -42,8 +42,8 @@ def node(*a, **env):
 def nadpisi(papka, dlina, n=4):
     with cf.ThreadPoolExecutor(n) as e:
         L = [json.loads(o) for o in e.map(lambda i: node(papka, 'nadpisi', i, n, UCHET='1', DO=str(dlina)), range(n))]
-    N, K = (sorted((q for x in L for q in x[v]), key=lambda q: q['t']) for v in ('nadpisi', 'koty'))
-    return N, sorted(q for x in L for q in x['priemy']), K
+    N, K, S = (sorted((q for x in L for q in x[v]), key=lambda q: q['t']) for v in ('nadpisi', 'koty', 'srezy'))
+    return N, sorted(q for x in L for q in x['priemy']), K, S
 
 
 def kot_v_kadre(K, mozhno):
@@ -63,6 +63,24 @@ def kot_v_kadre(K, mozhno):
         for r in (r for r in R if len(r) > 1):
             _, px, gde = max(r, key=lambda q: q[1])
             vni.append(f'{mmss(r[0][0])}–{mmss(r[-1][0])} край кадра режет кота {n} {gde}: {px} px (сцена {im})')
+
+
+def rovnye_srezy(S, mozhno):
+    """Рисунок обрезан своей картинкой, и этот прямой край виден в кадре: лапа без продолжения, стол без низа, полоса под фоном.
+    Экраны, значки и мультики внутри рамки не смотрим. Ровная сторона самого предмета (дверь, рама) — osmotr.json, «кадр»;
+    одна сцена — поле srez в rolik.json: {сцена: почему так надо}."""
+    nab = os.path.join(os.path.dirname(REND), '..', 'library', 'nabor')
+    N, tak = (json.load(open(f'{nab}/{f}.json', encoding='utf-8')) for f in ('nabor', 'osmotr'))
+    D = collections.defaultdict(list)
+    for q in S:
+        vnutri = N.get(q['n'], {}).get('p') in ('telefon', 'noutbuk', 'logo') or q['n'].startswith('sg_mu_')
+        if q['px'] >= 60 and not vnutri and 'кадр' not in tak.get(q['n'], {}) and q['im'] not in mozhno:
+            D[q['im'], q['n'], q['s']].append(q)
+    for (im, n, s), L in D.items():
+        m = max(L, key=lambda q: q['px'])
+        if len(L) > 1 or m['px'] > 200:
+            gde = {'v': 'сверху', 'n': 'снизу', 'l': 'слева', 'p': 'справа'}[s]
+            vni.append(f'{mmss(m["t"])} у слоя {n} виден ровный срез {gde}: {m["px"]} px, от {m["r"][0]} до {m["r"][1]} (сцена {im})')
 
 
 def proverka_nadpisey(N):
@@ -91,7 +109,7 @@ def chitaetsya(papka, D, n=4):
     if not V:
         return
     with cf.ThreadPoolExecutor(n) as e:
-        kus = [V[len(V) * i // n: len(V) * (i + 1) // n] for i in range(n)]
+        kus = [V[len(V) * i // n : len(V) * (i + 1) // n] for i in range(n)]
         L = [json.loads(o) for o in e.map(lambda v: node(papka, 'nadpisi', VREM=','.join(map(str, v))), filter(None, kus))]
     vid = collections.defaultdict(list)
     for q in (q for x in L for q in x['nadpisi']):
@@ -110,11 +128,42 @@ def chitaetsya(papka, D, n=4):
 def kadry(video, i, k, kuda, kol=9):
     """Кусок i видео длиной k секунд за один проход: мелкие серые кадры для счёта и лист «кадр в секунду» для глаз."""
     podp = f"drawtext=text='%{{pts\\:hms\\:{i * k}}}':x=4:y=h-20:fontsize=15:fontcolor=red:box=1:boxcolor=white@0.7"
-    f = (f'[0:v]split[a][b];[a]scale={SH}:{VY}:flags=area,format=gray[m];'
-         f'[b]fps=1,scale=264:-2,{podp},tile={kol}x{-(-int(k) // kol)}:padding=2[l]')
-    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(i * k), '-t', str(k), '-i', video, '-filter_complex', f,
-                        '-map', '[m]', '-f', 'rawvideo', '-pix_fmt', 'gray', 'pipe:1',
-                        '-map', '[l]', '-frames:v', '1', '-q:v', '3', f'{kuda}/list_{i}.jpg'], capture_output=True, check=True).stdout
+    f = (
+        f'[0:v]split[a][b];[a]scale={SH}:{VY}:flags=area,format=gray[m];'
+        f'[b]fps=1,scale=264:-2,{podp},tile={kol}x{-(-int(k) // kol)}:padding=2[l]'
+    )
+    r = subprocess.run(
+        [
+            'ffmpeg',
+            '-y',
+            '-v',
+            'error',
+            '-ss',
+            str(i * k),
+            '-t',
+            str(k),
+            '-i',
+            video,
+            '-filter_complex',
+            f,
+            '-map',
+            '[m]',
+            '-f',
+            'rawvideo',
+            '-pix_fmt',
+            'gray',
+            'pipe:1',
+            '-map',
+            '[l]',
+            '-frames:v',
+            '1',
+            '-q:v',
+            '3',
+            f'{kuda}/list_{i}.jpg',
+        ],
+        capture_output=True,
+        check=True,
+    ).stdout
     return np.frombuffer(r, np.uint8).reshape(-1, VY, SH).astype(np.int16)
 
 
@@ -159,9 +208,12 @@ def proverka_kadrov(video, dlina, rezy, kuda, n=4):
 
 
 def zvuk(video):
-    o = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', video, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
-                       capture_output=True, text=True).stderr
-    o = o[o.rindex('Integrated'):]
+    o = subprocess.run(
+        ['ffmpeg', '-hide_banner', '-nostats', '-i', video, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+        capture_output=True,
+        text=True,
+    ).stderr
+    o = o[o.rindex('Integrated') :]
     return float(re.search(r'I:\s+(-?[\d.]+)', o)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', o)[1])
 
 
@@ -172,8 +224,9 @@ def main():
     PL = [(float(a), b) for a, b in (x.split(' ') for x in node(papka, 'list').strip().split('\n'))]
     PER = json.loads(node(papka, 'per'))
     dlina = cfg.get('dlina') or PL[-1][0] + 5
-    N, PR, KT = nadpisi(papka, dlina)
+    N, PR, KT, SR = nadpisi(papka, dlina)
     kot_v_kadre(KT, cfg.get('kray', {}))
+    rovnye_srezy(SR, cfg.get('srez', {}))
     D = proverka_nadpisey(N)
     chitaetsya(papka, D)
     est = collections.OrderedDict((v, [t for t, p in PR if S & set(p)]) for v, S in VIDY.items())
@@ -201,8 +254,11 @@ def main():
         n = proverka_kadrov(video, dlina, [t for t, _ in PL] + [p[0] for p in PER], papka + '/kuski')
         nado = round(dlina * FPS)
         (print if abs(n - nado) <= 2 else err.append)(f'кадров {n} из {nado}')
-        if subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', video],
-                          capture_output=True, text=True).stdout.strip():
+        if subprocess.run(
+            ['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', video],
+            capture_output=True,
+            text=True,
+        ).stdout.strip():
             i, p = zvuk(video)
             print(f'громкость {i} LUFS, пик {p} дБ')
             if not (-15 <= i <= -13 and p <= -1):
