@@ -1,7 +1,7 @@
 'use strict';
 // 1:47–2:06. Скука в каждом моменте, чем её забить, советы отваливаются, бокс с телефоном — а дело в туче
 const M=require('../../../zhivoy/mir.js');
-const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,lapa,nad,krP,konf,iskat,ramka,createCanvas,cx}=M;
+const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,lapa,nad,krP,konf,iskat,ramka,createCanvas,cx}=M;
 const {tucha,bukvy,boksr,okno5}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 22. «Это самые обычные моменты, но в каждом есть скука»: четыре мелочи дня, из-за каждой выглядывает туча
@@ -39,9 +39,9 @@ function s23(c,T){bel(c);const z=lerp(1,1.05,u(T,111.75,118.3)),tr=UD.reduce((a,
 const N24=[['v_sov1',-250,-170,-.12,119.1],['v_sov2',255,-60,.1,119.62],['v_sov3',-215,110,.08,120.1],['v_sov4',215,240,-.09,120.62]];
 function s24a(c,T){bel(c);const t0=122.28,z=lerp(1,1.05,ss(u(T,118.35,121.2))),x=1322,y=545,s=1.06,dr=T>121.7&&T<t0+.1?Math.sin(T*TAU*17)*u(T,121.7,t0)*.022:0,sb=T>t0?.05*spr(T-t0,3,6):0,ud=N24.reduce((a,q)=>a+(T>q[4]?spr(T-q[4],6,12)*.012:0),0);c.save();kam(c,960,540,z);
  tel(c,x,y,s,.015+dr+sb+ud,g=>lenta(g,T,[119.9,121.3,122.4,122.72],{i0:7}),{ten:1,vys:.5});
- N24.forEach(([n,dx,dy,r,t],i)=>{const k=u(T,t-.16,t);if(k<=0)return;const f=T-(t0+.05*i),im=IMG[n],w=im.width/2*1.12,h=im.height/2*1.12,e=1-k*k,X_=x+dx+(dx<0?-1:1)*(f>0?f*160:0),Y_=y+dy-e*60+(f>0?-150*f+1700*f*f:0),R_=r+dr*1.6+(f>0?(i%2?1:-1)*f*2.6:0)+(k>=1?.02*spr(T-t,4,9):0);if(Y_>1500)return;const ug=T>121.2&&f<0?.06*u(T,121.2+i*.1,122.2):0;c.save();c.translate(X_,Y_);c.rotate(R_+ug);c.scale(1+e*.7,1+e*.7);c.globalAlpha=clamp(k*3);pic(c,n,-w/2,-h/2,w,h);c.restore();shtr(c,x+dx,y+dy,w*.52,w*.72,8,0,TAU*.9,u(T,t,t+.18),8,i+2)});
+ N24.forEach(([n,dx,dy,r,t],i)=>{const k=u(T,t-.16,t);if(k<=0)return;const f=T-(t0+.05*i),im=IMG[n],w=im.width/2*1.12,h=im.height/2*1.12,e=1-k*k,X_=x+dx+(dx<0?-1:1)*(f>0?f*160:0),Y_=y+dy-e*60+(f>0?-150*f+1700*f*f:0),R_=r+dr*1.6+(f>0?(i%2?1:-1)*f*2.6:0)+(k>=1?.02*spr(T-t,4,9):0);if(Y_>1500)return;const ug=T>121.2&&f<0?.06*u(T,121.2+i*.1,122.2):0;c.save();c.translate(X_,Y_);c.rotate(R_+ug);c.scale(1+e*.7,1+e*.7);c.globalAlpha=clamp(k*3);pic(c,n,-w/2,-h/2,w,h);shtrF(c,n,-w/2,-h/2,w,h,u(T,t,t+.2),{n:11,w:9,dl:34,otst:10,q:i+2});c.restore()});
  // кот лепит, потом разводит лапами
- const p2=122.42,h=hop(T,p2,26);ten(c,430,1012,330,28,.34);if(T<p2)kot(c,'kot_dumaet',{x:410,y:1006,s:.62,T,r:.01*Math.sin(T*2),zr:[lerp(8,26,ss(u(T,118.6,118.9))),4-8*Math.sin(T*1.3)],hv:4*Math.sin(T*2),uh:[0,3*ud*60],ml:[[119.12,.05],[120.64,.05],[121.6,.06]],og:{h:.12,st:'n'}});else kot(c,'k_ruki',{x:520,y:1008+h.y,s:.55,T,sy:h.sy,sx:h.sx,hv:5*Math.sin(T*3),uh:[5*spr(T-p2,3,5),-5*spr(T-p2,3,5)],og:{h:.12,st:'z'}});c.restore()}
+ const p2=122.42,h=hop(T,p2,26);ten(c,T<p2?430:510,1012,330,28,.34);if(T<p2)kot(c,'kot_dumaet',{x:410,y:1006,s:.62,T,r:.01*Math.sin(T*2),zr:[lerp(8,26,ss(u(T,118.6,118.9))),4-8*Math.sin(T*1.3)],hv:4*Math.sin(T*2),uh:[0,3*ud*60],ml:[[119.12,.05],[120.64,.05],[121.6,.06]],og:{h:.12,st:'n'}});else kot(c,'k_ruki',{x:602,y:1008+h.y,s:.55,T,sy:h.sy,sx:h.sx,hv:5*Math.sin(T*3),uh:[5*spr(T-p2,3,5),-5*spr(T-p2,3,5)],og:{h:.12,st:'z'}});c.restore()}
 // ---- 24б. «Они воюют с телефоном, а дело в скуке»: бьёт телефон на верёвке, камера уходит к туче
 const U24=[123.36,123.84,124.3];
 function s24b(c,T){bel(c);const q=ss(u(T,124.62,125.06)),TU_=[352,238],m=naezd([980,556,1],[748,470,1.31],q);let kac=0;for(const t of U24)if(T>t)kac+=.34*spr(T-t,1.1,1.5);kac=clamp(kac,-.36,.46);const z=1+.03*u(T,122.9,124.6);c.save();const tr=U24.reduce((a,t)=>a+(T>t?spr(T-t,7,11)*9:0),0);kam(c,m[0]+tr*(1-q),m[1],m[2]*z);

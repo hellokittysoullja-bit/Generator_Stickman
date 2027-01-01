@@ -1,7 +1,7 @@
 'use strict';
 // 3:23–4:01. Неделя злит, шаг первый, телефона нет рядом, исследование в Техасе и трое учеников
 const M=require('../../../zhivoy/mir.js');
-const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
+const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrP,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
 const {pauza,chasy4,golovaM:golova,glUch,uchenik,galka,pyl,bukvy}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 37. «Через неделю меня начало раздражать само желание открыть ленту, потому что сначала придётся ждать»
@@ -10,7 +10,7 @@ function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=
  // телефон крупно: каждый день одно и то же — вопрос и отсчёт
  const tz=T>206.3?ss(u(T,206.3,206.6)):0,k=T<204.86?((T-203.5)%.19)/.19:0,Q=T<204.86?1-k*.5:T<206.57?.5-.25*u(T,204.9,206.5):T<208.8?1:1-.12*u(T,208.95,209.6),sh=d>0&&d<1.5?Math.sin(T*46)*3.2*(1-u(d,.5,1.5)):0;
  tel(c,1420+sh,610,.93,.05+.01*Math.sin(T*1.7),g=>{if(T>206.62&&T<208.74){lenta(g,T,(T-206.62)*.0,{i0:3,d:2});}else pauza(g,T,Q);if(T>206.62&&T<206.8){g.fillStyle='rgba(255,255,255,'+(1-u(T,206.62,206.8))+')';g.fillRect(0,0,EW,EH)}if(T>208.62&&T<208.86){const e=u(T,208.62,208.86);g.save();g.translate(0,-EH*(1-e*e));pauza(g,T,1);g.restore()}},{ten:1});
- for(const t of [204.9,208.86])shtr(c,1420,610,470,590,12,0,TAU,u(T,t,t+.26),t%7,5);
+ for(const t of [204.9,208.86])shtrP(c,1420,610,430,852,u(T,t,t+.28),{r:.05,st:t<206?'trl':'tr',n:18,w:13,dl:48,otst:16,q:t|0});
  // неделя: день за днём падают листки, на каждом — песочные часы
  const uv=ei(u(T,205.0,205.35));if(uv<1){c.save();c.translate(0,-uv*420);
  for(let i=0;i<7;i++){const t=D37(i),e=u(T,t-.06,t+.1);if(e<=0)continue;const q=back(e,1.8),x=150+i*150,y=142+8*Math.sin(i*2.1);c.save();c.translate(x,y);c.rotate((hash(i*7.7)-.5)*.12);c.scale(q*1.28,q*1.28);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=9;c.shadowOffsetY=6;put(c,ugl(-52,-62,104,124,14));c.fillStyle='#fffdf8';c.fill();c.restore();c.save();put(c,ugl(-52,-62,104,124,14));c.clip();c.fillStyle=i>4?'#ff7a72':'#6fb2ff';c.fillRect(-52,-62,104,38);c.restore();lin_(c,ugl(-52,-62,104,124,14),5,TU,i,true);c.font='30px Ruka800';c.textAlign='center';c.fillStyle='#fff';c.fillText(['пн','вт','ср','чт','пт','сб','вс'][i],0,-33);const pk=back(u(T,t+.03,t+.15),2);if(pk>0){c.save();c.translate(0,20);c.scale(pk*.115,pk*.115);pic(c,'v_ped',-157,-272);c.restore()}c.restore()}c.restore()}
@@ -35,7 +35,7 @@ function s38(c,T){bel(c);const A=[1672,897,.576],A1=[1672,899,.584],B=[2560,1540
  // конверт: «в конце»
   // слово — на чистой стене между боком и хвостом, а конверт отвечает штрихами на столе
  if(T>213.4){
-  const w=T<214.5?.03*Math.sin(T*30)*u(T,213.94,214.1)*(1-u(T,214.3,214.6)):0;c.save();c.globalAlpha=1-ss(u(T,214.72,215.04));c.translate(2486,1418);c.rotate(-.03+w);bukvy(c,'в конце',0,0,80,T,213.5,{dt:.045,ob:0,col:'#e2433f'});c.restore();if(T<214.9){c.save();c.translate(2568,1738);c.scale(1,.42);shtr(c,0,0,372,440,16,0,TAU,u(T,213.56,213.86),12,21);c.restore()}}
+  const w=T<214.5?.03*Math.sin(T*30)*u(T,213.94,214.1)*(1-u(T,214.3,214.6)):0;c.save();c.globalAlpha=1-ss(u(T,214.72,215.04));c.translate(2486,1418);c.rotate(-.03+w);bukvy(c,'в конце',0,0,80,T,213.5,{dt:.045,ob:0,col:'#e2433f'});c.restore()}
  c.restore()}
 // ---- 39–40. «Что будет, если телефона просто нет рядом? Согласись, тогда и тянуться не к чему»: стол сверху
 const N39=221.74,F39=[1980,900];
@@ -44,7 +44,7 @@ function s39(c,T){bel(c);const d=T-N39,m=naezd([1900,1128,.72],[1960,1200,.85],s
  const zv=T>219.3&&d<0?Math.sin(T*34)*2.6*(((T-219.3)%.8)<.42?1:0):0;
  if(d<.0){svet(c,F39[0],F39[1],620,'150,205,255',.35+.12*Math.sin(T*4));tel(c,F39[0]+zv,F39[1],.78,.06,g=>lenta(g,T,Math.floor((T-217)*.9)+io(((T-217)*.9)%1),{i0:2,d:1}),{ten:1,vys:.2});
   [[12,218.9,-330,-210],[13,219.4,330,-150],[15,219.95,-310,130],[14,220.4,340,190]].forEach(([n,t,dx,dy],i)=>{const e=back(u(T,t,t+.2),1.8);if(e<=0)return;const uh=ei(u(T,N39-.05,N39));c.save();c.translate(F39[0]+dx*(1-uh),F39[1]+dy*(1-uh)+7*Math.sin(T*3+i));c.rotate((i%2?.1:-.12)+.05*Math.sin(T*5+i));c.scale(1.55*e*(1-uh*.8),1.55*e*(1-uh*.8));znachok(c,n,{});c.restore()})}
- else{pyl(c,T,N39,F39[0],F39[1],16,{r:46,v:420,w:420});const a=1-ss(u(T,223.9,224.9));if(a>0){c.save();c.globalAlpha=a;c.translate(...F39);c.rotate(.06);c.setLineDash([26,20]);c.lineDashOffset=-T*30;put(c,ugl(-176,-352,352,704,60));c.lineWidth=9;c.strokeStyle='#a9743c';c.stroke();c.restore()}shtr(c,...F39,260,430,14,0,TAU,u(d,0,.24),15,3)}
+ else{pyl(c,T,N39,F39[0],F39[1],16,{r:46,v:420,w:420});const a=1-ss(u(T,223.9,224.9));if(a>0){c.save();c.globalAlpha=a;c.translate(...F39);c.rotate(.06);c.setLineDash([26,20]);c.lineDashOffset=-T*30;put(c,ugl(-176,-352,352,704,60));c.lineWidth=9;c.strokeStyle='#a9743c';c.stroke();c.restore()}shtrP(c,...F39,352,704,u(d,0,.26),{r:.06,st:'trl',n:18,w:14,dl:56,otst:20,q:3})}
  // лапы: тянутся, потом хлопают по пустому месту
  const L1=kf(T,[[217.3,[1700,2140,.2]],[218.7,[1700,1800,.0],ss],[219.4,[1700,1800,0]],[220.7,[1755,1560,.1],ss],[221.6,[1800,1420,.25],ss],[221.78,[1790,1450,.5],eo],[222.7,[1780,1560,.2],ss],[223.3,[1780,1560,.2]],[223.62,[1880,1240,.55],eo],[223.78,[1890,1215,0],ei],[223.95,[1900,1200,.5],eo],[224.12,[1930,1165,0],ei],[224.36,[2030,1160,.5],eo],[224.52,[2040,1150,0],ei],[224.95,[1800,1500,.3],io],[225.4,[1740,1720,0],ss]]),L2=kf(T,[[217.3,[2280,2160,.2]],[218.9,[2270,1810,0],ss],[221.5,[2230,1720,0],ss],[221.78,[2260,1780,.4],eo],[222.6,[2270,1810,0],ss],[225.4,[2260,1790,0]]]);
  lapa(c,L1[0],L1[1],-.02+(L1[0]-1700)*.0006,L1[2]);lapa(c,L2[0],L2[1],-.08,L2[2],{fl:1});for(const t of [223.78,224.12,224.52]){const [x,y]=t<224?[1890,1170]:t<224.3?[1930,1120]:[2040,1105];shtr(c,x,y,120,190,7,-2.8,-.3,u(T,t,t+.2),11,3)}
@@ -52,7 +52,7 @@ function s39(c,T){bel(c);const d=T-N39,m=naezd([1900,1128,.72],[1960,1200,.85],s
 // ---- 41–42. Техас, почти восемьсот человек, трое учеников
 const TR=[[2060,0,'u_1'],[4060,1,'u_2'],[6060,2,'u_3']];
 function s41a(c,T){bel(c);const d=T-227.2,m=naezd([960,540,1],[990,540,1.05],u(T,226.8,230.3)),d2=T-228.6;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*6:0),m[2]);
- const p=back(u(T,227.06,227.28),1.6);if(p>0){c.save();c.translate(620,470);c.scale(p*1.12,p*1.12);c.rotate(-.03+.012*Math.sin(T*1.7));pic(c,'v_tehas',-385,-370,770,740);c.restore();shtr(c,620,470,470,590,12,0,TAU,u(d,0,.26),14,5)}
+ const p=back(u(T,227.06,227.28),1.6);if(p>0){c.save();c.translate(620,470);c.scale(p*1.12,p*1.12);c.rotate(-.03+.012*Math.sin(T*1.7));pic(c,'v_tehas',-385,-370,770,740);shtrF(c,'v_tehas',-385,-370,770,740,u(d,0,.28),{n:18,w:12,dl:48,otst:18,q:5});c.restore()}
  bukvy(c,'Техас',500,1000,140,T,227.3,{dt:.05,ob:26});bukvy(c,'2017',960,1000,140,T,228.6,{dt:.09,ob:26,col:'#e2433f'});
  const h=hop(T,225.3,20),ox=lerp(560,-600,eo(u(T,225.15,225.6)))+600*io(u(T,226.9,227.24));c.save();c.translate(1330+ox,0);ten(c,220,1290,300,20,.2);c.save();c.translate(230,1400+h.y);c.rotate(.012*Math.sin(T*1.5));c.scale(.74,.74);pic(c,'uf_n',-440,-1870);
  // взгляд учёной: на планшет, на карту, на зрителя

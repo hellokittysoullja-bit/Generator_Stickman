@@ -1,7 +1,7 @@
 'use strict';
 // 5:03–5:39. Первые три дня хуже: мозг злится и успокаивается; один вечер, тридцать дней, «до и после», четыре часа
 const M=require('../../../zhivoy/mir.js');
-const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,serd,POR,strel,komnata,okno,lampa,LAM,okr}=M;
+const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrP,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,serd,POR,strel,komnata,okno,lampa,LAM,okr}=M;
 const {listokO:listok,sled,pautina,pyl,puf,kartochka,boksr,galka,chasy4,domik,tyan}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat),SLK=['bumaga','stena','komn','skam','kot_spina','obl1','obl2','kusty','lampa','ogon_n','ogon_z'];
 const ark=(c,w,h)=>{c.moveTo(-w,4);c.lineTo(-w,-h*.42);c.bezierCurveTo(-w,-h*1.06,-w*.5,-h*1.13,0,-h*1.13);c.bezierCurveTo(w*.5,-h*1.13,w,-h*1.06,w,-h*.42);c.lineTo(w,4);c.closePath()};
@@ -84,7 +84,7 @@ function s53b(c,T){bel(c);const f=lerp(0,30,u(T,...K30)),n=Math.floor(f),d=T-K30
  for(let i=0;i<30;i++){const x=X30+(i%6)*CW,y=Y30+Math.floor(i/6)*CH,on=i<f-.3,p=u(f,i+.3,i+1.6);put(c,ugl(x+10,y+8,CW-20,CH-16,18));c.fillStyle=on?['#ffe9c4','#d8f3cc','#d8ebff'][Math.floor(i/6)%3]:'#f6f1ec';c.fill();lin_(c,ugl(x+10,y+8,CW-20,CH-16,18),4.5,on?TU:'#cfc4bb',i,true);c.font='44px Ruka800';c.textAlign='left';c.fillStyle=on?'#7a6a60':'#a99d94';c.fillText(String(i+1),x+26,y+54);if(on){const e=back(p,2.4);sled(c,x+CW*.6,y+CH*.56,.62*e,'#ff8a3c',(hash(i*2.7)-.5)*.5)}}
  // кот бежит по строкам
  if(f<30){const r=Math.floor(f/6),q=f-r*6,x=X30+(q+.1)*CW,y=Y30+(r+1)*CH-14,sk=Math.abs(Math.sin(f*Math.PI));kot(c,'k_shag',{x,y:y-46*sk,s:.135,T,r:-.08*Math.cos(f*Math.PI*2),hv:8*Math.sin(T*20),uh:[4*Math.sin(T*26),-4*Math.sin(T*26)],og:{h:.17,st:'n'}})}
- else{const h=hop(T,K30[1]+.04,34);shtr(c,X30+CW*6+206,830,250,350,12,0,TAU,u(d,0,.26),13,4);ten(c,X30+CW*6+206,1052,220,20,.3);const sid=puf(c,X30+CW*6+196,1058,.5);kot(c,'kot_otdyh',{x:X30+CW*6+210,y:sid+h.y,s:.41,sy:h.sy,sx:h.sx,T,hv:6*Math.sin(T*3),og:{h:.16,st:'g'}});konf(c,T,K30[1],X30+CW*5.6,Y30+CH*4.4,26,{v:900,sh:1})}
+ else{const h=hop(T,K30[1]+.04,34);shtr(c,X30+CW*6+206,830,250,340,6,-1.75,-.72,u(d,0,.26),13,4);ten(c,X30+CW*6+206,1052,220,20,.3);const sid=puf(c,X30+CW*6+196,1058,.5);kot(c,'kot_otdyh',{x:X30+CW*6+210,y:sid+h.y,s:.41,sy:h.sy,sx:h.sx,T,hv:6*Math.sin(T*3),og:{h:.16,st:'g'}});konf(c,T,K30[1],X30+CW*5.6,Y30+CH*4.4,26,{v:900,sh:1})}
  c.restore()}
 // веки уставшего кота: верхняя линия глаза и нижняя — по рисунку
 const VEKI=[[[[1286,1362],[1350,1351],[1400,1345],[1450,1341],[1506,1338]],[[1290,1364],[1300,1390],[1320,1407],[1350,1418],[1385,1422],[1420,1419],[1455,1408],[1480,1390],[1502,1346]]],[[[1662,1335],[1720,1336],[1760,1338],[1800,1342],[1850,1351],[1891,1361]],[[1667,1342],[1675,1370],[1695,1392],[1725,1408],[1760,1415],[1790,1416],[1825,1411],[1855,1399],[1887,1364]]]];
@@ -112,7 +112,7 @@ function s54a(c,T){bel(c);const d=T-Q54,z=1+.05*u(T,333.35,334.7),p=u(T,333.3,33
  // клапан за карточкой, когда открыт
  E([[L,V],[R_,V],[R_,N],[L,N]],'#efe9e2');if(cs<0)E([[L,V],[x,V+330*cs],[R_,V]],'#fbf7f2');
  // карточка
- if(ls>0){const Y=lerp(y+40,y-330,ls);c.save();c.beginPath();c.rect(0,-900,W,V+900+h*.5);c.clip();c.save();c.translate(x,Y);c.rotate(d>0?.02*sprs(d,2.6,5):0);put(c,ugl(-400,-250,800,560,26));c.fillStyle='#fff7dc';c.fill();c.lineWidth=9;c.strokeStyle=TU;c.stroke();nad(c,'4 часа',0,-18,178,{al:'center',ob:36,col:'#ff8a3c'});c.font='84px Ruka800';c.textAlign='center';c.fillStyle=TU;c.fillText('подряд',0,96);c.restore();c.restore();if(d>0)shtr(c,x,y-370,470,600,14,-Math.PI*.98,-.02,u(d,0,.28),16,5)}
+ if(ls>0){const Y=lerp(y+40,y-330,ls);c.save();c.beginPath();c.rect(0,-900,W,V+900+h*.5);c.clip();c.save();c.translate(x,Y);c.rotate(d>0?.02*sprs(d,2.6,5):0);put(c,ugl(-400,-250,800,560,26));c.fillStyle='#fff7dc';c.fill();c.lineWidth=9;c.strokeStyle=TU;c.stroke();nad(c,'4 часа',0,-18,178,{al:'center',ob:36,col:'#ff8a3c'});c.font='84px Ruka800';c.textAlign='center';c.fillStyle=TU;c.fillText('подряд',0,96);c.restore();c.restore();if(d>0)shtrP(c,x,y-330,800,560,u(d,0,.28),{st:'trl',n:20,w:14,dl:58,otst:20,q:5,f:(X,Y)=>Y<70})}
  E([[L,V],[x-60,y+30],[L,N]],'#fffdfa');E([[R_,V],[x+60,y+30],[R_,N]],'#fffdfa');E([[L,N],[x-70,y+6],[x,y-24],[x+70,y+6],[R_,N]],'#fff');
  if(cs>=0){E([[L,V],[x,V+330*cs],[R_,V]],'#fff');if(cs>.2){c.save();c.translate(x,V+300*cs);c.scale(1,cs);c.beginPath();c.arc(0,0,92,0,TAU);c.fillStyle='#fff';c.fill();sled(c,0,-4,1.15,'#8b8688');c.restore()}}
  // лапы держат конверт

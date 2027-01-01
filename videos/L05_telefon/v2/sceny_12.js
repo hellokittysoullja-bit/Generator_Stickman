@@ -1,7 +1,7 @@
 'use strict';
 // 4:07–4:47. Телефон закатан в полотенце, шкаф, шлагбаум, «Ван сек», вторая пауза, Гейдельберг и каждый третий
 const M=require('../../../zhivoy/mir.js');
-const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,domoy,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
+const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrP,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,domoy,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
 const {tenPod:tpod,stvorkaS:stvorka,vansek,pyl,bukvy,galka,golovaM:golova,glUch}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 43а. «Перед работой телефон заворачивается в полотенце»: вид сверху, полотенце одно и то же
@@ -18,7 +18,7 @@ function s43a(c,T){bel(c);const pd=u(T,247.28,247.56),d0=T-247.56,tf=u(T,248.26,
  // телефон: лежит поперёк, нижний край торчит наружу
  const kon=(cs,zad,al)=>{c.save();c.translate(TX,kr?yr:TY);c.scale(1,cs);c.beginPath();c.rect(PX+PW/2-TX-2,-400,500,800);c.clip();if(zad){c.rotate(-Math.PI/2);pic(c,'tel_zad',-321*TS*.71,-588*TS*.775,642*TS*.71,1176*TS*.775)}else tel(c,0,0,TS,-Math.PI/2,g=>ek(g,T),{ten:0});c.restore()};
  const ek=(g,T)=>{lenta(g,T,Math.max(0,(T-248.4)*1.1),{i0:5,d:1});const k=1-u(T,250.02,250.16);if(k<1){g.save();g.globalAlpha=1-k;g.fillStyle='#17161c';g.fillRect(0,0,EW,EH);g.restore()}};
- if(tf>0&&!kr){const e=tf*tf,s=lerp(1.55,1,e);c.save();c.translate(lerp(TX+420,TX,eo(tf)),lerp(TY-260,TY,e));tel(c,0,0,TS*s,-Math.PI/2+(1-e)*.5,g=>ek(g,T),{ten:1,vys:.2+(1-e)*2});c.restore();if(dt>0)shtr(c,TX,TY,250,350,10,0,TAU,u(dt,0,.22),13,7)}
+ if(tf>0&&!kr){const e=tf*tf,s=lerp(1.55,1,e);c.save();c.translate(lerp(TX+420,TX,eo(tf)),lerp(TY-260,TY,e));tel(c,0,0,TS*s,-Math.PI/2+(1-e)*.5,g=>ek(g,T),{ten:1,vys:.2+(1-e)*2});c.restore();if(dt>0)shtrP(c,TX,TY,920*TS,464*TS,u(dt,0,.24),{n:16,w:13,dl:46,otst:16,q:7})}
  // нижний край накрывает телефон
  if(ot>0&&!kr){const cs=Math.cos(ot*Math.PI),ph=Math.sin(ot*Math.PI);if(cs>=0){c.save();c.translate(0,SGB);c.scale(1+.03*ph,cs);c.translate(0,-SGB);flat(c,SGB,1900);c.restore()}else{const h=-cs;c.save();c.shadowColor='rgba(90,30,46,.45)';c.shadowBlur=(8+40*ph)*zt(c);c.shadowOffsetY=(8+20*ph)*zt(c);c.translate(PX,SGB);c.scale(1+.04*ph,h);c.save();c.beginPath();c.rect(-PW,-OTV-30,PW*2,OTV+30);c.clip();c.scale(1,-1);pic(c,'p_flat',-PW/2-20*PS,OTV-1320*PS,880*PS,1340*PS);c.restore();c.fillStyle='rgba(255,255,255,.16)';c.fillRect(-PW/2+4,-OTV+4,PW-8,OTV-8);c.restore();c.save();c.restore()}}
  // валик катится
@@ -38,7 +38,7 @@ function s43a(c,T){bel(c);const pd=u(T,247.28,247.56),d0=T-247.56,tf=u(T,248.26,
 // ---- 43б. «…уходит подальше: работаешь в спальне, значит, телефон в коридоре»: картинка владельца, камера идёт по квартире
 function s43b(c,T){bel(c);const A=[2122,700,1.06],B=[576,1010,1.68],C=[1340,1010,.80],D=[2290,560,1.42],q1=io(u(T,251.5,252.36)),q2=io(u(T,253.24,254.06)),q3=io(u(T,254.3,254.8));let m=naezd([2132,720,1.0],A,ss(u(T,250.5,251.5)));if(q1>0)m=naezd(A,B,q1);if(q1>=1)m=[B[0]+14*(T-252.36),B[1],B[2]*(1+.02*(T-252.36))];if(q2>0)m=naezd([B[0]+12,B[1],B[2]*1.018],C,q2);if(q3>0)m=naezd(C,D,q3);if(q1>0&&q1<1)m[2]*=1-.14*Math.sin(Math.PI*q1);const d=T-250.78;c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*5:0),m[2]);
  const pt=T<250.78?-9+9*ei(u(T,250.5,250.78)):1.6*spr(d,3,5);kot(c,'z_043',{x:1536+pt,y:2048,s:1,T,dyh:0,mig:0,hv:5*Math.sin(T*2.2)+(d>0?5*spr(d,2,4):0),uh:[d>0?4*spr(d,3,4):0,d>0?-4*spr(d,3,4):0],og:{h:.12,st:'n'}});
- dym(c,318,930,120,T*1.2,.6,3);if(d>0)shtr(c,2420,470,320,430,9,-2.9,-.2,u(d,0,.25),12,5);c.restore()}
+ dym(c,318,930,120,T*1.2,.6,3);if(d>0)shtrP(c,2405,452,571,300,u(d,0,.26),{st:'tr',n:16,w:12,dl:42,otst:14,q:5});c.restore()}
 // ---- 43в. «глубоко в шкафу»: изнутри
 function s43v(c,T){const t0=254.8,l=255.22,d=T-l,z=.595*(1+.03*u(T,t0,256.2));bel(c);c.save();kam(c,1680,945+spr(d,6,9)*10*(d>0?1:0),z);pic(c,'shk3_ram');c.save();c.beginPath();c.rect(1370,572,604,410);c.clip();c.translate(1369,571);c.scale(606/1920,606/1920);X.ekr(c,T,{chas:'1120'});c.restore();
  const Y=T<255.02?lerp(980,-130,eo(u(T,t0-.06,255.02))):T<l?lerp(-130,0,Math.pow(u(T,255.02,l),2)):0,Yb=T<255.02?lerp(980,-214,eo(u(T,t0-.06,255.02))):T<l?lerp(-214,0,Math.pow(u(T,255.02,l),2)):0,uh=ss(u(T,255.55,255.8)),Q=1663,pol=()=>{c.save();c.beginPath();c.rect(400,128,2560,1504);c.clip()},sv=()=>pic(c,'p_rulon',1660-630*1.02,1846+Yb-524*1.02,1320*1.02,600*1.02);
@@ -96,13 +96,13 @@ function s46(c,T){bel(c);const d=T-P46,t5=u(T,269.5,271.95),m=naezd([960,545,.95
  const mi=5*(1-t5);if(T>269.4){const k=back(u(T,269.44,269.62),2);c.save();c.translate(306,262);c.scale(k,k);nad(c,d>0?'0:00':Math.floor(mi)+':'+String(Math.floor(mi%1*60)).padStart(2,'0'),0,0,170,{al:'center',ob:36,col:d>-.2?'#ff6a4d':'#fff'});c.restore();if(d<0)nad(c,'5 минут',306,362,80,{al:'center',ob:20})}
  // лапа листает
  const f=(ls%1),sw=d>0?0:clamp(f/.4),yb=d>0?lerp(760,980,eo(u(d,0,.25))):f<.4?lerp(860,520,io(sw)):lerp(520,860,ss(u(f,.4,.95))),vv=d>0?.5*spr(d,2,4)+.25:f<.4?0:.45*Math.sin(Math.PI*u(f,.4,.95));lapa(c,1250+(d>0?60*eo(u(d,0,.25)):0),yb+60,-.2,Math.max(0,vv),{s:.74});
- if(d>0)shtr(c,960,545,590,700,16,0,TAU,u(d,0,.26),16,4);c.restore()}
+ if(d>0)shtrP(c,1090,545,464,920,u(d,0,.28),{st:'rl',n:18,w:14,dl:70,otst:26,q:4,f:(x,y)=>!(x>0&&y>200)});c.restore()}
 // ---- 47. Гейдельберг, 2023: закрыл каждый третий, а за шесть недель тянутся на треть реже
 function s47a(c,T){bel(c);const d=T-277.5,m=naezd([960,540,1],[1000,540,1.05],u(T,272.75,278.3));c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*6:0),m[2]);
  // учёная слева смотрит на телефон в руке у зрителя; замок вырастает справа на своём слове
  const p=back(u(T,277.42,277.66),1.5),ox=lerp(-560,0,eo(u(T,272.72,273.1)));const h=hop(T,273.1,16);
  if(T<277.4){const pk=back(u(T,273.2,273.42),1.6),uh=ei(u(T,277.1,277.38));if(pk>0){c.save();c.translate(1330+uh*980,560+(1-pk)*500-uh*60);c.rotate(.05+.012*Math.sin(T*1.8)+uh*.35);const g=T>274.3?1:0;tel(c,0,0,.98,0,g_=>vansek(g_,T,.45+.4*Math.sin((T-273)*1.9),Math.cos((T-273)*1.9)>0?'вдох':'выдох',null,{nm:1}),{ten:1});c.restore()}}
- if(p>0){c.save();c.translate(1290,540);c.scale(p*1.06,p*1.06);pic(c,'v_zamok',-430,-400,860,760);c.restore();shtr(c,1290,520,480,610,14,0,TAU,u(d,0,.28),16,5)}
+ if(p>0){c.save();c.translate(1290,540);c.scale(p*1.06,p*1.06);pic(c,'v_zamok',-430,-400,860,760);shtrF(c,'v_zamok',-430,-400,860,760,u(d,0,.28),{n:16,w:13,dl:54,otst:18,a0:-Math.PI*1.02,a1:.02*Math.PI,q:5});c.restore()}
  if(T>274.4){const q=io(u(T,277.16,277.5));bukvy(c,'2023',lerp(892,1700,q),lerp(250,1008,q)-90*Math.sin(Math.PI*q),lerp(128,120,q),T,274.62,{dt:.09,ob:26,col:'#e2433f'})}if(d>0)bukvy(c,'Гейдельберг',1092,1008,106,T,277.62,{dt:.03,ob:26});
  c.save();c.translate(380+ox,1400+h.y);c.rotate(.012*Math.sin(T*1.5));c.scale(.74,.74);pic(c,'uf_n',-440,-1870);glUch(c,kf(T,[[272.7,[.95,0]],[273.3,[.95,0]],[273.42,[.2,.75],eo],[274.4,[.2,.75]],[274.55,[.9,-.2],eo],[276.3,[.95,.15],ss],[277.4,[.95,.15]],[277.56,[1,.3],eo]]));c.restore();c.restore()}
 const Z3=[2,4,6],K3=281.8;

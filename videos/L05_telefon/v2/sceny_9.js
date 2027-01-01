@@ -1,17 +1,16 @@
 'use strict';
 // 2:39–3:07. Дыхание с рыбкой, мост без доски, «посредник» ставит доску, сделка с зеркалом, песочные часы стеной
 const M=require('../../../zhivoy/mir.js');
-const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd}=M;
+const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd}=M;
 const {ruka_v,VD,VY,akvarium,pesok,rukav,pyl,bukvy}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 const PR='../../../library/predmety/';
 // ---- 31а. «На этом держится вся схема»: вся карточка держится на двух пальцах
 function s31a(c,T){bel(c);const p=back(u(T,158.98,159.4),1.5),d=T-160.3,mot=.05*Math.sin((T-159.2)*2.6)*Math.exp(-(T-159.2)*.35)+(d>0?.05*spr(d,2.4,2.2):0),z=1+.05*u(T,159,162.3);c.save();kam(c,960,520,z);
  const kx=560,ky=1030;ten(c,kx,1036,300,26,.34);const h=d>0?hop(T,160.36,26):{y:0,sy:1,sx:1};kot(c,'k_pech',{x:kx,y:ky+h.y,s:.52,T,sy:h.sy,sx:h.sx,zr:[lerp(4,12,ss(u(T,159.2,159.7))),lerp(0,-26,ss(u(T,159.2,159.7)))],hv:4*Math.sin(T*2),uh:[3*Math.sin(T*1.7),0],ml:[[160.0,.05],[161.6,.06]],og:{h:.13,st:'n'}});
- c.save();c.translate(1330,lerp(-900,60,p));c.rotate(mot);ruka_v(c,60,318,.9,-.16,g=>{g.save();g.translate(168,386);g.rotate(.16);g.scale(1.25,1.25);const zz=zt(g);g.save();g.shadowColor='rgba(74,44,32,.3)';g.shadowBlur=22*zz;g.shadowOffsetX=6*zz;g.shadowOffsetY=14*zz;pic(g,'v_shema',-250,-60,420,520);g.restore();g.restore()});c.restore();
- for(const q of [0,1])shtr(c,1330,300,360,440,4,q?-.5:Math.PI+.5,q?.3:Math.PI-.3,u(T,160.3,160.56),11,q);c.restore()}
+ c.save();c.translate(1330,lerp(-900,60,p));c.rotate(mot);ruka_v(c,60,318,.9,-.16,g=>{g.save();g.translate(168,386);g.rotate(.16);g.scale(1.25,1.25);const zz=zt(g);g.save();g.shadowColor='rgba(74,44,32,.3)';g.shadowBlur=22*zz;g.shadowOffsetX=6*zz;g.shadowOffsetY=14*zz;pic(g,'v_shema',-250,-60,420,520);g.restore();shtrF(g,'v_shema',-250,-60,420,520,u(T,160.3,160.58),{n:16,w:11,dl:44,otst:16});g.restore()});c.restore();c.restore()}
 // ---- 31б. «пятнадцать секунд дыхания, один глубокий вдох и выдох»: кот и рыбка дышат вместе
-function s31b(c,T){bel(c);const vd=kf(T,[[VD-.04,0],[VY-.1,1,ss],[VY+.5,0,eo]]),z=lerp(1.0,1.1,ss(u(T,162.2,166.6))),ds=.012*Math.sin((T-162)*2.1);c.save();kam(c,960,560,z);
+function s31b(c,T){bel(c);const vd=kf(T,[[VD-.04,0],[VY-.1,1,ss],[VY+.5,0,eo]]),z=lerp(1.0,1.1,ss(u(T,162.2,166.6))),ds=.012*Math.sin((T-162)*2.1);c.save();kam(c,984,560,z);
  const kx=560,ky=1010;ten(c,kx+30,1016,420,30,.34);const S=.52*(1+.045*vd+ds*.35);kot(c,'k_dysh',{x:kx,y:ky,s:S,T,dyh:0,hv:4*Math.sin(T*1.3),uh:[4*vd,-4*vd],og:{h:lerp(.13,.2,ss(u(T,163,166.5))),st:'n'}});
  // пятнадцать чёрточек дугой над аквариумом, под сиденье табурета не заходят; на выдохе улетают, как пух
  const ax=1470,ta=IMG.taburet,Y=1012-500*ta.height/ta.width+42;ten(c,ax,1012,250,22,.32);
@@ -57,7 +56,7 @@ function s33b(c,T){bel(c);const m0=naezd([556,372,2.02],[960,540,1.02],io(u(T,17
  c.globalAlpha=.34;c.fillStyle='#fff';put(c,[[700,60],[800,60],[420,1800],[330,1800]]);c.fill();put(c,[[850,60],[884,60],[500,1800],[470,1800]]);c.fill();c.restore();c.restore();
  c.save();c.translate(kx,ky+0);odin({s});c.restore();
  // искорки сделки там, где сошлись кулаки
- const fx=kx+(1480-720)*s,fy=ky+(830-1486)*s;shtr(c,fx+10,fy,70,150,9,0,TAU,u(T,178.12,178.36),11,2);if(T>178.2&&T<179.4)for(let i=0;i<4;i++){const a=i/4*TAU+.6,e=Math.sin(Math.PI*u(T,178.2+i*.08,178.9+i*.08));zvezda(c,fx+Math.cos(a)*130,fy+Math.sin(a)*110,26*e,'#ffd23f')}c.restore()}
+ const fx=kx+(1480-720)*s,fy=ky+(830-1486)*s;shtr(c,fx+10,fy-30,80,160,5,-2.5,-.64,u(T,178.12,178.38),11,2);if(T>178.2&&T<179.4)for(let i=0;i<4;i++){const a=i/4*TAU+.6,e=Math.sin(Math.PI*u(T,178.2+i*.08,178.9+i*.08));zvezda(c,fx+Math.cos(a)*130,fy+Math.sin(a)*110,26*e,'#ffd23f')}c.restore()}
 // ---- 34. «Нужно что-то снаружи, что на пятнадцать секунд отрезает тебя от телефона»: рука ставит песочные часы стеной
 const P0=184.84;
 function s34(c,T){bel(c);const d=T-P0,f=ei(u(T,184.36,P0)),tr=d>0?spr(d,9,8)*16:0,z=lerp(1.0,1.07,ss(u(T,182.1,184.8)))+(d>0?.05*eo(u(d,0,.12)):0),otv=d>0?ss(u(T,185.7,186.3)):0;c.save();kam(c,960,560+tr,z);
@@ -65,7 +64,7 @@ function s34(c,T){bel(c);const d=T-P0,f=ei(u(T,184.36,P0)),tr=d>0?spr(d,9,8)*16:
  ten(c,tx,1016,230,22,.34);svet(c,tx,ty,620,'160,208,255',.34);tel(c,tx,ty+26,.88,.05+.012*Math.sin(T*2.2),g=>lenta(g,T,[182.6,183.3,184.0,184.7,185.4,186.1],{i0:1}),{ten:1,vys:.2});
  ten(c,kx,1016,280,26,.34);const tn=d<0?ss(u(T,182.5,184.6))*46:0;kot(c,'k_pech',{x:kx+tn,y:ky+h.y,s:.46,T,sy:h.sy,sx:h.sx,r:d<0?.05*ss(u(T,182.5,184.6)):-.02,zr:d<0?[14,-4]:[kf(T,[[P0,14],[P0+.16,4,eo]]),kf(T,[[P0,-4],[P0+.16,-24,eo],[185.6,-24],[186.0,10,ss]])],hv:d>0?9*spr(d,2,3)+3*Math.sin(T*2):5*Math.sin(T*3.4),uh:[d>0?-7*spr(d,3,4):0,d>0?7*spr(d,3,4):4*Math.sin(T*7)*.3],ml:[[183.2,.05],[185.5,.07]],og:{h:.14,st:'n'}});
  // приманки летят от телефона к коту; после удара бьются о часы и сползают
- for(let i=0;i<15;i++){const t0=182.25+i*.27,p=T-t0;if(p<0)continue;const L=1.15,yy=ty-40+(hash(i*3.3)-.5)*260,x0=tx-150,x1=kx+440,st=t0+L*.36>P0;if(st&&i%2)continue;let x,y,a=1,ro=Math.sin(p*5+i)*.25,sz=(38+hash(i*1.9)*16)*back(u(p,0,.2),1.8);if(!st){const k=p/L;if(k>1)continue;x=lerp(x0,x1,k);y=yy+Math.sin(k*5+i)*36;a=1-u(k,.86,1);sz*=1-.55*u(k,.8,1)}else{const xs=1198,ts=L*(x0-xs)/(x0-x1);if(p<ts){x=lerp(x0,xs,p/ts);y=yy}else{const q=p-ts;x=xs+44*(1-Math.exp(-q*5));y=yy+900*q*q;ro=q*5;if(y>985){y=985;a=1-u(q,.5,.9)}}}if(a<=0)continue;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(i%3?clamp(ro,-.3,.3):ro);if(i%3==1){c.scale(sz/34,sz/34);znachok(c,12,{bez:1})}else if(i%3==0)serd(c,0,0,sz/20,1,'#ff4d6d');else{c.beginPath();c.arc(0,0,sz*.9,0,TAU);c.fillStyle='#ff8a3c';c.fill();c.lineWidth=6;c.strokeStyle=TU;c.stroke();c.beginPath();c.moveTo(-sz*.28,-sz*.42);c.lineTo(sz*.5,0);c.lineTo(-sz*.28,sz*.42);c.closePath();c.fillStyle='#fff';c.fill()}c.restore()}
+ for(let i=0;i<15;i++){const t0=182.25+i*.27,p=T-t0;if(p<0)continue;const L=1.15,yy=ty-40+(hash(i*3.3)-.5)*260,x0=tx-150,x1=kx+440,st=t0+L*.36>P0;if(st&&i%2)continue;let x,y,a=1,ro=Math.sin(p*5+i)*.25,sz=(38+hash(i*1.9)*16)*back(u(p,0,.2),1.8);if(!st){const k=p/L;if(k>1)continue;x=lerp(x0,x1,k);y=yy+Math.sin(k*5+i)*36;a=1-u(k,.86,1);sz*=1-.55*u(k,.8,1)}else{const xs=1262,ts=L*(x0-xs)/(x0-x1);if(p<ts){x=lerp(x0,xs,p/ts);y=yy}else{const q=p-ts;x=xs+25*(1-Math.exp(-q*5));y=yy+900*q*q;ro=q*5;if(y>985){y=985;a=1-u(q,.5,.9)}}}if(a<=0)continue;c.save();c.globalAlpha=a;c.translate(x,y);c.rotate(i%3?clamp(ro,-.3,.3):ro);if(i%3==1){c.scale(sz/34,sz/34);znachok(c,12,{bez:1})}else if(i%3==0)serd(c,0,0,sz/20,1,'#ff4d6d');else{c.beginPath();c.arc(0,0,sz*.9,0,TAU);c.fillStyle='#ff8a3c';c.fill();c.lineWidth=6;c.strokeStyle=TU;c.stroke();c.beginPath();c.moveTo(-sz*.28,-sz*.42);c.lineTo(sz*.5,0);c.lineTo(-sz*.28,sz*.42);c.closePath();c.fillStyle='#fff';c.fill()}c.restore()}
  // часы с рукой
  const hx=1000,hy=lerp(-300,1014,f);if(f>0){if(d>0)ten(c,hx,1016,260,26,.5);c.save();c.translate(hx,hy);c.rotate(.02*(d>0?spr(d,7,8):0));if(otv<1){c.save();c.beginPath();c.restore()}pesok(c,T,0,0,1.02,true);c.restore();if(d>0)pyl(c,T,P0,hx,1010,18,{r:36,v:420,w:260})}
  c.restore()}

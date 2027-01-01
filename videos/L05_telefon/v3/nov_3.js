@@ -18,7 +18,7 @@ function s42a(c,T){S('s42a')(c,T);const m=naezd([1916,905,.418],[1916,902,.424],
  [['на столе',470,238.5],['в сумке',1790,238.72],['за дверью',3330,238.94]].forEach(([s,x,t],i)=>bukvy(c,s,x,470,150,T,t,{ob:0,dt:.02,col:i==2?'#2fa84f':'#e2433f'}));c.restore()}
 // ---- 4:04–4:07. «Даже выключенный телефон мешал»: полоска из статьи, строка под маркером и перевод от руки
 function s42b(c,T){bel(c);const k=io(u(T,243.78,243.8));c.save();c.translate(190,262);c.scale(.8,.8);S('s42b')(c,T);c.restore();
- const e=eo(u(T,243.84,244.12));if(e>0){poloska(c,'ward2017','the mere presence of these devices reduces available cognitive capacity',960,lerp(-160,118,e),.86,-.012,ss(u(T,244.2,245.5)),{w:1950,z:62});lentochka(c,250,lerp(-200,42,e),150,42,-.3,'zh');lentochka(c,1680,lerp(-200,36,e),150,42,.22,'zh')}
+ const e=eo(u(T,243.84,244.12));if(e>0){poloska(c,'ward2017','the mere presence of these devices reduces available cognitive capacity',960,lerp(-160,118,e),.86,-.012,ss(u(T,244.2,245.5)),{w:1950,z:62});lentochka(c,150,lerp(-200,46,e),150,42,-.3,'zh');lentochka(c,1776,lerp(-200,40,e),150,42,.24,'zh')}
  pometka(c,T,['телефон рядом,','и думать труднее'],1536,420,61,244.88,{dt:.022,st:[[1560,530],[1540,780],[1300,985]]})}
 // ---- 4:32–4:38. Второе исследование: карточка на ленте, потом телефон с паузой и замок
 // «учёные из Гейдельберга»: замок и подпись встают чуть раньше, иначе её не успеть прочитать
