@@ -44,7 +44,7 @@ function s35b(c,T){// та же комната крупно: стены розо
  c.fillStyle='#f0a7a4';c.fillRect(-400,1800,3600,500);lin_(c,[[-400,1800],[3200,1800]],7,'#9c4e55',3);
  komnatka(c,T);c.restore()}
 // ---- 36. «Пятнадцать секунд он ищет… и находит то, что лежит прямо перед тобой»
-function s36(c,T){bel(c);const f=T-198.24,q=ss(u(T,198.2,199.3)),q2=ss(u(T,199.9,200.9)),m=q2>0?naezd([1330,1234,.84],[1270,1500+18*u(T,200.9,203.2),1.42+.07*u(T,200.9,203.2)],q2):naezd([1672,936,.58],[1330,1234,.84],q),sv=ss(u(T,200.3,201.1));c.save();kam(c,...m);
+function s36(c,T){bel(c);const f=T-198.24,q=ss(u(T,198.2,199.3)),q2=ss(u(T,199.9,200.9)),m=q2>0?naezd([1330,1234,.84],[1646,1363,1.04+.03*u(T,200.9,203.2)],q2):naezd([1672,936,.58],[1330,1234,.84],q),sv=ss(u(T,200.3,201.1));c.save();kam(c,...m);
  const Z=[[194.9,40,20],[196.0,40,20],[196.12,-46,-52],[196.75,-46,-52],[196.9,30,-60],[197.35,30,-60],[197.5,58,-22],[198.05,58,-22],[198.24,-40,58],[203.2,-40,58]];const zr=[kf(T,Z.map((e,i)=>i?[e[0],e[1],eo]:[e[0],e[1]])),kf(T,Z.map((e,i)=>i?[e[0],e[2],eo]:[e[0],e[2]]))];
  kot(c,'z_okno',{x:1672,y:1882,s:1,T,dyh:0,mig:0,zr:[zr[0]*.62,zr[1]*.62],hv:4*Math.sin(T*(T<198.2?1.6:4)),uh:[f>0?6*spr(f,3,4):0,f>0?-6*spr(f,3,4):0],ml:[[195.5,.12],[196.82,.05],[199.2,.06],[201.6,.06]],og:{h:lerp(.13,.22,sv),st:{n:1,z:0}}});
  // телефон под колпаком на краю стола: туда нельзя
@@ -52,10 +52,11 @@ function s36(c,T){bel(c);const f=T-198.24,q=ss(u(T,198.2,199.3)),q2=ss(u(T,199.9
  // отсчёт — внутри колпака, над запертым телефоном
 c.save();c.translate(hx,hy+20);c.scale(.84,.84);pic(c,'d_kolp',-300,-600,600,700);c.restore();nad(c,String(clamp(15-Math.floor((T-195.3)*2.1),0,15)),hx,hy-200,150,{al:'center',ob:30});
  // свет от листа — на морду
- if(sv>0){svet(c,1200,1780,760,'255,206,110',.5*sv);svet(c,1350,1450,420,'255,214,130',.26*sv)}
+ // (светом, а не краской: туманом поверх он делал чёрный мех и зрачок бурыми)
+ if(sv>0){c.save();c.globalCompositeOperation='overlay';svet(c,1200,1780,820,'255,206,110',.8*sv);svet(c,1350,1450,460,'255,222,150',.5*sv);c.restore()}
  // лист: «Отчёт» ложится на бумагу в её же наклоне
- c.save();put(c,[[772,1742],[1225,1682],[1640,1852],[1580,1890],[1026,1890]]);c.clip();if(sv>0){c.fillStyle='rgba(255,236,170,'+(.55*sv)+')';c.fillRect(700,1650,1000,260)}c.setTransform(...(()=>{const t=c.getTransform(),A=[.991,-.131],B=[.926*1.25,.379*1.25];return[t.a*A[0]+t.c*A[1],t.b*A[0]+t.d*A[1],t.a*B[0]+t.c*B[1],t.b*B[0]+t.d*B[1],t.a*772+t.c*1742+t.e,t.b*772+t.d*1742+t.f]})());bukvy(c,'Отчёт',226,112,112,T,200.86,{al:'c',dt:.05,ob:0,col:'#3b2d2a'});for(let i=0;i<4;i++)lin_(c,[[50,158+i*34],[50+350*u(T,201.2+i*.14,201.5+i*.14),158+i*34]],6,'#b7a89c',i);c.restore();
- for(let i=0;i<12;i++){const t0=200.6+i*.21,k=u(T,t0,t0+1.1);if(k<=0||k>=1)continue;zvezda(c,880+hash(i*3.1)*640,1760-hash(i*1.7)*40-k*260,(12+12*hash(i))*Math.sin(Math.PI*k),i%3?'#ffd23f':'#fff3c4')}c.restore()}
+ c.save();put(c,[[772,1742],[1225,1682],[1640,1852],[1580,1890],[1026,1890]]);c.clip();if(sv>0){c.globalCompositeOperation='multiply';c.fillStyle='rgba(255,236,170,'+(.55*sv)+')';c.fillRect(700,1650,1000,260);c.globalCompositeOperation='source-over'}c.setTransform(...(()=>{const t=c.getTransform(),A=[.991,-.131],B=[.926*1.25,.379*1.25];return[t.a*A[0]+t.c*A[1],t.b*A[0]+t.d*A[1],t.a*B[0]+t.c*B[1],t.b*B[0]+t.d*B[1],t.a*772+t.c*1742+t.e,t.b*772+t.d*1742+t.f]})());bukvy(c,'Отчёт',226,112,112,T,200.86,{al:'c',dt:.05,ob:0,col:'#3b2d2a'});for(let i=0;i<4;i++)lin_(c,[[50,158+i*34],[50+350*u(T,201.2+i*.14,201.5+i*.14),158+i*34]],6,'#b7a89c',i);c.restore();
+ for(let i=0;i<12;i++){const t0=200.6+i*.21,k=u(T,t0,t0+1.1);if(k<=0||k>=1)continue;zvezda(c,1290+hash(i*3.1)*330,1700-hash(i*1.7)*40-k*250,(12+12*hash(i))*Math.sin(Math.PI*k),i%3?'#ffd23f':'#fff3c4')}c.restore()}
 const PL=[[145.72,'s29',s29,[...KT('z_nbt'),'nbt_lapa','tel_zad','bumaga','r_tel','r_pust','r_bol','r_rukav','ogon_n',...X.SL]],[152.94,'s30',s30,[...SLT,...X.SL,'nb_pered','bumaga','ik_tt','r_tel','r_pust','r_bol','r_rukav','lapa_kota','ogon_n',...Array.from({length:20},(_,i)=>'ek_s'+i)]],
  [186.95,'s35a',s35a,[...SLT,...KT('kn_a'),...KT('kn_b'),'mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','ogon_n']],[189.75,'s35b',s35b,[...SLT,...KT('kn_a'),...KT('kn_b'),'mozg_dom','kn_stul','kn_tumba','kn_kup','d_kolp','ogon_n']],[194.92,'s36',s36,[...KT('z_okno'),'d_kolp','v_tlezh','ogon_n','ogon_z']]];
 module.exports={PL};

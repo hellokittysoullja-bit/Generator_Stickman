@@ -12,11 +12,14 @@ const MIP=kesh({});function mip(n,s){const im=IMG[n];if(!im)throw Error('не з
 // 01.01: штрихи стояли числами, подобранными на глаз, и в шести сценах попали на лоб кота, на лапу, на пальцы и на «20 минут».
 // Список живёт один кадр. Если кота потом закрыло дверью или коробкой, сцена зовёт novyy сама.
 // Порядок рисования не важен: штрих, который нарисован раньше кота, узнаёт о нём после кадра, и tochno рисует кадр ещё раз — уже зная все места (BUD)
-const MESTA=[],LUCHI=[];let BUD=[];const novyy=()=>{MESTA.length=0},mesto=(c,est)=>{const t=c.getTransform(),D=t.a*t.d-t.b*t.c;if(Math.abs(D)>1e-9)MESTA.push({k:c.canvas,est:(X,Y)=>est((t.d*(X-t.e)-t.c*(Y-t.f))/D,(t.a*(Y-t.f)-t.b*(X-t.e))/D)})};
+const MESTA=[],LUCHI=[],STRELY=[];let BUD=[];const novyy=()=>{MESTA.length=0},mesto=(c,est,b)=>{const t=c.getTransform(),D=t.a*t.d-t.b*t.c;if(Math.abs(D)>1e-9)MESTA.push({k:c.canvas,b,est:(X,Y)=>est((t.d*(X-t.e)-t.c*(Y-t.f))/D,(t.a*(Y-t.f)-t.b*(X-t.e))/D)})};
 // с запасом в 12 точек: луч, который упёрся в огонёк или в шерсть, — такая же ошибка, как луч поверх
-const zanyat=(S,k,X,Y)=>{const g=12*k.width/W;return S.some(q=>q.k===k&&[[0,0],[g,0],[-g,0],[0,g],[0,-g]].some(([i,j])=>q.est(X+i,Y+j)))};
+const zanyat=(S,k,X,Y,b)=>{const g=12*k.width/W;return S.some(q=>q.k===k&&(!b||q.b)&&[[0,0],[g,0],[-g,0],[0,g],[0,-g]].some(([i,j])=>q.est(X+i,Y+j)))};
 const chisto=(c,P)=>{const m=c.getTransform(),k=c.canvas,L=P.map(([x,y])=>[k,m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);if(L.some(q=>zanyat(MESTA,...q)||zanyat(BUD,...q)))return false;LUCHI.push(...L);return true};
-const tochno=(f,snova)=>{const raz=()=>{LUCHI.length=0;novyy();f()};BUD=[];raz();if(LUCHI.some(q=>zanyat(MESTA,...q))){BUD=MESTA.slice();snova();raz();BUD=[]}};
+// Стрелка начинается за буквами и кончается перед ними: Q — точки её кривой, в ответ — с какой по какую рисовать. 01.01: хвост стрелки был
+// поставлен числом и шёл прямо по восклицательному знаку. Если она пересекает слово посередине — это ошибка сцены, движок её не рисует
+const mimo=(c,Q)=>{const m=c.getTransform(),k=c.canvas,L=Q.map(([x,y])=>[k,m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]),z=L.map(q=>zanyat(MESTA,...q,1)||zanyat(BUD,...q,1));let i=0,j=Q.length-1;while(i<j&&z[i])i++;while(j>i&&z[j])j--;if(j-i<Q.length*.3||z.slice(i,j+1).some(Boolean))SJ.stoy(`стрелка идёт по буквам: от ${L[0].slice(1).map(Math.round)} до ${L[L.length-1].slice(1).map(Math.round)}`);STRELY.push(...L.slice(i,j+1));return[i,j]};
+const tochno=(f,snova)=>{const raz=()=>{LUCHI.length=STRELY.length=0;novyy();f()};BUD=[];raz();if(LUCHI.some(q=>zanyat(MESTA,...q))||STRELY.some(q=>zanyat(MESTA,...q,1))){BUD=MESTA.slice();snova();raz();BUD=[]}};
 const ZHIV={koty:1,lapy:1,lyudi:1};
 // рисунок целиком: w, h — размер на экране, хватает одной стороны; сплющить нельзя (strazh.js)
 function pic(c,n,x=0,y=0,w,h,a){const im=IMG[n];if(!im)throw Error(`слой «${n}» не загружен: добавь его в sloi этой сцены (или проверь имя в library/nabor/opis.json)`);if(w==null)w=h==null?im.width:im.width*h/im.height;if(h==null)h=im.height*Math.abs(w)/im.width;SJ.ris(c,n,w/im.width,h/im.height);const m=mip(n,Math.abs(w)/im.width*zt(c));c.save();if(a!=null)c.globalAlpha*=a;if(E.UCH.SR&&c.canvas===E.UCH.K&&c.globalAlpha>.6){const t=c.getTransform();E.UCH.SR.push([n,t.a*w/im.width,t.b*w/im.width,t.c*h/im.height,t.d*h/im.height,t.a*x+t.c*y+t.e,t.b*x+t.d*y+t.f])}if(NABOR[n]&&ZHIV[NABOR[n].p]&&c.globalAlpha>.5){const f=kontur(n);mesto(c,(X,Y)=>f((X-x)/w,(Y-y)/h))}c.imageSmoothingQuality='high';c.drawImage(m,x,y,w,h);c.restore()}
@@ -58,7 +61,12 @@ function kot(c,n,o){const P=POZ[n],T=o.T,q=P.q||.4,pr_=prozr(n);if(pr_<=0)return
 // подскок при смене позы: целиком, без сжатия
 const hop=(T,t0,h=24)=>({y:-h*Math.max(0,sprs(T-t0,1.8,7))});
 const bel=c=>{c.fillStyle='#fff';c.fillRect(0,0,W,H)};
-const svet=(c,x,y,r,col,a)=>{if(a<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.55,`rgba(${col},${a*.38})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
+// Свет на белом — ореол, а на рисунке — осветление. Краска поверх чёрной шерсти ложилась серым и бурым туманом, и зрачок терял черноту (01.01).
+// Поэтому свет, который попал на кота, руку или человека, движок сам кладёт светом: чёрное остаётся чёрным, у белого вокруг тот же ореол.
+// Сцена, которая сама выбрала режим (ночью — overlay, screen), получает его как есть
+const zhivoe=(c,x,y,r)=>{const m=c.getTransform(),k=c.canvas;return[[0,1],[.3,8],[.6,12]].some(([q,n])=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*TAU)*r*q,y+Math.sin(i/n*TAU)*r*q]).some(([X,Y])=>MESTA.some(e=>e.k===k&&!e.b&&e.est(m.a*X+m.c*Y+m.e,m.b*X+m.d*Y+m.f))))};
+const pyatno=(c,x,y,r,col,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.55,`rgba(${col},${a*.38})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
+const svet=(c,x,y,r,col,a)=>{if(a<=0)return;if(c.globalCompositeOperation!='source-over'||!zhivoe(c,x,y,r))return pyatno(c,x,y,r,col,a);c.save();c.globalCompositeOperation='multiply';pyatno(c,x,y,r,col,a);c.globalCompositeOperation='overlay';pyatno(c,x,y,r,col,Math.min(1,a*2));c.restore()};
 // тень под предметом: тёплая, без синевы
 const ten=(c,x,y,rx,ry,a=.3)=>{c.save();c.globalCompositeOperation='multiply';c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,rx*.2,0,0,rx);g.addColorStop(0,`rgba(112,98,96,${a})`);g.addColorStop(.7,`rgba(130,116,112,${a*.6})`);g.addColorStop(1,'rgba(150,138,134,0)');c.fillStyle=g;c.fillRect(-rx,-rx,rx*2,rx*2);c.restore()};
 // штрихи удара: уходят целыми чёрточками — короче четверти длины не бывают и гаснут прозрачностью, поэтому точек-мусора после удара нет.
@@ -75,4 +83,4 @@ const shtrT=(c,P,k_,o={})=>{const k=k_/.85;if(k<=0||k>=1)return;const e=eo(k),q=
 const shtrP=(c,x,y,w,h,k,o={})=>{const P=[],C=Math.cos(o.r||0),S=Math.sin(o.r||0);['r','b','l','t'].forEach((b,s)=>{if(!(o.st||'trbl').includes(b))return;const L=s%2?w:h,N=(s%2?h:w)/2,A=s*Math.PI/2,ca=Math.cos(A),sa=Math.sin(A),m=Math.max(2,Math.round((o.n||14)*L/(w+h)/2));for(let j=0;j<m;j++){const t=-1+(2*j+1)/m,px=ca*N-sa*t*L/2,py=sa*N+ca*t*L/2;if(o.f&&!o.f(px,py))continue;P.push([x+px*C-py*S,y+px*S+py*C,A+t*.5+(o.r||0)])}});shtrT(c,P,k,{krug:(o.st||'trbl').length>3,...o})};
 const KT={},kontur=n=>{if(KT[n])return KT[n];const im=IMG[n];if(!im)return null;const w=128,h=Math.max(8,Math.round(w*im.height/im.width)),g=cx(createCanvas(w,h));g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data;return KT[n]=(x,y)=>{const i=Math.floor(x*w),j=Math.floor(y*h);return i>=0&&j>=0&&i<w&&j<h&&d[(j*w+i)*4+3]>128}};
 const shtrF=(c,n,x,y,w,h,k,o={})=>{const f=k>0&&k<.85&&kontur(n);if(!f)return;const m=o.n||14,P=[],D=Math.hypot(w,h)/2;for(let i=0;i<m;i++){const t=(o.a0??0)+((o.a1??TAU)-(o.a0??0))*(i+.5)/m,a=Math.atan2(h*Math.sin(t),w*Math.cos(t)),C=Math.cos(a),S=Math.sin(a);let r=D;while(r>0&&!f(.5+C*r/w,.5+S*r/h))r-=D/90;if(r>0&&!(o.f&&!o.f(C*r,S*r)))P.push([x+w/2+C*r,y+h/2+S*r,a])}shtrT(c,P,k,{krug:Math.abs((o.a1??TAU)-(o.a0??0))>5.5,...o})};
-module.exports={...E,novyy,tochno,mesto,chisto,FL,GLAZ,zrach,dalko,psev,load,pic,kus,kot,hop,bel,svet,ten,shtr,shtrT,shtrP,shtrF,nadst,mip,R};
+module.exports={...E,novyy,tochno,mesto,chisto,mimo,FL,GLAZ,zrach,dalko,psev,load,pic,kus,kot,hop,bel,svet,ten,shtr,shtrT,shtrP,shtrF,nadst,mip,R};

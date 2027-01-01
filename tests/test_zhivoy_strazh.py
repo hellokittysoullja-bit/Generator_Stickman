@@ -308,6 +308,19 @@ def test_odinokogo_shtriha_net():
     assert uzel([], js) == 'ок'
 
 
+def test_strelka_ne_lozhitsya_na_bukvy():
+    """01.01: хвост стрелки стоял числом и шёл прямо по восклицательному знаку «важно!». Теперь она сама начинается за буквами"""
+    js = """const {strelka}=require('./priemy.js'),{bukvy}=require('./detali.js'),U=M.UCH;c.font='120px Ruka800';
+    const w=c.measureText('важно!').width/2,na=([x,y])=>Math.abs(x-770)<w&&y>120&&y<225,S=()=>bukvy(c,'важно!',770,210,120,9,1,{});
+    const tochki=(...F)=>{Object.assign(U,{EF:[],KT:[],K:c.canvas});M.tochno(()=>F.forEach(f=>f()),()=>{U.EF.length=0});
+      const E=U.EF.filter(q=>q.n=='стрелка').flatMap(q=>q.p);U.EF=U.KT=U.K=null;return E};
+    const s=()=>strelka(c,[[960,190],[1080,190],[1190,330]],1);if(!tochki(s).some(na))throw Error('проба ничего не доказывает');
+    for(const F of [[S,s],[s,S]]){const E=tochki(...F);if(E.length<20||E.some(na))throw Error('стрелка на буквах')}"""
+    assert uzel([], js) == 'ок'
+    # насквозь через слово — ошибка самой сцены: укоротить такую стрелку нельзя
+    assert 'по буквам' in uzel([], js + ';tochki(S,()=>strelka(c,[[300,190],[770,180],[1300,190]],1))')
+
+
 def test_lapa_bez_obrubka():
     """01.01: лапа кончалась ровным срезом посреди кадра. Короткая сама меняется на длинную, не хватило и её — кадр не рисуется"""
     lapa = "require('./komnata.js').lapa(c,960,%s,0,1,{s:%s})"
@@ -333,6 +346,51 @@ def test_nadpis_ne_vplotnuyu(tmp_path):
     assert k == 0, o
     k, o = proverka(tmp_path, s % 940, [])
     assert k == 0, o
+
+
+def test_hvostik_bukvy_ne_na_risunke(tmp_path):
+    """01.01: «ц» у «в конце» стояла хвостиком на кончике шерсти, «р» — на рамке карточки: сама строка ещё далеко, буква уже касается"""
+    s = "const D=require('%s/detali.js');M.bel(c);D.bukvy(c,'в конце',960,500,110,T,.1);" % ZH
+    s += "c.fillStyle='#1d1716';c.fillRect(1000,%d,300,200);"
+    k, o = proverka(tmp_path, s % 517, [])
+    assert k == 1 and 'касается рисунка' in o, o
+    k, o = proverka(tmp_path, s % 560, [])
+    assert k == 0, o
+
+
+def test_risunok_ne_krupnee_chetverti(tmp_path):
+    """01.01: камера подъехала к морде над «Отчётом», и мех пошёл рябью. Ровное место можно, но причина записана"""
+    sl = ['z_okno', 'zr_z_okno', 'z_okno_bz', 'zv_z_okno']
+    s = "M.bel(c);c.save();M.kam(c,1672,1200,%s);M.kot(c,'z_okno',{x:1672,y:1882,s:1,T,dyh:0});c.restore()"
+    k, o = proba(tmp_path, s % 1.48, sl)
+    assert k == 1 and 'увеличен в 1.48' in o, o
+    assert proba(tmp_path, s % 1.2, sl)[0] == 0
+    (tmp_path / 'rolik.json').write_text(json.dumps({'krupno': {'s1 z_okno': 'проверка самой проверки'}}), encoding='utf-8')
+    k, o = proba(tmp_path, s % 1.48, sl)
+    assert k == 0, o
+
+
+def test_svet_ne_tuman():
+    """01.01: свет от листа и от телефона был краской поверх кота: чёрная шерсть бурела, зрачок терял черноту. На белом — прежний ореол"""
+    kod = """M.bel(c);const o=P('k_pech');M.kot(c,'k_pech',{...o,T:1,dyh:0,mig:0});
+    const t=(x,y)=>{const d=c.getImageData(x,y,1,1).data;return(d[0]+d[1]+d[2])/3};let m=[255,0,0];
+    for(let y=300;y<900;y+=3)for(let x=660;x<1260;x+=3){const v=t(x,y);if(v<m[0])m=[v,x,y]}
+    M.svet(c,m[1],m[2],300,'255,206,110',.6);const a=t(m[1],m[2]);M.novyy();M.bel(c);M.svet(c,960,500,300,'255,206,110',.6);
+    if(a>m[0]+12)throw Error('туман: было '+m[0]+', стало '+a);if(t(960,500)>240)throw Error('ореола на белом нет')"""
+    assert uzel(['k_pech'], kod) == 'ок'
+
+
+def test_tonkaya_liniya_pod_slovami(tmp_path):
+    """01.01: под «уже тянется» шёл край ноутбука, под «ПЕРВЫЕ 3 ДНЯ» за 0,2 с пролетал листок: доля туши меньше процента"""
+    s = "M.bel(c);require('%s/priemy.js').zag(c,T,[['ДЛИННАЯ',0],['НАДПИСЬ',2]],960,300,120);" % ZH
+    for liniya, zhdu in (
+        ('M.lin_(c,[[700,150],[700,420]],5)', 1),
+        ('if(T>1.3&&T<1.48)M.lin_(c,[[700,150],[700,420]],5)', 1),  # мелькнула между основными замерами
+        ('if(T>1.3&&T<1.48)M.lin_(c,[[1300,150],[1300,420]],5)', 0),  # слово на этом месте ещё не написано
+        ('M.lin_(c,[[600,420],[1300,420]],5)', 0),
+    ):
+        k, o = proverka(tmp_path, s + liniya, [])
+        assert (k == 1 and 'что-то проходит' in o) if zhdu else k == 0, (liniya, o)
 
 
 def test_mig_mezhdu_probami_tozhe_viden(tmp_path):
@@ -381,6 +439,17 @@ def test_kray_bez_tushi_viden():
     cv2.circle(m, (int(x[i]), int(y[i]) - 8), 26, 1, -1)
     a[(m > 0) & (a[..., 3] < 128)] = (66, 63, 62, 255)
     assert osmotr.kontur_(a, a[..., 3] > 128)
+
+
+def test_poluprozrachnoe_pyatno_vidno():
+    """01.01: сквозь дырочку в лапе k_kolpak виден фон — светлая крошка на шерсти"""
+    al = np.zeros((900, 900), np.float32)
+    al[100:800, 100:800] = 255
+    assert osmotr.prosvet_(al) is None
+    al[400:410, 400:410] = 150
+    assert osmotr.prosvet_(al)[0] == 100
+    al[400:410, 400:410] = 0  # просвет между прядями, нарисованный художником
+    assert osmotr.prosvet_(al) is None
 
 
 def test_dlinnaya_lapa_ta_zhe():

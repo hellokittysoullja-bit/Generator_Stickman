@@ -11,6 +11,7 @@ python3 library/nabor/osmotr.py --prinyat ЛИСТ.json                 прин
   ус, кусок  на картинке есть, а в слое оборвано или пусто;  краска — пропала внутри контура
   обрыв      ус или прядь обрезаны краем самой вырезки, а на картинке идут дальше: "pole" или "liniya" в kraya.json
   контур     у края шерсти нет линии тушью: клок чужой тени, заплатка, срезанная прядь — "ubrat" или "liniya" в kraya.json
+  просвет    полупрозрачное пятно внутри: сквозь шерсть виден фон — "latka" в kraya.json
   разные     правка попала не во все слои кота (без зрачков, с закрытыми глазами), а ролик рисует именно их
   бледное    светлые точки между контуром и мехом
   цвет       середина уха серая, а на картинке рыжая: цвет съела правка, вернёт cveta.py
@@ -157,6 +158,19 @@ def kontur_(a, m):
     return [len(R), (int(x.min()) - 8, int(y.min()) - 8, int(x.max()) + 8, int(y.max()) + 8)]
 
 
+def prosvet_(al):
+    """полупрозрачное пятно внутри слоя: сквозь лапу виден фон, на белом это светлая крошка. Настоящий просвет прозрачен насквозь"""
+    k = max(1, max(al.shape) / 1500)
+    c, l_, st, _ = cv2.connectedComponentsWithStats(np.pad((al < 225).astype(np.uint8), 1, constant_values=1), connectivity=4)
+    for i in sorted(range(1, c), key=lambda i: -st[i, 4]):
+        x, y, w, h, s = (int(v) for v in st[i])
+        if s < 40 * k * k:
+            break
+        if i != l_[0, 0] and al[y - 1 : y - 1 + h, x - 1 : x - 1 + w][l_[y : y + h, x : x + w] == i].min() > 25:
+            return [s, (x - 9, y - 9, x + w + 7, y + h + 7)]
+    return None
+
+
 def raznye_(n, a):
     """слои одного кота отличаются только глазами: иначе правка до ролика не дошла — движок рисует кота с чистыми глазами"""
     gl = np.zeros(a.shape[:2], np.uint8)
@@ -286,6 +300,7 @@ def vid(n, a, m, p, mah):
             if s[4] > 0.0009 * m.sum():
                 R.setdefault('бумага', [float(s[4] / m.sum()), tuple(int(v) for v in (s[0], s[1], s[0] + s[2], s[1] + s[3]))])
         R['контур'] = kontur_(a, m)
+        R['просвет'] = prosvet_(al)
         s = K.svetloe(n, a)
         R['бледное'] = krupnoe(s[1][..., 0] > 0.5, 60) if s else None
         if n in K.IST:
