@@ -31,8 +31,8 @@ function rolik(dir){dir=path.resolve(dir);if(fs.existsSync(dir+'/sloi'))SL.gde(d
   for(const q of NAD)if(q.v<0&&T>=q[0]-1e-6&&T<q[1]){const c=cx(K);chist(c);c.save();q[2](c,T);c.restore()}return K}
  kadr.K=K;
  return{dir,PL,S,NAD,PER,E,per:T=>PH&&per(T),nom,slo,zagr,kadr,W,H,FPS}}
-// проверочные кадры куска f0…f1
-const PROB=(f0,f1)=>[...new Set([0,.12,.3,.5,.7,.88,1].map(q=>f0+Math.round((f1-f0-1)*q)))],otp=b=>require('crypto').createHash('sha1').update(b).digest('hex').slice(0,16);
+// проверочные кадры куска f0…f1: каждый четвёртый — штрихи удара живут 6 кадров, и по семи кадрам на сцену их правка терялась (01.01)
+const PROB=(f0,f1)=>[...new Set([...Array.from({length:Math.ceil((f1-f0)/4)},(_,i)=>f0+i*4),f1-1])],otp=b=>require('crypto').createHash('sha1').update(b).digest('hex').slice(0,16);
 module.exports={rolik,PROB};
 if(require.main===module)(async()=>{const [,,dir,cmd,out,...a]=process.argv,V=rolik(dir),{PL,zagr,kadr,W,H,FPS,slo}=V,{createCanvas,cx}=V.E;
  if(cmd=='list')return console.log(PL.map(p=>p.join(' ')).join('\n'));
