@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -105,6 +106,33 @@ def test_chernovik_v_rolik_ne_idet(tmp_path):
     assert [q['n'] for q in plan] == ['a'], 'пока сцены пишутся, черновик не считается'
 
 
+def test_chernovik_predlagaet_mesto(tmp_path):
+    """02.01: L04 сначала вышел белым листом с котом посередине — места действия никто не предложил. Теперь комната, стол или улица
+    есть у каждой третьей сцены, подходят к словам и рисуются; «придумал» — это не «иду»"""
+    frazy = ['Ночью ты лежишь под одеялом и не спишь.', 'Я придумал большую мечту про комикс.', 'Утром звенит будильник, а ты не встал.',
+             'Мечта большая, а сил на неё совсем нет.', 'Сегодня я иду по дороге домой.', 'Потом становится скучно и очень грустно.',
+             'Пишу на листе бумаги один маленький шаг.', 'И снова ничего не выходит, как вчера.', 'Открываю ноутбук и сажусь за проект.']
+    slova, t = [], 0.2
+    for i, f in enumerate(frazy):
+        w = []
+        for x in f.split():
+            w.append({'word': x, 'start': round(t, 2), 'end': round(t + .36, 2)})
+            t += .4
+        slova.append({'n': i, 'w': w})
+        t += .3
+    (tmp_path / 'slova.json').write_text(json.dumps(slova, ensure_ascii=False), encoding='utf-8')
+    r = node('novyy.js', tmp_path, '--golos', 'x.flac')
+    assert r.returncode == 0, r.stdout + r.stderr[-600:]
+    cher = (tmp_path / 'sceny_1.js').read_text(encoding='utf-8')
+    L = re.findall(r"scena\('(s\d+)',([\d.]+),([\d.]+),\{(?:fon:'(\w+)')?", cher)
+    est = {n: (float(a), f) for n, a, _, f in L if f}
+    assert len(est) * 3 >= len(L), f'мест {len(est)} на {len(L)} сцен'
+    assert est['s1'][1] in ('k_krovat', 'k_noch', 'z_bodr') and 'z_park' in [f for _, f in est.values()], est
+    assert 's2' not in est, 'придумал — не улица, и два места подряд не нужны'
+    k = node('rend.js', tmp_path, 'hesh', *[a + 1 for a, _ in est.values()])
+    assert k.returncode == 0, k.stdout + k.stderr[-900:]
+
+
 def zvuki(papka):
     import zvuk
 
@@ -112,13 +140,17 @@ def zvuki(papka):
 
 
 def test_zvuk_podbiraetsya_sam(tmp_path):
-    """на каждом переходе звук есть, и он не такой, как соседние; у сцены свой звук едет вместе с ней; второй подряд из L05 убирается"""
+    """на каждом переходе звук есть, и он не такой, как соседние; у сцены свой звук едет вместе с ней; второй свист подряд меняется,
+    второй удар подряд — ошибка: его смысл выбирает автор"""
     SV = ((0.5, 'swoosh', 'слово'), (3.3, 'level_up', 'ступень'))
     S = [q[:-2] + ",zv:[[%s,'%s','%s']]})" % z for q, z in zip(SCENY, SV)] + [SCENY[2]]
     L = zvuki(rolik(tmp_path, S, "[2,'tolchok',{kuda:'l',why:'дальше'}],[5,'list',{ot:'r',why:'новое'}]"))
     assert [t for t, _ in L[:4]] == [0.5, 2, 3.3, 5], L
     assert all(a[1] != b[1] for a, b in zip(L, L[1:])), L
     S[1] = S[1].replace('level_up', 'swoosh')
+    L = [im for _, im in zvuki(rolik(tmp_path, S))]
+    assert L[0] == 'swoosh' and L[1] in ('fast_whoosh', 'swoosh_deep'), L
+    S = [q.replace('swoosh', 'oof') for q in S]
     with pytest.raises(SystemExit, match='два одинаковых звука подряд'):
         zvuki(rolik(tmp_path, S))
 
@@ -129,12 +161,50 @@ def test_balans_kak_v_etalone(monkeypatch, capsys):
 
     monkeypatch.setattr(PV, 'err', [])
     monkeypatch.setattr(PV, 'vni', [])
-    PV.balans([1] * 34, [1] * 60, [1] * 81, 381)
+    PV.balans([1] * 34, [1] * 42, [1] * 81, 381, [1] * 18)
     assert not PV.err and not PV.vni, 'сам L05 проходит'
     PV.balans([1] * 50, [1] * 40, [1] * 81, 381)
     assert len(PV.err) == 1 and 'от руки' in PV.err[0]
     PV.balans([1] * 8, [1] * 14, [1] * 20, 381)
     assert len(PV.vni) == 3, PV.vni
+
+
+def test_hlyst_ne_vspyshka():
+    """в быстром хлёсте картинка через кадр стоит на том же месте — сборка зря останавливалась; пустой кадр в переходе по-прежнему ошибка"""
+    import numpy as np
+    import proverka as PV
+
+    b1, b2 = np.array([1, 42, 42, 1.0]), np.array([40, 3, 40.0])
+    polno, pusto = np.array([0.3, 0.3, 0.31, 0.3, 0.3]), np.array([0.3, 0.3, 0.02, 0.3, 0.3])
+    assert PV.vspyshki(b1, b2, polno, [2 / 30]) == []
+    assert PV.vspyshki(b1, b2, pusto, [2 / 30]) == [1]
+    assert PV.vspyshki(b1, b2, polno, [5.0]) == [1]
+
+
+def test_osmotr_dlinnoy_sceny_ne_sedaet_pamyat(tmp_path):
+    """02.01: осмотр пятисекундной сцены с надписью во всю длину копил кадры и падал на 6 ГБ — осмотр всего ролика вставал на ней"""
+    S = "scena('a',0,3,{kot:{n:'kot_dumaet',x:500,rost:700},ruka:[['надпись во всю сцену',1350,300,90,0.05,{al:'c'}]]})"
+    rolik(tmp_path, [S], dlina=3)
+    kod = ("import resource,subprocess,sys;r=subprocess.run(sys.argv[1:],capture_output=True,text=True);"
+           "print(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss//1024,r.returncode)")
+    r = subprocess.run([sys.executable, '-c', kod, 'node', ZH + '/render.js', str(tmp_path), '--osmotr'], capture_output=True, text=True)
+    mb, rc = map(int, r.stdout.split())
+    assert rc == 0 and mb < 650, f'{mb} МБ, было 927, стало 368'
+
+
+def test_povtor_golosa_ne_nadpis(monkeypatch, tmp_path):
+    """L04: надписей от руки вышло вдвое больше, чем в L05, — половина слово в слово повторяла голос. Сборка называет лишние сама"""
+    import proverka as PV
+
+    W = [{'word': w, 'start': 1 + i * 0.4} for i, w in enumerate('Силы воли тут не нужно. Ждём шесть недель, говорит Анна Кох.'.split())]
+    (tmp_path / 'slova.json').write_text(json.dumps([{'w': W}]), encoding='utf-8')
+    NA = [(1.5, 's1', 'силы воли'), (2.2, 's1', 'не нужно'), (3.5, 's2', '6 недель'), (4.5, 's3', 'Анна Кох'), (2.0, 's4', 'лень')]
+    assert PV.povtory(str(tmp_path), NA) == ['s1 «силы воли»', 's1 «не нужно»']
+    assert PV.povtory(str(tmp_path / 'net'), NA) == []
+    monkeypatch.setattr(PV, 'err', [])
+    monkeypatch.setattr(PV, 'vni', [])
+    PV.balans([1] * 39, [1] * 101, [1] * 126, 465, [1] * 183, ['s1 «не нужно»'])
+    assert not PV.err and len(PV.vni) == 1 and 's1 «не нужно»' in PV.vni[0], PV.vni
 
 
 def kod(js, sloi=()):
@@ -264,6 +334,27 @@ def test_sloi_podklyuchayutsya_sami(tmp_path):
     assert 'karand_z' in kod(js + 'console.log(L.join())')
 
 
+def test_sloi_svoih_veshchey_nahodyatsya(tmp_path):
+    """02.01: свой помощник ролика (svoe.js) звал лапу с карандашом, а её слоя в сцене не было — кадр падал"""
+    js = "'use strict';const D=require(%s);module.exports={pishet:c=>D.lapaKar(c,900,600,0)};\n" % json.dumps(ZH + '/detali.js')
+    (tmp_path / 'svoe.js').write_text(js, encoding='utf-8')
+    r, _ = osmotr_sceny(tmp_path, ["scena('a',0,4,{kot:[],dop:c=>{const S=require('./svoe.js');S.pishet(c)}})"])
+    assert r.returncode == 0, r.stdout[-600:] + r.stderr[-600:]
+
+
+def test_pishushchaya_lapa_i_slova_na_liste(tmp_path):
+    """02.01: в L04 лапа пишет на листе, и проверка восемь раз назвала её рисунком под надписью. Пока пишет, она закрывает слово по делу;
+    поднятая лапа поверх слова — по-прежнему ошибка. Слово на листе в счёт надписей у предмета не идёт, рядом с листом — идёт"""
+    s = ("scena('a',0,4,{kot:[],dop:(c,T)=>{P.klet(c,960,600,1100,600,0,{kl:0,"
+         "d:g=>D.bukvy(g,'без выходных',160,300,120,99,0,{al:'l',ob:0})});"
+         "D.bukvy(c,'рядом',960,180,100,99,0,{});D.lapaKar(c,760,560,%s)}})")
+    for v, meshaet in ((0, False), (1, True)):
+        _, o = osmotr_sceny(tmp_path, [(s % v).replace('P.klet', "require(Z+'priemy.js').klet")])
+        L = {q['s']: q for q in sorted(o['nadpisi'], key=lambda q: q['tush'])}
+        assert (L['без выходных']['tush'] > 0.03) is meshaet, (v, L['без выходных'])
+        assert (L['без выходных']['li'], L['рядом']['li']) == (1, 0)
+
+
 def test_kamera_ne_rezhet_kota(tmp_path):
     """02.01: в восьми сценах черновика наезд срезал коту бок или хвост. Кот отступает от края сам, наезд мягче — только если этого мало"""
     s = "scena('a',0,4,{kam:[[0,[960,540,1]],[1,[1100,560,1.12]]],kot:{n:'kot_tel2',x:440,rost:620,gl:'z'}})"
@@ -314,3 +405,68 @@ def test_shpargalka_ne_vret():
     assert len(est['sh']) > 30
     assert not [n for n in est['sh'] if f'SH.{n}' not in s], 'шаблон не записан'
     assert not [n for n in est['per'] if f'`{n}' not in s], 'переход не записан'
+
+
+def test_nadpis_poverh_gotovoy_sceny(tmp_path):
+    """02.01: nad и ruka у сцены из L05 и у шаблона, который рисует сам, молча терялись — зритель слышал слово, а на экране его не было"""
+    nad = "nad:[[[['СВОЁ',.6]],960,140,110]],ruka:[['от руки',960,960,90,.8,{al:'c'}]]"
+    for s in ("L5('s15b','a',0,4,{t:{'Схема':'План','*':1},%s})", "SH.stupeni('a',0,4,{S:[['10 минут',.5],['12 минут',1.3]],%s})"):
+        V = osmotr_sceny(tmp_path, [s % nad])[1]['vidno']
+        assert {'СВОЁ', 'от руки'} <= set(V), (s, list(V))
+
+
+def test_slova_vedushchego_zhdut_kota(tmp_path):
+    """слово сказано на полсекунды раньше, чем кот сел: строка подождёт сама, сборка не встаёт. Раньше на секунду — уже ошибка автора"""
+    s = "SH.govorit('a',0,4,{scn:c=>{c.fillStyle='#6cc';c.fillRect(300,300,500,400)},nad:'ПРАВДА?',t:%s})"
+    r, osm = osmotr_sceny(tmp_path, [s % 1.1])
+    assert r.returncode == 0, r.stdout[-500:]
+    assert min(a for a, _ in osm['vidno']['ПРАВДА?']) >= 1.37 * 30, osm['vidno']
+    assert osmotr_sceny(tmp_path, [s % 0.5])[0].returncode == 1
+
+
+def test_dlinnaya_stroka_nad_statyoy_vlezaet(tmp_path):
+    """02.01: имя учёного над листом статьи уходило за левый край кадра: кегль подбирает шаблон"""
+    s = "SH.statya('a',0,4,{ist:'ward2017',kto:'uf_n',nad:'ПСИХОЛОГИ ПРОВЕРИЛИ ЭТО',t:.5})"
+    L = [q for q in osmotr_sceny(tmp_path, [s])[1]['nadpisi'] if 'ПСИХОЛОГИ' in q['s']]
+    assert L and min(q['r'][0] for q in L) > 30, L[:1]
+
+
+def test_razreshenie_l05_prihodit_so_scenoy(tmp_path):
+    """сцена L05 приходит вместе с тем, что там уже проверено глазами: крупная ровная стена мозга — не новая ошибка"""
+    r, _ = osmotr_sceny(tmp_path, ["L5('s35a','a',0,4,{t:{'*':1}})"])
+    assert 'mozg_dom' not in r.stdout, r.stdout[-500:]
+
+
+def test_kot_i_veshch_vyrastayut_sami(tmp_path):
+    """02.01: быстрый ролик вышел вдвое пустее эталона — размеры ставились с запасом. Запас занимает движок; где размер важен или вещь
+    в лапе — не трогает, ролик без поля razmer не меняется"""
+    veshch = "p:[{x:1350,y:560,w:300,h:200,d:c=>M.plash(c,-150,-100,300,200,12,{f:'#ffd35c'})}]".replace('M.', "require(Z+'mir.js').")
+    S = ["scena('a',0,2,{kot:{n:'kot_dumaet',x:500,rost:400},%s})" % veshch,
+         "scena('b',2,4,{rovno:1,kot:{n:'kot_dumaet',x:500,rost:400},%s})" % veshch,
+         # жёлтая плашка вплотную к груди кота: он её держит
+         "scena('v',4,6,{kot:{n:'kot_dumaet',x:500,rost:400},dop:c=>{c.fillStyle='#ffd35c';c.fillRect(520,760,300,90)}})"]
+    bylo = otpechatki(rolik(tmp_path, S, dlina=6))
+    assert node('razmer.js', tmp_path).stdout == '' and not (tmp_path / 'razmery.json').exists()
+    rolik(tmp_path, S, dlina=6, razmer=1)
+    r = node('razmer.js', tmp_path)
+    R = json.loads((tmp_path / 'razmery.json').read_text(encoding='utf-8'))
+    assert R['a']['кот 1'][2] > 1.3 and R['a']['вещь 1'][2] > 1.3, r.stdout + r.stderr[-600:]
+    assert list(R['b']) == ['otp'] and list(R['v']) == ['otp'], R
+    stalo = otpechatki(tmp_path)
+    assert [k for k in bylo if bylo[k] != stalo[k]] == ['a']
+    assert node('razmer.js', tmp_path).stdout == '', 'сцены те же — второй раз не считает'
+
+
+def test_pustoy_kadr_vidno(tmp_path, monkeypatch, capsys):
+    """Сколько кадра занято рисунком, меряет осмотр, а проверка сравнивает с L05 и называет пустые сцены"""
+    fon = "fon:c=>{require(Z+'mir.js').bel(c);c.fillStyle='#ffd35c';c.fillRect(0,0,960,1080)}"
+    _, o = osmotr_sceny(tmp_path, ["scena('a',0,4,{%s,kam:[[0,[960,540,1]]]})" % fon])
+    assert o['zap'] and all(abs(q['v'] - 0.5) < 0.02 for q in o['zap']), o['zap'][:3]
+    import proverka
+    monkeypatch.setattr(proverka, 'vni', [])
+    proverka.zapolneno(o['zap'])
+    assert not proverka.vni
+    proverka.zapolneno([{'t': i / 2, 'im': im, 'v': v} for im, L in (('p', (.1, .12, .15)), ('q', (.05, .3, .4))) for i, v in enumerate(L)])
+    s = ' '.join(proverka.vni)
+    assert 'кадр пустой' in s and 'самые пустые сцены: p 15%' in s and 'почти с пустого листа: q' in s, s
+    assert 'рисунком занято в среднем 50% кадра' in capsys.readouterr().out

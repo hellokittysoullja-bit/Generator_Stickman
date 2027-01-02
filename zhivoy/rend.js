@@ -20,12 +20,12 @@ const fs=require('fs'),path=require('path'),{spawn}=require('child_process'),SL=
 function rolik(dir){dir=path.resolve(dir);if(fs.existsSync(dir+'/sloi'))SL.gde(dir+'/sloi');if(process.env.SLOI)SL.gde(path.resolve(process.env.SLOI),true);
  const E=require('./mir.js'),{createCanvas,W,H,FPS,cx}=E,S={},PL=[],NAD=[],PER=[],est=fs.existsSync(dir+'/rolik.js'),mj=dir+'/mesta.json',F=est?['rolik.js']:fs.readdirSync(dir).filter(f=>/^sceny_\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)));
  // сдвиги надписей — только от своего ролика: сцены, взятые из L05, читают и его папку
- const rj=dir+'/rolik.json',cfg=fs.existsSync(rj)?JSON.parse(fs.readFileSync(rj)):{},svoy=!E.SDV.d;if(svoy)Object.assign(E.SDV,{d:dir,M:fs.existsSync(mj)?require(mj):{},kray:cfg.kray||{},nadp:cfg.nadpisi||{}});
+ const rj=dir+'/rolik.json',cfg=fs.existsSync(rj)?JSON.parse(fs.readFileSync(rj)):{},svoy=!E.SDV.d;if(svoy)Object.assign(E.SDV,{d:dir,M:fs.existsSync(mj)?require(mj):{},R:fs.existsSync(dir+'/razmery.json')?JSON.parse(fs.readFileSync(dir+'/razmery.json')):{},kray:cfg.kray||{},nadp:cfg.nadpisi||{}});
  for(const f of F){const M=require(dir+'/'+f);for(const [t,n,fn,sl,ot] of M.PL||[]){if(S[n])throw Error('две сцены с именем '+n);PL.push([t,n]);S[n]={fn,sl:sl||[],f:ot&&ot.ot?[f,...ot.ot]:[].concat(ot||f)}}for(const q of M.NAD||[]){q.f=f;NAD.push(q)}PER.push(...M.PER||[])}
  PL.sort((a,b)=>a[0]-b[0]);PER.sort((a,b)=>a[0]-b[0]);
  // слои из кода сцены и её помощников подключаются сами; сцена, которая зависит от всего файла, называет свои
- const POM={...E,...require('./priemy.js'),...require('./detali.js')};
- for(const [,n] of PL){const q=S[n],f=path.resolve(dir,q.f[0]),z=TX.zapis(f,n);if(z.length<TX.chit(f).length){const N=TX.sloi_koda(TX.tekst(f,q.fn.toString()+z),POM,SL.est).flatMap(SL.semya).filter(x=>!q.sl.includes(x));if(N.length)q.sl=[...new Set([...q.sl,...N])]}}
+ const POM={...E,...require('./priemy.js'),...require('./detali.js')},SV=fs.existsSync(dir+'/svoe.js')?require(dir+'/svoe.js'):{};
+ for(const [,n] of PL){const q=S[n],f=path.resolve(dir,q.f[0]),z=TX.zapis(f,n);if(z.length<TX.chit(f).length){const N=TX.sloi_koda(TX.tekst(f,q.fn.toString()+z),POM,SL.est,SV).flatMap(SL.semya).filter(x=>!q.sl.includes(x));if(N.length)q.sl=[...new Set([...q.sl,...N])]}}
  // надпись принадлежит сцене, если не выходит за её время: q.v — номер сцены, q.kon — стоит до самого конца сцены
  for(const q of NAD){q.v=-1;for(let i=0;i<PL.length;i++){const a=PL[i][0],b=i+1<PL.length?PL[i+1][0]:1e9;if(q[0]>=a-.3&&q[0]<b&&q[1]<=b+.05&&(q[0]>=a-1e-6||q[1]>a+.3)){q.v=i;q.kon=q[1]>=b-.05;break}}}
  const nom=T=>{let i=0;while(i<PL.length-1&&T>=PL[i+1][0]-1e-6)i++;return i},PH=PER.length?require('./perehody.js'):null;
@@ -55,7 +55,9 @@ function rabochiy(V){const {W,H,FPS}=V,{Osmotr,VID}=require('./zamer.js');if(pro
  const scena=async({i,a,b,kuda,kod})=>{const Z=new Osmotr(V),gotov=new Map(),O={},t0=Date.now();let ris=0;const zam=await Z.sest(i,a,b,(f,d)=>gotov.set(f,d));ris=Date.now()-t0;if(zam.length)return{zam};
   const kadr=f=>{const t=Date.now(),d=gotov.get(f)||Z.kadr(f);gotov.delete(f);if(VID(f)||f==b-1)O[f]=otp(d);ris+=Date.now()-t;return d};
   // только осмотр: частые кадры — лишь пока рядом есть надпись
-  if(!kuda){let est=0,zhd=[];for(let f=a;f<b;f++){const v=VID(f);if(v=='ch'&&f<b-1)zhd.push(f);else if(v||f==b-1){kadr(f);const e=Z.est;if(e||est)zhd.forEach(kadr);zhd=[];est=e}}if(est)zhd.forEach(kadr);return{o:O,osm:Z.itog(),ms:[ris,Date.now()-t0]}}
+  // между кадрами — выдох: точки прошлых кадров освобождаются, только когда работа отпустит поток (сцена с надписью на 155 кадров съедала 6 ГБ)
+  if(!kuda){let est=0,zhd=[];const ras=async L=>{for(const f of L){kadr(f);await new Promise(setImmediate);if(global.gc&&process.memoryUsage().rss>PAMYAT)global.gc()}};
+   for(let f=a;f<b;f++){const v=VID(f);if(v=='ch'&&f<b-1)zhd.push(f);else if(v||f==b-1){await ras([f]);const e=Z.est;if(e||est)await ras(zhd);zhd=[];est=e}}if(est)await ras(zhd);return{o:O,osm:Z.itog(),ms:[ris,Date.now()-t0]}}
   const ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',W+'x'+H,'-r',FPS,'-i','-','-c:v','libx264',...kod,'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-threads','1',kuda],{stdio:['pipe','ignore','pipe']});
   let er='',kon=null;ff.stderr.on('data',d=>er+=d);ff.stdin.on('error',()=>{});const konec=new Promise(r=>ff.on('close',c=>r(kon=c)));
   try{for(let f=a;f<b&&kon===null;f++)if(!ff.stdin.write(kadr(f)))await Promise.race([konec,new Promise(r=>ff.stdin.once('drain',r))]);ff.stdin.end();await konec}catch(e){ff.kill();throw e}

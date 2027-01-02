@@ -11,6 +11,8 @@
 //          stoit:1 — стоит, y это низ; sloi, nad function(c,T)};  zad:1 — позади кота
 //   nad   [[слова, x, y, кегль, {…}],…] как zag();  ruka [[текст, x, y, кегль, сек, {…}],…] как pometka()
 //   pod, dop  function(c,T) — своё рисование под котом и поверх;  sloi — слои для него
+//   rovno 1 — размеры важны по смыслу (ступенька по грудь, блок выше кота): razmer.js такую сцену не трогает, в остальных кот и вещи сами
+//          вырастают, пока есть место
 //   zv    звуки событий: [[секунда пика, звук, зачем], …], полностью [секунда, звук, дБ к речи, обрезать, зачем]. Имена — assets/sfx/reels/library.json.
 //         То же поле есть у шаблонов SH.*; у сцен из L05 звуки приходят сами. Всё остальное о звуке — zvuk.py
 const M=require('./mir.js'),P=require('./priemy.js');require('./veshchi.js');
@@ -37,7 +39,7 @@ function predmet(c,T,o){const im=o.n?IMG[o.n]:null;if(o.n&&!im)throw Error('не
  if(o.nad)o.nad(c,T);c.restore();if(o.ot=='u'&&o.stoit){const k=u(T,o.t+.22,o.t+.5);for(const s of [-1,1])shtr(c,x+s*w*.5,o.y-8,14,90,4,Math.PI*(s<0?.98:-.32),Math.PI*(s<0?1.32:.02),k,9,s+3)}}
 // ---------- кот
 // где кот в секунду T: поза, место, размер. Отдельно от рисования: по ней же считается точка лапы
-function gde(T,o,S){const dx=S.dx.get(o)||0;if(o.xy){const [X,Y,v=0,r=0]=o.xy(T);o={...o,xy:null,x:X,y:Y,_v:v,_h:v*(o.vp??.3)*(o.rost||700),r:(o.r||0)+r}}const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const rs=(o.pozy||[]).find(q=>q[0]==pz[1]),s=(rs&&rs[2]||o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return null;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0},x=o.x+q.X+dx,y=y0+q.Y+hp.y-(o._h||0),vis=Math.max(q.vis,o._v||0),r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;return{o,n,p,s,w,h,x,y,y0,r,vis,sm,q}}
+function gde(T,o,S){const rz=S.rz?S.rz(o):[0,0,1],dx=(S.dx.get(o)||0)+rz[0];if(o.xy){const [X,Y,v=0,r=0]=o.xy(T);o={...o,xy:null,x:X,y:Y,_v:v,_h:v*(o.vp??.3)*(o.rost||700),r:(o.r||0)+r}}const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const rs=(o.pozy||[]).find(q=>q[0]==pz[1]),s=(rs&&rs[2]||o.rost||700)/p.ay*rz[2],im=IMG[n],w=im.width*s,h=p.ay*s,y0=(o.y??1010)+rz[1],q=hod(o,T,o.x,y0,w,h);if(!q)return null;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0},x=o.x+q.X+dx,y=y0+q.Y+hp.y-(o._h||0),vis=Math.max(q.vis,o._v||0),r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;return{o,n,p,s,w,h,x,y,y0,r,vis,sm,q}}
 // где в секунду T поднятая лапа кота этой сцены: ch — 'p' правая на экране, 'l' левая; i — который кот. К ней вяжут нитку, верёвку, вещь. Кота нет — null
 const LAP=require('../library/nabor/ladoni.json');
 M.lapka=(T,ch='p',i=0)=>{const S=M.SC,g=S&&S.K[i]?gde(T,S.K[i],S):null;if(!g)return null;const a=(LAP[g.n]||{})[ch];if(!a)throw Error(`lapka: у позы «${g.n}» нет поднятой лапы ${ch=='p'?'справа':'слева'}. Есть: ${Object.keys(LAP).filter(n=>LAP[n][ch]).join(', ')}`);const X=(a[0]-g.p.ax)*g.sm,Y=(a[1]-g.p.ay)*g.sm;return[g.x+X*Math.cos(g.r)-Y*Math.sin(g.r),g.y+X*Math.sin(g.r)+Y*Math.cos(g.r)]};
@@ -69,17 +71,22 @@ function poprav(S,o,KM,kamera,kart,imya){const {t0,t1,K}=S,R={k:1,dy:0,nad:o.nad
 // ---------- сцена целиком
 function scena(imya,t0,t1,o){const q=zerno(imya),K=[].concat(o.kot||[]),PR=o.p||[],napr=hash(q)<.5?1:-1,glK=new Map(),mlK=new Map();
  const S={q,t0,t1,p:PR,K,dx:new Map(),gl:k=>{if(!glK.has(k)){const g=k.gl===undefined?(PR.length?0:'z'):k.gl;glK.set(k,Array.isArray(g)&&Array.isArray(g[0])?g:[[t0-1,g]])}return glK.get(k)},ml:k=>{if(!mlK.has(k))mlK.set(k,morg(q+K.indexOf(k)*11,t0,t1,S.gl(k)))
-  return mlK.get(k)}};
+  return mlK.get(k)},rz:k=>RZ('кот',K.indexOf(k))||[0,0,1]};
+ // размеры, которые подобрал razmer.js, и учёт для него: где стоит каждый кот и каждая вещь
+ const RZ=(v,i)=>(M.SDV.R[imya]||{})[v+' '+(i+1)],elem=(c,v,i,x,y,f)=>{const k=`${imya} ${v} ${i+1}`,U=M.UCH;if(U.NET&&U.NET.has(k))return;if(U.EL&&c.canvas===U.K){const m=c.getTransform();U.EL.push([k,m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f,Math.hypot(m.a,m.b)])}f()},
+  kot_=(c,T,k)=>{const g=M.UCH.EL&&gde(T,k,S);elem(c,'кот',K.indexOf(k),g?g.x:0,g?g.y0:0,()=>kotik(c,T,k,S))},
+  veshch=(c,T,e)=>{const i=PR.indexOf(e),z=RZ('вещь',i);elem(c,'вещь',i,e.x,e.y,()=>{if(!z)return predmet(c,T,e);c.save();c.translate(e.x+z[0],e.y+z[1]);c.scale(z[2],z[2]);c.translate(-e.x,-e.y);predmet(c,T,e);c.restore()})};
  const KM=o.kam||(napr>0?[[t0,[960,540,1]],[t1,[960,530,1.045]]]:[[t0,[960,532,1.045]],[t1,[960,540,1]]]),kart=typeof o.fon=='string'&&!['bel','stol','komnata'].includes(o.fon)?o.fon:null;
  const kamera=T=>{let i=1;while(i<KM.length-1&&T>=KM[i][0])i++;const a=KM[i-1]||KM[0],b=KM[i]||a;return naezd(a[1],b[1],(b[2]||(KM.length>2?ss:x=>x))(u(T,a[0],b[0])))};let PO=null;
  const ris=(c,T)=>{bel(c);PO=PO||poprav(S,o,KM,kamera,kart,imya);const m=PO.k<1||PO.dy?MYAG(kamera(T),PO.k,PO.dy):kamera(T),d=(o.udar||[]).reduce((s,t)=>s+(T>t?spr(T-t,8,9)*12:0),0);c.save();kam(c,m[0],m[1]+d,m[2],m[3]||0);
-  if(typeof o.fon=='function')o.fon(c,T);else if(kart){const im=IMG[kart],s=W/im.width;if(POZ[kart])kot(c,kart,{x:W/2,y:H,s,T,dyh:0,ml:morg(q,t0,t1,[]),og:POZ[kart].hv&&o.og!==0?{h:o.ogh||.07,st:o.ogon||'n'}:null});else pic(c,kart,0,0,W,W*im.height/im.width)}
+  if(typeof o.fon=='function')o.fon(c,T);else if(kart){const im=IMG[kart],s=W/im.width;if(POZ[kart])kot(c,kart,{x:W/2,y:H,s,T,dyh:0,ml:morg(q,t0,t1,[]),og:POZ[kart].hv&&o.og!==0?{h:o.ogh||.07,st:o.ogon||'n'}:null});else{const h=W*im.height/im.width;pic(c,kart,0,Math.min(0,H-h),W,h)}}
   else if(o.fon=='stol')pic(c,'stol_sverhu',-294,-166);else if(o.fon=='komnata'){c.save();c.scale(W/3344,W/3344);komnata(c,o.ekran?g=>o.ekran(g,T):null,{});c.restore()}
-  if(o.pod)o.pod(c,T);for(const e of PR)if(e.zad)predmet(c,T,e);for(const k of K)if(k.zad)kotik(c,T,k,S);for(const e of PR)if(!e.zad&&!e.pered)predmet(c,T,e);for(const k of K)if(!k.zad)kotik(c,T,k,S);for(const e of PR)if(e.pered)predmet(c,T,e);if(o.dop)o.dop(c,T);c.restore();
+  if(o.pod)o.pod(c,T);for(const e of PR)if(e.zad)veshch(c,T,e);for(const k of K)if(k.zad)kot_(c,T,k);for(const e of PR)if(!e.zad&&!e.pered)veshch(c,T,e);for(const k of K)if(!k.zad)kot_(c,T,k);for(const e of PR)if(e.pered)veshch(c,T,e);if(o.dop)o.dop(c,T);c.restore();
   for(const e of PO.nad)P.zag(c,T,...e);for(const e of PO.ruka)P.pometka(c,T,...e)};
  // сцена внутри другой сцены берёт свои сдвиги надписей, а не чужие, и её слова — часть рисунка
  const fn=(c,T)=>{const p=M.SDV.im,v=M.SC;M.SDV.im=imya;M.SC=S;try{v?M.vnutri(()=>ris(c,T)):ris(c,T)}finally{M.SDV.im=p;M.SC=v}};
- const L=[...(o.sloi||[]),...K.flatMap(k=>[k.n,...(k.pozy||[]).map(p=>p[1])]).flatMap(KT),...PR.flatMap(e=>[...(e.n?[e.n]:[]),...(e.sloi||[])]),...(kart?KT(kart):[]),...(o.fon=='stol'?['stol_sverhu']:[]),...(o.fon=='komnata'?['komn','stena','nb_pered']:[]),'bumaga'];if(K.length||kart)L.push('ogon_n','ogon_z','ogon_g');
+ fn.rz={kotov:K.length,veshchey:PR.length,stoit:PR.map(e=>e.stoit?1:0),mozhno:!o.rovno&&!K.some(k=>k.rovno)&&(!o.fon||o.fon=='bel')};
+ const L=[...(o.sloi||[]),...(o.fon?.sl||[]),...K.flatMap(k=>[k.n,...(k.pozy||[]).map(p=>p[1])]).flatMap(KT),...PR.flatMap(e=>[...(e.n?[e.n]:[]),...(e.sloi||[])]),...(kart?KT(kart):[]),...(o.fon=='stol'?['stol_sverhu']:[]),...(o.fon=='komnata'?['komn','stena','nb_pered']:[]),'bumaga'];if(K.length||kart)L.push('ogon_n','ogon_z','ogon_g');
  return so_zvukom([t0,imya,fn,[...new Set(L)].filter(iskat)],o)}
 // звуки едут вместе со сценой: сдвинули её — сдвинулись и они
 const so_zvukom=(q,o)=>{if(o&&o.zv)q[2].zv=o.zv.map(z=>typeof z[2]=='string'?[z[0],z[1],null,null,z[2]]:z);return q};

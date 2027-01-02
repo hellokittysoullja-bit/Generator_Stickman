@@ -12,9 +12,10 @@
 //        статья — {gruning2023:['ward2017','слова под маркером']}
 //   ot, do  взять не всю сцену, а кусок: секунды L05
 //   pod, x  function(c,T) — нарисовать своё под ней и поверх;  sloi — слои для него
+//   nad, ruka  свои надписи поверх, как в scena()
 //   zv   звуки сцены приходят вместе с ней, на своих событиях; 0 — без них, [[секунда, звук, зачем], …] — свои вместо них
 // Одну и ту же сцену — не больше раза на ролик, и не подряд с соседней по L05: зритель узнает. Смешивать с scena() и SH.*
-const path=require('path'),fs=require('fs'),Z=require('./podmena.js'),SJ=require('./strazh.js'),{semya}=require('./sloy.js'),{so_zvukom}=require('./scena.js');
+const path=require('path'),fs=require('fs'),Z=require('./podmena.js'),SJ=require('./strazh.js'),{semya}=require('./sloy.js'),{so_zvukom}=require('./scena.js'),P=require('./priemy.js');
 const L05=path.resolve(__dirname,'../videos/L05_telefon/v3'),DL=JSON.parse(fs.readFileSync(L05+'/rolik.json','utf8')).dlina;let V_=null,ZV=null;const V5=()=>V_||(V_=require('./rend.js').rolik(L05));
 // звуки L05 на событиях сцены: [[секунда, звук, дБ, обрезать, зачем], …]
 const zvuki=(a,b)=>(ZV=ZV||JSON.parse(fs.readFileSync(L05+'/zvuki.json','utf8'))).filter(q=>q[0]>=a-.05&&q[0]<b-.05);
@@ -26,7 +27,7 @@ function karta(t0,t1,A0,A1,k=[]){const K=[[t0,A0],...k.map(([a,b])=>[b,a]).sort(
 function L5(iz,imya,t0,t1,o={}){const V=V5(),i=V.PL.findIndex(q=>q[1]===iz);if(i<0)throw Error(`в L05 нет сцены «${iz}»: имена — zhivoy/primer/L05.md`);if(!(t1>t0))throw Error(`«${imya}»: конец раньше начала`);
  const S=V.S[iz],A0=o.ot??V.PL[i][0],A1=o.do??(i+1<V.PL.length?V.PL[i+1][0]:DL),{vr,ob,sk}=karta(t0,t1,A0,A1,o.k),NA=V.NAD.filter(q=>q.v===i),t=o.t===1?{'*':1}:o.t||{},sl=o.sl||{};
  const fn=(c,T)=>{if(o.pod){c.save();o.pod(c,T);c.restore()}Object.assign(Z,{t,sl,vr,ost:s=>SJ.stoy(`«${imya}»: осталось из L05 «${s}» — замени в t, убери ('') или оставь явно (1)`)});const A=vr(T);
-  try{c.save();S.fn(c,A);c.restore();for(const q of NA)if(A>=q[0]-1e-6&&(A<q[1]||q.kon)){c.save();q[2](c,A);c.restore()}}finally{Object.assign(Z,{t:null,sl:null,vr:null,ost:null})}if(o.x){c.save();o.x(c,T);c.restore()}};
- fn.zv=o.zv===0?[]:zvuki(A0,A1).map(q=>[+ob(q[0]).toFixed(2),...q.slice(1,4),'L05: '+q[4]]);fn.sk=sk;
+  try{c.save();S.fn(c,A);c.restore();for(const q of NA)if(A>=q[0]-1e-6&&(A<q[1]||q.kon)){c.save();q[2](c,A);c.restore()}}finally{Object.assign(Z,{t:null,sl:null,vr:null,ost:null})}if(o.x){c.save();o.x(c,T);c.restore()}for(const e of o.nad||[])P.zag(c,T,...e);for(const e of o.ruka||[])P.pometka(c,T,...e)};
+ fn.zv=o.zv===0?[]:zvuki(A0,A1).map(q=>[+ob(q[0]).toFixed(2),...q.slice(1,4),'L05: '+q[4]]);fn.sk=sk;fn.iz=iz;
  const nov=Object.values(sl).map(q=>[].concat(q)[0]).flatMap(semya);return so_zvukom([t0,imya,fn,[...new Set([...S.sl,...NA.flatMap(q=>q[3]||[]),...nov,...(o.sloi||[])])],{ot:S.f.map(f=>path.resolve(L05,f))}],o)}
 module.exports=Object.assign(L5,{V5,karta,zvuki});

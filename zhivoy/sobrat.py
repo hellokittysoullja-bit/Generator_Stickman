@@ -88,17 +88,25 @@ def mesta(d, vyvod, bylo):
     return subprocess.run(['node', Z + '/mesta.js', d, json.dumps(L, ensure_ascii=False)], capture_output=True, text=True).stdout.strip()
 
 
+def razmer(d):
+    """Кот и вещи новых сцен вырастают, пока есть место (razmer.js). Без "razmer" в rolik.json ничего не делает."""
+    return subprocess.run(['node', Z + '/razmer.js', d], capture_output=True, text=True).stdout.strip()
+
+
 def sledi(d, zamok):
     """Сцены ещё пишутся: изменился файл — считаются только новые и изменённые сцены. Останавливает обычная сборка (или час тишины)."""
     ku, bylo, tiho, dvigal = d + '/kuski', None, time.time(), collections.Counter()
     while not os.path.exists(ku + '/.stop') and time.time() - tiho < 3600:
-        F = sorted(f for f in os.listdir(d) if f.endswith(('.js', '.json')))
+        F = sorted(f for f in os.listdir(d) if f.endswith(('.js', '.json')) and f != 'razmery.json')
         est = [(f, os.stat(f'{d}/{f}').st_mtime) for f in F]
         if est == bylo or not any(f.startswith(('sceny_', 'rolik.js')) for f in F):
             time.sleep(0.5)
             continue
         bylo, tiho = est, time.time()
         fcntl.flock(zamok, fcntl.LOCK_EX)
+        rz = razmer(d)
+        if rz:
+            skaz(rz)
         r = subprocess.run(['node', Z + '/render.js', d, '--bez-skleyki', '--sledi'], capture_output=True, text=True)
         if r.returncode == 3:  # пока считал, файл поменялся: сразу ещё раз, посчитанное не пропадёт
             bylo = None
@@ -138,17 +146,21 @@ def main():
     zv = subprocess.Popen([sys.executable, Z + '/zvuk.py', d])
     kak = (['--crf', '18'] if z.polnoe else ['--mb', str(z.mb)]) + ([] if z.chernovik else ['--bez-chernovikov'])
     dvigal = collections.Counter()
+    rz = razmer(d)
+    if rz:
+        skaz(rz)
     while True:
         r = subprocess.run(['node', Z + '/render.js', d, '--bez-skleyki', *kak]).returncode
-        if z.bez_proverki or r:
+        if z.bez_proverki:
             break
+        strazh = r  # страж остановил сцены: их правит человек, но остальные замечания и перестановка надписей — сразу, в тот же проход
         p = subprocess.run([sys.executable, Z + '/proverka.py', d, '--sceny'], stdout=subprocess.PIPE, text=True)
         print(p.stdout, end='', flush=True)
-        r = p.returncode
-        m = mesta(d, p.stdout, dvigal) if r else ''
+        r = strazh or p.returncode
+        m = mesta(d, p.stdout, dvigal) if p.returncode else ''
         if m:
             print(m, flush=True)
-        if 'подвинул' not in m:
+        if strazh or 'подвинул' not in m:
             break
     if zv.wait() or r:
         raise SystemExit('✗ остановился: ' + ('исправить сцены выше или записать в rolik.json, почему так задумано' if r else 'звук'))

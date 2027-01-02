@@ -54,5 +54,51 @@
   "journal": "Proceedings of the National Academy of Sciences",
   "year": 2023,
   "authors": "David J. Grüning, Frederik Riedel, Philipp Lorenz-Spreen"
+ },
+ "kappes2011": {
+  "cite": "Kappes & Oettingen, JESP, 2011",
+  "doi": "10.1016/j.jesp.2011.02.003",
+  "from": "аннотации в открытых базах нет (издатель не отдаёт) — только титул, строку под маркер брать нельзя",
+  "text": "",
+  "title": "Positive fantasies about idealized futures sap energy",
+  "journal": "Journal of Experimental Social Psychology",
+  "year": 2011,
+  "authors": "Heather Barry Kappes, Gabriele Oettingen",
+  "meta_from": "Crossref works/10.1016/j.jesp.2011.02.003"
+ },
+ "gollwitzer2009": {
+  "cite": "Gollwitzer et al., Psychological Science, 2009",
+  "doi": "10.1111/j.1467-9280.2009.02336.x",
+  "pmid": "19389130",
+  "from": "PubMed E-utilities, efetch 19389130",
+  "text": "Based on Lewinian goal theory in general and self-completion theory in particular, four experiments examined the implications of other people taking notice of one's identity-related behavioral intentions (e.g., the intention to read law periodicals regularly to reach the identity goal of becoming a lawyer). Identity-related behavioral intentions that had been noticed by other people were translated into action less intensively than those that had been ignored (Studies 1-3). This effect was evident in the field (persistent striving over 1 week's time; Study 1) and in the laboratory (jumping on opportunities to act; Studies 2 and 3), and it held among participants with strong but not weak commitment to the identity goal (Study 3). Study 4 showed, in addition, that when other people take notice of an individual's identity-related behavioral intention, this gives the individual a premature sense of possessing the aspired-to identity.",
+  "title": "When Intentions Go Public: Does Social Reality Widen the Intention-Behavior Gap?",
+  "journal": "Psychological Science",
+  "year": 2009,
+  "authors": "Peter M. Gollwitzer, Paschal Sheeran, Verena Michalski, Andrea E. Seifert",
+  "meta_from": "PubMed 19389130"
+ },
+ "masicampo2011": {
+  "cite": "Masicampo & Baumeister, JPSP, 2011",
+  "doi": "10.1037/a0024192",
+  "pmid": "21688924",
+  "from": "PubMed E-utilities, efetch 21688924",
+  "text": "Unfulfilled goals persist in the mind, as asserted by ample theory and evidence (e.g., the Zeigarnik effect). The standard assumption has been that such cognitive activation persists until the goal is fulfilled. However, we predicted that contributing to goal pursuit through plan making could satisfy the various cognitive processes that usually promote goal pursuit. In several studies, we activated unfulfilled goals and demonstrated persistent goal activation over time. Unfinished goals caused intrusive thoughts during an unrelated reading task (Studies 1 and 5B), high mental accessibility of goal-related words (Studies 2 and 3), and poor performance on an unrelated anagram task (Study 4). Allowing participants to formulate specific plans for their unfulfilled goals eliminated the various activation and interference effects. Reduction of the effects was mediated by the earnestness of participants' plans: Those who ultimately executed their plans were those who also exhibited no more intrusions (Study 4). Moreover, changes in goal-related emotions did not appear to be a necessary component of the observed cognitive effects (Studies 5A and 5B). Committing to a specific plan for a goal may therefore not only facilitate attainment of the goal but may also free cognitive resources for other pursuits. Once a plan is made, the drive to attain a goal is suspended--allowing goal-related cognitive activity to cease--and is resumed at the specified later time.",
+  "title": "Consider It Done! Plan Making Can Eliminate the Cognitive Effects of Unfulfilled Goals",
+  "journal": "Journal of Personality and Social Psychology",
+  "year": 2011,
+  "authors": "E. J. Masicampo, Roy F. Baumeister",
+  "meta_from": "PubMed 21688924"
+ },
+ "gollwitzer2006": {
+  "cite": "Gollwitzer & Sheeran, Advances in Experimental Social Psychology, 2006",
+  "doi": "10.1016/S0065-2601(06)38002-1",
+  "from": "аннотации в открытых базах нет — только титул",
+  "text": "",
+  "title": "Implementation Intentions and Goal Achievement: A Meta-analysis of Effects and Processes",
+  "journal": "Advances in Experimental Social Psychology",
+  "year": 2006,
+  "authors": "Peter M. Gollwitzer, Paschal Sheeran",
+  "meta_from": "Crossref works/10.1016/S0065-2601(06)38002-1"
  }
 }

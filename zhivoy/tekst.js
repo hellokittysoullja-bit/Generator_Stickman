@@ -16,9 +16,9 @@ const zapis=(f,n)=>{const {s,P,IM}=skobki(f),L=P?IM.filter(q=>q[1]===n).map(([i]
  // имя собрано на ходу или сцена берёт другие сцены из PL — тогда она зависит от всего файла
  return L.length&&!L.some(q=>/\bPL\b/.test(q))?L.join(''):s};
 // Слои, названные в коде: имя слоя стоит в кавычках у самой сцены или у помощника движка, которого она зовёт (D.lapaKar рисует «karand_z»). До 02.01 их
-// писали в sloi руками и забывали: пять сцен из ста двадцати. POM — помощники по именам, est — есть ли такой слой. Имя, собранное на ходу
+// писали в sloi руками и забывали: пять сцен из ста двадцати. POM — помощники движка по именам, SV — свои вещи ролика (svoe.js, S.имя), est — есть ли такой слой. Имя, собранное на ходу
 // ('l_'+n), отсюда не видно: такой помощник перечисляет свои слои в .sl
-function sloi_koda(kod,POM,est){const V_=new Set(),R=new Set(),Q=[kod],zov=/\b[DPMS]\.([A-Za-z_$][\w$]*)|(?<![\w$.])([A-Za-z_$][\w$]*)\(/g;
+function sloi_koda(kod,POM,est,SV={}){const V_=new Set(),R=new Set(),Q=[kod],zov=/\b([DPMS])\.([A-Za-z_$][\w$]*)|(?<![\w$.])([A-Za-z_$][\w$]*)\(/g,v=(G,n)=>Object.hasOwn(G,n)&&G[n];
  while(Q.length){const s=Q.pop();for(const m of s.matchAll(/(['"])([A-Za-z_]\w*)\1/g))if(est(m[2]))R.add(m[2]);
-  for(const m of s.matchAll(zov)){const n=m[1]||m[2],g=Object.hasOwn(POM,n)&&POM[n];if(typeof g=='function'&&!V_.has(g)){V_.add(g);Q.push(g.toString());for(const q of g.sl||[])if(est(q))R.add(q)}}}return[...R]}
+  for(const m of s.matchAll(zov)){const n=m[2]||m[3],g=m[1]=='S'?v(SV,n)||v(POM,n):v(POM,n)||v(SV,n);if(typeof g=='function'&&!V_.has(g)){V_.add(g);Q.push(g.toString());for(const q of g.sl||[])if(est(q))R.add(q)}}}return[...R]}
 module.exports={chit,CHT,kuski,tekst,skobki,zapis,sloi_koda};

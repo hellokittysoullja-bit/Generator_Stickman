@@ -40,13 +40,15 @@ VIDY = {
 }
 # эти — только по смыслу, ролик может обойтись и без них
 AKCENTY = set('koltsa obvesti podcherk lupa prozhektor udiv kino stop peremotka pereteh punkty'.split())
-ETALON = {'слов-якорей': 5.3, 'надписей от руки': 9.4, 'переходов': 12.7}  # сколько их в минуте L05, версия 5
+ETALON = {'слов-якорей': 5.3, 'надписей от руки': 6.6, 'переходов': 12.7}  # сколько их в минуте L05, версия 5
+ZAPOLNEN = (0.5, 0.2)  # какая доля кадра занята рисунком в L05 в среднем и ниже чего сцена читается пустой
 err, vni, CFG = [], [], {}
 
 
 def artefakt(pole, klyuch, s):
-    """Артефакт — ошибка. Так задумано — поле pole в rolik.json: {klyuch: почему}; пустая причина не считается."""
-    if not str(CFG.get(pole, {}).get(klyuch, '')).strip():
+    """Артефакт — ошибка. Так задумано — поле pole в rolik.json: {klyuch: почему} или {сцена: почему}; пустая причина не считается."""
+    im = re.search(r'\(сцена ([^)\s]+)\)', s)
+    if not any(str(CFG.get(pole, {}).get(k, '')).strip() for k in (klyuch, im and im.group(1))):
         err.append(f'{s}. Так задумано — rolik.json, {pole}: {{"{klyuch}": "почему"}}')
 
 
@@ -80,6 +82,7 @@ def osmotr(papka, dlina):
     ITOG = {v: sorted((q for x in L for q in x[v]), key=lambda q: q['t']) for v in ('nadpisi', 'koty', 'srezy', 'efekty', 'ogon', 'strazh')}
     err.extend(f'{mmss(q["t"])} {q["s"]} (сцена {q["im"]})' for q in ITOG['strazh'])
     ITOG['priemy'] = sorted(q for x in L for q in x['priemy'])
+    ITOG['zap'] = sorted((q for x in L for q in x.get('zap', [])), key=lambda q: q['t'])
     ITOG['vidno'] = collections.defaultdict(list)
     for s, k in (q for x in L for q in x['vidno'].items()):
         ITOG['vidno'][s] = sorted(ITOG['vidno'][s] + k)
@@ -235,6 +238,17 @@ def kadry(video, i, k, kuda, kol=9):
     return np.frombuffer(r, np.uint8).reshape(-1, VY, SH).astype(np.int16)
 
 
+def vspyshki(b1, b2, ris, rezy):
+    """Кадр не похож на соседей, а они друг на друга похожи. В хлёсте картинка едет по кругу и через кадр стоит там же — это не вспышка:
+    у настоящей и рисунка в кадре вдвое меньше или больше, чем у соседей."""
+    R = []
+    for i in np.where((b1[:-1] > 5) & (b1[1:] > 5) & (b2 < 0.3 * np.minimum(b1[:-1], b1[1:])))[0]:
+        dolya = ris[i + 1] / max(1e-6, (ris[i] + ris[i + 2]) / 2)
+        if not (0.5 < dolya < 2 and min((abs((i + 1) / FPS - r) for r in rezy), default=9) < 0.3):
+            R.append(int(i))
+    return R
+
+
 def proverka_kadrov(video, dlina, rezy, kuda, n=4):
     for f in glob.glob(kuda + '/list_*.jpg'):
         os.remove(f)
@@ -263,7 +277,7 @@ def proverka_kadrov(video, dlina, rezy, kuda, n=4):
     podryad((ris < 0.012)[: int((dlina - 1.2) * FPS)], 8, 'пустой кадр', err)
     podryad(sr < 10, 5, 'чёрный кадр', err)
     podryad((d1 < 0.02)[: int((dlina - 1.0) * FPS)], 18, 'картинка застыла', err)
-    for i in np.where((b1[:-1] > 5) & (b1[1:] > 5) & (b2 < 0.3 * np.minimum(b1[:-1], b1[1:])))[0]:
+    for i in vspyshki(b1, b2, ris, rezy):
         sila = min(b1[i], b1[i + 1])
         # слабое — экран телефона мигнул или свет дрогнул: смотреть глазами; сильное — кадр выпал или пустой
         (err if sila > 12 else vni).append(f'{mmss((i + 1) / FPS)} {"вспышка" if sila > 12 else "мигание"} в один кадр, сила {sila:.0f}')
@@ -285,16 +299,59 @@ def zvuk(video):
     return float(re.search(r'I:\s+(-?[\d.]+)', o)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', o)[1])
 
 
-def balans(YA, RU, PER, dlina):
-    """Слов на экране столько же, сколько в эталоне, и от руки их больше, чем жирных: 60 на 40 (владелец 04.11, в L05 — 64 на 36)."""
-    if YA and len(RU) < 0.6 * (len(YA) + len(RU)):
-        dolya = len(RU) / (len(YA) + len(RU))
+def povtory(papka, NA):
+    """Надписи, которые только повторяют голос: каждое слово звучит рядом, числа и имени нет (владелец 04.11: «редко и только по делу»)."""
+    f = os.path.join(papka, 'slova.json')
+    if not os.path.exists(f):
+        return []
+    W = [w for q in json.load(open(f, encoding='utf-8')) for w in q['w']]
+
+    def osn(x):
+        return re.sub('[^а-яa-z0-9]', '', x.lower().replace('ё', 'е'))[:5]
+
+    R = []
+    for t, im, x in NA:
+        H = {osn(w['word']) for w in W if t - 1.4 < w['start'] < t + 1.8}
+        if not re.search(r'\d', x) and not x[:1].isupper() and all(osn(q) in H for q in x.split() if osn(q)):
+            R.append(f'{im} «{x}»')
+    return R
+
+
+def balans(YA, RU, PER, dlina, LI=(), POVT=()):
+    """Слов на экране столько же, сколько в эталоне, и от руки их больше, чем жирных: 60 на 40 (владелец 04.11, в L05 — 64 на 36).
+    В долю идут и слова на листах: их тоже пишет кот. В счёт «сколько в минуту» — нет."""
+    ruk = len(RU) + len(LI)
+    if YA and ruk < 0.6 * (len(YA) + ruk):
+        dolya = ruk / (len(YA) + ruk)
         err.append(f'надписей от руки {dolya:.0%}, нужно от 60 %: крупной строкой оставить только главное, остальное — от руки у предмета')
     for (v, n), L in zip(ETALON.items(), (YA, RU, PER)):
         m = len(L) * 60 / dlina
         print(f'  {v} в минуту: {m:.1f}, в L05 — {n}')
         if m < n * 0.6:
             vni.append(f'{v} в минуту {m:.1f} — почти вдвое меньше, чем в L05 ({n}): картинка живая, а приёмы канала теряются')
+        if L is RU and m > n * 1.5:
+            vni.append(f'{v} в минуту {m:.1f}, в L05 — {n}: экран читают, а не смотрят. Оставить имя, число, подпись графика и вывод'
+                       + (f'; повторяют голос: {", ".join(POVT)}' if POVT else ''))
+
+
+def zapolneno(Z):
+    """Рисунок занимает кадр, а не стоит посреди белого листа. 02.01: ролик, написанный за двадцать минут, вышел вдвое пустее эталона —
+    кот мелкий, предмет влетает через секунду, — и ни одна проверка этого не сказала. Меряется доля кадра, где есть хоть какой-то цвет."""
+    if not Z:
+        return
+    D, sr = collections.OrderedDict(), sum(q['v'] for q in Z) / len(Z)
+    for q in Z:
+        D.setdefault(q['im'], []).append(q['v'])
+    print(f'  рисунком занято в среднем {sr:.0%} кадра, в L05 — {ZAPOLNEN[0]:.0%}')
+    P = sorted((max(v), im) for im, v in D.items() if max(v) < ZAPOLNEN[1])
+    if sr < ZAPOLNEN[0] * 0.75:
+        vni.append(f'кадр пустой: рисунком занято {sr:.0%}, в L05 — {ZAPOLNEN[0]:.0%}. Кот 800–950 точек, главный предмет от 600, '
+                   'каждая третья-четвёртая сцена — с комнатой, столом или картинкой')
+    if P:
+        vni.append('самые пустые сцены: ' + ', '.join(f'{im} {v:.0%}' for v, im in P[:12]) + (f' и ещё {len(P) - 12}' if P[12:] else ''))
+    R = [im for im, v in D.items() if len(v) > 2 and v[0] < 0.14 and v[0] < 0.6 * max(v)]
+    if R:
+        vni.append('начинаются почти с пустого листа: ' + ', '.join(R[:14]) + '. Главный предмет — с первого кадра, на слове он меняется')
 
 
 def sceny(papka, dlina, PL, PER):
@@ -307,10 +364,14 @@ def sceny(papka, dlina, PL, PER):
     rovnye_srezy(ITOG['srezy'])
     D = proverka_nadpisey(ITOG['nadpisi'])
     chitaetsya(D, ITOG['vidno'])
-    YA, RU = ([L[0]['t'] for L in D.values() if any(q.get(k) is not None for q in L)] for k in ('tes', 'kas'))
+    YA = [L[0]['t'] for L in D.values() if any(q.get('tes') is not None for q in L)]
+    # слова на листе, карточке, в комментарии — часть рисунка: в счёт надписей не идут, иначе ролик со списками «перебирает» вчетверо
+    R_ = [(L[0]['t'], L[0].get('li'), *k) for k, L in D.items() if any(q.get('kas') is not None for q in L)]
+    RU, LI = [q[0] for q in R_ if not q[1]], [q[0] for q in R_ if q[1]]
     est = collections.OrderedDict({'слова-якоря (крупная строка)': sorted(YA), 'надписи от руки': sorted(RU)})
     est.update((v, [t for t, p in PR if S & set(p)]) for v, S in VIDY.items())
-    print(f'Сцен {len(PL)}, в среднем {dlina / len(PL):.1f} с. Надписей {len(D)}, переходов {len(PER)} на {len(PL) - 1} стыков.')
+    print(f'Сцен {len(PL)}, в среднем {dlina / len(PL):.1f} с. Надписей {len(D) - len(LI)}, слов на листах и карточках {len(LI)}, '
+          f'переходов {len(PER)} на {len(PL) - 1} стыков.')
     for v, T in est.items():
         kus = len(T) if v not in VIDY else 1 + sum(b - a > 1.1 for a, b in zip(T, T[1:])) if T else 0
         print(f'  {v}: {kus} раз' + (f', первый на {mmss(T[0])}, последний на {mmss(T[-1])}' if T else ''))
@@ -320,7 +381,8 @@ def sceny(papka, dlina, PL, PER):
     print(f'  акценты по смыслу: {", ".join(A) or "нет"}')
     if dlina <= 120 or '--gotovye' in sys.argv:
         return
-    balans(YA, RU, PER, dlina)
+    balans(YA, RU, PER, dlina, LI, povtory(papka, [(t, im, x) for t, li, im, x in R_ if not li]))
+    zapolneno(ITOG['zap'])
     if len(PER) < 0.35 * (len(PL) - 1):
         err.append(f'переходов мало: {len(PER)} на {len(PL) - 1} стыков, нужно хотя бы треть')
     for m in range(int(dlina // 60)):
