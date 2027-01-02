@@ -14,6 +14,7 @@ from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 import kraya as K  # noqa: E402
+import obvodka as OB  # noqa: E402
 import ogonek as O  # noqa: E402
 from glaza import faktura  # noqa: E402
 from kontur import zerno  # noqa: E402
@@ -22,6 +23,7 @@ from kukla import shtrih  # noqa: E402
 CHERN = np.array([27, 23, 22], np.float32)
 KORICHN = np.array([52, 30, 18], np.float32)
 VOLOS = np.array([30, 20, 17], np.float32)
+LINIYA_K = np.array([46, 34, 24], np.float32)
 # z_park: камень-двойник и соринки
 KAMEN = [[2060, 1775], [2280, 1775], [2285, 1850], [2050, 1850]]
 SORINKI = (
@@ -132,12 +134,30 @@ def urna(n):
     return ubrat(a, [[112, 823], [123, 829.5], [141, 838.5], [160, 844.5], [180, 851], [180, 862], [112, 862]])
 
 
-def nout(n):
-    """контур у шарнира шёл буграми и разрывами"""
-    a = O.chitat(n)
-    P = [[330, 520], [474, 430], [478.5, 440], [467, 480], [457, 508], [447, 538], [436, 545.5], [400, 548.5], [372, 551], [330, 556.5]]
-    Q = [[322, 557], [352, 554], [400, 549.5], [442, 545], [453, 524], [463, 497], [471.5, 470], [480.5, 431]]
-    return shtrih(ubrat(a, P), Q, [[0, 2], [0.28, 5.5], [0.5, 8], [1, 8.5]], 5, CHERN)
+def magnit(n):
+    """между полюсом магнита и телефоном остался клок синей тени с картинки, нижняя линия полюса срезана по прямой"""
+    P = [[40, 441], [121, 441], [130, 446], [124, 454], [117, 464], [112, 475], [100, 476], [100, 450], [40, 450]]
+    a = ubrat(O.chitat(n, os.environ.get('SLOI')), P)
+    return shtrih(a, [[30, 434.5], [44, 438], [62, 439.5], [90, 441], [118, 442.5], [131, 442]], [[0, 7], [0.5, 8], [1, 8.5]], 6, CHERN)
+
+
+def tumba(n):
+    """на тумбе остались ось, красные клочки и линии от самого шлагбаума: рука поднята, а обрубок висит. Рука ложится поверх"""
+    a = O.chitat(n, os.environ.get('SLOI'))
+    a = ubrat(a, [[-3, 88], [23, 88], [31, 100], [33, 140], [33, 236], [30, 262], [-3, 262]])
+    kraj = [[25, 56], [24.3, 74], [24.6, 92], [26.4, 125], [29.2, 170], [31.8, 220], [34, 268], [35.6, 312]]
+    for P, iz in (
+        ([[79, 96], [246, 96], [246, 306], [79, 306]], [[96, 316], [290, 316], [290, 540], [96, 540]]),
+        ([*kraj, [81, 300], [80, 96], [30, 96]], [[44, 312], [76, 312], [76, 640], [44, 640]]),
+    ):
+        M = cv2.GaussianBlur(pol(a, P), (0, 0), 2.5) * pol(a, [*kraj, [300, 320], [300, 60]])
+        net = (M > 0.02) & (a[..., 3] < 250)
+        t = pol(a, iz) * (a[..., 3] > 250) * (svetl(a) > 60) > 0
+        a[net] = np.append(np.median(a[t][:, :3], 0), 0)
+        a[..., 3] = np.maximum(a[..., 3], 255 * np.clip(M * 2, 0, 1))
+        a = zakras(a, M.astype(np.float32), tus=60, iz=iz)
+    a = shtrih(a, [[78.8, 82], [79.4, 130], [80.4, 180], [81, 240], [80.8, 322]], [[0, 1.8], [0.5, 2.5], [1, 2]], 7, CHERN)
+    return shtrih(a, kraj, [[0, 5], [0.15, 6.6], [0.85, 6.8], [1, 5]], 9, CHERN)
 
 
 def kruzhok(R, fon, galstuk=False, kolco=0.085):
@@ -626,6 +646,39 @@ def kassir(n):
     hvost = [[344.5, 256], [346.6, 262], [348.2, 269], [349, 277], [349, 286], [348, 294], [346, 301], [343.5, 306.5], [340, 310]]
     for P in ([*chel, [23, 170.5]], [*hvost, [336, 311.5]]):
         a = shtrih(a, P, [[0, 1], [0.2, 1.7], [0.85, 1.8], [1, 1.3]], 5, VOLOS, 0.8)
+    # на кончике хвостика осталась белая капля в рамке: её нет, линия волос доходит до рукава
+    a[..., 3] *= 1 - pol(a, [[321.8, 331], [327, 331], [327, 349], [311.5, 349], [311.5, 345.5], [315, 341.5], [318.6, 336]])
+    lin = [[326, 324.5], [321.5, 331.5], [317.5, 337.5], [313.5, 342.5], [310, 346.5]]
+    a = shtrih(a, lin, [[0, 0.6], [0.3, 1.5], [1, 1.5]], 6, LINIYA_K, 1.1)
+    return ruka_kassira(a)
+
+
+def ruka_kassira(a):
+    """перед рукой на картинке стояли монитор, салат и бутылка: от руки остался огрызок, от бутылки — дыра с крышкой"""
+    ruka = [[118, 268], [100, 277], [85, 287.5], [70, 302], [55, 323], [44, 344], [35, 367]]
+    ruka += [[28, 391], [23, 416], [20, 442], [20, 467], [24, 490], [31, 518]]
+    fart = [[72, 352], [66, 376], [62.5, 400], [61, 424], [61, 450], [62.5, 476], [65, 498], [68, 518]]
+    a[..., 3] *= 1 - pol(a, [[0, 262], *ruka[:1], *ruka, [0, 518]]) * (1 - pol(a, [[24, 0], [130, 0], [130, 268], [24, 268]]))
+    M1 = pol(a, [*ruka, *fart[::-1], [92, 296], [112, 272]]) * pol(a, [[0, 360], [200, 360], [200, 518], [0, 518]])
+    M2 = cv2.GaussianBlur(pol(a, [*fart[2:], [176, 518], [176, 470], [150, 430], [150, 400], [66, 400]]), (0, 0), 5)
+    M2 *= 1 - pol(a, [*ruka, *fart[::-1]])
+    # снизу и у дыры слоя нет: сначала цвет, потом краска с зерном. Рукав — с другой руки: её кусок на время встаёт рядом
+    a = np.pad(a, ((0, 0), (130, 0), (0, 0)))
+    a[330:450, 20:90] = a[330:450, 378:448]
+    M1, M2 = (np.pad(M, ((0, 0), (130, 0))).astype(np.float32) for M in (M1, M2))
+    for M, iz in ((M1, [[20, 330], [90, 330], [90, 450], [20, 450]]), (M2, [[250, 366], [342, 366], [342, 402], [280, 402]])):
+        t = pol(a, iz) * (a[..., 3] > 250) * (svetl(a) > 60) > 0
+        net = (M > 0.02) & (a[..., 3] < 250)
+        a[net] = np.append(np.median(a[t][:, :3], 0), 0)
+        a[..., 3] = np.maximum(a[..., 3], 255 * np.clip(M * 2, 0, 1))
+        a = zakras(a, M, tus=60, iz=iz)
+    a = a[:, 130:].copy()
+    # толщина и цвет — как у остальных линий этой картинки (2–3 px, тёмно-коричневые): толще они читались наклейкой
+    a = shtrih(a, fart, [[0, 1.5], [0.3, 1.9], [1, 1.8]], 3, LINIYA_K, 1.1)
+    a = shtrih(a, ruka, [[0, 1.3], [0.12, 1.8], [1, 2]], 8, LINIYA_K, 1.1)
+    for P in ([[26, 436], [34, 431], [44, 430]], [[24, 452], [33, 449], [40, 450]]):
+        a = shtrih(a, P, [[0, 2], [1, 0.7]], 4, np.array([168, 128, 98], np.float32), 0.8)
+    a[511:, :, 3] = 0  # низ ровный: его закрывает прилавок
     return a
 
 
@@ -693,17 +746,23 @@ PRED = {'karand': karandash, 'karand_z': karandash, 'm_polka': polka, 'stupeni':
 PRED |= {'o56_lisa': lisa, 'sh_nosok': nosok, 'uf_1': volosy, 'p57_ruka': ruka_s_karandashom, 'most0': most, 'z_park': park}
 PRED |= {'z_056': stena56, 'z_nbt': grud, 'z_stik': stik, 'sg_mu_kot': kotenok, 'r_rukav': rukav, 'r_pust': kist, 'r_tel': kist}
 PRED |= {n: telefon_na_stole for n in ('um_0', 'um_3', 'um_6')} | {n: znachok for n in ZNACHOK}
-PRED |= {'d_urna_p': urna, 'nb_bok': nout, 'ava_kot': avatarka, 'te_akk0': akkaunt, 'te_akk1': akkaunt, 'k_noch': noch, 'kn_b': kn_b}
-PRED |= {'l_kass': kassir, 'k_kolpak': kolpak, 'p57_fon': pod_rukoy, 'z_okno': okno}
+PRED |= {'d_urna_p': urna, 'ava_kot': avatarka, 'te_akk0': akkaunt, 'te_akk1': akkaunt, 'k_noch': noch, 'kn_b': kn_b}
+PRED |= {'v_magnit': magnit, 'shl_tumba': tumba, 'l_kass': kassir, 'k_kolpak': kolpak, 'p57_fon': pod_rukoy, 'z_okno': okno}
 
 
 def main():
-    KUDA, L = sys.argv[1], sys.argv[2:] or list(PRED)
+    O.G.netronutye()
+    KUDA, L = sys.argv[1], sys.argv[2:] or sorted({*PRED, *(n for n in OB.IV if OB.nado(n))})
     os.makedirs(KUDA, exist_ok=True)
     R = []
     T = os.environ.get('SLOI')
     for n in L:
-        o = PRED[n](n)
+        o = PRED[n](n) if n in PRED else O.chitat(n, T)
+        # линия тушью, которая при вырезке осталась на картинке, возвращается последней: она идёт по готовому краю
+        q = OB.vernut(n, o) if OB.nado(n) else o
+        if q is o and n not in PRED:
+            continue
+        o = q
         # у кота с глазами слоёв три: правка расходится на все
         for x, b in K.semya(n, O.chitat(n, T), o, T) if len(K.para(n)) > 1 else [(n, o)]:
             f = os.path.join(KUDA, x + '.png')

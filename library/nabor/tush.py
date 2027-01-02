@@ -81,6 +81,7 @@ def odin(q):
 
 
 def main():
+    O.G.netronutye()
     V = sys.argv[1]
     os.makedirs(V, exist_ok=True)
     with ProcessPoolExecutor(4) as e:

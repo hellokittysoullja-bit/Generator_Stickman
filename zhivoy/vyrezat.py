@@ -22,7 +22,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 NB = os.path.join(R, 'library', 'nabor')
-sys.path.insert(0, os.path.join(R, 'scripts'))
+sys.path[:0] = [os.path.join(R, 'scripts'), NB]
+import kraya as K  # noqa: E402
+import obvodka as OB  # noqa: E402
 
 
 def belo(a):
@@ -128,6 +130,7 @@ def main():
         m = np.zeros(a.shape[:2], np.uint8)
         cv2.fillPoly(m, [np.array(L, np.int32)], 1)
         a[m == 0] = 255
+    x0 = y0 = X = Y = 0
     if z.ramka:
         x0, y0, x1, y1 = (int(v) for v in z.ramka.split(','))
         a = a[y0:y1, x0:x1].copy()
@@ -160,6 +163,20 @@ def main():
         x, y, w, h, i = max(B, key=lambda t: (m & (lab == t[4])).sum())
     q = o[y : y + h, x : x + w].copy()
     q[..., 3][lab[y : y + h, x : x + w] != i] = 0
+    # откуда вырезано, запоминается сразу, и край берётся с самой картинки: у кота и лапы — весь (kraya.py), у вещи — линия тушью,
+    # которая осталась на картинке (obvodka.py). Осмотр потом сверяет то же самое
+    k, meh = 1 if z.bez_x2 else 2, z.papka in ('koty', 'lapy')
+    ist = {'f': os.path.basename(f), 'xy': [-(x0 + X) * k - x, -(y0 + Y) * k - y], **({'m': 1} if k == 1 else {})}
+    OB.zapisat(z.imya, ist if os.path.exists(os.path.join(OB.ORIG, ist['f'])) else {'tak': 'картинки нет в library/cat/originals'}, meh)
+    q = q.astype(np.float32)
+    if z.imya in K.IST:
+        r, W, lin = K.krai(z.imya, q, meh)
+        q = K.slit(q, r, W)
+        for _, t, u, v in lin:
+            print(f'{z.imya} {u},{v}: {K.CHTO[t]}')
+    elif OB.nado(z.imya):
+        q = OB.vernut(z.imya, q)
+    q = np.clip(np.round(q), 0, 255).astype(np.uint8)
     with tempfile.TemporaryDirectory() as t:
         Image.fromarray(q).save(f'{t}/{z.imya}.png')
         json.dump([{'s': z.imya, 'f': f'{t}/{z.imya}.png'}], open(f'{t}/s.json', 'w'))

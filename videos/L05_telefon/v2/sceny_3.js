@@ -16,7 +16,7 @@ function s5a(c,T){bel(c);const h=chas5(T),g=u(h,9,25),d=T-17.26,sp=T>16.42&&T<17
  lampa(c,clamp(u(g,.55,.62)*(1-.5*Math.abs(spr(T-16.95,9,9))*(T>16.95&&T<17.3?1:0))));const Q=1500;skam(c,Q);const pc=T<16.4?Math.abs(Math.sin((T-13.67)*TAU*2.3)):T>17.3?.5*Math.abs(Math.sin((T-17.3)*TAU*1.1)):Math.abs(Math.sin(T*TAU*4)),ust=ss(u(g,.5,1));
  // голова отдельно: кивает в такт клавишам, на «с девяти» — к часам, к часу ночи клюёт носом и вздрагивает
  const kv=T<15.75?Math.sin((T-13.67)*TAU*1.15):0,gr=kf(T,[[13.67,0],[15.72,0],[15.94,5.6,eo],[16.36,5.2],[16.5,0,ss],[17.22,0],[17.56,-6.6,ei],[17.62,-6.6],[17.7,1.6,eo],[17.85,-1]]),gy=kf(T,[[13.67,0],[15.72,0],[15.94,-16,eo],[16.36,-16],[16.5,0,ss],[17.22,4],[17.56,40,ei],[17.62,40],[17.7,-6,eo],[17.85,8]]),bys=T>16.45&&T<17.22?1:0;
- spina(c,{x:Q,y:SID+16*ust-5*pc,s:.82,T,r:.05*ust+.006*kv*(1-ust),hv:lerp(4,-9,ust)+(T<16.4?6*Math.sin(T*2.6):0),uh:[-5*ust,5*ust],og:{h:lerp(.17,.08,ust),st:'n'},gr:gr+1.5*kv+bys*1.8*Math.sin(T*TAU*3.1),gx:lerp(0,20,u(gr,0,5.6))-lerp(0,14,u(-gr,0,6.6)),gy:gy-7*Math.abs(kv)-bys*8*Math.abs(Math.sin(T*TAU*3.1))});svet(c,2790,820,900,'255,206,112',.2*noch);c.restore()}
+ spina(c,{x:Q,y:SID+16*ust-5*pc,s:.82,T,r:.05*ust+.006*kv*(1-ust),hv:lerp(-7,-11,ust)+(T<16.4?4*Math.sin(T*2.6):0),uh:[-5*ust,5*ust],og:{h:lerp(.17,.08,ust),st:'n'},gr:gr+1.5*kv+bys*1.8*Math.sin(T*TAU*3.1),gx:lerp(0,20,u(gr,0,5.6))-lerp(0,14,u(-gr,0,6.6)),gy:gy-7*Math.abs(kv)-bys*8*Math.abs(Math.sin(T*TAU*3.1))});svet(c,2790,820,900,'255,206,112',.2*noch);c.restore()}
 // ---- 5б. «Шестнадцать часов»: ночь (картинка владельца), кот еле смотрит
 function s5b(c,T){bel(c);const z=lerp(.66,.76,ss(u(T,17.85,19.34))),mr=.5+.5*noise(T*4.6,3);c.save();kam(c,lerp(1532,1600,u(T,17.85,19.34)),lerp(1000,1030,u(T,17.85,19.34)),z);
  const sn=ss(u(T,18.2,18.62))*(1-u(T,18.9,18.98));kot(c,'k_noch',{x:1532,y:2054,s:1,T,dyh:0,hvz:.8,zr:[kf(T,[[17.85,-6],[18.2,-10],[18.62,0,ss],[18.94,6],[19.1,14,eo]]),kf(T,[[17.85,2],[18.2,6],[18.62,16,ss],[18.94,-4],[19.1,-8,eo]])],uh:[-3*sn,3*sn],mig:0,ml:[[18.12,.05],[18.5,.36]],og:{h:.066,st:'n',dy:12,gl:1.1}});
@@ -37,7 +37,7 @@ function s8a(c,T){bel(c);const z=1+.035*u(T,27.84,29.25),p=back(u(T,27.88,28.14)
 function s8b(c,T){bel(c);const x=kf(T,[[29.25,496],[29.55,526,ss],[29.86,532],[30.0,652,eo],[30.32,674],[30.46,800,eo],[31.15,856]]),dr=Math.sin(T*TAU*11)*3,z=lerp(1,1.05,u(T,29.25,31.15)),Y=968;c.save();kam(c,990,540,z);
  svet(c,1500,560,680,'120,190,255',.34+.08*Math.sin(T*9));ten(c,1660,Y+4,250,30,.36);ten(c,x+60,Y+4,470,30,.34);
  for(let i=0;i<4;i++){const p=(T*1.5+i/4)%1,X_=lerp(x+470,1470,p),r=lerp(120,250,p),P=[];for(let j=-8;j<=8;j++)P.push([X_-r*.42+Math.cos(j*.085)*r*.42,560+Math.sin(j*.13)*r]);c.save();c.globalAlpha=Math.sin(p*Math.PI)*.9;lin_(c,P,9,'#4f9bea',i+2);c.restore()}
- const g=Math.sin(T*TAU*8)*2;pic(c,'v_magnit',1500+g,Y-900,900*633/1748,900);kot(c,'k_magnit',{x:x+dr*.6,y:Y,s:.52,T,r:-.03+.01*Math.sin(T*TAU*5),hv:-9,uh:[-5,-5],zr:null,og:{h:.17,st:'n',nak:0}});
+ const g=Math.sin(T*TAU*8)*2;pic(c,'v_magnit',1498+g,Y-900,900*635/1748);kot(c,'k_magnit',{x:x+dr*.6,y:Y,s:.52,T,r:-.03+.01*Math.sin(T*TAU*5),hv:-9,uh:[-5,-5],zr:null,og:{h:.17,st:'n',nak:0}});
  for(const t of [29.86,30.32])pyl(c,T,t,x-290,Y-4,7,{r:20,v:230,w:150});
  lin_(c,[[x-330,Y+8],[x-330-Math.min(330,(x-496)*.9),Y+11]],7,'#8d817a',4);lin_(c,[[x-60,Y+12],[x-60-Math.min(300,(x-496)*.8),Y+15]],7,'#8d817a',8);c.restore()}
 // ---- 8в. «…чтобы он не мешал работать»: колпак накрывает звенящий телефон

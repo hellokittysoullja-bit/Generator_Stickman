@@ -12,11 +12,15 @@ python3 library/nabor/osmotr.py --prinyat ЛИСТ.json                 прин
   обрыв      ус или прядь обрезаны краем самой вырезки, а на картинке идут дальше: "pole" или "liniya" в kraya.json
   контур     у края шерсти нет линии тушью: клок чужой тени, заплатка, срезанная прядь — "ubrat" или "liniya" в kraya.json
   просвет    полупрозрачное пятно внутри: сквозь шерсть виден фон — "latka" в kraya.json
+  дырка      у кончика пряди: на картинке там бледный мех, а линии тушью между ним и пустотой нет — "latka", а если просвет
+             такой и на картинке — точка в "tak"
   разные     правка попала не во все слои кота (без зрачков, с закрытыми глазами), а ролик рисует именно их
   бледное    светлые точки между контуром и мехом
   цвет       середина уха серая, а на картинке рыжая: цвет съела правка, вернёт cveta.py
   зрачок     срезан, под ним чёрный след прежнего, бликов в глазу больше одного
   огонь      пламя наклеено поверх меха или висит рядом: ножка растёт из самого кончика хвоста
+  линия      обводка вещи осталась на картинке, с которой её вырезали: вернёт veshchi.py (см. obvodka.py)
+  откуда     неизвестно, с какой картинки вещь, сверить не с чем: python3 library/nabor/obvodka.py --nayti ИМЯ
   срез       ровная кромка без контура тушью;  рваный — лохматый край у гладкой вещи
   бумага     белая кайма или белый просвет;  крошки — оторванные кусочки
 Остальное видно на листе глазами: линия туши пунктиром — в tush.json, чужая вещь или пятно — в kraya.json или veshchi.py.
@@ -38,6 +42,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, D)
 import cveta as CV  # noqa: E402
 import kraya as K  # noqa: E402
+import obvodka as OB  # noqa: E402
 import ogonek as O  # noqa: E402
 
 LISTJS = os.path.join(D, '..', '..', 'zhivoy', 'list.js')
@@ -59,6 +64,7 @@ def nachat(T):
     SL['t'] = T
     for k, f in (('poz', 'pozy.json'), ('glaz', 'zrachki.json')):
         SL[k] |= chit(os.path.join(T, f)) if T else {}
+    OB.IV |= chit(os.path.join(T, 'istoki_v.json')) if T else {}
 
 
 def est(n):
@@ -114,7 +120,7 @@ def kray_(n, a):
     o, _, d = (K.kray1 if K.IST[n].get('m') == 1 else K.kray)(n, a)
     r = cv2.morphologyEx((np.abs(o[..., 3] - al) > 140).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     R['край'] = krupnoe(r, 90)
-    for k, z in (('dl', 'ус'), ('kus', 'кусок'), ('kras', 'краска')):
+    for k, z in (('dl', 'ус'), ('kus', 'кусок'), ('kras', 'краска'), ('dyra', 'дырка')):
         if d[k]:
             x, y = d[k][0]
             R[z] = [len(d[k]), (x - 40, y - 40, x + 40, y + 40)]
@@ -159,16 +165,12 @@ def kontur_(a, m):
 
 
 def prosvet_(al):
-    """полупрозрачное пятно внутри слоя: сквозь лапу виден фон, на белом это светлая крошка. Настоящий просвет прозрачен насквозь"""
-    k = max(1, max(al.shape) / 1500)
-    c, l_, st, _ = cv2.connectedComponentsWithStats(np.pad((al < 225).astype(np.uint8), 1, constant_values=1), connectivity=4)
-    for i in sorted(range(1, c), key=lambda i: -st[i, 4]):
-        x, y, w, h, s = (int(v) for v in st[i])
-        if s < 40 * k * k:
-            break
-        if i != l_[0, 0] and al[y - 1 : y - 1 + h, x - 1 : x - 1 + w][l_[y : y + h, x : x + w] == i].min() > 25:
-            return [s, (x - 9, y - 9, x + w + 7, y + h + 7)]
-    return None
+    """полупрозрачное пятно внутри слоя: сквозь лапу виден фон"""
+    R = K.prosvety(al)
+    if not R:
+        return None
+    s, (x, y, xx, yy) = ramka(R[0], int(R[0].sum()))
+    return [s, (x - 8, y - 8, xx + 8, yy + 8)]
 
 
 def raznye_(n, a):
@@ -306,6 +308,11 @@ def vid(n, a, m, p, mah):
         if n in K.IST:
             R |= kray_(n, a)
             R['обрыв'] = obryv_(n, a)
+    elif OB.nado(n):
+        C, sr, _ = OB.srez(n, a)
+        R['линия'] = [int(sr.sum()), tuple(int(v) for v in (*C[sr].min(0) - 9, *C[sr].max(0) + 9))] if sr.any() else None
+    if not (n in OB.IV or n in K.IST or N.get(n, {}).get('ot')) and (mah or p not in OB.NE_VESHCH):
+        R['откуда'] = [0, (0, 0, a.shape[1], a.shape[0])]
     c, _, st, _ = cv2.connectedComponentsWithStats((al > 60).astype(np.uint8), connectivity=8)
     L = sorted(st[1:c].tolist(), key=lambda s: -s[4])
     kr = [s for s in L[1:] if 12 < s[4] < 0.004 * L[0][4]]

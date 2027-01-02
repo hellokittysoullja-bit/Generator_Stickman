@@ -8,10 +8,12 @@
 //      Это видно по сцене целиком, а не по кадру, поэтому размеры смотрит проба (RAZ): предмет может появляться из точки.
 //   5. Рисунок не крупнее 1,25 раза: дальше штрихи меха идут рябью, а мягкий край мутнеет (так выглядела морда над «Отчётом», 01.01).
 //      Ровное место — глаз, стену, рамку экрана — можно, но причина записана в rolik.json: krupno, {"сцена слой": почему}.
+//   6. Полупрозрачная краска не ложится поверх туши: цифры и линии под ней бледнеют (сектор на часах, кайма у листа, 01.01). Такую краску
+//      кладут умножением — globalCompositeOperation='multiply', тогда чёрное остаётся чёрным. Смотрит тоже проба (TUSH).
 // Почему так: владелец находил сплющенного кота, сплющенную аватарку и буквы наоборот — каждый раз это был один лишний множитель в сцене.
 const {NABOR,osn}=require('./sloy.js'),{createCanvas}=require('./holst.js'),PROP=.02,pr=x=>String(Math.round(x*1000)/1000);
 // S.SBOR — список: проба собирает всё найденное сразу. Нет списка — ошибка останавливает кадр
-const S={SBOR:null,EKR:null,OTR:0,RAZ:null,MELKO:200,KRUPNO:1.25,MUTNO:2.6},stoy=s=>{if(!S.SBOR)throw Error(s);if(!S.SBOR.includes(s))S.SBOR.push(s)};
+const S={SBOR:null,EKR:null,OTR:0,RAZ:null,TUSH:null,MELKO:200,KRUPNO:1.25,MUTNO:2.6},stoy=s=>{if(!S.SBOR)throw Error(s);if(!S.SBOR.includes(s))S.SBOR.push(s)};
 const KOT=n=>{const e=NABOR[n];return !!e&&(e.p=='koty'||e.p=='lapy')};
 const storony=(n,kx,ky)=>{if(Math.abs(Math.abs(kx/ky)-1)>PROP)stoy(`рисунок «${n}» сплющен: по ширине ×${pr(Math.abs(kx))}, по высоте ×${pr(Math.abs(ky))} — задай одну сторону, вторую движок посчитает сам`)};
 // во сколько раз холст тянет в одну сторону сильнее, чем в другую. Внутри экрана — относительно самого экрана: телефон в перспективе
@@ -32,4 +34,18 @@ const razmery=(im,R,KR={})=>{for(const n of Object.keys(R)){const L=R[n],W=L.map
 // любые буквы на любом холсте, кто бы их ни рисовал
 const P=Object.getPrototypeOf(createCanvas(1,1).getContext('2d')),ft=P.fillText;
 P.fillText=function(...a){if(zerk(this))stoy(`буквы «${String(a[0]).slice(0,24)}» в зеркале`);return ft.apply(this,a)};
-module.exports=Object.assign(S,{ris,razmery,otrazhenie,storony,kotu,logo,ekran,krivo,zerk,stoy,KOT});
+// Краска поверх туши. Пока TUSH — объект, у каждого пути запоминается рамка на холсте, а у каждой цветной полупрозрачной заливки считаются
+// точки туши, которые она осветлила: {краска: сколько}. Серое и белое (пар, стекло, пыль) не в счёт: пар и должен закрывать.
+// Краска со своей тенью — тоже: это уже вещь, она лежит сверху (липкая лента)
+const RAM=new WeakMap(),PL_=90,SV=(r,g,b)=>.3*r+.59*g+.11*b;
+const tochka=(c,x,y)=>{const t=c.getTransform(),X=t.a*x+t.c*y+t.e,Y=t.b*x+t.d*y+t.f,q=RAM.get(c);if(!q)RAM.set(c,[X,Y,X,Y]);else{q[0]=Math.min(q[0],X);q[1]=Math.min(q[1],Y);q[2]=Math.max(q[2],X);q[3]=Math.max(q[3],Y)}};
+const ugly=(c,x,y,w,h)=>{tochka(c,x,y);tochka(c,x+w,y);tochka(c,x,y+h);tochka(c,x+w,y+h)};
+for(const [m,f] of Object.entries({beginPath:c=>RAM.delete(c),moveTo:tochka,lineTo:tochka,bezierCurveTo:(c,...a)=>{for(let i=0;i<6;i+=2)tochka(c,a[i],a[i+1])},quadraticCurveTo:(c,...a)=>{for(let i=0;i<4;i+=2)tochka(c,a[i],a[i+1])},rect:ugly,roundRect:ugly,arc:(c,x,y,r)=>ugly(c,x-r,y-r,2*r,2*r),ellipse:(c,x,y,a,b)=>{const r=Math.max(a,b);ugly(c,x-r,y-r,2*r,2*r)}})){const o=P[m];P[m]=function(...a){if(S.TUSH)f(this,...a);return o.apply(this,a)}}
+const kraska=c=>{const s=c.fillStyle;if(typeof s!='string'||c.globalCompositeOperation!='source-over'||c.shadowBlur>0)return null;const q=s[0]=='#'?[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)):(s.match(/[\d.]+/g)||[]).map(Number),a=(q[3]??1)*c.globalAlpha,mx=Math.max(q[0],q[1],q[2]);return a>.12&&a<.95&&mx>110&&(mx-Math.min(q[0],q[1],q[2]))/mx>.25?'#'+q.slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join(''):null};
+const merka=(c,r,f)=>{const k=S.TUSH&&kraska(c);if(!k||!r)return f();const W=c.canvas.width,H=c.canvas.height,x=Math.max(0,Math.floor(r[0])),y=Math.max(0,Math.floor(r[1])),w=Math.min(W,Math.ceil(r[2]))-x,h=Math.min(H,Math.ceil(r[3]))-y;if(w<PL_/4||h<PL_/4||w*h<PL_*PL_/3)return f();const A=c.getImageData(x,y,w,h).data,z=f(),B=c.getImageData(x,y,w,h).data;let n=0;for(let i=0;i<A.length;i+=8)if(A[i+3]>200&&SV(A[i],A[i+1],A[i+2])<62&&SV(B[i],B[i+1],B[i+2])-SV(A[i],A[i+1],A[i+2])>30)n++;if(n)S.TUSH[k]=(S.TUSH[k]||0)+2*n;return z};
+const fl=P.fill,fr=P.fillRect;
+P.fill=function(...a){return S.TUSH?merka(this,RAM.get(this),()=>fl.apply(this,a)):fl.apply(this,a)};
+P.fillRect=function(x,y,w,h){if(!S.TUSH)return fr.call(this,x,y,w,h);const b=RAM.get(this);RAM.delete(this);ugly(this,x,y,w,h);const r=RAM.get(this);if(b)RAM.set(this,b);else RAM.delete(this);return merka(this,r,()=>fr.call(this,x,y,w,h))};
+// T — находки одной сцены по её моментам: [{краска: точек}, …]. Один момент — вещь растворяется, два и больше — так и стоит
+const tush=(im,T,KR={},por=140)=>{const q={};for(const t of T)for(const k of Object.keys(t))if(t[k]>por)(q[k]=q[k]||[]).push(t[k]);for(const k of Object.keys(q))if(q[k].length>1&&!(KR[`${im} ${k}`]||'').trim())stoy(`краска ${k} легла поверх туши и осветлила её (${Math.max(...q[k])} точек): цифры и линии под ней бледнеют — клади умножением, globalCompositeOperation='multiply'. Так и надо — в rolik.json: kraska {"${im} ${k}": "почему"}`)};
+module.exports=Object.assign(S,{tush,ris,razmery,otrazhenie,storony,kotu,logo,ekran,krivo,zerk,stoy,KOT});

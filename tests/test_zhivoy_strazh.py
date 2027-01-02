@@ -19,6 +19,7 @@ if not shutil.which('node') or subprocess.run(['node', '-e', "require('./holst.j
 pytest.importorskip('cv2')
 sys.path.insert(0, NB)
 import kraya as K  # noqa: E402
+import obvodka as OB  # noqa: E402
 import ogonek as O  # noqa: E402
 import osmotr  # noqa: E402
 import tush  # noqa: E402
@@ -270,6 +271,32 @@ def test_dym_i_luchi_ne_na_morde(tmp_path):
         assert (zhdu in E[0]['s']) if zhdu else not E, (chto, E)
 
 
+def test_ogonek_ne_pryachetsya(tmp_path):
+    """02.01: хвост качнулся к голове, и огонёк ушёл за затылок; знак встал прямо на него. Раньше это искали глазами"""
+    sl = ['kot_dumaet', 'zr_kot_dumaet', 'kot_dumaet_bz', 'zv_kot_dumaet', 'ogon_n']
+    kot = "const s=600/M.IMG.kot_dumaet.width,P=M.POZ.kot_dumaet;M.bel(c);"
+    kot += "M.kot(c,'kot_dumaet',{x:960,y:900,s,T,og:{h:.14,st:'n'}});"
+    list_ = "if(%s){c.fillStyle='#4cc45c';c.fillRect(960+(P.hv.o[0]-P.ax)*s-90,900+(P.hv.o[1]-P.ay)*s-190,180,230)}"
+    k, o = proverka(tmp_path, kot + list_ % 'T>1&&T<2', sl)
+    assert k == 1 and 'огонёк кота kot_dumaet закрыт' in o, o
+    k, o = proverka(tmp_path, kot + list_ % 'T>1&&T<2', sl, {'ogonek': {'s1': 'проверка самой проверки'}})
+    assert k == 0, o
+    k, o = proverka(tmp_path, kot + list_ % 'T>1.1&&T<1.4', sl)  # лист пролетел мимо
+    assert k == 0, o
+
+
+def test_dyhanie_nachinaetsya_u_rta():
+    """02.01: штрихи воздуха на 2:45 висели в пустом месте. Облачко выдоха выходит изо рта, и на надпись оно тоже не ложится"""
+    js = """const D=require('./detali.js'),O=[];
+    for(const t of [.04,.3,.6]){c.clearRect(0,0,1920,1080);D.vydoh(c,t,0,900,400,{ug:Math.PI,dl:400});
+    const d=c.getImageData(0,0,1920,1080).data;let a=1e9,b=-1;
+    for(let i=3;i<d.length;i+=4)if(d[i]>40){const x=(i>>2)%1920;a=Math.min(a,x);b=Math.max(b,x)}O.push([a,b])}
+    console.log(JSON.stringify(O))"""
+    G = json.loads(uzel([], js).splitlines()[0])
+    assert all(840 < b < 960 for _, b in G[:2]), G  # след тянется от самого рта
+    assert G[0][0] > 780 and G[2][0] < 560, G  # и уходит от него
+
+
 def test_shtrihi_ne_na_kota_ruku_i_bukvy():
     """01.01: штрихи удара стояли числами на глаз и ложились на лоб, лапу, пальцы и буквы. Теперь место проверяет движок"""
     js = """const ris=f=>{M.novyy();c.clearRect(0,0,1920,1080);f();const d=c.getImageData(0,0,1920,1080).data;
@@ -380,6 +407,35 @@ def test_svet_ne_tuman():
     assert uzel(['k_pech'], kod) == 'ок'
 
 
+def test_perehod_nachinaetsya_starym_kadrom():
+    """01.01: «разрез» делил кадр ещё до разреза, поперёк телефона шёл шов. Первый миг — старый кадр, последний — новый"""
+    kod = """const PH=require('./perehody.js');for(const q of PH.vidy)for(const n of PH.SLOI[q]||[])await M.load(n);
+    const K=M.createCanvas(1920,1080);
+    const ris=(X,b)=>{const g=M.cx(X);g.setTransform(1,0,0,1,0,0);g.fillStyle=b?'#2f6fb0':'#c8d8a0';g.fillRect(0,0,1920,1080)};
+    const chuzhih=(T,p,et)=>{PH.kadr(K,p,T,ris);const d=M.cx(K).getImageData(0,0,1920,1080).data;let n=0;
+      for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-et[0])+Math.abs(d[i+1]-et[1])+Math.abs(d[i+2]-et[2])>6)n++;return n};
+    for(const q of PH.vidy){const p=[5,q,{}],[a,b]=PH.okno(p),n=chuzhih(a,p,[200,216,160]),k=chuzhih(b,p,[47,111,176]);
+      if(n>40||k>40)throw Error(q+': в начале чужих точек '+n+', в конце '+k)}"""
+    assert uzel([], kod) == 'ок'
+
+
+def test_v_konce_perehoda_nichego_ne_propadaet_shchelchkom():
+    """02.01: лист садился ровно на кадр, его обводка три кадра стояла рамкой вокруг картинки; у рваной бумаги край пропадал щелчком.
+    За кадр до конца чужого уже нет, где бы ни прошёл разрез. У толчка, круга и кляксы край едет до конца: там чист только конец"""
+    kod = """const PH=require('./perehody.js');for(const q of PH.vidy)for(const n of PH.SLOI[q]||[])await M.load(n);
+    const K=M.createCanvas(1920,1080),KON=[['tolchok',{}]];
+    const V=[['stranica',{}],['dveri',{}],['lapa',{}],['klubok',{}],['naezd',{x:100,y:900}],['rasfokus',{}]];
+    for(const ot of 'rlud')V.push(['list',{ot}]);
+    for(const x of [300,1000,1600]){V.push(['razrez',{x,ug:.22}],['razrez',{x}],['obryv',{x}]);
+      KON.push(['krug',{x,y:900}],['klyaksa',{x,y:200}])}
+    const ris=(X,b)=>{const g=M.cx(X);g.setTransform(1,0,0,1,0,0);g.fillStyle=b?'#2f6fb0':'#c8d8a0';g.fillRect(0,0,1920,1080)};
+    const chuzhih=(T,p)=>{PH.kadr(K,p,T,ris);const d=M.cx(K).getImageData(0,0,1920,1080).data;let n=0;
+      for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-47)+Math.abs(d[i+1]-111)+Math.abs(d[i+2]-176)>18)n++;return n};
+    for(const [L,za] of [[V,1],[KON,0]])for(const [q,o] of L){const p=[5,q,o],b=PH.okno(p)[1],n=chuzhih(b-za/30,p)+(za?chuzhih(b,p):0);
+      if(n>40)throw Error(q+' '+JSON.stringify(o)+': в конце чужих точек '+n)}"""
+    assert uzel([], kod) == 'ок'
+
+
 def test_tonkaya_liniya_pod_slovami(tmp_path):
     """01.01: под «уже тянется» шёл край ноутбука, под «ПЕРВЫЕ 3 ДНЯ» за 0,2 с пролетал листок: доля туши меньше процента"""
     s = "M.bel(c);require('%s/priemy.js').zag(c,T,[['ДЛИННАЯ',0],['НАДПИСЬ',2]],960,300,120);" % ZH
@@ -468,3 +524,91 @@ def test_pravka_vo_vseh_sloyah_kota():
     i = int(np.argmax(y))
     a[y[i] - 90 : y[i] - 30, x[i] - 30 : x[i] + 30, :3] = 200
     assert osmotr.raznye_(n, a)
+
+
+def test_kraska_ne_svetlit_tush(tmp_path):
+    """02.01: цветной сектор лёг на часы пеленой, и чёрные цифры под ним стали рыжими"""
+    krug = "M.bel(c);c.fillStyle='#1b1716';for(let i=0;i<9;i++)c.fillRect(700+i*40,420,22,160);%s"
+    krug += "c.fillStyle='rgba(240,150,60,.6)';%sc.beginPath();c.moveTo(860,500);c.arc(860,500,170,0,4);c.fill()"
+    k, o = proba(tmp_path, krug % ('', ''), [])
+    assert k == 1 and 'поверх туши' in o, o
+    # умножением чёрное остаётся чёрным; у наклейки своя тень — это вещь, а не краска; мелькнувшее на миг не в счёт
+    umn, ten, mig = "c.globalCompositeOperation='multiply';", "c.shadowColor='#000';c.shadowBlur=8;", 'if(T>1.9&&T<2.1){'
+    for do, pered in ((umn, ''), ('', ten), (mig, '')):
+        k, o = proba(tmp_path, krug % (do, pered) + ('}' if '{' in do else ''), [])
+        assert k == 0, (do, pered, o)
+    (tmp_path / 'rolik.json').write_text(json.dumps({'kraska': {'s1 #f0963c': 'цифры под плёнкой, так задумано'}}), encoding='utf-8')
+    k, o = proba(tmp_path, krug % ('', ''), [])
+    assert k == 0, o
+
+
+def test_obvodka_ne_ostayotsya_na_kartinke():
+    """02.01: край вещей местами неровный — кусок линии тушью при вырезке остался на картинке"""
+    a = O.chitat('rybka')
+    assert not OB.srez('rybka', a)[1].any()
+    # срезаем линию хвоста так же, как её срезала вырезка: по внутреннему краю туши
+    h, w = a.shape[:2]
+    kus = np.zeros((h, w), bool)
+    kus[60:300, 0:190] = True
+    b = a.copy()
+    b[kus & (K.dal(a[..., 3] < 128) < 9), 3] = 0
+    _, r, _ = OB.srez('rybka', b)
+    assert r.sum() > 60 and 'линия' in osmotr.vid('rybka', b, b[..., 3] > 128, 'predmety', False)
+    o = OB.vernut('rybka', b)
+    assert not OB.srez('rybka', o)[1].any()
+    # целое не тронуто: голова с глазом осталась как была
+    dx = o.shape[1] - w
+    assert np.array_equal(o[40:200, 300 + dx : 440 + dx], a[40:200, 300:440])
+
+
+def test_u_veshchi_izvestna_kartinka():
+    """у каждой вещи записано, с какой картинки она вырезана, или почему сверять не с чем: иначе срез линии не увидеть"""
+    bez = [n for n, q in O.NAB.items() if q['p'] not in OB.NE_VESHCH and not q.get('ot') and n not in OB.IV]
+    assert not bez, bez
+    # у первых лап в кадре записи не было, и никто не видел, что у всех прядей срезаны острые кончики
+    koty = {osmotr.osn(n) for n, q in O.NAB.items() if q['p'] in osmotr.MOHNATYE}
+    bez = [n for n in koty if n not in K.IST and n not in OB.IV]
+    assert not bez, bez
+    for n, q in OB.IV.items():
+        assert q.get('tak', '').strip() if 'tak' in q else os.path.exists(os.path.join(OB.ORIG, q['f'])), n
+
+
+def test_shag_tolko_s_netronutyh_vyrezok(tmp_path):
+    """02.01: один шаг, запущенный отдельно, ложился поверх уже правленного слоя — вторая линия рядом с первой"""
+    okr = {k: v for k, v in os.environ.items() if k != 'NABOR_ISH'}
+    R = {n: subprocess.Popen([sys.executable, os.path.join(NB, n + '.py'), str(tmp_path)], env=okr, stderr=subprocess.PIPE, text=True)
+         for n in ('cveta', 'glaza', 'ogonek', 'kraya', 'veshchi', 'tush')}  # fmt: skip
+    for n, r in R.items():
+        o = r.communicate()[1]
+        assert r.returncode and 'нетронутые вырезки' in o, (n, o[-400:])
+    assert not list(tmp_path.iterdir())
+
+
+def test_vnutri_kontura_net_svetloy_nitki():
+    """02.01: тушь на картинке зернистая, и внутри самого контура просвечивала тонкая нитка — на белом это светлые крошки"""
+    d = np.repeat(np.maximum(0, np.arange(20) - 4)[None], 12, 0).astype(np.float32)
+    N = np.clip(d / 3, 0, 1)
+    N[:, 9] = 0.82
+    shchel = np.zeros(N.shape, bool)
+    shchel[:3] = True  # щель между прядями, нарисованная художником, остаётся
+    o = K.vnutr(N, d, shchel)
+    assert o[6, 9] == 1 and (o[6, :8] == N[6, :8]).all() and np.isclose(o[1, 9], 0.82)
+    # и у готовых котов: глубже мягкого края шерсть непрозрачна
+    for n in ('k_dumal', 'k_boks', 'lp_l'):
+        al = O.chitat(n)[..., 3]
+        vn = (K.dal(al < 20) > 7) & (al > 128)
+        assert (al[vn] < 236).mean() < 0.004, n
+
+
+def test_dyrka_u_konchika_pryadi_vidna(monkeypatch):
+    """01.01, четвёртый снимок владельца: у кончиков шерсти белые точки — бледный мех картинки программа сочла бумагой"""
+    a = O.chitat('k_dumal').astype(np.float32)
+    assert 'дырка' not in osmotr.kray_('k_dumal', a)
+    q = {k: v for k, v in K.KR['k_dumal'].items() if k not in ('latka', 'liniya')}
+    monkeypatch.setitem(K.KR, 'k_dumal', q)
+    a[844:878, 462:488, 3] = 0
+    n, (x0, y0, x1, y1) = osmotr.kray_('k_dumal', a)['дырка']
+    assert n == 1 and x0 < 476 < x1 and y0 < 862 < y1
+    # просвет, который есть и на картинке, записывают точкой
+    monkeypatch.setitem(K.KR, 'k_dumal', {**q, 'tak': [*q.get('tak', []), [(x0 + x1) // 2, (y0 + y1) // 2]]})
+    assert 'дырка' not in osmotr.kray_('k_dumal', a)

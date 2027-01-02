@@ -127,6 +127,7 @@ def odin(z):
 
 
 def main():
+    O.G.netronutye()
     A = sys.argv[1:]
     V = A.pop(A.index('--v') + 1) if '--v' in A else None
     A = [x for x in A if x != '--v']

@@ -5,8 +5,8 @@ description: Сделать картинку длинного ролика пе�
 
 # Длинный ролик живыми сценами
 
-Планка — `videos/L05_telefon/v2/L05_etalon.mp4` (новые приёмы) и `videos/L05_telefon/v3/L05_v4_malyy.mp4` (те же сцены вместе со старыми приёмами канала, обрезка исправлена; так делать всегда).
-Что владелец назвал ужасным и как должно быть — `videos/L05_telefon/v3/BYLO_STALO_v4.jpg`, открыть до первой сцены.
+Планка — `videos/L05_telefon/v2/L05_etalon.mp4` (новые приёмы) и `videos/L05_telefon/v3/L05_v5_malyy.mp4` (те же сцены вместе со старыми приёмами канала, обрезка исправлена; так делать всегда).
+Что владелец назвал ужасным и как должно быть — `videos/L05_telefon/v3/BYLO_STALO_v4.jpg` и `BYLO_STALO_v5.jpg`, открыть до первой сцены.
 Сначала прочитать целиком `zhivoy/README.md`: порядок, набор, шаблоны, таблица деталей, чего не должно быть.
 
 1. **Голос и секунды.** Голос готов → `python3 zhivoy/slova.py videos/NN videos/NN/zhivoy` → `node zhivoy/novyy.js videos/NN/zhivoy --golos ../audio_fixed.flac`.

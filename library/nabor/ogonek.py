@@ -451,6 +451,7 @@ def sdelat(arg):
 
 if __name__ == '__main__':
     cv2.setNumThreads(1)  # до первого вызова: иначе потоки OpenCV повисают в дочерних процессах
+    G.netronutye()
     A = sys.argv[1:]
     iz = os.path.abspath(A.pop(A.index('--iz') + 1)) if '--iz' in A else None
     A = [t for t in A if t != '--iz']

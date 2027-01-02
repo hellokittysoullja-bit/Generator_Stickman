@@ -2,7 +2,7 @@
 // 3:23–4:01. Неделя злит, шаг первый, телефона нет рядом, исследование в Техасе и трое учеников
 const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrP,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
-const {pauza,chasy4,golovaM:golova,glUch,uchenik,galka,pyl,bukvy}=require('../../../zhivoy/detali.js');
+const {vydoh,pauza,chasy4,golovaM:golova,glUch,uchenik,galka,pyl,bukvy}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 37. «Через неделю меня начало раздражать само желание открыть ленту, потому что сначала придётся ждать»
 const D37=i=>203.5+i*.19,G37=[204.98,206.62,208.86];
@@ -17,7 +17,8 @@ function s37(c,T){bel(c);const zl=ss(u(T,204.8,205.2)),d=T-G37[0],d2=T-206.6,d3=
  // кот: с каждым днём мрачнее, потом из ушей пар
  const h=hop(T,G37[0],26),tr=d>0&&d<1.5?Math.sin(T*52)*2.6*(1-u(d,.4,1.5)):0;ten(c,590,1016,310,28,.42);
  kot(c,'kot_tel1',{x:590+tr,y:1012+h.y,s:.70,T,zr:null,hv:(zl?7:3)*Math.sin(T*(zl?9:2.2)),uh:[-7*zl-3*sprs(d,3,5),7*zl+3*sprs(d,3,5)],ml:[[204.2,.05],[206.2,.05],[207.7,.05],[209.05,.045],[209.2,.045]],og:{h:lerp(.13,.24,zl)+.05*(d3>0?spr(d3,3,3):0),st:'n'}});
- if(d>.02)for(const q of [0,1])for(let i=0;i<5;i++){const t0=205.0+i*.17+(i>2?3.55:0),e=u(T,t0,t0+.75);if(e<=0||e>=1)continue;const x=(q?700:352)+(q?1:-1)*(20+e*230),y=400-e*150-20*Math.sin(e*7+i);c.save();c.globalAlpha=Math.min(1,e*8)*(1-e*e);for(const [ax,ay,r] of [[0,0,1],[q?-34:34,14,.7],[q?20:-20,-24,.62]]){c.beginPath();c.arc(x+ax*(1+e),y+ay*(1+e),(24+46*e)*r,0,TAU);c.lineWidth=11;c.strokeStyle='#8f94a6';c.stroke()}for(const [ax,ay,r] of [[0,0,1],[q?-34:34,14,.7],[q?20:-20,-24,.62]]){c.beginPath();c.arc(x+ax*(1+e),y+ay*(1+e),(24+46*e)*r,0,TAU);c.fillStyle='#eef1f7';c.fill()}c.restore()}
+ // пар из ушей: из загнутого — прямо вверх, чтобы не закрыть огонёк
+ if(d>.02)for(const t0 of [205,209.06])for(const q of [0,1])vydoh(c,T,t0+q*.06,q?728:446,q?318:424,{ug:q?-.95:-1.5,dl:q?215:225,r:42,im:'пар',kont:'#8f94a6',zal:'#eef1f7'});
  c.restore()}
 // ---- 38. «Шаг первый, с него я начинаю каждый рабочий день»: утро, кофе, конверт с обещанием
 const KON=[[2184,1806],[2395,1618],[2942,1642],[2834,1848]];

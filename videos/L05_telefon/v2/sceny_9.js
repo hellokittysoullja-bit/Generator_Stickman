@@ -2,7 +2,7 @@
 // 2:39–3:07. Дыхание с рыбкой, мост без доски, «посредник» ставит доску, сделка с зеркалом, песочные часы стеной
 const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,lapa,nad,krP,konf,iskat,ramka,serd}=M;
-const {ruka_v,VD,VY,akvarium,pesok,rukav,pyl,bukvy}=require('../../../zhivoy/detali.js');
+const {ruka_v,VD,VY,akvarium,pesok,rukav,pyl,vydoh,bukvy}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 const PR='../../../library/predmety/';
 // ---- 31а. «На этом держится вся схема»: вся карточка держится на двух пальцах
@@ -12,13 +12,13 @@ function s31a(c,T){bel(c);const p=back(u(T,158.98,159.4),1.5),d=T-160.3,mot=.05*
 // ---- 31б. «пятнадцать секунд дыхания, один глубокий вдох и выдох»: кот и рыбка дышат вместе
 function s31b(c,T){bel(c);const vd=kf(T,[[VD-.04,0],[VY-.1,1,ss],[VY+.5,0,eo]]),z=lerp(1.0,1.1,ss(u(T,162.2,166.6))),ds=.012*Math.sin((T-162)*2.1);c.save();kam(c,984,560,z);
  const kx=520,ky=1010;ten(c,kx+30,1016,420,30,.34);const S=.52*(1+.045*vd+ds*.35);kot(c,'k_dysh',{x:kx,y:ky,s:S,T,dyh:0,hv:4*Math.sin(T*1.3),uh:[4*vd,-4*vd],og:{h:lerp(.13,.2,ss(u(T,163,166.5))),st:'n'}});
- // пятнадцать чёрточек дугой над аквариумом, под сиденье табурета не заходят; на выдохе улетают, как пух
+ // пятнадцать чёрточек дугой над аквариумом, под сиденье табурета не заходят; на выдохе улетают, как пух: левые — вверх, правые — вправо, за аквариум ни одна не прячется
  const ax=1485,ta=IMG.taburet,Y=1012-500*ta.height/ta.width+42;ten(c,ax,1012,250,22,.32);
- for(let i=0;i<15;i++){const e=back(u(T,162.98+i*.052,163.18+i*.052),2);if(e<=0)continue;const a=-Math.PI/2+(i/14-.5)*2*2.25,q0=[ax+Math.cos(a)*354,Y-240+Math.sin(a)*306],f=u(T,VY+.02+hash(i*2.3)*.16,VY+.95+hash(i*2.3)*.2),v=eo(f);if(f>=1)continue;const s=vd*(T<VY?1:0),X_=q0[0]-Math.cos(a)*30*s+v*(520+hash(i)*420),Y_=q0[1]-Math.sin(a)*30*s-v*(160+hash(i*5.1)*330)+Math.sin(f*8+i)*26*f;c.save();c.translate(X_,Y_);c.rotate(a+f*4*(hash(i*7.7)-.3));c.globalAlpha=1-ei(f);M.efekt(c,'луч',[[-30*e,0],[30*e,0]]);lin_(c,[[-30*e,0],[30*e,0]],24,TU,i);lin_(c,[[-26*e,0],[26*e,0]],13,'#ff8a3c',i);c.restore()}
+ for(let i=0;i<15;i++){const e=back(u(T,162.98+i*.052,163.18+i*.052),2);if(e<=0)continue;const a=-Math.PI/2+(i/14-.5)*2*2.25,q0=[ax+Math.cos(a)*354,Y-240+Math.sin(a)*306],f=u(T,VY+.02+hash(i*2.3)*.16,VY+.95+hash(i*2.3)*.2),v=eo(f),lv=Math.cos(a)<-.05;if(f>=1)continue;const s=vd*(T<VY?1:0),X_=q0[0]-Math.cos(a)*30*s+v*(lv?30+hash(i)*70:520+hash(i)*420),Y_=q0[1]-Math.sin(a)*30*s-v*(lv?560+hash(i*5.1)*260:160+hash(i*5.1)*330)+Math.sin(f*8+i)*26*f;c.save();c.translate(X_,Y_);c.rotate(a+f*4*(hash(i*7.7)-.3));c.globalAlpha=1-ei(f);M.efekt(c,'луч',[[-30*e,0],[30*e,0]]);lin_(c,[[-30*e,0],[30*e,0]],24,TU,i);lin_(c,[[-26*e,0],[26*e,0]],13,'#ff8a3c',i);c.restore()}
  // табурет и аквариум
  c.drawImage(ta,ax-250,1012-500*ta.height/ta.width,500,500*ta.height/ta.width);akvarium(c,T,ax,Y,.67);
- // вдох — воздух тянется к носу, выдох — уходит струйками; все между ухом и аквариумом: ни на хвост, ни на стекло не ложатся
- const nos=[kx+(640-680)*S+16,ky+(560-1690)*S+30];for(let i=0;i<7;i++){const a=-.74+i*.068,r_=330/Math.cos(a),ku=u(T,VD+i*.03,VD+.55+i*.03),kd=u(T,VY+i*.02,VY+.75+i*.03),st=(r0,r1,al)=>{if(r1-r0<12)return;c.save();c.globalAlpha=al;lin_(c,Array.from({length:22},(_,j)=>{const r=lerp(r0,r1,j/21),v=8*Math.sin(r/58+i*1.9-T*4);return[nos[0]+Math.cos(a)*r-Math.sin(a)*v,nos[1]+Math.sin(a)*r+Math.cos(a)*v]}),8,'#8fc4ea',i);c.restore()};if(ku>0&&ku<1){const q=285/Math.cos(a),r=r_+q*.5*(1-ss(ku));st(r,r+q*.5*(1-ku*ku),Math.sin(Math.PI*ku))}if(kd>0&&kd<1){const r=r_+620*eo(kd);st(Math.max(r_,r-270),r,Math.sin(Math.PI*kd))}}
+ // вдох — кот, рыбка и лучики вместе набирают воздух; выдох — облачко изо рта, влево вниз: там пусто, глаза и щёки оно не закрывает
+ vydoh(c,T,VY+.02,kx+(615-680)*S,ky+(612-1690)*S);
  c.restore()}
 // ---- 32. «есть одна вещь, без которой ни один шаг не сработает»: доска выпадает прямо под лапой
 const MX=[300,60],D0=167.82;

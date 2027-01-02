@@ -484,7 +484,17 @@ def _odin(q):
     return n, g
 
 
+def netronutye():
+    """Каждый шаг начинает с нетронутых вырезок. Без них он взял бы слой из набора, где тот уже правлен, и правка легла бы
+    поверх правки: вторая линия рядом с первой, съеденная по контуру краска."""
+    if os.path.abspath(ISH) == D:
+        f = os.path.basename(sys.argv[0])
+        raise SystemExit(f'{f}: нужны нетронутые вырезки. Весь путь — python3 library/nabor/zanovo.py ПАПКА; потом один шаг '
+                         'отдельно — с NABOR_ISH=ПАПКА/ish, а SLOI — папка предыдущего шага')
+
+
 def main():
+    netronutye()
     T = os.path.abspath(sys.argv[1])
     os.makedirs(T, exist_ok=True)
     N, Z = chitat('nabor.json'), NOVYE | chitat('zrachki.json')

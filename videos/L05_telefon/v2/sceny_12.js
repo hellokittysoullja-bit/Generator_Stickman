@@ -2,7 +2,7 @@
 // 4:07–4:47. Телефон закатан в полотенце, шкаф, шлагбаум, «Ван сек», вторая пауза, Гейдельберг и каждый третий
 const M=require('../../../zhivoy/mir.js');
 const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,GLAZ,kam,naezd,zt,ogon,dym,zvezda,lin_,ugl,put,akv,pic,kot,hop,bel,svet,ten,shtr,shtrP,shtrF,nadst,R,TU,X,EW,EH,lenta,rolik,tel,SLT,SLD,znachok,domoy,lapa,nad,krP,konf,iskat,ramka,serd,POR,strel}=M;
-const {tenPod:tpod,stvorkaS:stvorka,vansek,pyl,bukvy,galka,golovaM:golova,glUch}=require('../../../zhivoy/detali.js');
+const {tenPod:tpod,stvorkaS:stvorka,vansek,vydoh,pyl,bukvy,galka,golovaM:golova,glUch}=require('../../../zhivoy/detali.js');
 const KT=n=>[n,n+'_bz','zr_'+n,'zv_'+n].filter(iskat);
 // ---- 43а. «Перед работой телефон заворачивается в полотенце»: вид сверху, полотенце одно и то же
 const PX=2040,PS=.9,PW=840*PS,PH=1300*PS,YT=262,SGB=1052,OTV=380,TX=2186,TY=884,TS=.70;
@@ -60,7 +60,7 @@ function s44(c,T){bel(c);const d=T-B44,m=naezd([1500,1055,.555],[1540,1045,.585]
  kot(c,'k_bar',{x,y:1905+h.y,s:1,r:.02*nz-(d>0?.03*spr(d,2.4,5):0),T,zr:[d>0?kf(T,[[B44,8],[B44+.1,34,eo],[258.6,34],[258.8,-18,eo],[259.0,16,eo]]):12,d>0?kf(T,[[B44,0],[B44+.1,24,eo],[258.6,24],[258.8,2,eo],[259.0,8,eo]]):-10],hv:6*Math.sin(T*(d<0?6:2.4)),uh:[d>0?-8*spr(d,3,4):0,d>0?8*spr(d,3,4):0],ml:[[256.7,.05],[258.7,.05],[259.9,.06]],og:{h:d>0?.12:.17,st:'n'}});
  // шлагбаум
  const a=d<0?-1.36*(1-Math.pow(u(T,257.2,B44),2.2))-(T<257.2?.012*Math.sin(T*9):0):-.06*Math.abs(Math.sin(d*17))*Math.exp(-d*6)+(nz>0?.012*Math.sin(T*50)*nz:0);
- c.save();c.translate(2550,1255);c.rotate(-a);pic(c,'shl_ruka',1499-2550,1177-1255);c.restore();pic(c,'shl_tumba',2391,1079);c.save();c.beginPath();c.arc(2550,1255,72,0,TAU);c.clip();c.translate(2550,1255);c.rotate(-a);pic(c,'shl_ruka',1499-2550,1177-1255);c.restore();
+ pic(c,'shl_tumba',2391,1079);c.save();c.translate(2552.6,1259.6);c.rotate(-a);pic(c,'shl_ruka',1493-2552.6,1172-1259.6);c.restore();
  // «Шаг 2» с карточки
  if(T>256.18){const t2=256.5,p=u(T,t2-.2,t2),d2=T-t2,y=lerp(-520,402,p*p),sq=d2>0?spr(d2,5,8)*.12:0;bukvy(c,'Шаг',420,476,208,T,256.2,{dt:.045,ob:40});if(p>0){c.save();c.translate(872,y+(d2>0?-50*Math.abs(Math.sin(u(d2,0,.3)*Math.PI)):0));c.rotate(d2>0?.05*sprs(d2,2,4):-.2);c.scale(1.06*(1+sq),1.06*(1-sq));pic(c,'v_kr2',-160,-165,320,330);c.restore()}if(d2>0)shtr(c,872,402,190,278,9,0,TAU,u(d2,0,.26),15,5)}
  c.restore()}
@@ -82,7 +82,7 @@ function s45(c,T){bel(c);const q=ss(u(T,262.9,263.5))*(1-ss(u(T,264.3,264.7))),m
 function s45b(c,T){bel(c);const vz=ss(u(T,266.24,267.5)),vy=ss(u(T,268.08,269.05)),gr=vz*(1-.85*vy),z=1.0+.03*u(T,265.9,269.05),kx=1250,ky=1020,S=.505*(1+.05*gr);c.save();kam(c,960,556,z);
  const vd=lerp(.3,1,gr);tel(c,560,560,1.14*(1+.012*gr),-.025+.006*Math.sin(T*1.8),g=>{const n=T<266.92?null:T<267.7?15:Math.round(lerp(15,40,io(u(T,267.72,268.0)))),pz=T>266.9?T<267.72?0:io(u(T,267.72,268.0)):null;vansek(g,T,vd,T<266.24?null:T<268.08?'вдох':'выдох',n,{nm:1,pz,tn:T<267.72?266.92:268.0})},{ten:1});
  ten(c,kx+20,1026,430,30,.36);kot(c,'k_dysh',{x:kx,y:ky,s:S,T,dyh:0,r:.008*Math.sin(T*1.4),hv:4*Math.sin(T*1.6),uh:[5*gr,-5*gr],og:{h:lerp(.12,.19,gr),st:'n'}});
- const nos=[kx+(640-680)*S-10,ky+(560-1690)*S+34];for(let i=0;i<6;i++){const al=Math.PI-.52+i*.2,ku=u(T,266.24+i*.05,267.0+i*.05),kd=u(T,268.1+i*.03,268.86+i*.03);const st=(r0,r1,q,w)=>{c.save();c.globalAlpha=q;const P=[];for(let j=0;j<=8;j++){const r=lerp(r0,r1,j/8);P.push([nos[0]+Math.cos(al)*r,nos[1]+Math.sin(al)*r+Math.sin(j*1.2+i*2+T*5)*8])}lin_(c,P,w,'#8fc4ea',i);c.restore()};if(ku>0&&ku<1)st(lerp(410,290,ku),lerp(320,250,ku),Math.sin(Math.PI*ku)*.95,8);if(kd>0&&kd<1)st(lerp(255,360,kd),lerp(270,425,eo(kd)),Math.sin(Math.PI*kd)*.95,8)}
+ vydoh(c,T,268.1,kx+(615-680)*S,ky+(612-1690)*S,{dl:400,ug:2.4,r:42});
  c.restore()}
 let IKX=203,IKY=433;{const f=M.ikM(12)||[203,433];IKX=f[0];IKY=f[1]}
 // ---- 46. «Через пять минут в ленте можно включить ещё одну паузу»

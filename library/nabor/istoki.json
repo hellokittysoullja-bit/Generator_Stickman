@@ -68,5 +68,8 @@
  "z_pos": {"f": "2026-11-13_owner_IMG_4949_1ab0c390.png", "xy": [0, 0]},
  "z_stik": {"f": "2026-12-07_owner_kot_stikery_utro_19ef331d.png", "xy": [0, 0]},
  "zerk_rama": {"f": "2026-12-26_gen_cx_gpt-image-2_5_b9844f6b.png", "xy": [-1523, -55]},
- "z_bodr": {"f": "2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.png", "xy": [0, 0]}
+ "z_bodr": {"f": "2026-12-09_owner_kot_budilnik_600_bodr_f7c15e41.png", "xy": [0, 0]},
+ "lp_l": {"f": "2026-12-30_gen_cx_gpt-image-2_5_71f7d814.png", "xy": [-56, -976]},
+ "lp_r": {"f": "2026-12-30_gen_cx_gpt-image-2_5_71f7d814.png", "xy": [-1968, -976]},
+ "nbt_lapa": {"f": "2026-12-10_owner_kot_noutbuk_telefon_3b886d30.png", "xy": [-848, -1192]}
 }

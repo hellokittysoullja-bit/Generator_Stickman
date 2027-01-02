@@ -69,6 +69,37 @@ def rasti(c, tv):
     return o.astype(np.float32)
 
 
+def prosvety(al, ot=40):
+    """полупрозрачные пятна внутри слоя: сквозь мех виден фон, на белом это светлая крошка. Настоящий просвет между
+    лапами прозрачен до конца, мягкий край связан с пустотой снаружи"""
+    k, R = max(1, max(al.shape) / 1500), []
+    c, l_, st, _ = chasti(np.pad(al < 225, 1, constant_values=True), 4)
+    for i in sorted(range(1, c), key=lambda i: -st[i, 4]):
+        x, y, w, h, s = (int(v) for v in st[i])
+        if s < ot * k * k:
+            break
+        if i != l_[0, 0] and al[y - 1 : y - 1 + h, x - 1 : x - 1 + w][l_[y : y + h, x : x + w] == i].min() > 25:
+            R.append(l_[1:-1, 1:-1] == i)
+    return R
+
+
+def zakryt(a):
+    """просветы внутри меха закрываются тушью и мехом вокруг; нет просветов — тот же слой"""
+    R = prosvety(a[..., 3], 30)
+    if not R:
+        return a
+    R = np.any(R, 0)
+    # мягкий край самого контура не трогается: иначе линия снаружи станет зубчатой
+    _, l_, _, _ = chasti(np.pad(a[..., 3] < 225, 1, constant_values=True), 4)
+    m = (cv2.dilate(R.astype(np.uint8), KRUG(5)) > 0) & ~(cv2.dilate((l_ == l_[0, 0]).astype(np.uint8), KRUG(5)) > 0)[1:-1, 1:-1] | R
+    Y, X = np.nonzero(m)
+    q = np.s_[max(0, Y.min() - 40) : Y.max() + 41, max(0, X.min() - 40) : X.max() + 41]
+    c, o = a[q][..., :3], a.copy()
+    c = rasti(c, (a[q][..., 3] > 236) & ~m[q] & (v_lab(c)[..., 0] < 60))
+    o[q] = np.where(m[q][..., None], np.dstack([c, np.full(c.shape[:2], 255, np.float32)]), a[q])
+    return o
+
+
 def tonk(t, r):
     """тонкое: что исчезает, если маску размыкать кругом r"""
     return t & ~(cv2.morphologyEx(t.astype(np.uint8), cv2.MORPH_OPEN, KRUG(r)) > 0)
@@ -140,12 +171,28 @@ def listy(u, a, L, C, P, Z, U):
     return N, rasti(c, S), b
 
 
+def vnutr(N, d, krome):
+    """От бумаги внутрь край только плотнеет. Тушь на картинке зернистая, и светлая жилка внутри самой линии считалась
+    просветом: на белом по всему контуру шла тонкая светлая нитка. d — сколько до бумаги, krome — щели между прядями"""
+    h, w = N.shape
+    y, x = np.mgrid[:h, :w]
+    b, Y, X = d.copy(), y, x
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            v, t = np.clip(y + i, 0, h - 1), np.clip(x + j, 0, w - 1)
+            k = d[v, t] < b
+            b, Y, X = np.where(k, d[v, t], b), np.where(k, v, Y), np.where(k, t, X)
+    for _ in range(7):
+        N = np.where(krome, N, np.maximum(N, N[Y, X]))
+    return N
+
+
 def kray(n, a, k=1):
     """слой с новым краем и место правки (0…1); k — во сколько раз слой здесь крупнее, чем в наборе (записи kraya.json — в точках набора)"""
     h, w = a.shape[:2]
     q, k_ = KR.get(n, {}), k
     if k != 1:
-        mn = [i for i, v in q.items() if isinstance(v, list) and i not in ('dyry', 'obr', 'chuzh', 'pryad')]
+        mn = [i for i, v in q.items() if isinstance(v, list) and i not in ('dyry', 'obr', 'chuzh', 'pryad', 'tak')]
         q = {i: [[[x * k, y * k] for x, y in p] for p in v] if i in mn else v for i, v in q.items()}
     u, net = ishod(n, h, w)
     al, g = a[..., 3] / 255, cv2.GaussianBlur
@@ -330,7 +377,7 @@ def kray(n, a, k=1):
     shel = (cv2.morphologyEx(S.astype(np.uint8), cv2.MORPH_CLOSE, KRUG(21)) > 0) & ~S
     sh = (sh | (V & ~V0 & shel & (dm < 8))) & ~vesh
     sh &= cv2.morphologyEx((sh | V).astype(np.uint8), cv2.MORPH_OPEN, KRUG(3)) > 0
-    N = np.where(sh, tt, N)
+    N = vnutr(np.where(sh, tt, N).astype(np.float32), dV, sh)
     # где картинка не помогает — прежний край, но без зубцов
     gk = cv2.morphologyEx(cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, KRUG(5)), cv2.MORPH_CLOSE, KRUG(5)).astype(np.float32)
     gk = rezche(g(gk, (0, 0), 1.8), 0.28, 0.72)
@@ -506,9 +553,23 @@ def kray(n, a, k=1):
     # у вещи пропала краска внутри контура: программа зашла сквозь него
     k, l_, st, _ = chasti((al > 0.98) & (N < 0.1) & (C > Cb + 12) & (glub > 3) & (pol('ubrat') < 0.5) & tush, 8)
     kras = [sered(l_ == i) for i in np.nonzero((np.arange(k) > 0) & (st[:, 4] >= 60))[0]]
+    # сквозь кончик пряди виден фон: на картинке там мех, пусть и бледный, а линии тушью между ним и пустотой нет
+    dyra, tak = [], [(v[1] * k_, v[0] * k_) for v in KR.get(n, {}).get('tak', [])]
+    if not tush:
+        p = (cv2.morphologyEx((N > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, KRUG(29)) > 0) & (N < 0.745)
+        p &= (dal(((L > Lb - 7) & (C < 9)) | net) > 2.2) & (pol('ubrat') < 0.5)
+        k, l_, st, _ = chasti(p, 8)
+        bez = ~(cv2.erode(L, KRUG(7)) < 32) & (N >= 0.745)
+        for i in np.nonzero((np.arange(k) > 0) & (st[:, 4] >= 24))[0]:
+            x, y, ww, hh, _ = st[i]
+            z = np.s_[max(0, y - 3) : y + hh + 3, max(0, x - 3) : x + ww + 3]
+            if (bez[z] & (cv2.dilate((l_[z] == i).astype(np.uint8), KRUG(3)) > 0)).sum() >= 7:
+                v = sered(t := l_ == i)
+                if not any(dal(t)[min(h - 1, round(q)), min(w - 1, round(s))] < 6 * k_ for q, s in tak):
+                    dyra.append(v)
     o = np.dstack([c, N * 255]).astype(np.float32)
     W = np.maximum(np.maximum(b, M & ~svoe), np.maximum(ok | lat | sh | (lt > 0), np.abs(N - al) > 0.01))
-    return o, np.maximum(W, kr & ~tv).astype(np.float32), dict(V=V, svoe=svoe, M=M, L=L, C=C, dl=dl, kus=kus, kras=kras)
+    return o, np.maximum(W, kr & ~tv).astype(np.float32), dict(V=V, svoe=svoe, M=M, L=L, C=C, dl=dl, kus=kus, kras=kras, dyra=dyra)
 
 
 def kray1(n, a):
@@ -603,26 +664,40 @@ def svetloe(n, a):
     return P, cv2.GaussianBlur(M.astype(np.float32), (0, 0), 0.7)[..., None]
 
 
-def odin(z):
-    n, T, KUDA = z
+def krai(n, a, meh):
+    """Весь край слоя: контур с картинки, у меха — ещё бледные щёлочки и просветы. Отдаёт слой, где правлено, и места,
+    которые программа решить не смогла. Новая вырезка проходит его сразу (zhivoy/vyrezat.py)."""
+    # у куклы исходной картинки нет: её край нарисован владельцем, правятся только бледные щёлочки
+    o, W, i = (kray1 if IST[n].get('m') == 1 else kray)(n, a) if n in IST else (a, np.zeros(a.shape[:2], np.float32), {})
+    sl = svetloe(n, o) if meh else None
+    if sl:
+        o = np.dstack([o[..., :3] * (1 - sl[1]) + sl[0] * sl[1], o[..., 3]])
+        W = np.maximum(W, (sl[1][..., 0] > 0.01) * 1.0).astype(np.float32)
+    if meh and (z := zakryt(o)) is not o:
+        W = np.maximum(W, (np.abs(z - o).max(2) > 0) * 1.0).astype(np.float32)
+        o = z
+    return o, W, [(n, t, *v) for t in CHTO for v in i.get(t, [])]
+
+
+def slit(a, o, W, k=None):
+    """слой a, где правка W взята из o"""
+    k = np.clip(W[..., None] if k is None else k, 0, 1)
+    return np.dstack([a[..., :3] * (1 - k) + o[..., :3] * k, np.where(W > 0, o[..., 3], a[..., 3])])
+
+
+def odin(q):
+    n, T, KUDA = q
     R, lin = [], []
     o = W = a0 = None
     for x in para(n):
         a = shire(n, O.chitat(x, T))
         if o is None:
-            # у куклы исходной картинки нет: её край нарисован владельцем, правятся только бледные щёлочки
             a0 = a
-            o, W, i = (kray1 if IST[n].get('m') == 1 else kray)(n, a) if n in IST else (a, np.zeros(a.shape[:2], np.float32), {})
-            lin = [(n, t, *v) for t in ('dl', 'kus', 'kras') for v in i.get(t, [])]
-            sl = svetloe(n, o) if O.NAB[n]['p'] in ('koty', 'lapy') else None
-            if sl:
-                o = np.dstack([o[..., :3] * (1 - sl[1]) + sl[0] * sl[1], o[..., 3]])
-                W = np.maximum(W, (sl[1][..., 0] > 0.01) * 1.0).astype(np.float32)
+            o, W, lin = krai(n, a, O.NAB[n]['p'] in ('koty', 'lapy'))
         # правка края общая; где слой отличается от главного (глаза), остаётся он сам
         sv = (np.abs(a - a0).max(2) > 2) & (a[..., 3] > 250)
         k = cv2.GaussianBlur(np.where(sv, 0, W).astype(np.float32), (0, 0), 0.6)[..., None] * ~sv[..., None] if x != n else W[..., None]
-        k = np.clip(k, 0, 1)
-        r = np.dstack([a[..., :3] * (1 - k) + o[..., :3] * k, np.where(W > 0, o[..., 3], a[..., 3])])
+        r = slit(a, o, W, k)
         f = os.path.join(KUDA, x + '.png')
         Image.fromarray(np.clip(np.round(r), 0, 255).astype(np.uint8)).save(f, compress_level=1)
         R.append({'s': x, 'f': f})
@@ -637,7 +712,17 @@ def odin(z):
     return R, lin
 
 
+CHTO = {
+    'dl': 'тонкая линия уходит дальше вырезки. Ус — обведи в usy; чужая вещь — точка в obr (обрубок убрать) или chuzh',
+    'kus': 'на картинке здесь тёмное, а в слое пусто. Прядь или лапа — точка в pryad; чужая вещь — точка в chuzh',
+    'kras': 'пропала краска внутри контура: контур здесь разорван — обведи место в zalit или дорисуй liniya',
+    'dyra': 'сквозь шерсть виден фон. На картинке здесь мех — обведи в latka; клочок тени или дыма — в ubrat; '
+    'просвет такой и на картинке — точка в tak',
+}
+
+
 def main():
+    O.G.netronutye()
     A = sys.argv[1:]
     T = A.pop(A.index('--iz') + 1) if '--iz' in A else None
     A = [x for x in A if x != '--iz']
@@ -652,13 +737,8 @@ def main():
     with open(os.path.join(KUDA, 'spisok.json'), 'w', encoding='utf8') as f:
         json.dump(R, f, ensure_ascii=False, indent=0)
     print('слоёв:', len(R))
-    chto = {
-        'dl': 'тонкая линия уходит дальше вырезки. Ус — обведи в usy; чужая вещь — точка в obr (обрубок убрать) или chuzh',
-        'kus': 'на картинке здесь тёмное, а в слое пусто. Прядь или лапа — точка в pryad; чужая вещь — точка в chuzh',
-        'kras': 'пропала краска внутри контура: контур здесь разорван — обведи место в zalit или дорисуй liniya',
-    }
     for n, t, x, y in lin:
-        print(f'{n} {x},{y}: {chto[t]}')
+        print(f'{n} {x},{y}: {CHTO[t]}')
     if lin:
         raise SystemExit(1)
 

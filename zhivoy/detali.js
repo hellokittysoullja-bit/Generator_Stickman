@@ -52,10 +52,18 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
  Object.assign(D,{shlag,stol7,spina,K7,T6});
 }
 { // 0:36–1:07. Полотенце, «я пробовал всё», пять способов, телефон-бумеранг, каждый срыв сильнее, ночь, гора листк
+ // одно облачко радиусом r, видно на q: контур и заливка — одной фигурой, поэтому тает целиком и колец внутри не видно
+ const KLUB=[[-.75,.1,.7],[.7,.15,.65],[0,-.25,1]];
+ function klub(c,x,y,r,q,kont='#8a7f78',zal='#f3ece3'){if(q<=0)return;const krug=(g,d)=>{g.beginPath();for(const [a,b,k] of KLUB){g.moveTo(x+a*r+k*r+d,y+b*r);g.arc(x+a*r,y+b*r,k*r+d,0,TAU)}},dva=g=>{krug(g,3.5);g.fillStyle=kont;g.fill();krug(g,0);g.fillStyle=zal;g.fill()};
+  c.save();c.globalAlpha*=q;if(q>.98)dva(c);else{const m=c.getTransform(),z=Math.hypot(m.a,m.b),R_=(r*1.9+6)*z,cx_=m.a*x+m.c*y+m.e,cy_=m.b*x+m.d*y+m.f,D=Math.ceil(R_*2)+2;if(D>2&&D<1400){const h=createCanvas(D,D),g=h.getContext('2d');g.setTransform(m.a,m.b,m.c,m.d,m.e-cx_+D/2,m.f-cy_+D/2);dva(g);c.setTransform(1,0,0,1,0,0);c.drawImage(h,cx_-D/2,cy_-D/2)}}c.restore()}
  // пыль при ударе о пол в момент t0: n — клубов, o:{d,r,w,v,h}
- function pyl(c,T,t0,x,y,n=10,o={}){for(let i=0;i<n;i++){const L=(o.d||.5)*(.8+.4*hash(i*3.7+(o.q||0))),p=u(T,t0+.012*i,t0+.012*i+L);if(p<=0||p>=1)continue;const zn=i%2?1:-1,r=(o.r||26)*(.65+.6*hash(i*1.9))*(.45+.75*eo(u(p,0,.4))),X_=x+zn*((o.w||60)+(o.v||210)*(.4+.8*hash(i*5.1))*eo(p)),Y_=y-10-(o.h||60)*hash(i*2.3)*Math.sin(p*Math.PI*.8);
-  // контур и заливка — одной фигурой: тает облачко целиком, внутри колец не видно
-  const K=[[-.75,.1,.7],[.7,.15,.65],[0,-.25,1]],q=1-ss(u(p,.42,1)),krug=(g,d)=>{g.beginPath();for(const [a,b,k] of K){g.moveTo(X_+a*r+k*r+d,Y_+b*r);g.arc(X_+a*r,Y_+b*r,k*r+d,0,TAU)}};c.save();c.globalAlpha*=q;if(q>.98){krug(c,3.5);c.fillStyle='#8a7f78';c.fill();krug(c,0);c.fillStyle='#f3ece3';c.fill()}else{const m=c.getTransform(),z=Math.hypot(m.a,m.b),R_=(r*1.9+6)*z,cx_=m.a*X_+m.c*Y_+m.e,cy_=m.b*X_+m.d*Y_+m.f,D=Math.ceil(R_*2)+2;if(D>2&&D<1400){const h=createCanvas(D,D),g=h.getContext('2d');g.setTransform(m.a,m.b,m.c,m.d,m.e-cx_+D/2,m.f-cy_+D/2);krug(g,3.5);g.fillStyle='#8a7f78';g.fill();krug(g,0);g.fillStyle='#f3ece3';g.fill();c.setTransform(1,0,0,1,0,0);c.drawImage(h,cx_-D/2,cy_-D/2)}}c.restore()}}
+ function pyl(c,T,t0,x,y,n=10,o={}){for(let i=0;i<n;i++){const L=(o.d||.5)*(.8+.4*hash(i*3.7+(o.q||0))),p=u(T,t0+.012*i,t0+.012*i+L);if(p<=0||p>=1)continue;const zn=i%2?1:-1,r=(o.r||26)*(.65+.6*hash(i*1.9))*(.45+.75*eo(u(p,0,.4)));
+  klub(c,x+zn*((o.w||60)+(o.v||210)*(.4+.8*hash(i*5.1))*eo(p)),y-10-(o.h||60)*hash(i*2.3)*Math.sin(p*Math.PI*.8),r,1-ss(u(p,.42,1)))}}
+ // выдох с момента t0: три облачка выходят изо рта (x,y) одно за другим, растут и сжимаются в точку; ug — куда, dl — как далеко, r — какими станут.
+ // Дыхание всегда начинается у рта: штрихи воздуха в пустом месте висели сами по себе, и что это такое, было не понять (02.01).
+ // Пар из ушей — тоже он: im:'пар', kont и zal — цвет. Облачко не просвечивает: на мехе и на огоньке просвет читался кружками с кольцами внутри
+ function vydoh(c,T,t0,x,y,o={}){const {ug=2.37,dl=378,r=46,d=.85,im='выдох',kont='#71889a',zal='#e9f5fc'}=o;for(let i=2;i>=0;i--){const p=u(T,t0+i*.11,t0+i*.11+d),s=eo(p),R_=r*s*[1,.72,.48][i]*(1-ei(u(p,.66,1))),m=dl*s*[1,.63,.34][i],b=10*Math.sin(p*3+i*2.1)*s,X_=x+Math.cos(ug)*m-Math.sin(ug)*b,Y_=y+Math.sin(ug)*m+Math.cos(ug)*b;
+  if(R_>2.5){M.efekt(c,im,[[X_,Y_]]);klub(c,X_,Y_,R_,1,kont,zal)}}}
  // точка экрана телефона (ix,iy) → точка сцены; x,y,s,r — как у tel()
  const naEkr=(x,y,s,r,ix,iy)=>{const a=(ix-203)*s,b=(iy-433)*s,C=Math.cos(r),S=Math.sin(r);return[x+a*C-b*S,y+a*S+b*C]};
  // карточка «Схема» с закрытыми шагами: tik — моменты появления цифр, pe — бумажка первого шага откинута
@@ -74,7 +82,7 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
  // подушка под сидящим котом — настоящая, из набора (слой podushka в sloi сцены): низ её на y, ширина 760*s, цвет col — если не голубая.
  // Возвращает опору для лап: kot(…,{y:puf(…)})
  function puf(c,x,y,s,col){const w=760*s,h=w*395/1484,n=col?'podushka'+col:'podushka';if(!IMG[n]){const im=IMG.podushka;if(!im)throw Error('puf: добавь podushka в sloi сцены');const k=createCanvas(im.width,im.height),g=cx(k);g.drawImage(im,0,0);g.globalCompositeOperation='color';g.fillStyle=col;g.fillRect(0,0,k.width,k.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);IMG[n]=k}pic(c,n,x-w/2,y-h,w,h);return y-h*.54}
- Object.assign(D,{pyl,naEkr,puf,shema,akk,lapaKar,T11,K2});
+ Object.assign(D,{pyl,vydoh,naEkr,puf,shema,akk,lapaKar,T11,K2});
 }
 { // 1:24–1:47. По привычке, «Сохранить» и 25 секунд, полчаса в шортсах, файл давно сохранён, очередь за продуктами
  const KAR={};
@@ -142,7 +150,7 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
  if(pos)kot(c,'kn_a',{x:1157,y:1500,s:1,T,dyh:.3,zr:zv,hv,uh,og:{h:.2,st:'n'}});
  else{const h=d>0?hop(T,KOL+.02,40):{y:0};kot(c,'kn_b',{x:1180-46*ot,y:1490+h.y,s:1,r:-.05*ot,T,dyh:.4,zr:d>0?[kf(T,[[KOL,0],[KOL+.15,8,eo]]),kf(T,[[KOL,0],[KOL+.15,-16,eo],[194.4,-16],[194.7,14,ss]])]:zv,hv,uh,ml:[[189.3,.05],[194.15,.05]],og:{h:d>0?lerp(.2,.12,ot):.17,st:'n'}})}
  // стеклянный колпак
- if(d>-.16){const f=Math.min(1,(d+.16)/.16),y=lerp(-900,0,f*f),s=.98;if(d>0){for(const q of [0,1])shtr(c,1838,1330,330,470,7,q?-.5:Math.PI-.5,q?.5:Math.PI+.5,u(d,0,.26),15,q)}c.save();c.translate(1838,1462+y);c.rotate(d>0?.014*sprs(d,3,7):0);pic(c,'d_kolp',-300*s,-600*s-10,600*s,700*s);c.restore();if(d>0)pyl(c,T,KOL,1838,1450,12,{r:26,v:300,w:300})}
+ if(d>-.16){const f=Math.min(1,(d+.16)/.16),y=lerp(-900,0,f*f),s=.98;if(d>0){for(const q of [0,1])shtr(c,1838,1330,330,470,7,q?-.5:Math.PI-.5,q?.5:Math.PI+.5,u(d,0,.26),15,q)}c.save();c.translate(1838,1462+y);c.rotate(d>0?.014*sprs(d,3,7):0);pic(c,'d_kolp',-300*s,-600*s-10,600*s,700*s);c.restore();if(d>0)pyl(c,T,KOL,1838,1450,12,{r:22,v:70,w:285})}
  if(d>.1){const k=back(u(d,.1,.3),2);c.save();c.translate(1838,740);c.scale(k,k);nad(c,'15 секунд',0,0,130,{al:'center',ob:30});c.restore()}}
  // мозг-дом: стена закрывается и открывается (otkr)
  function domik(c,T,s,otkr){// домик-мозг: x,y — середина пола
@@ -163,7 +171,7 @@ const {W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,kam,
  // экран паузы перед лентой: отсчёт
  function pauza(g,T,k){k=clamp(k);const b=g.createLinearGradient(0,0,0,EH);b.addColorStop(0,'#7cc4ff');b.addColorStop(1,'#4d86f0');g.fillStyle=b;g.fillRect(0,0,EW,EH);g.save();g.translate(203,120);g.scale(1.25,1.25);znachok(g,12,{bez:1});g.restore();g.save();g.translate(203,430);for(let i=0;i<15;i++){const a=-Math.PI/2+i/15*TAU,on=i/15<k;g.save();g.rotate(a);g.beginPath();g.roundRect(112,-13,44,26,13);g.fillStyle=on?'#ffb03a':'rgba(255,255,255,.35)';g.fill();if(on){g.lineWidth=5;g.strokeStyle=TU;g.stroke()}g.restore()}nad(g,String(Math.max(0,Math.ceil(15*k-.001))),0,44,124,{al:'center',ob:20});g.restore();nad(g,'подожди',203,700,62,{al:'center',ob:15})}
  // настенные часы, 4 часа: sek — закрашенный сектор
- function chasy4(c,T,x,y,s,h,sek){c.save();c.translate(x,y);c.scale(s,s);pic(c,'d_nast',-230,-230,460,460);const C=[0,0];if(sek>0){c.save();c.globalAlpha=.8;c.beginPath();c.moveTo(-5,-8);const a0=-Math.PI/2+9/12*TAU;c.arc(-5,-8,150,a0,a0+sek/12*TAU);c.closePath();c.fillStyle='#ffb03a';c.fill();c.lineWidth=5;c.strokeStyle='#d9772a';c.stroke();c.restore()}
+ function chasy4(c,T,x,y,s,h,sek){c.save();c.translate(x,y);c.scale(s,s);pic(c,'d_nast',-230,-230,460,460);const C=[0,0];if(sek>0){c.save();c.globalAlpha=.8;c.globalCompositeOperation='multiply';c.beginPath();c.moveTo(-5,-8);const a0=-Math.PI/2+9/12*TAU;c.arc(-5,-8,150,a0,a0+sek/12*TAU);c.closePath();c.fillStyle='#ffb03a';c.fill();c.lineWidth=5;c.strokeStyle='#d9772a';c.stroke();c.restore()}
  const st=(a,l,w,col)=>{c.save();c.translate(-5,-8);c.rotate(a);c.beginPath();c.roundRect(-w/2,-l,w,l+22,w/2);c.fillStyle=col;c.fill();c.restore()};st(h/12*TAU,88,15,TU);st(h%1*TAU,136,10,TU);c.beginPath();c.arc(-5,-8,13,0,TAU);c.fillStyle='#e2433f';c.fill();c.lineWidth=4;c.strokeStyle=TU;c.stroke();c.restore()}
  const GL={u_1:[[416,338,20,22],[534,366,20,19]],u_2:[[398,420,20,22],[515,428,20,24]],u_3:[[393,434,20,20],[507,455,20,20]]};
  const BEL_={u_1:[[425,313,42,43],[553,350,36,39]],u_2:[[386,398,34,43],[532,411,39,43]],u_3:[[384,413,36,40],[526,443,35,34]]};
