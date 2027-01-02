@@ -74,6 +74,14 @@ def rend(papka, scena, sloi, *a):
     return subprocess.run(['node', ZH + '/rend.js', str(papka), *a], capture_output=True, text=True, env={**os.environ, 'DO': '4'})
 
 
+def osmotr_scen(papka, scena, sloi):
+    """что намерил осмотр этой сцены — тот же, что идёт вместе со сборкой"""
+    rend(papka, scena, sloi, 'list')
+    r = subprocess.run(['node', ZH + '/render.js', str(papka), '--osmotr', '--do', '4'], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout[-600:] + r.stderr[-900:]
+    return json.loads((papka / 'kuski' / 's1.osm.json').read_text(encoding='utf-8'))
+
+
 def proba(papka, scena, sloi):
     """всё, что нашла проба"""
     r = rend(papka, scena, sloi, 'proba')
@@ -265,9 +273,7 @@ def test_dym_i_luchi_ne_na_morde(tmp_path):
         # штрихи движка раньше надписи: сами её обходят
         ('M.shtr(c,400,520,60,400,9,-2.6,-.5,.4);' + nad, ''),
     ):
-        r = rend(tmp_path, kot + chto, sl, 'nadpisi')
-        assert r.returncode == 0, r.stderr[-900:]
-        E = json.loads(r.stdout)['efekty']
+        E = osmotr_scen(tmp_path, kot + chto, sl)['efekty']
         assert (zhdu in E[0]['s']) if zhdu else not E, (chto, E)
 
 

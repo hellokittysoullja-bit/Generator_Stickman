@@ -1,6 +1,6 @@
 'use strict';
 // Мир канала: кот, комната, живой телефон с лентой и главным экраном, часы, конфетти. Сцена берёт всё нужное отсюда
-const E=require('./kot.js'),SJ=require('./strazh.js'),X=require('./ekran.js'),KOMN=require('./komnata.js'),MU=require('./multik.js'),{LAPY:LP,load,est:iskat,semya}=require('./sloy.js');
+const E=require('./kot.js'),SJ=require('./strazh.js'),ZA=require('./podmena.js'),X=require('./ekran.js'),KOMN=require('./komnata.js'),MU=require('./multik.js'),{LAPY:LP,load,est:iskat,semya}=require('./sloy.js');
 const {createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,kam,naezd,cx,zt,ogon,dym,zvezda,lin_,ugl,put,akv,txt,pic,kus,kot,hop,bel,svet,ten,shtr,nadst,mip,R}=E,TU='#1d1716';
 // надпись белым с тушью: подписи внутри роликов
 const nad=(c,s,x,y,z,o={})=>{c.save();c.font=`${z}px ${o.f||'Ruka800'}`;c.textAlign=o.al||'left';c.lineJoin='round';if(o.ob!==0){c.lineWidth=o.ob||z*.2;c.strokeStyle=o.tu||TU;c.strokeText(s,x,y)}c.fillStyle=o.col||'#fffdf8';c.fillText(s,x,y);c.restore()};
@@ -24,7 +24,7 @@ const POR=['ryba','mysh','igra','popkorn','more','klubok','gol','pech','noski','
 const SCH={ryba:['1,2 млн','8 451','96 т','41 т'],mysh:['640 т','3 118','22 т','17 т'],igra:['87 т','2 046','9 т','5 т'],popkorn:['312 т','1 507','48 т','12 т'],more:['2,4 млн','15 т','310 т','88 т'],klubok:['905 т','6 209','71 т','33 т'],gol:['1,8 млн','24 т','54 т','120 т'],noski:['412','96','18','7'],pech:['530 т','4 480','260 т','64 т'],park:['76 т','812','11 т','4 т']};
 const chis=(c,s,x,y)=>{c.save();c.font='15px Ruka600';c.textAlign='center';c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=4*zt(c);c.fillStyle='#fff';c.fillText(s,x,y);c.restore()};
 // ролик из ленты — картинка на экране: коты в нём маленькие, и это правильно
-function rolik(c,n,T,o={}){SJ.ekran(c,{persp:1},()=>rolik_(c,n,T,o))}
+function rolik(c,n,T,o={}){SJ.ekran(c,{persp:1},()=>ZA.tiho(()=>rolik_(c,n,T,o)))}
 function rolik_(c,n,T,o){const q=ROL[n];if(q.f)pic(c,'sh_f_'+q.f,0,0,EW,EH);q.d(c,T+hash(q.t.length)*3);if(o.chist)return;pic(c,'sh_ui',0,0,EW,EH);SCH[n].forEach((s,i)=>chis(c,s,362,[472,558,632,706][i]));
   // пластинка со звуком крутится
   c.save();c.translate(362,752);c.rotate(T*2.2);c.beginPath();c.arc(0,0,21,0,TAU);c.fillStyle='#17151a';c.fill();for(const r of [17.5,14]){c.beginPath();c.arc(0,0,r,0,TAU);c.lineWidth=1.1;c.strokeStyle='#4a4750';c.stroke()}c.beginPath();c.arc(0,0,10,0,TAU);c.fillStyle=['#fe2c55','#ffb25a','#25c4ee','#8f7bff'][q.t.length%4];c.fill();c.beginPath();c.arc(4,-3,2.4,0,TAU);c.fillStyle='#fff';c.fill();c.restore();

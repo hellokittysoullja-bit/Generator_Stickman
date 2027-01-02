@@ -99,9 +99,9 @@ function s46(c,T){bel(c);const d=T-P46,t5=u(T,269.5,271.95),m=naezd([960,545,.95
 // ---- 47. Гейдельберг, 2023: закрыл каждый третий, а за шесть недель тянутся на треть реже
 function s47a(c,T){bel(c);const d=T-277.5,m=naezd([960,540,1],[1000,540,1.05],u(T,272.75,278.3));c.save();kam(c,m[0],m[1]+(d>0?spr(d,8,12)*6:0),m[2]);
  // учёная слева смотрит на телефон в руке у зрителя; замок вырастает справа на своём слове
- const p=back(u(T,277.42,277.66),1.5),ox=lerp(-560,0,eo(u(T,272.72,273.1)));const h=hop(T,273.1,16);
+ const p=back(u(T,277.42,277.66),1.1),ox=lerp(-560,0,eo(u(T,272.72,273.1)));const h=hop(T,273.1,16);
  if(T<277.4){const pk=back(u(T,273.2,273.42),1.6),uh=ei(u(T,277.1,277.38));if(pk>0){c.save();c.translate(1330+uh*980,560+(1-pk)*500-uh*60);c.rotate(.05+.012*Math.sin(T*1.8)+uh*.35);const g=T>274.3?1:0;tel(c,0,0,.98,0,g_=>vansek(g_,T,.45+.4*Math.sin((T-273)*1.9),Math.cos((T-273)*1.9)>0?'вдох':'выдох',null,{nm:1}),{ten:1});c.restore()}}
- if(p>0){c.save();c.translate(1290,540);c.scale(p*1.06,p*1.06);pic(c,'v_zamok',-430,-400,860,760);shtrF(c,'v_zamok',-430,-400,860,760,u(d,0,.28),{n:16,w:13,dl:54,otst:18,a0:-Math.PI*1.02,a1:.02*Math.PI,q:5});c.restore()}
+ if(p>0){c.save();c.translate(1290,532);c.scale(p*1.06,p*1.06);pic(c,'v_zamok',-430,-400,860,760);shtrF(c,'v_zamok',-430,-400,860,760,u(d,0,.28),{n:16,w:13,dl:54,otst:18,a0:-Math.PI*1.02,a1:.02*Math.PI,q:5});c.restore()}
  if(T>274.4){const q=io(u(T,277.16,277.5));bukvy(c,'2023',lerp(892,1700,q),lerp(250,1008,q)-90*Math.sin(Math.PI*q),lerp(128,120,q),T,274.62,{dt:.09,ob:26,col:'#e2433f'})}if(d>0)bukvy(c,'Гейдельберг',1092,1008,106,T,277.62,{dt:.03,ob:26});
  c.save();c.translate(380+ox,1400+h.y);c.rotate(.012*Math.sin(T*1.5));c.scale(.74,.74);pic(c,'uf_n',-440,-1870);glUch(c,kf(T,[[272.7,[.95,0]],[273.3,[.95,0]],[273.42,[.2,.75],eo],[274.4,[.2,.75]],[274.55,[.9,-.2],eo],[276.3,[.95,.15],ss],[277.4,[.95,.15]],[277.56,[1,.3],eo]]));c.restore();c.restore()}
 const Z3=[2,4,6],K3=281.8;

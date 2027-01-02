@@ -1,5 +1,7 @@
 """Проверка ролика одной командой: python3 zhivoy/proverka.py ПАПКА [ВИДЕО] → отчёт словами и листы кадров ПАПКА/kuski/list_N.jpg
-  --sceny  только сцены, без видео: её зовёт sobrat.py ДО рендера, и артефакт останавливает сборку сразу
+  --sceny  только сцены, без видео: её зовёт sobrat.py до склейки, и артефакт останавливает сборку. Сами сцены осматривает render.js, пока
+           считает кадры (zamer.js); чего нет или что устарело, досматривается сейчас
+  --gotovye  вместе с --sceny: судить только о том, что уже осмотрено, остальное ещё пишется (sobrat.py --sledi)
   --kadry  только готовое видео: её зовёт sobrat.py после склейки
 
 Сцены: надпись у края кадра, на рисунке, вплотную к нему (буквы от руки — с хвостиками), мелкая или ушла непрочитанной; край кадра режет
@@ -27,13 +29,18 @@ FPS, SH, VY = 30, 192, 108
 TONKO = 100  # столько тёмных точек под буквами уже видно глазом
 KASANIE = 5  # ближе этого хвостик рукописной буквы уже лежит на линии рисунка
 TESNO = 18  # столько точек чистого места нужно большой надписи до ближайшего рисунка
+# виды приёмов канала: без каждого из них ролик не собирается. Слова-якоря и надписи от руки считаются по самим надписям
 VIDY = {
-    'надписи': {'zag', 'pometka', 'plashka'},
     'исследования (статья, цитата)': {'titul', 'statya', 'stranica', 'marker', 'stroki', 'poloska'},
-    'графики и схемы': {'pirog', 'stolb', 'grafik', 'termo', 'shkala', 'lyudki', 'chelovek'},
-    'карточки и листы': {'kartochka', 'klet'},
+    'графики и схемы': set(
+        'pirog stolb grafik termo shkala lyudki chelovek vesy povtor yashchik batareya chislo stakan brauzer gromko'.split()
+    ),
+    'карточки, листы, доска': {'kartochka', 'klet', 'probka'},
     'кот говорит со зрителем': {'vedushchiy'},
 }
+# эти — только по смыслу, ролик может обойтись и без них
+AKCENTY = set('koltsa obvesti podcherk lupa prozhektor udiv kino stop peremotka pereteh punkty'.split())
+ETALON = {'слов-якорей': 5.3, 'надписей от руки': 9.4, 'переходов': 12.7}  # сколько их в минуте L05, версия 5
 err, vni, CFG = [], [], {}
 
 
@@ -54,14 +61,29 @@ def node(*a, **env):
     return r.stdout
 
 
-def nadpisi(papka, dlina, n=3):
-    with cf.ThreadPoolExecutor(n) as e:
-        L = [json.loads(o) for o in e.map(lambda i: node(papka, 'nadpisi', i, n, UCHET='1', DO=str(dlina)), range(n))]
-    N, K, S = (sorted((q for x in L for q in x[v]), key=lambda q: q['t']) for v in ('nadpisi', 'koty', 'srezy'))
-    # проба стража смотрит сцену в шести местах, здесь — четыре раза в секунду: телефон, сжатый на повороте, жил 0.4 с и прошёл мимо пробы
-    err.extend(f'{mmss(q["t"])} {q["s"]} (сцена {q["im"]})' for x in L for q in x['strazh'])
-    ogonek_viden(sorted((q for x in L for q in x['ogon']), key=lambda q: q['t']))
-    return N, sorted(q for x in L for q in x['priemy']), K, S, sorted((q for x in L for q in x['efekty']), key=lambda q: q['t'])
+def osmotr(papka, dlina):
+    """Что намерил осмотр сцен (zamer.js). Он идёт вместе со сборкой, по тем же кадрам; чего нет или устарело — досматривается сейчас."""
+    if '--gotovye' not in sys.argv:
+        k = ['node', os.path.join(os.path.dirname(REND), 'render.js'), papka, '--osmotr', '--do', str(dlina)]
+        r = subprocess.run(k, capture_output=True, text=True)
+        plohie = [s[2:] for s in r.stdout.split('\n') if s.startswith('✗ ')]
+        err.extend(plohie)
+        if 'СБОЙ' in r.stdout or r.returncode and not plohie:
+            raise SystemExit((r.stdout + r.stderr)[-1500:])
+    L = []
+    for q in json.load(open(papka + '/kuski/plan.json', encoding='utf-8')):
+        try:
+            if json.load(open(f'{papka}/kuski/{q["n"]}.key', encoding='utf-8'))['k'] == q['k']:
+                L.append(json.load(open(f'{papka}/kuski/{q["n"]}.osm.json', encoding='utf-8')))
+        except FileNotFoundError:  # страж остановил эту сцену: что в ней не так, уже сказано
+            continue
+    ITOG = {v: sorted((q for x in L for q in x[v]), key=lambda q: q['t']) for v in ('nadpisi', 'koty', 'srezy', 'efekty', 'ogon', 'strazh')}
+    err.extend(f'{mmss(q["t"])} {q["s"]} (сцена {q["im"]})' for q in ITOG['strazh'])
+    ITOG['priemy'] = sorted(q for x in L for q in x['priemy'])
+    ITOG['vidno'] = collections.defaultdict(list)
+    for s, k in (q for x in L for q in x['vidno'].items()):
+        ITOG['vidno'][s] = sorted(ITOG['vidno'][s] + k)
+    return ITOG
 
 
 def kot_v_kadre(K):
@@ -157,25 +179,16 @@ def proverka_nadpisey(N):
     return D
 
 
-def chitaetsya(papka, D, n=3):
-    """Надпись дописана — и сразу ушла: такую не прочтут. Кто дописан меньше секунды, тех смотрим каждые 0,1 с."""
-    P = [(im, s, L[0]['t'], L[-1]['t']) for (im, s), L in D.items() if sum(q['g'] for q in L if not q['ch']) < 2]
-    V = sorted({round(a - 0.5 + i * 0.1, 1) for _, _, a, b in P for i in range(int((b - a) * 10) + 11)})
-    if not V:
-        return
-    with cf.ThreadPoolExecutor(n) as e:
-        kus = [V[len(V) * i // n : len(V) * (i + 1) // n] for i in range(n)]
-        L = [json.loads(o) for o in e.map(lambda v: node(papka, 'nadpisi', VREM=','.join(map(str, v))), filter(None, kus))]
-    vid = collections.defaultdict(list)
-    for q in (q for x in L for q in x['nadpisi']):
-        if q['g'] and q['kray'] > -0.2 * q['z']:
-            vid[q['s']].append(q['t'])
-    for im, s, a, b in P:
-        nach = pred = None  # надпись может остаться и в следующей сцене; переход (до 0,6 с) её не прерывает
-        for t in sorted(vid[s]):
-            if a - 0.5 <= t <= b + 1 and (pred is None or t - pred <= 0.6):
-                nach, pred = nach or t, t
-        d = pred - nach + 0.1 if nach else 0
+def chitaetsya(D, V):
+    """Надпись дописана — и сразу ушла: такую не прочтут. V — по каким кадрам каждая стоит дописанной: [[с, по], …]."""
+    for (im, s), L in D.items():
+        if sum(q['g'] for q in L if not q['ch']) >= 2:
+            continue
+        a, b, nach, pred = L[0]['t'], L[-1]['t'], None, None
+        for f0, f1 in V[s]:  # надпись может остаться и в следующей сцене; переход (до 0,6 с) её не прерывает
+            if f1 / FPS >= a - 0.5 and f0 / FPS <= b + 1 and (pred is None or f0 - pred <= 18):
+                nach, pred = f0 if nach is None else nach, f1
+        d = (pred - nach + 1) / FPS if pred is not None else 0
         if d < 0.35:
             artefakt('nadpisi', s, f'{mmss(a)} надпись «{s}» дописана и стоит только {d:.1f} с (сцена {im})')
 
@@ -272,27 +285,46 @@ def zvuk(video):
     return float(re.search(r'I:\s+(-?[\d.]+)', o)[1]), float(re.search(r'Peak:\s+(-?[\d.]+)', o)[1])
 
 
+def balans(YA, RU, PER, dlina):
+    """Слов на экране столько же, сколько в эталоне, и от руки их больше, чем жирных: 60 на 40 (владелец 04.11, в L05 — 64 на 36)."""
+    if YA and len(RU) < 0.6 * (len(YA) + len(RU)):
+        dolya = len(RU) / (len(YA) + len(RU))
+        err.append(f'надписей от руки {dolya:.0%}, нужно от 60 %: крупной строкой оставить только главное, остальное — от руки у предмета')
+    for (v, n), L in zip(ETALON.items(), (YA, RU, PER)):
+        m = len(L) * 60 / dlina
+        print(f'  {v} в минуту: {m:.1f}, в L05 — {n}')
+        if m < n * 0.6:
+            vni.append(f'{v} в минуту {m:.1f} — почти вдвое меньше, чем в L05 ({n}): картинка живая, а приёмы канала теряются')
+
+
 def sceny(papka, dlina, PL, PER):
     """Всё, что видно без видео: артефакты в сценах и старые приёмы на своих местах."""
-    N, PR, KT, SR, EF = nadpisi(papka, dlina)
-    chistoe_mesto(EF)
-    kot_v_kadre(KT)
-    rovnye_srezy(SR)
-    D = proverka_nadpisey(N)
-    chitaetsya(papka, D)
-    est = collections.OrderedDict((v, [t for t, p in PR if S & set(p)]) for v, S in VIDY.items())
+    ITOG = osmotr(papka, dlina)
+    PR = ITOG['priemy']
+    ogonek_viden(ITOG['ogon'])
+    chistoe_mesto(ITOG['efekty'])
+    kot_v_kadre(ITOG['koty'])
+    rovnye_srezy(ITOG['srezy'])
+    D = proverka_nadpisey(ITOG['nadpisi'])
+    chitaetsya(D, ITOG['vidno'])
+    YA, RU = ([L[0]['t'] for L in D.values() if any(q.get(k) is not None for q in L)] for k in ('tes', 'kas'))
+    est = collections.OrderedDict({'слова-якоря (крупная строка)': sorted(YA), 'надписи от руки': sorted(RU)})
+    est.update((v, [t for t, p in PR if S & set(p)]) for v, S in VIDY.items())
     print(f'Сцен {len(PL)}, в среднем {dlina / len(PL):.1f} с. Надписей {len(D)}, переходов {len(PER)} на {len(PL) - 1} стыков.')
     for v, T in est.items():
-        kus = 1 + sum(b - a > 1.1 for a, b in zip(T, T[1:])) if T else 0
+        kus = len(T) if v not in VIDY else 1 + sum(b - a > 1.1 for a, b in zip(T, T[1:])) if T else 0
         print(f'  {v}: {kus} раз' + (f', первый на {mmss(T[0])}, последний на {mmss(T[-1])}' if T else ''))
-        if not T and dlina > 120:
+        if not T and dlina > 120 and '--gotovye' not in sys.argv:
             err.append(f'в ролике совсем нет: {v}. Старые приёмы и живые сцены должны быть вместе')
-    if dlina <= 120:
+    A = sorted({a for _, p in PR for a in AKCENTY & set(p)})
+    print(f'  акценты по смыслу: {", ".join(A) or "нет"}')
+    if dlina <= 120 or '--gotovye' in sys.argv:
         return
+    balans(YA, RU, PER, dlina)
     if len(PER) < 0.35 * (len(PL) - 1):
         err.append(f'переходов мало: {len(PER)} на {len(PL) - 1} стыков, нужно хотя бы треть')
     for m in range(int(dlina // 60)):
-        k = {v for v, T in est.items() if any(m * 60 <= t < m * 60 + 60 for t in T)}
+        k = {v if v in VIDY else 'надписи' for v, T in est.items() if any(m * 60 <= t < m * 60 + 60 for t in T)}
         if len(k) < 2:
             vni.append(f'минута {m}:00–{m + 1}:00 почти без старых приёмов: только {", ".join(k) or "ничего"}')
     V = est['кот говорит со зрителем']

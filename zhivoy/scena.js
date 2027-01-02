@@ -5,11 +5,14 @@
 //   fon   'bel' (сам) | 'stol' стол сверху | 'komnata' комната с ноутбуком (ekran — что на нём) | картина владельца ('z_kof', 'k_noch'…) | function(c,T)
 //   kam   [[сек,[x,y,z]],…] — ключи камеры; без него медленный наезд или отъезд;  udar [сек,…] — кадр вздрагивает
 //   kot   {n поза, x, y низ, rost высота, r наклон, ot откуда 'l r d u pop', t когда, do_ когда уходит, kuda, pryg [сек,…],
-//          gl взгляд: 'z' зритель | номер предмета | [x,y] | [[сек, цель],…], ogon 'n z g' или [[сек,'z'],…], pozy [[сек, поза],…]} или список котов
+//          xy function(T) → [x, y пола, насколько поднят 0…1, наклон]: кот идёт и прыгает по своему пути;
+//          gl взгляд: 'z' зритель | номер предмета | [x,y] | [[сек, цель],…], ogon 'n z g' или [[сек,'z'],…], pozy [[сек, поза, рост?],…]} или список котов
 //   p     предметы: {n имя из набора или d function(c,T) вокруг 0,0; x, y, h высота или w ширина, r, t, ot, do_, kuda, pryg, kach 0…1,
 //          stoit:1 — стоит, y это низ; sloi, nad function(c,T)};  zad:1 — позади кота
 //   nad   [[слова, x, y, кегль, {…}],…] как zag();  ruka [[текст, x, y, кегль, сек, {…}],…] как pometka()
 //   pod, dop  function(c,T) — своё рисование под котом и поверх;  sloi — слои для него
+//   zv    звуки событий: [[секунда пика, звук, зачем], …], полностью [секунда, звук, дБ к речи, обрезать, зачем]. Имена — assets/sfx/reels/library.json.
+//         То же поле есть у шаблонов SH.*; у сцен из L05 звуки приходят сами. Всё остальное о звуке — zvuk.py
 const M=require('./mir.js'),P=require('./priemy.js');
 const {createCanvas,cx,W,H,TAU,clamp,lerp,u,ss,eo,ei,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,zrach,dalko,zt,kam,naezd,pic,kot,bel,ten,shtr,komnata,iskat}=M;
 const zerno=s=>{let h=7;for(const a of s)h=(h*31+a.charCodeAt(0))%9973;return h};
@@ -33,8 +36,8 @@ function predmet(c,T,o){const im=o.n?IMG[o.n]:null;if(o.n&&!im)throw Error('не
  if(o.d)o.d(c,T);else{if(!o.stoit&&o.ten!==0){const z=zt(c);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=20*z;c.shadowOffsetX=6*z;c.shadowOffsetY=14*z;pic(c,o.n,-w/2,-h/2,w,h);c.restore()}else pic(c,o.n,-w/2,o.stoit?-h:-h/2,w,h)}
  if(o.nad)o.nad(c,T);c.restore();if(o.ot=='u'&&o.stoit){const k=u(T,o.t+.22,o.t+.5);for(const s of [-1,1])shtr(c,x+s*w*.5,o.y-8,14,90,4,Math.PI*(s<0?.98:-.32),Math.PI*(s<0?1.32:.02),k,9,s+3)}}
 // ---------- кот
-function kotik(c,T,o,S){if(M.FL.bezk>=1)return;const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const s=(o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0},x=o.x+q.X,y=y0+q.Y+hp.y,r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;
- if(o.ten!==0)ten(c,x,y0-4,w*.36*(1-.25*q.vis),Math.max(12,w*.036),.32*(1-.6*q.vis)*Math.min(1,q.m)*(1-M.FL.bezk));
+function kotik(c,T,o,S){if(M.FL.bezk>=1)return;if(o.xy){const [X,Y,v=0,r=0]=o.xy(T);o={...o,xy:null,x:X,y:Y,_v:v,_h:v*(o.vp??.3)*(o.rost||700),r:(o.r||0)+r}}const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const rs=(o.pozy||[]).find(q=>q[0]==pz[1]),s=(rs&&rs[2]||o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0},x=o.x+q.X,y=y0+q.Y+hp.y-(o._h||0),vis=Math.max(q.vis,o._v||0),r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;
+ if(o.ten!==0)ten(c,x,y0-4,w*.36*(1-.25*vis),Math.max(12,w*.036),.32*(1-.6*vis)*Math.min(1,q.m)*(1-M.FL.bezk));
  const cel=g=>{if(typeof g=='number'&&!S.p[g])throw Error(`gl: ${g} — кот смотрит на предмет № ${g}, а предметов ${S.p.length} (счёт с нуля)`);return g==='z'?'z':typeof g=='number'?[S.p[g].x,S.p[g].stoit?S.p[g].y-(S.p[g].h||300)/2:S.p[g].y]:typeof g=='function'?g(T):g},GL=S.gl(o);let zr=o.zr?o.zr(T):undefined;
  if(!zr&&GL.length&&GLAZ[n]){let i=GL.length-1;while(i>0&&T<GL[i][0])i--;const a=vzglyad(n,x,y,s,r,cel(GL[i][1]));if(a){const b=i?vzglyad(n,x,y,s,r,cel(GL[i-1][1])):a,k=eo(u(T,GL[i][0],GL[i][0]+.12)),d=GLAZ[n][0][2]*.022;zr=a.map((v,j)=>[lerp(b[j][0],v[0],k)+d*noise(T*1.3,S.q),lerp(b[j][1],v[1],k)+d*noise(T*1.1,S.q+5)])}}
  const og=typeof o.ogon=='string'||!o.ogon?{[o.ogon||'n']:1}:(()=>{const [a,t,b]=poT([[-9,o.ogon[0][0]>S.t0+.05?'n':o.ogon[0][1]],...o.ogon],T),k=ss(u(T,t,t+.35));return a==b?{[a]:1}:{[a]:k,[b]:1-k}})();
@@ -50,5 +53,9 @@ function scena(imya,t0,t1,o){const q=zerno(imya),K=[].concat(o.kot||[]),PR=o.p||
   if(o.pod)o.pod(c,T);for(const e of PR)if(e.zad)predmet(c,T,e);for(const k of K)if(k.zad)kotik(c,T,k,S);for(const e of PR)if(!e.zad&&!e.pered)predmet(c,T,e);for(const k of K)if(!k.zad)kotik(c,T,k,S);for(const e of PR)if(e.pered)predmet(c,T,e);if(o.dop)o.dop(c,T);c.restore();
   for(const e of o.nad||[])P.zag(c,T,...e);for(const e of o.ruka||[])P.pometka(c,T,...e)};
  const L=[...(o.sloi||[]),...K.flatMap(k=>[k.n,...(k.pozy||[]).map(p=>p[1])]).flatMap(KT),...PR.flatMap(e=>[...(e.n?[e.n]:[]),...(e.sloi||[])]),...(kart?KT(kart):[]),...(o.fon=='stol'?['stol_sverhu']:[]),...(o.fon=='komnata'?['komn','stena','nb_pered']:[]),'bumaga'];if(K.length||kart)L.push('ogon_n','ogon_z','ogon_g');
- return[t0,imya,fn,[...new Set(L)].filter(iskat)]}
-module.exports={scena,predmet,kotik,vzglyad,morg,hod,KT,zerno};
+ return so_zvukom([t0,imya,fn,[...new Set(L)].filter(iskat)],o)}
+// звуки едут вместе со сценой: сдвинули её — сдвинулись и они
+const so_zvukom=(q,o)=>{if(o&&o.zv)q[2].zv=o.zv.map(z=>typeof z[2]=='string'?[z[0],z[1],null,null,z[2]]:z);return q};
+// черновик: сцену предложил novyy.js, и её ещё никто не решил. Пока такие есть, sobrat.py ролик не собирает; написал свою — ch() убрать
+const ch=q=>{q[2].cher=true;return q};
+module.exports={ch,so_zvukom,scena,predmet,kotik,vzglyad,morg,hod,KT,zerno};

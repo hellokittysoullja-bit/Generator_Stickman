@@ -1,6 +1,6 @@
 'use strict';
 // Переходы между сценами. В ролике: PER: [[секунда склейки, вид, {…}], …]. Обе сцены живут, пока идёт переход.
-// Общие поля: d — длина (по умолчанию у вида), do_ — доля длины до склейки (.55), zv — звук (пишется в zvuki.json).
+// Общие поля: d — длина (по умолчанию у вида), do_ — доля длины до склейки (.55), why — зачем он здесь; zv — звук [имя, дБ], без него подберётся сам (zvuk.py).
 //   tolchok  новая сцена выталкивает старую: kuda 'l','r','u','d'
 //   naezd    влетаем в точку x,y старой сцены и оказываемся в новой
 //   krug     новая открывается кругом из точки x,y
@@ -13,8 +13,10 @@
 //   lapa     лапа кота смахивает старую сцену: kuda 'l','r'
 //   obryv    бумага рвётся сверху вниз: x — где
 //   rasfokus сцена расплывается и собирается в новую
+//   hlyost   камеру рвануло вбок через два кадра, всё смазано: резкая смена, «и тут…»: kuda 'l','r'
+//   stirka   ластик стирает старую сцену, карандаш рисует новую: «было — стало», «забудь это»
 const E=require('./mir.js'),{createCanvas,W,H,TAU,clamp,lerp,u,ss,eo,eo5,ei,io,back,hash,noise,cx,lin_,put,pic,krP,TU,IMG}=E;
-const DL={tolchok:.42,naezd:.44,krug:.46,razrez:.46,list:.5,stranica:.56,dveri:.46,klyaksa:.56,klubok:.6,lapa:.56,obryv:.56,rasfokus:.5},SLOI={klubok:['sg_klubok1'],lapa:['lapa_dl']};
+const DL={tolchok:.42,naezd:.44,krug:.46,razrez:.46,list:.5,stranica:.56,dveri:.46,klyaksa:.56,klubok:.6,lapa:.56,obryv:.56,rasfokus:.5,hlyost:.34,stirka:.86},SLOI={klubok:['sg_klubok1'],lapa:['lapa_dl'],stirka:['karand']};
 const okno=p=>{const o=p[2]||{},d=o.d||DL[p[1]];if(!d)throw Error('нет перехода '+p[1]);const q=o.do_??.55;return[p[0]-d*q,p[0]+d*(1-q)]};
 const A=createCanvas(W,H),B=createCanvas(W,H),V=createCanvas(W,H);
 // смаз: среднее нескольких положений, резких двойных контуров нет
@@ -46,6 +48,14 @@ const vid={
  klubok(c,k,o){const s=o.kuda=='r'?1:-1,R=230,x=s>0?lerp(-R*1.3,W+R*1.3,ss(k)):lerp(W+R*1.3,-R*1.3,ss(k)),y=H*.62;c.drawImage(A,0,0);const L=kray([x-30*s,-20],[x+30*s,H+20],9,3);c.save();put(c,s>0?[[-20,-20],...L,[-20,H+20]]:[[W+20,-20],...L,[W+20,H+20]]);c.clip();c.drawImage(B,0,0);c.restore();lin_(c,L,9,TU,3);const P=[],hv=W*1.1*(1-ss(u(k,.62,.98)));for(let i=0;i<=40;i++){const q=i/40;P.push([x-s*q*hv,y+R*.62+46*Math.sin(q*13)*Math.min(1,q*5)])}if(hv>8){lin_(c,P,22,TU,4);lin_(c,P,13,'#86a3d8',4)}c.save();c.translate(x,y);c.rotate(s*ss(k)*W/R*.9);const im=IMG.sg_klubok1,w=R*2;pic(c,'sg_klubok1',-w/2,-w*im.height/im.width/2,w,w*im.height/im.width);c.restore()},
  lapa(c,k,o){const s=o.kuda=='r'?1:-1,e=ss(u(k,0,.94)),x=s>0?lerp(-520,W+520,e):lerp(W+520,-520,e);c.drawImage(A,0,0);const L=kray([x-s*70,-20],[x-s*150,H+20],14,5);c.save();put(c,s>0?[[-20,-20],...L,[-20,H+20]]:[[W+20,-20],...L,[W+20,H+20]]);c.clip();c.drawImage(B,0,0);c.restore();if(k>.1)lin_(c,L,9,TU,3);const im=IMG.lapa_dl,h=1150,w=h*im.width/im.height;c.save();c.translate(x,H*.40+120*Math.sin(Math.PI*e));c.rotate(s*lerp(-.32,.34,e));ten(c,44,.4,()=>pic(c,'lapa_dl',-w/2,-120,w,h));c.restore()},
  obryv(c,k,o){const x=o.x??W/2,p=ss(u(k,0,.42)),e=io(u(k,.3,1)),L=kray([x-70,-20],[x+90,H+20],24,o.q||7,44),n=Math.max(2,Math.ceil(L.length*p)),N=L.slice(0,n);c.drawImage(e>0?B:A,0,0);if(p<=0)return;if(e<=0){lin_(c,N,16,'#fff',5);lin_(c,N,6,TU,5);return}for(const s of [-1,1]){c.save();c.translate(s*(uhod(s,x,.6)+60)*e,120*e*e);c.rotate(s*.07*e);const P=s<0?[[-60,-20],...L,[-60,H+20]]:[[W+60,-20],...L,[W+60,H+20]];ten(c,46,.42,()=>{put(c,P.map(q=>q));c.fillStyle='#fff';c.fill()});c.save();put(c,P);c.clip();c.drawImage(A,0,0);c.restore();lin_(c,L.map(q=>[q[0]-s*7,q[1]]),17,'#fffdf8',6);lin_(c,L,5,TU,5);c.restore()}},
+ hlyost(c,k,o,dk){const s=o.kuda=='r'?1:-1,e=x=>io(clamp(x))*3,p=e(k),f=1+Math.abs(e(k+dk)-e(k-dk))*38,L=[A,A,B,B].map((im,i)=>[im,s*(p-i)*W]).filter(q=>Math.abs(q[1])<W);if(f<1.5)for(const [im,X] of L)c.drawImage(im,X,0);else{
+  // смаз: кадр сжат по ширине в f раз, чуть размыт и растянут обратно — полосы ровные на любой скорости, ступенек нет
+  const g=cx(V);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';const w=Math.round(W/f),n=w/W;g.save();g.beginPath();g.rect(0,0,w,H);g.clip();for(const [im,X] of L)g.drawImage(im,X*n,0,w,H);g.restore();g.drawImage(V,w-1,0,1,H,w,0,8,H);const q=cx(Z1);q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.filter='blur(1.5px)';q.clearRect(0,0,w+20,H);q.drawImage(V,0,0,w+8,H,0,0,w+8,H);q.filter='none';c.fillStyle='#fff';c.fillRect(0,0,W,H);c.imageSmoothingQuality='high';c.drawImage(Z1,0,0,w,H,0,0,W,H)}},
+ // зигзаг через весь кадр; пройденная часть — полоса шириной 320, ею и стирают, и рисуют
+ stirka(c,k){const N=9,Z=[];for(let j=0;j<=N;j++)Z.push([j%2?W+170:-170,-40+j*(H+80)/N]);const put_=e=>{const q=e*N,n=Math.min(N-1,q|0),f=q-n,L=Z.slice(0,n+1);L.push([lerp(Z[n][0],Z[n+1][0],f),lerp(Z[n][1],Z[n+1][1],f)]);return L},
+   sloy=(e,im)=>{const g=cx(V),L=put_(e);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.lineWidth=320;g.lineJoin=g.lineCap='round';g.strokeStyle='#fff';g.beginPath();L.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();if(im){g.globalCompositeOperation='source-in';g.drawImage(im,0,0);g.globalCompositeOperation='source-over'}c.drawImage(V,0,0);return L[L.length-1]},
+   a=ss(u(k,0,.5)),b=ss(u(k,.44,1));c.drawImage(A,0,0);if(a>0){const [x,y]=sloy(a,null);if(a<1){c.save();c.translate(x,y);c.rotate(-.5);const P=E.ugl(-190,-105,380,210,34);ten(c,26,.4,()=>{put(c,P);c.fillStyle='#ff9db4';c.fill()});c.save();put(c,P);c.clip();c.fillStyle='#5b9bf0';c.fillRect(30,-105,200,210);c.restore();lin_(c,P,12,TU,3,true);c.restore();for(let i=0;i<9;i++){c.fillStyle='#f58aa4';c.beginPath();c.ellipse(x-60+210*(hash(i*3.1+Math.floor(k*30))-.5)*2,y+110+90*hash(i*7.7),15,8,i,0,TAU);c.fill()}}}
+   if(b>0){const [x,y]=sloy(b,B);if(b<1){const im=IMG.karand,h=430,w=h*im.width/im.height;c.save();c.translate(x,y);c.rotate(-.55);pic(c,'karand',0,-h/2,w,h);c.restore()}}},
  rasfokus(c,k){const q=k>=.5?1-u(k,.5,1):u(k,0,.5),b=34*ss(q),z=1+.06*ss(q),m=ss(u(k,.36,.64));c.fillStyle='#fff';c.fillRect(0,0,W,H);c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);
   // размытие дёшево: уменьшить, растянуть. Сменяются две размытые картинки: резких контуров одной поверх другой не видно
   const mut=(im,a)=>{c.globalAlpha=a;if(b<1){c.drawImage(im,0,0);return}const g=cx(V),s=1/(1+b*.32);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.imageSmoothingQuality='high';g.clearRect(0,0,W,H);g.drawImage(im,0,0,W*s,H*s);c.imageSmoothingQuality='high';c.filter=`blur(${(b*.55).toFixed(1)}px)`;c.drawImage(V,0,0,W*s,H*s,-6,-6,W+12,H+12);c.filter='none'};if(m<1)mut(A,1);if(m>0)mut(B,m)}};

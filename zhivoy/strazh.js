@@ -11,7 +11,7 @@
 //   6. Полупрозрачная краска не ложится поверх туши: цифры и линии под ней бледнеют (сектор на часах, кайма у листа, 01.01). Такую краску
 //      кладут умножением — globalCompositeOperation='multiply', тогда чёрное остаётся чёрным. Смотрит тоже проба (TUSH).
 // Почему так: владелец находил сплющенного кота, сплющенную аватарку и буквы наоборот — каждый раз это был один лишний множитель в сцене.
-const {NABOR,osn}=require('./sloy.js'),{createCanvas}=require('./holst.js'),PROP=.02,pr=x=>String(Math.round(x*1000)/1000);
+const {NABOR,osn}=require('./sloy.js'),{createCanvas}=require('./holst.js'),ZA=require('./podmena.js'),PROP=.02,pr=x=>String(Math.round(x*1000)/1000);
 // S.SBOR — список: проба собирает всё найденное сразу. Нет списка — ошибка останавливает кадр
 const S={SBOR:null,EKR:null,OTR:0,RAZ:null,TUSH:null,MELKO:200,KRUPNO:1.25,MUTNO:2.6},stoy=s=>{if(!S.SBOR)throw Error(s);if(!S.SBOR.includes(s))S.SBOR.push(s)};
 const KOT=n=>{const e=NABOR[n];return !!e&&(e.p=='koty'||e.p=='lapy')};
@@ -32,8 +32,11 @@ const ris=(c,n,kx,ky)=>{storony(n,kx,ky);kotu(c,n);logo(c,n);if(S.RAZ&&c.globalA
 // KR — krupno из rolik.json. Крупность — вторая из моментов: один проезд мимо не считается
 const razmery=(im,R,KR={})=>{for(const n of Object.keys(R)){const L=R[n],W=L.map(q=>q.w).filter(w=>w!=null),z=L.map(q=>q.z).sort((a,b)=>a-b);if(W.length>2&&Math.max(...W)<S.MELKO)stoy(`кот «${n}» мельче ${S.MELKO} точек всю сцену (${Math.round(Math.max(...W))}): лица не видно; для аватарки есть ava_kot`);if(z.length>2&&z[z.length>>1]>S.MUTNO)stoy(`рисунок «${n}» растянут в ${pr(z[z.length>>1])} раза: будет мутно, нужен слой крупнее`);else if(z.length>2&&z[z.length-2]>S.KRUPNO&&!/^z[rv]_/.test(n)&&!(KR[`${im} ${osn(n)}`]||'').trim())stoy(`рисунок «${n}» увеличен в ${pr(z[z.length-2])} раза: мех пойдёт рябью — отодвинь камеру или возьми слой крупнее. Ровное место — можно, в rolik.json: krupno {"${im} ${osn(n)}": "почему"}`)}};
 // любые буквы на любом холсте, кто бы их ни рисовал
-const P=Object.getPrototypeOf(createCanvas(1,1).getContext('2d')),ft=P.fillText;
-P.fillText=function(...a){if(zerk(this))stoy(`буквы «${String(a[0]).slice(0,24)}» в зеркале`);return ft.apply(this,a)};
+const P=Object.getPrototypeOf(createCanvas(1,1).getContext('2d')),ft=P.fillText,st=P.strokeText;
+// слова готовой сцены меняются и здесь: кнопки, окна, подписи на листах — всё, что написано прямо на холсте (podmena.js)
+const bukvami=(c,kak,a)=>{const s=a[0],q=ZA.estZ(s)?ZA.chem(s):undefined;if(q===undefined||q===s)return kak.apply(c,a);if(q==='')return;const f=c.font,n=String(q),w=c.measureText(s).width,k=Math.min(1,w*1.08/Math.max(1,c.measureText(n).width));if(k<1)c.font=f.replace(/([\d.]+)px/,(_,z)=>z*k+'px');kak.call(c,n,...a.slice(1));if(k<1)c.font=f};
+P.fillText=function(...a){if(zerk(this))stoy(`буквы «${String(a[0]).slice(0,24)}» в зеркале`);return bukvami(this,ft,a)};
+P.strokeText=function(...a){return bukvami(this,st,a)};
 // Краска поверх туши. Пока TUSH — объект, у каждого пути запоминается рамка на холсте, а у каждой цветной полупрозрачной заливки считаются
 // точки туши, которые она осветлила: {краска: сколько}. Серое и белое (пар, стекло, пыль) не в счёт: пар и должен закрывать.
 // Краска со своей тенью — тоже: это уже вещь, она лежит сверху (липкая лента)
