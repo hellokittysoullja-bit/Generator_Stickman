@@ -6,6 +6,8 @@ __pycache__/
 *.pyc
 .venv/
 videos/*/temp_render/
+# длинный ролик живыми сценами: посчитанные куски (сотни мегабайт), zhivoy/sobrat.py считает их заново
+videos/**/kuski
 videos/*/media_plan/image_cache/
 videos/*/final.mp4
 videos/*/final_anchors*.mp4
