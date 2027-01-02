@@ -1,5 +1,5 @@
 'use strict';
-// Витрина: по одной сцене каждого вида. Лист с ней — SHABLONY.jpg (пересобрать: KOL=5 SHIR=2400 DO=51 node zhivoy/rend.js zhivoy/primer sceny zhivoy/primer/SHABLONY.jpg). Копировать строку отсюда и менять слова, секунды, предметы
+// Витрина: по одной сцене каждого вида. Лист с ней — SHABLONY.jpg (пересобрать: KOL=5 SHIR=2400 DO=157.1 node zhivoy/rend.js zhivoy/primer sceny zhivoy/primer/SHABLONY.jpg). Копировать строку отсюда и менять слова, секунды, предметы
 const {scena}=require('../scena.js'),SH=require('../shablony.js'),M=require('../mir.js'),{tel,lenta,SLT,SLD,budil}=M,PL=[];
 const add=e=>PL.push(e);
 // кот и предмет: предмет падает на своё слово, кот вздрагивает и смотрит на него

@@ -13,7 +13,7 @@
 //   pod, dop  function(c,T) — своё рисование под котом и поверх;  sloi — слои для него
 //   zv    звуки событий: [[секунда пика, звук, зачем], …], полностью [секунда, звук, дБ к речи, обрезать, зачем]. Имена — assets/sfx/reels/library.json.
 //         То же поле есть у шаблонов SH.*; у сцен из L05 звуки приходят сами. Всё остальное о звуке — zvuk.py
-const M=require('./mir.js'),P=require('./priemy.js');
+const M=require('./mir.js'),P=require('./priemy.js');require('./veshchi.js');
 const {createCanvas,cx,W,H,TAU,clamp,lerp,u,ss,eo,ei,back,spr,sprs,hash,noise,kf,IMG,POZ,GLAZ,zrach,dalko,zt,kam,naezd,pic,kot,bel,ten,shtr,komnata,iskat}=M;
 const zerno=s=>{let h=7;for(const a of s)h=(h*31+a.charCodeAt(0))%9973;return h};
 const KT=M.semya;
@@ -36,22 +36,49 @@ function predmet(c,T,o){const im=o.n?IMG[o.n]:null;if(o.n&&!im)throw Error('не
  if(o.d)o.d(c,T);else{if(!o.stoit&&o.ten!==0){const z=zt(c);c.save();c.shadowColor='rgba(74,44,32,.3)';c.shadowBlur=20*z;c.shadowOffsetX=6*z;c.shadowOffsetY=14*z;pic(c,o.n,-w/2,-h/2,w,h);c.restore()}else pic(c,o.n,-w/2,o.stoit?-h:-h/2,w,h)}
  if(o.nad)o.nad(c,T);c.restore();if(o.ot=='u'&&o.stoit){const k=u(T,o.t+.22,o.t+.5);for(const s of [-1,1])shtr(c,x+s*w*.5,o.y-8,14,90,4,Math.PI*(s<0?.98:-.32),Math.PI*(s<0?1.32:.02),k,9,s+3)}}
 // ---------- кот
-function kotik(c,T,o,S){if(M.FL.bezk>=1)return;if(o.xy){const [X,Y,v=0,r=0]=o.xy(T);o={...o,xy:null,x:X,y:Y,_v:v,_h:v*(o.vp??.3)*(o.rost||700),r:(o.r||0)+r}}const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const rs=(o.pozy||[]).find(q=>q[0]==pz[1]),s=(rs&&rs[2]||o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0},x=o.x+q.X,y=y0+q.Y+hp.y-(o._h||0),vis=Math.max(q.vis,o._v||0),r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;
+// где кот в секунду T: поза, место, размер. Отдельно от рисования: по ней же считается точка лапы
+function gde(T,o,S){const dx=S.dx.get(o)||0;if(o.xy){const [X,Y,v=0,r=0]=o.xy(T);o={...o,xy:null,x:X,y:Y,_v:v,_h:v*(o.vp??.3)*(o.rost||700),r:(o.r||0)+r}}const pz=o.pozy?poT([[-9,o.n],...o.pozy],T):[o.n,-9],n=pz[0],p=POZ[n];if(!p)throw Error('нет позы '+n);const rs=(o.pozy||[]).find(q=>q[0]==pz[1]),s=(rs&&rs[2]||o.rost||700)/p.ay,im=IMG[n],w=im.width*s,h=p.ay*s,y0=o.y??1010,q=hod(o,T,o.x,y0,w,h);if(!q)return null;const hp=pz[1]>0?M.hop(T,pz[1],30):{y:0},x=o.x+q.X+dx,y=y0+q.Y+hp.y-(o._h||0),vis=Math.max(q.vis,o._v||0),r=(o.r||0)+.012*Math.sin(T*1.7+S.q),sm=s*q.m;return{o,n,p,s,w,h,x,y,y0,r,vis,sm,q}}
+// где в секунду T поднятая лапа кота этой сцены: ch — 'p' правая на экране, 'l' левая; i — который кот. К ней вяжут нитку, верёвку, вещь. Кота нет — null
+const LAP=require('../library/nabor/ladoni.json');
+M.lapka=(T,ch='p',i=0)=>{const S=M.SC,g=S&&S.K[i]?gde(T,S.K[i],S):null;if(!g)return null;const a=(LAP[g.n]||{})[ch];if(!a)throw Error(`lapka: у позы «${g.n}» нет поднятой лапы ${ch=='p'?'справа':'слева'}. Есть: ${Object.keys(LAP).filter(n=>LAP[n][ch]).join(', ')}`);const X=(a[0]-g.p.ax)*g.sm,Y=(a[1]-g.p.ay)*g.sm;return[g.x+X*Math.cos(g.r)-Y*Math.sin(g.r),g.y+X*Math.sin(g.r)+Y*Math.cos(g.r)]};
+function kotik(c,T,o_,S){if(M.FL.bezk>=1)return;const g_=gde(T,o_,S);if(!g_)return;const {o,n,p,s,w,x,y,y0,r,vis,sm,q}=g_;
  if(o.ten!==0)ten(c,x,y0-4,w*.36*(1-.25*vis),Math.max(12,w*.036),.32*(1-.6*vis)*Math.min(1,q.m)*(1-M.FL.bezk));
  const cel=g=>{if(typeof g=='number'&&!S.p[g])throw Error(`gl: ${g} — кот смотрит на предмет № ${g}, а предметов ${S.p.length} (счёт с нуля)`);return g==='z'?'z':typeof g=='number'?[S.p[g].x,S.p[g].stoit?S.p[g].y-(S.p[g].h||300)/2:S.p[g].y]:typeof g=='function'?g(T):g},GL=S.gl(o);let zr=o.zr?o.zr(T):undefined;
  if(!zr&&GL.length&&GLAZ[n]){let i=GL.length-1;while(i>0&&T<GL[i][0])i--;const a=vzglyad(n,x,y,s,r,cel(GL[i][1]));if(a){const b=i?vzglyad(n,x,y,s,r,cel(GL[i-1][1])):a,k=eo(u(T,GL[i][0],GL[i][0]+.12)),d=GLAZ[n][0][2]*.022;zr=a.map((v,j)=>[lerp(b[j][0],v[0],k)+d*noise(T*1.3,S.q),lerp(b[j][1],v[1],k)+d*noise(T*1.1,S.q+5)])}}
  const og=typeof o.ogon=='string'||!o.ogon?{[o.ogon||'n']:1}:(()=>{const [a,t,b]=poT([[-9,o.ogon[0][0]>S.t0+.05?'n':o.ogon[0][1]],...o.ogon],T),k=ss(u(T,t,t+.35));return a==b?{[a]:1}:{[a]:k,[b]:1-k}})();
  kot(c,n,{x,y,s:sm,T,r,zr,ml:o.ml||S.ml(o),hv:o.hv||0,uh:o.uh,gr:o.gr?o.gr(T):p.telo?M.R*(2.2*Math.sin(T*TAU/2.9+S.q)+.8*noise(T*.8,S.q)):0,og:o.og===0||!(p.hv||p.telo)?null:{h:o.ogh||.15,st:og},nad:o.nad?g=>o.nad(g,T):undefined})}
+// ---------- сцена сама следит, чтобы край кадра не резал кота и чтобы надпись успели прочесть (02.01: в черновике ролика это было 8 и 6 замечаний).
+// Правит только то, что иначе назовёт ошибкой проверка, остальное остаётся как написано. Так и задумано — rolik.json: kray, nadpisi
+const MYAG=(m,k,dy=0)=>[lerp(W/2,m[0],k),lerp(H/2,m[1],k)+dy,1+(m[2]-1)*k,(m[3]||0)*k],RK={};
+const ramka=n=>{if(RK[n])return RK[n];const L=M.kletki(n,n,POZ[n]),X=L.map(q=>q[0]),Y=L.map(q=>q[1]);return RK[n]=L.length?[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)]:[0,0,0,0]};
+// на сколько точек кот вышел за край кадра при камере m; 0 — целиком внутри или ушёл больше чем наполовину (уходит совсем)
+const vyshel=(g,m)=>{const [a,b,c,d]=ramka(g.n),z=m[2]*g.sm,w=(c-a)*z,X=W/2+(g.x-m[0])*m[2],Y=H/2+(g.y-m[1])*m[2],l=-(X+(a-g.p.ax)*z),p=X+(c-g.p.ax)*z-W,v=-(Y+(b-g.p.ay)*z),L=Math.max(l,p,v);return !w||(d-b)*z<170||Math.max(l,p)>w*.45||v>(d-b)*z*.45?[-99,0]:[L,L==l?1:L==p?-1:0]};
+// сколько ещё стоит дописанное слово, если писать с секунды t по dt на букву, и как успеть: писать быстрее, не хватило — начать раньше слова, до 0,35 с
+const uspet=(t,n,dt,kon,t0)=>{const ost=(t,dt)=>kon-t-(n-1)*dt-.08;if(ost(t,dt)>=.33)return null;dt=Math.min(dt,Math.max(.012,(kon-.6-t)/Math.max(1,n-1)));return[ost(t,dt)>=.5?t:Math.max(t-.35,t0+.03,Math.min(t,kon-.6-(n-1)*dt)),dt]};
+function poprav(S,o,KM,kamera,kart,imya){const {t0,t1,K}=S,R={k:1,dy:0,nad:o.nad||[],ruka:o.ruka||[]},kon=Math.min(M.SDV.kon[imya]??t1,t1);
+ R.ruka=R.ruka.map(e=>{const s=[].concat(e[0]),f=e[5]||{};if(s.some(l=>M.SDV.nadp[l]))return e;const q=uspet(e[4],s.reduce((a,l)=>a+l.length,0),f.dt||.03,Math.min(kon,f.do_??1e9),t0);return q?[...e.slice(0,4),q[0],{...f,dt:q[1]}]:e});
+ R.nad=R.nad.map(e=>{const L=Array.isArray(e[0][0][0])?e[0]:[e[0]],f=e[4]||{},k=Math.min(kon,f.do_??1e9);if(M.SDV.nadp[L.map(l=>l.map(p=>p[0]).join(' ')).join(' / ')]||k-Math.max(...L.flat().map(p=>p[1]))-.1>=.33)return e;return[L.map(l=>l.map(([s,t])=>[s,t>k-.62?Math.max(t-.35,t0,k-.62):t])),...e.slice(1)]});
+ if(M.SDV.kray[imya])return R;const TT=[];for(let t=t0+.05;t<kon;t+=.25)TT.push(t);const im=kart&&IMG[kart],KT_=[...K.map(k=>T=>gde(T,k,S)),...(im&&POZ[kart]?[()=>({n:kart,p:POZ[kart],sm:W/im.width,x:W/2,y:H})]:[])];
+ // режет дольше полсекунды подряд: самый большой выход за край за это время, или null
+ const rezhet=(f,k,por)=>{let n=0,h=null,r=null;for(const T of TT){const g=f(T),[v,zn]=g?vyshel(g,MYAG(kamera(T),k,R.dy)):[-99,0];if(v>por){n++;if(!h||v>h[0])h=[v,zn]}else{n=0;h=null}if(n>2&&(!r||h[0]>r[0]))r=h}return r};
+ // порядок: кот отступает от края, до 90 точек; в картинке владельца камера поднимается к его ушам; не хватило — наезд мягче, ровно настолько, насколько нужно
+ KT_.forEach((f,i)=>{const r=rezhet(f,1,10);if(!r)return;const kot_=K[i],podbor=()=>{for(let k=20;k>=0;k--)if(!rezhet(f,k/20,-4))return k/20;return null};
+  if(kot_&&!kot_.xy&&r[1])S.dx.set(kot_,r[1]*Math.min(90,r[0]+14));else if(!kot_&&!r[1])R.dy=-Math.max(0,Math.min(r[0]+14,...TT.map(T=>{const m=kamera(T);return m[1]-H/2/m[2]-(H-im.height*W/im.width)})));
+  let k=podbor();if(k===null&&kot_&&S.dx.has(kot_)){const q=rezhet(f,0,-4);S.dx.set(kot_,S.dx.get(kot_)+q[1]*(q[0]+14));k=podbor()}if(k===null){S.dx.delete(kot_);if(!kot_)R.dy=0}else R.k=Math.min(R.k,k)});
+ return R}
 // ---------- сцена целиком
 function scena(imya,t0,t1,o){const q=zerno(imya),K=[].concat(o.kot||[]),PR=o.p||[],napr=hash(q)<.5?1:-1,glK=new Map(),mlK=new Map();
- const S={q,t0,t1,p:PR,gl:k=>{if(!glK.has(k)){const g=k.gl===undefined?(PR.length?0:'z'):k.gl;glK.set(k,Array.isArray(g)&&Array.isArray(g[0])?g:[[t0-1,g]])}return glK.get(k)},ml:k=>{if(!mlK.has(k))mlK.set(k,morg(q+K.indexOf(k)*11,t0,t1,S.gl(k)))
+ const S={q,t0,t1,p:PR,K,dx:new Map(),gl:k=>{if(!glK.has(k)){const g=k.gl===undefined?(PR.length?0:'z'):k.gl;glK.set(k,Array.isArray(g)&&Array.isArray(g[0])?g:[[t0-1,g]])}return glK.get(k)},ml:k=>{if(!mlK.has(k))mlK.set(k,morg(q+K.indexOf(k)*11,t0,t1,S.gl(k)))
   return mlK.get(k)}};
  const KM=o.kam||(napr>0?[[t0,[960,540,1]],[t1,[960,530,1.045]]]:[[t0,[960,532,1.045]],[t1,[960,540,1]]]),kart=typeof o.fon=='string'&&!['bel','stol','komnata'].includes(o.fon)?o.fon:null;
- const fn=(c,T)=>{bel(c);let i=1;while(i<KM.length-1&&T>=KM[i][0])i++;const a=KM[i-1]||KM[0],b=KM[i]||a,m=naezd(a[1],b[1],(b[2]||(KM.length>2?ss:x=>x))(u(T,a[0],b[0]))),d=(o.udar||[]).reduce((s,t)=>s+(T>t?spr(T-t,8,9)*12:0),0);c.save();kam(c,m[0],m[1]+d,m[2],m[3]||0);
+ const kamera=T=>{let i=1;while(i<KM.length-1&&T>=KM[i][0])i++;const a=KM[i-1]||KM[0],b=KM[i]||a;return naezd(a[1],b[1],(b[2]||(KM.length>2?ss:x=>x))(u(T,a[0],b[0])))};let PO=null;
+ const ris=(c,T)=>{bel(c);PO=PO||poprav(S,o,KM,kamera,kart,imya);const m=PO.k<1||PO.dy?MYAG(kamera(T),PO.k,PO.dy):kamera(T),d=(o.udar||[]).reduce((s,t)=>s+(T>t?spr(T-t,8,9)*12:0),0);c.save();kam(c,m[0],m[1]+d,m[2],m[3]||0);
   if(typeof o.fon=='function')o.fon(c,T);else if(kart){const im=IMG[kart],s=W/im.width;if(POZ[kart])kot(c,kart,{x:W/2,y:H,s,T,dyh:0,ml:morg(q,t0,t1,[]),og:POZ[kart].hv&&o.og!==0?{h:o.ogh||.07,st:o.ogon||'n'}:null});else pic(c,kart,0,0,W,W*im.height/im.width)}
   else if(o.fon=='stol')pic(c,'stol_sverhu',-294,-166);else if(o.fon=='komnata'){c.save();c.scale(W/3344,W/3344);komnata(c,o.ekran?g=>o.ekran(g,T):null,{});c.restore()}
   if(o.pod)o.pod(c,T);for(const e of PR)if(e.zad)predmet(c,T,e);for(const k of K)if(k.zad)kotik(c,T,k,S);for(const e of PR)if(!e.zad&&!e.pered)predmet(c,T,e);for(const k of K)if(!k.zad)kotik(c,T,k,S);for(const e of PR)if(e.pered)predmet(c,T,e);if(o.dop)o.dop(c,T);c.restore();
-  for(const e of o.nad||[])P.zag(c,T,...e);for(const e of o.ruka||[])P.pometka(c,T,...e)};
+  for(const e of PO.nad)P.zag(c,T,...e);for(const e of PO.ruka)P.pometka(c,T,...e)};
+ // сцена внутри другой сцены берёт свои сдвиги надписей, а не чужие, и её слова — часть рисунка
+ const fn=(c,T)=>{const p=M.SDV.im,v=M.SC;M.SDV.im=imya;M.SC=S;try{v?M.vnutri(()=>ris(c,T)):ris(c,T)}finally{M.SDV.im=p;M.SC=v}};
  const L=[...(o.sloi||[]),...K.flatMap(k=>[k.n,...(k.pozy||[]).map(p=>p[1])]).flatMap(KT),...PR.flatMap(e=>[...(e.n?[e.n]:[]),...(e.sloi||[])]),...(kart?KT(kart):[]),...(o.fon=='stol'?['stol_sverhu']:[]),...(o.fon=='komnata'?['komn','stena','nb_pered']:[]),'bumaga'];if(K.length||kart)L.push('ogon_n','ogon_z','ogon_g');
  return so_zvukom([t0,imya,fn,[...new Set(L)].filter(iskat)],o)}
 // звуки едут вместе со сценой: сдвинули её — сдвинулись и они

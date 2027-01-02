@@ -94,14 +94,14 @@ def kot_v_kadre(K):
         x = {'слева': q['lev'], 'справа': q['prav'], 'сверху': q['verh'], 'пламя': q.get('og', -1)}
         gde = max(x, key=x.get)
         if x[gde] > 10 and q['rost'] > 170 and 0 < q['dolya'] < 0.5:
-            D[q['im'], q['n']].append((q['t'], x[gde], gde))
+            D[q['im'], ('' if q.get('v') else 'кота ') + q['n']].append((q['t'], x[gde], gde))
     for (im, n), L in sorted(D.items(), key=lambda q: q[1][0]):
         R = [[L[0]]]
         for q in L[1:]:
             R[-1].append(q) if q[0] - R[-1][-1][0] < 0.6 else R.append([q])
         for r in (r for r in R if len(r) > 1):
             _, px, gde = max(r, key=lambda q: q[1])
-            artefakt('kray', im, f'{mmss(r[0][0])}–{mmss(r[-1][0])} край кадра режет кота {n} {gde}: {px} px (сцена {im})')
+            artefakt('kray', im, f'{mmss(r[0][0])}–{mmss(r[-1][0])} край кадра режет {n} {gde}: {px} px (сцена {im})')
 
 
 def ogonek_viden(G):

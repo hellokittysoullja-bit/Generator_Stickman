@@ -2,7 +2,8 @@
 
 1. render.js считает сцены, которые изменились, и по тем же кадрам осматривает их: сплющенное, зеркальное, мелкое, непросмотренный слой —
    такую сцену не считает вовсе; рядом идёт звук (zvuk.py);
-2. proverka.py --sceny решает, что из найденного ошибка: надписи, срезы, край кадра, лучи. Есть ошибка — ролик не склеивается;
+2. proverka.py --sceny решает, что из найденного ошибка: надписи, срезы, край кадра, лучи. Слова у края или на рисунке mesta.js сам
+   переставляет на ближайшее чистое место (mesta.json), и эти сцены считаются ещё раз. Осталась ошибка — ролик не склеивается;
 3. склейка: куски уже сжаты для сдачи, второго сжатия нет;
 4. proverka.py --kadry смотрит готовый файл.
 
@@ -12,10 +13,12 @@
 --mb N — сколько весит ролик (сам 95: GitHub не берёт файл больше 100). --polnoe — без оглядки на размер, crf 18: исходник для архива."""
 
 import argparse
+import collections
 import fcntl
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,6 +29,9 @@ R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 Z = os.path.join(R, 'zhivoy')
 CV = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']
 T0 = time.time()
+# замечания проверки, которые лечит другое место надписи
+MESTO = re.compile(r'(?:надпись|под надписью|буква в) «(.+?)»:? (?:рисунок|что-то проходит|у самого края|вплотную|касается)'
+                   r'.*?\(сцена (\S+?)\)')
 
 
 def skaz(s):
@@ -69,9 +75,22 @@ def polegche(ku, spisok, zvuk, kuda, mb):
         crf += 1
 
 
+def mesta(d, vyvod, bylo):
+    """Слова у края кадра, на рисунке или вплотную к нему: каждым — ближайшее чистое место, не больше двух попыток на надпись."""
+    L = collections.defaultdict(list)
+    for s, im in MESTO.findall(vyvod):
+        if s not in L[im] and bylo[im, s] < 2:
+            bylo[im, s] += 1
+            L[im].append(s)
+    L = {im: q for im, q in L.items() if q}
+    if not L:
+        return ''
+    return subprocess.run(['node', Z + '/mesta.js', d, json.dumps(L, ensure_ascii=False)], capture_output=True, text=True).stdout.strip()
+
+
 def sledi(d, zamok):
     """Сцены ещё пишутся: изменился файл — считаются только новые и изменённые сцены. Останавливает обычная сборка (или час тишины)."""
-    ku, bylo, tiho = d + '/kuski', None, time.time()
+    ku, bylo, tiho, dvigal = d + '/kuski', None, time.time(), collections.Counter()
     while not os.path.exists(ku + '/.stop') and time.time() - tiho < 3600:
         F = sorted(f for f in os.listdir(d) if f.endswith(('.js', '.json')))
         est = [(f, os.stat(f'{d}/{f}').st_mtime) for f in F]
@@ -89,6 +108,9 @@ def sledi(d, zamok):
             L = [s for s in r.stdout.split('\n') if s.startswith(('✗', 'СБОЙ', 'сцен '))]
             p = subprocess.run([sys.executable, Z + '/proverka.py', d, '--sceny', '--gotovye'], capture_output=True, text=True).stdout
             skaz('\n'.join(L + [s for s in p.split('\n') if '✗' in s and s[3:] not in r.stdout]))
+            m = mesta(d, p, dvigal)
+            if m:
+                skaz(m)
         fcntl.flock(zamok, fcntl.LOCK_UN)
 
 
@@ -115,9 +137,19 @@ def main():
     kuda = os.path.join(d, z.imya or json.load(open(d + '/rolik.json', encoding='utf-8'))['nazvanie'] + '.mp4')
     zv = subprocess.Popen([sys.executable, Z + '/zvuk.py', d])
     kak = (['--crf', '18'] if z.polnoe else ['--mb', str(z.mb)]) + ([] if z.chernovik else ['--bez-chernovikov'])
-    r = subprocess.run(['node', Z + '/render.js', d, '--bez-skleyki', *kak]).returncode
-    if not z.bez_proverki and not r:
-        r = subprocess.run([sys.executable, Z + '/proverka.py', d, '--sceny']).returncode
+    dvigal = collections.Counter()
+    while True:
+        r = subprocess.run(['node', Z + '/render.js', d, '--bez-skleyki', *kak]).returncode
+        if z.bez_proverki or r:
+            break
+        p = subprocess.run([sys.executable, Z + '/proverka.py', d, '--sceny'], stdout=subprocess.PIPE, text=True)
+        print(p.stdout, end='', flush=True)
+        r = p.returncode
+        m = mesta(d, p.stdout, dvigal) if r else ''
+        if m:
+            print(m, flush=True)
+        if 'подвинул' not in m:
+            break
     if zv.wait() or r:
         raise SystemExit('✗ остановился: ' + ('исправить сцены выше или записать в rolik.json, почему так задумано' if r else 'звук'))
     skaz('сцены и звук готовы')

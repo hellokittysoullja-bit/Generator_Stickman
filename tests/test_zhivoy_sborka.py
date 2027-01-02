@@ -15,7 +15,8 @@ if not shutil.which('node') or subprocess.run(['node', '-e', "require('./holst.j
     pytest.skip('нет node или холста: cd zhivoy && npm install', allow_module_level=True)
 sys.path.insert(0, ZH)
 NACH = """'use strict';
-const Z=%s,{scena,ch}=require(Z+'scena.js'),SH=require(Z+'shablony.js'),L5=require(Z+'gotovye.js');void[scena,ch,SH,L5];
+const Z=%s,{scena,ch}=require(Z+'scena.js'),SH=require(Z+'shablony.js'),L5=require(Z+'gotovye.js'),
+ D=require(Z+'detali.js');void[scena,ch,SH,L5,D];
 module.exports={PL:[
 %s
 ],PER:[%s]};
@@ -42,7 +43,7 @@ def otpechatki(papka):
 @pytest.mark.parametrize('chast', range(4))
 def test_vitrina_bez_oshibok(chast):
     """каждый шаблон, старый и новый, и каждый переход рисуются так, что страж их пропускает"""
-    r = node('rend.js', ZH + '/primer', 'proba', chast, 4, DO='131.1')
+    r = node('rend.js', ZH + '/primer', 'proba', chast, 4, DO='157.1')
     assert r.returncode == 0, r.stdout + r.stderr[-900:]
 
 
@@ -134,3 +135,182 @@ def test_balans_kak_v_etalone(monkeypatch, capsys):
     assert len(PV.err) == 1 and 'от руки' in PV.err[0]
     PV.balans([1] * 8, [1] * 14, [1] * 20, 381)
     assert len(PV.vni) == 3, PV.vni
+
+
+def kod(js, sloi=()):
+    """js с подключённым движком: что напечатал"""
+    nach = "const M=require('./mir.js'),{scena}=require('./scena.js'),SH=require('./shablony.js'),D=require('./detali.js'),"
+    nach += "P=require('./priemy.js'),H=f=>{const k=M.createCanvas(1920,1080),c=M.cx(k);c.fillStyle='#fff';"
+    nach += 'c.fillRect(0,0,1920,1080);f(c);return k.data()};void[scena,SH,D,P,H];'
+    imena = json.dumps(['ogon_n', 'ogon_z', 'ogon_g', *sloi])
+    g = "await M.load('bumaga');for(const n of %s)for(const q of M.semya(n))await M.load(q)" % imena
+    r = subprocess.run(['node', '-e', '%s(async()=>{%s;%s})()' % (nach, g, js)], cwd=ZH, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-900:]
+    return r.stdout.strip()
+
+
+def osmotr(papka, scena, sloi=()):
+    """что намерил осмотр одной сцены на четыре секунды"""
+    zag = "'use strict';const Z=%s,M=require(Z+'mir.js'),SH=require(Z+'shablony.js'),D=require(Z+'detali.js'),"
+    js = zag % json.dumps(ZH + '/') + "P=require(Z+'priemy.js');void[M,SH,D,P];\n"
+    js += "module.exports={PL:[[0,'s1',(c,T)=>{%s},%s]]};\n" % (scena, json.dumps(list(sloi)))
+    (papka / 'sceny_1.js').write_text(js, encoding='utf-8')
+    (papka / 'rolik.json').write_text(json.dumps({'nazvanie': 'p', 'dlina': 4}), encoding='utf-8')
+    r = node('render.js', papka, '--osmotr', '--do', 4)
+    assert r.returncode in (0, 1), r.stdout[-600:] + r.stderr[-900:]
+    if r.returncode:  # страж остановил сцену: намеренного нет, есть только его слова
+        return {'strazh': [{'s': q} for q in r.stdout.split('\n') if '✗' in q], 'nadpisi': [], 'koty': []}
+    return json.loads((papka / 'kuski' / 's1.osm.json').read_text(encoding='utf-8'))
+
+
+def test_svoy_risunok_ne_stiraet_shablon():
+    """02.01: своё dop молча убирало рисунок шаблона, и на экране не было батарейки"""
+    o = "K:[[.1,1],[1,.5]],podp:'сила воли',t:.5"
+    js = "const r=q=>Buffer.from(H(c=>SH.batareya('a',0,4,{%s,...q})[2](c,2))).toString('base64'),a=r({});"
+    js += 'console.log(a===r({dop:()=>{}}),a===r({pod:()=>{}}))'
+    assert kod(js % o, ['k_shag']) == 'true true'
+
+
+def test_slova_na_kartochke_vidny_proverke(tmp_path):
+    """02.01: на обложке кот закрывал «ёшь» у «начнёшь»: слова на карточке проверка не смотрела вовсе"""
+    s = "M.bel(c);P.kartochka(c,T,g=>{M.bel(g);g.fillStyle='#222';g.fillRect(%d,380,400,500);"
+    s += "D.bukvy(g,'не начнёшь',90,540,190,99,0,{al:'l',ob:0})},960,540,980,.05)"
+    for x, zhdu in ((800, True), (1300, False)):
+        L = osmotr(tmp_path, s % x)['nadpisi']
+        assert L and all(q['s'] == 'не начнёшь' and q['g'] for q in L), 'слова карточки записаны'
+        assert (max(q['tush'] for q in L) > 0.03) is zhdu, (x, L[0])
+        assert 480 < L[0]['r'][0] < 580 and L[0]['z'] in range(92, 102), ('место и кегль — как в кадре', L[0])
+
+
+def test_lupa_ne_rezhet_slova(tmp_path):
+    """02.01: лупа накрыла половину заголовка листа, из-под стекла торчало «имание»"""
+    s = "const e=[0,'v',(g,T)=>{M.bel(g);D.bukvy(g,'твоё внимание',1000,250,90,T,0)},[]];"
+    s += "SH.lupa('s1',0,4,{e,tx:1000,ty:600,x:1000,y:%d,r:250,t:.3})[2](c,T)"
+    for y, zhdu in ((430, True), (700, False)):
+        assert any('лупа режет слова «твоё внимание»' in q['s'] for q in osmotr(tmp_path, s % y)['strazh']) is zhdu, y
+
+
+def test_oblako_mysli_ne_rezhet_kray(tmp_path):
+    """02.01: облако с «трудным местом» торчало из-за края кадра"""
+    for x, zhdu in ((1700, True), (1400, False)):
+        L = [q for q in osmotr(tmp_path, f"M.bel(c);D.mysl(c,T,{x},500,700,400,null,1)")['koty'] if q['n'] == 'мысль облаком']
+        assert L and (max(q['prav'] for q in L) > 10) is zhdu, (x, L[:1])
+
+
+def test_nitka_idyot_iz_lapy():
+    """02.01: нитка клубка выходила из глаза — место лапы было числом на глаз. Теперь его знает поза"""
+    import cv2
+
+    NB = os.path.join(KOR, 'library', 'nabor')
+    LAP = json.load(open(f'{NB}/ladoni.json', encoding='utf-8'))
+    assert len(LAP) > 15
+    papki = {n: q['p'] for n, q in json.load(open(f'{NB}/nabor.json', encoding='utf-8')).items()}
+    for n, L in LAP.items():
+        im = next(cv2.imread(p, cv2.IMREAD_UNCHANGED) for e in ('webp', 'png') if os.path.exists(p := f'{NB}/{papki[n]}/{n}.{e}'))
+        for ch, (x, y) in L.items():
+            assert im[y - 6:y + 7, x - 6:x + 7, 3].min() > 200, f'{n} {ch}: точка мимо лапы'
+    js = "const s=q=>scena('a',0,4,{kot:{n:q,x:470,rost:680,gl:'z'},dop:(c,T)=>{"
+    js += "console.log(M.lapka(T).map(Math.round).join(' '))}})[2];"
+    js += "H(c=>s('k_bar')(c,2));try{H(c=>s('kot_dumaet')(c,2))}catch(e){console.log(e.message)}"
+    o = kod(js, ['k_bar', 'kot_dumaet']).split('\n')
+    x, y = map(int, o[0].split())
+    assert abs(x - 787) < 14 and abs(y - 720) < 14, o[0]
+    assert 'нет поднятой лапы' in o[1]
+
+
+def test_tolstoe_koltso_smykaetsya():
+    """02.01: на оправе лупы, где линия встречается сама с собой, была ступенька"""
+    js = "const d=H(c=>M.lin_(c,M.krP(960,540,300,70),30,'#000',2,true)),V=[];for(let a=-14;a<=14;a++){const u=a*.006;let r=330;"
+    js += 'while(r>280&&'
+    js += 'd[(Math.round(540+r*Math.sin(u))*1920+Math.round(960+r*Math.cos(u)))*4]>128)r-=.5;V.push(r)}'
+    js += 'console.log(Math.max(...V.slice(1).map((v,i)=>Math.abs(v-V[i]))))'
+    assert float(kod(js)) <= 1.5
+
+
+def test_nadpis_sama_nahodit_mesto(tmp_path):
+    """02.01: из 64 замечаний к первому черновику большая часть — надпись на рисунке или у края. Двигает их движок, а не человек"""
+    a = "scena('a',0,2,{fon:c=>{M.bel(c);c.fillStyle='#1d1716';c.fillRect(1000,300,500,500)},"
+    a += "ruka:[['на шкафу',1080,360,90,.2]],nad:[[[['КРАЙ',.3]],60,500,110]]})"
+    b = "scena('b',2,4,{fon:c=>M.bel(c),ruka:[['чисто',960,500,90,2.2]]})"
+    rolik(tmp_path, [q.replace('M.bel', "require(Z+'mir.js').bel") for q in (a, b)], dlina=4)
+    bylo = otpechatki(tmp_path)
+    assert node('render.js', tmp_path, '--osmotr', '--do', 4).returncode == 0
+    plohie = json.dumps({'a': ['на шкафу', 'КРАЙ'], 'b': ['чисто']}, ensure_ascii=False)
+    r = node('mesta.js', tmp_path, plohie)
+    assert r.returncode == 0 and r.stdout.count('подвинул сам') == 2, r.stdout + r.stderr[-600:]
+    stalo = otpechatki(tmp_path)
+    assert stalo['a'] != bylo['a'] and stalo['b'] == bylo['b'], 'пересчитается только сцена, где слова переехали'
+    assert node('render.js', tmp_path, '--osmotr', '--do', 4).returncode == 0
+    for q in json.loads((tmp_path / 'kuski' / 'a.osm.json').read_text(encoding='utf-8'))['nadpisi']:
+        assert q['tush'] <= 0.01 and q['kray'] >= 30, q
+    assert node('mesta.js', tmp_path, plohie).returncode == 4, 'всё на месте — двигать нечего'
+
+
+def osmotr_sceny(papka, S, *args, cfg=None):
+    """сцены собраны через scena(): что намерил осмотр каждой"""
+    rolik(papka, S, dlina=4)
+    (papka / 'rolik.json').write_text(json.dumps({'nazvanie': 'p', 'dlina': 4, **(cfg or {})}, ensure_ascii=False), encoding='utf-8')
+    r = node('render.js', papka, '--osmotr', '--do', 4, *args)
+    f = papka / 'kuski' / 'a.osm.json'
+    return r, json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
+
+
+def test_sloi_podklyuchayutsya_sami(tmp_path):
+    """02.01: в пяти сценах черновика забыт слой «karand_z», который рисует помощник. Теперь его находят по коду сцены"""
+    s = "scena('a',0,4,{kot:[],dop:(c,T)=>D.lapaKar(c,900,600,0)})"
+    r, _ = osmotr_sceny(tmp_path, [s])
+    assert r.returncode == 0, r.stdout[-600:]
+    js = "const T=require('./tekst.js'),S=require('./sloy.js');const L=T.sloi_koda(\"D.lapaKar(c,1,2,0);M.pic(c,'puf1',0,0)\",D,S.est);"
+    assert 'karand_z' in kod(js + 'console.log(L.join())')
+
+
+def test_kamera_ne_rezhet_kota(tmp_path):
+    """02.01: в восьми сценах черновика наезд срезал коту бок или хвост. Кот отступает от края сам, наезд мягче — только если этого мало"""
+    s = "scena('a',0,4,{kam:[[0,[960,540,1]],[1,[1100,560,1.12]]],kot:{n:'kot_tel2',x:440,rost:620,gl:'z'}})"
+    rez = [q for q in osmotr_sceny(tmp_path, [s])[1]['koty'] if max(q['lev'], q['prav'], q['verh']) > 10]
+    assert not rez, rez[:2]
+    rez = [q for q in osmotr_sceny(tmp_path, [s], cfg={'kray': {'a': 'так задумано'}})[1]['koty'] if q['lev'] > 100]
+    assert len(rez) > 3, 'записано как задуманное — движок не трогает'
+
+
+def test_nadpis_uspevayut_prochest(tmp_path):
+    """02.01: шесть надписей черновика дописались и тут же ушли"""
+    s = "scena('a',0,4,{kot:[],ruka:[['изучает внимание',900,500,90,3.4]],nad:[[[['ТРУДНОЕ',3.3],['МЕСТО',3.75]],900,300,110]]})"
+    V = osmotr_sceny(tmp_path, [s])[1]['vidno']
+    assert set(V) == {'изучает внимание', 'ТРУДНОЕ МЕСТО'}
+    for t, k in V.items():
+        assert sum(b - a + 1 for a, b in k) >= 11, (t, k)
+
+
+def test_podskazka_imeni(tmp_path):
+    """D.uch вместо D.uchenik: страж называет, что есть, — искать в файлах не нужно"""
+    r, _ = osmotr_sceny(tmp_path, ["scena('a',0,4,{kot:[],dop:(c,T)=>D.uch(c)})"])
+    assert r.returncode == 1 and 'нет D.uch, есть ' in r.stdout and 'D.uchenik' in r.stdout, r.stdout[-500:]
+
+
+def test_slova_lista_i_ekrana_ne_trogayutsya(tmp_path):
+    """02.01: письмо уехало с экрана ноутбука вниз, а подпись «один шаг» — на чужой экран: белое внутри контура не свободное место"""
+    a = "scena('a',0,4,{kot:[],sloi:['nb_pered'],pod:(c,T)=>D.nout(c,1230,560,1150,g=>{g.fillStyle='#fff';g.fillRect(0,0,1920,1296);"
+    a += "D.bukvy(g,'По поводу цены',90,670,108,99,0,{al:'l',ob:0})}),ruka:[['один шаг',1230,1052,96,.2,{al:'c'}]]})"
+    rolik(tmp_path, [a], dlina=4)
+    assert node('render.js', tmp_path, '--osmotr', '--do', 4).returncode == 0
+    r = node('mesta.js', tmp_path, json.dumps({'a': ['По поводу цены', 'один шаг']}, ensure_ascii=False))
+    M = json.loads((tmp_path / 'mesta.json').read_text(encoding='utf-8'))['a']
+    assert r.returncode == 0 and list(M) == ['один шаг'], r.stdout
+    x, y = 1230 + M['один шаг'][0], 1052 + M['один шаг'][1]
+    assert not (700 < x < 1760 and 200 < y < 830), ('на экран ноутбука нельзя', x, y)
+
+
+def test_shpargalka_ne_vret():
+    """по шпаргалке пишется весь ролик: каждое имя в ней есть в движке, и ни один шаблон и переход в ней не забыт"""
+    import re
+
+    s = open(ZH + '/SHPARGALKA.md', encoding='utf-8').read()
+    js = "const k=Object.keys;console.log(JSON.stringify({SH:k(SH),sh:k(SH).filter(n=>/so_zvukom/.test(SH[n])),"
+    js += "D:k(D),P:k(P),M:k(M),per:require('./perehody.js').vidy}))"
+    est = json.loads(kod(js))
+    net = [m[0] for m in re.finditer(r'\b(SH|D|P|M)\.(\w+)', s) if m[2] not in est[m[1]]]
+    assert not net, net
+    assert len(est['sh']) > 30
+    assert not [n for n in est['sh'] if f'SH.{n}' not in s], 'шаблон не записан'
+    assert not [n for n in est['per'] if f'`{n}' not in s], 'переход не записан'

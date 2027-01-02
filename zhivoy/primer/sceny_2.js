@@ -36,7 +36,7 @@ add(2.6,(a,b,n)=>SH.upalo('upalo',a,b,{nad:'СТУДЕНТЫ',t:n(.6)}));
 // ---------- поверх любой сцены: в dop, или обернуть готовую строку — как лупа и прожектор
 add(2.4,(a,b,n)=>scena('koltsa',a,b,{kot:{n:'k_ruka',x:560,rost:720},p:[{n:'v_bud',x:1350,y:1010,h:620,stoit:1,nad:(c,T)=>{c.translate(11,-290);M.cifer(c,168,{ch:.2,mn:T*.4,cm:'#e2433f'})}}],sloi:['d_cif'],dop:(c,T)=>P.koltsa(c,T,1360,700,n(.5),{r:330})}));
 add(2.2,(a,b,n)=>scena('obvesti',a,b,{kot:{n:'kot_dumaet',x:480,rost:640,gl:0},p:[{n:'v_karta2',x:1250,y:560,h:860}],dop:(c,T)=>P.obvesti(c,T,1250,460,300,120,n(.6))}));
-add(2.4,(a,b,n)=>SH.lupa('lupa',a,b,{e:E(7),ts:E(7)[0]+6.4,tx:985,ty:590,t:n(.4)}));
+add(2.4,(a,b,n)=>SH.lupa('lupa',a,b,{e:E(7),ts:E(7)[0]+6.4,tx:930,ty:672,x:935,y:612,r:170,t:n(.4)}));
 add(2.4,(a,b,n)=>{const e=E(15);return[a,'prozhektor',(c,T)=>{e[2](c,T);P.prozhektor(c,T,1350,740,300,360,n(.5),n(2))},e[3]]});
 add(2,(a,b,n)=>scena('udiv',a,b,{kot:{n:'kot_plechi',x:960,rost:700,gl:'z'},dop:(c,T)=>P.udiv(c,T,960,330,40,n(.5),{sdv:190})}));
 add(3.2,(a,b,n)=>scena('chislo',a,b,{kot:{n:'k_chasy0',x:430,rost:700,gl:[1300,500]},dop:(c,T)=>P.chislo(c,T,6500,1270,500,330,n(.4),n(1.4),{podp:'человек узнали себя',zp:84,col:'#ffd35c'})}));

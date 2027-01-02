@@ -25,6 +25,9 @@ const podStrokoy=(d,[A,B,C],W=1920,H=1080)=>{const ab=Math.hypot(B[0]-A[0],B[1]-
 const kray=(q,W=1920,H=1080)=>Math.round(Math.min(q.x0,q.y0,W-q.x1,H-q.y1));
 // как часто смотрим: в секунде два главных кадра (всё), два между ними (лучи живут меньше полсекунды) и ещё восемь, пока на экране есть надпись:
 // листок календаря и падающий знак пролетали под словами за 0,2 с, и проверка раз в четверть секунды их не видела (01.01)
+// нет такого помощника — назвать похожие: «D.uch» → uchenik (02.01)
+const MOD={D:'detali',P:'priemy',M:'mir',SH:'shablony'},podskaz=s=>{const m=s.match(/^(D|P|M|SH)\.(\w+) is not a function/);if(!m)return s;const L=Object.keys(require(`./${MOD[m[1]]}.js`)),q=m[2].toLowerCase(),obshch=n=>{let i=0;while(i<q.length&&q[i]===n[i])i++;return i},
+ P=L.map(n=>[n,Math.max(obshch(n.toLowerCase()),n.toLowerCase().includes(q)?q.length:0)]).filter(a=>a[1]>1).sort((a,b)=>b[1]-a[1]||a[0].length-b[0].length).slice(0,4).map(a=>`${m[1]}.${a[0]}`);return`нет ${m[1]}.${m[2]}${P.length?', есть '+P.join(', '):''}`};
 const VID=f=>({7:'g',0:'m',2:'ch',5:'ch',10:'ch',12:'ch'}[f%15]),POLE=44;
 class Osmotr{
  constructor(V){Object.assign(this,{V,R:[],PR:[],KT:[],SR:[],EF:[],ST:[],OG:[],VI:{}})}
@@ -51,7 +54,7 @@ class Osmotr{
  itog(){const vidno={},po=L=>L.sort((a,b)=>a.t-b.t);for(const [s,k] of Object.entries(this.VI)){const L=vidno[s]=[];for(const f of [...k].sort((a,b)=>a-b))if(L.length&&f-L[L.length-1][1]<=3)L[L.length-1][1]=f;else L.push([f,f])}return{nadpisi:po(this.R),priemy:this.PR.sort((a,b)=>a[0]-b[0]),koty:po(this.KT),srezy:po(this.SR),efekty:po(this.EF),strazh:po(this.ST),ogon:po(this.OG),vidno}}
  // страж сцены i, между кадрами a и b: грузит её слои (их допуск — sloy.js) и смотрит шесть мест; kuda(f, точки) — эти кадры потом не
  // рисуются второй раз. Отдаёт замечания словами
- async sest(i,a,b,kuda){const {V}=this,im=V.PL[i][1],M=[...new Set([.02,.2,.4,.6,.8,.98].map(q=>Math.min(b-1,Math.round(a+(b-a)*q))))],RZ={},TZ=[],N={},do_=this.ST.length;SJ.SBOR=[];await V.zagr(Array.from({length:b-a},(_,j)=>(a+j)/V.FPS));for(const s of SJ.SBOR)this.ST.push({t:+(a/V.FPS).toFixed(2),im,s,vsya:1});SJ.SBOR=null;for(const f of M){const P=[{},{}];let d=null;try{d=this.kadr(f,P)}catch(e){this.ST.push({t:+(f/V.FPS).toFixed(2),im,s:e.message})}for(const n of Object.keys(P[0]))(RZ[n]=RZ[n]||[]).push(P[0][n]);TZ.push(P[1]);if(d&&kuda)kuda(f,d)}
+ async sest(i,a,b,kuda){const {V}=this,im=V.PL[i][1],M=[...new Set([.02,.2,.4,.6,.8,.98].map(q=>Math.min(b-1,Math.round(a+(b-a)*q))))],RZ={},TZ=[],N={},do_=this.ST.length;SJ.SBOR=[];await V.zagr(Array.from({length:b-a},(_,j)=>(a+j)/V.FPS));for(const s of SJ.SBOR)this.ST.push({t:+(a/V.FPS).toFixed(2),im,s,vsya:1});SJ.SBOR=null;for(const f of M){const P=[{},{}];let d=null;try{d=this.kadr(f,P)}catch(e){this.ST.push({t:+(f/V.FPS).toFixed(2),im,s:podskaz(e.message)})}for(const n of Object.keys(P[0]))(RZ[n]=RZ[n]||[]).push(P[0][n]);TZ.push(P[1]);if(d&&kuda)kuda(f,d)}
   const sk=V.S[im].fn.sk;if(sk&&(sk[0]<.3||sk[1]>2.5))this.ST.push({t:+(a/V.FPS).toFixed(2),im,s:`движение из L05 идёт ${sk[1]>2.5?sk[1].toFixed(1)+' раза быстрее':'в '+(1/sk[0]).toFixed(1)+' раза медленнее'}, чем там: возьми кусок (ot, do), сдвинь k или возьми другую сцену`,vsya:1});
   const rj=path.resolve(V.dir,'rolik.json'),RJ=fs.existsSync(rj)?JSON.parse(fs.readFileSync(rj)):{};SJ.SBOR=[];SJ.razmery(im,RZ,RJ.krupno);SJ.tush(im,TZ,RJ.kraska);for(const s of SJ.SBOR)this.ST.push({t:+(a/V.FPS).toFixed(2),im,s,vsya:1});SJ.SBOR=null;
   // одно и то же замечание с другим числом — одна строка

@@ -8,33 +8,21 @@
 // черновики — не считать, а назвать их; --plan — показать, что будет считаться, и выйти. Куски лежат в ПАПКА/kuski сразу в качестве сдачи:
 // качество подобрано так, чтобы весь ролик влез в --mb мегабайт (GitHub не берёт файл больше 100), второго сжатия нет. Поэтому перезапуск
 // машины ничего не теряет. В конце — kuski/vse.mp4 без звука; весь ролик со звуком и проверкой — sobrat.py.
-const fs=require('fs'),path=require('path'),{fork,execFileSync}=require('child_process'),{createHash}=require('crypto'),{rolik,fayly}=require('./rend.js'),SL=require('./sloy.js');
+const fs=require('fs'),path=require('path'),{fork,execFileSync}=require('child_process'),{createHash}=require('crypto'),{rolik,fayly}=require('./rend.js'),SL=require('./sloy.js'),{chit,tekst,zapis,kuski}=require('./tekst.js');
 const A=process.argv.slice(2),opt=(n,d)=>{const i=A.indexOf('--'+n);return i<0?d:A[i+1]},est=n=>A.includes('--'+n),dir=path.resolve(A[0]),V=rolik(dir),{PL,S,NAD,PER,FPS}=V;
-const KU=dir+'/kuski',sha=s=>createHash('sha1').update(s).digest('hex').slice(0,16),chit=f=>CHT[f]??=fs.readFileSync(f,'utf8'),CHT={};fs.mkdirSync(KU,{recursive:true});
+const KU=dir+'/kuski',sha=s=>createHash('sha1').update(s).digest('hex').slice(0,16);fs.mkdirSync(KU,{recursive:true});
 const cfg=fs.existsSync(dir+'/rolik.json')?JSON.parse(chit(dir+'/rolik.json')):{},DO=+opt('do',V.dlina),OT=+opt('ot',0),N=+opt('potoki',require('os').cpus().length),T0=Date.now(),sek=()=>Math.round((Date.now()-T0)/1000)+' с';
 // ---------- сжатие: один раз и сразу для сдачи. 219 КБ на секунду ролика — столько весят живые сцены при crf 26 (L05); звук — ещё 32.
 // Чёткость при crf 26 — как у копии L05, которую принял владелец: 41 дБ. Короткому ролику качество выше, но не бесконечно
 const kach=(d,mb)=>Math.max(20,Math.ceil((26+6*Math.log2(219/Math.max(20,mb*1000/d-32)))*2)/2),CRF=process.env.CRF||opt('crf',String(kach(cfg.dlina||DO,+opt('mb',cfg.mb||95)))),KOD=['-preset',process.env.PRESET||'veryfast','-crf',CRF,'-x264-params','trellis=1:rc-lookahead=20'],KV=KOD.join(' ');
-// ---------- код сцены со всем, от чего он зависит: верхний уровень файла начинается с первого столбца, продолжения — с пробела
-const FA={};function kuski(f){if(FA[f])return FA[f];const L=chit(f).split('\n'),B=[];for(const l of L){if(/^\S/.test(l)&&!/^\/\//.test(l)&&!/^[}\])]/.test(l))B.push(l);else if(B.length&&!/^\/\//.test(l))B[B.length-1]+='\n'+l}
- const I={};for(const b of B){const m=b.match(/^(?:async\s+)?function\s+([\w$]+)/);if(m)I[m[1]]=b;else if(/^(const|let|var)\b/.test(b))for(const q of b.matchAll(/(?:^(?:const|let|var)\s+|[,}\]\)'"\d\s])([A-Za-z_$][\w$]*)\s*=(?![=>])/g))I[q[1]]=I[q[1]]||b}return FA[f]={B,I}}
-function tekst(f,nach){const {I}=kuski(f),V_=new Set(),Q=[nach],D=[];while(Q.length){const s=Q.pop();for(const m of s.matchAll(/[A-Za-z_$][\w$]*/g)){const b=I[m[0]];if(b&&!V_.has(b)){V_.add(b);D.push(b);Q.push(b)}}}return nach+D.sort().join('')}
-// Запись сцены: от её имени в кавычках — до скобок, в которых оно стоит. 02.01: у готовых сцен (scena, SH.*) код общий, а слова, секунды и
-// предметы — только в этих скобках; отпечаток их не видел, и после правки слова в ролике оставалась старая сцена.
-const SK={};function skobki(f){if(SK[f])return SK[f];const s=chit(f),P=[],IM=[],st=[];let pr='(';for(let i=0;i<s.length;i++){const a=s[i];
-  if(a=='/'&&s[i+1]=='/'){i=s.indexOf('\n',i);if(i<0)break;continue}if(a=='/'&&s[i+1]=='*'){i=s.indexOf('*/',i)+1;if(i<1)break;continue}
-  if(a=="'"||a=='"'||a=='`'||a=='}'&&st.length&&s[st[st.length-1]]=='$'){const k=a=='}'?'`':a,n=i;if(a=='}')st.pop();for(i++;i<s.length&&s[i]!=k;i++){if(s[i]=='\\')i++;else if(k=='`'&&s[i]=='$'&&s[i+1]=='{'){st.push(i++);break}}if(s[i]==k&&a!='}')IM.push([n,s.slice(n+1,i)]);pr="'";continue}
-  if(a=='/'&&/[(,=:[!&|?{};+\-*%<>~^]/.test(pr)){let kl=0;for(i++;i<s.length&&(s[i]!='/'||kl);i++){if(s[i]=='\\')i++;else if(s[i]=='[')kl=1;else if(s[i]==']')kl=0}pr="'";continue}
-  if('([{'.includes(a))st.push(i);else if(')]}'.includes(a)){const n=st.pop();if(n===undefined)return SK[f]={s};P.push([n,i])}if(!/\s/.test(a))pr=a}return SK[f]=st.length?{s}:{s,P,IM}}
-const zapis=(f,n)=>{const {s,P,IM}=skobki(f),L=P?IM.filter(q=>q[1]===n).map(([i])=>P.filter(([a,b])=>a<i&&i<b).sort((x,y)=>(x[1]-x[0])-(y[1]-y[0]))[0]).filter(Boolean).map(([a,b])=>s.slice(a,b+1)):[];
- // имя собрано на ходу или сцена берёт другие сцены из PL — тогда она зависит от всего файла
- return L.length&&!L.some(q=>/\bPL\b/.test(q))?L.join(''):s};
 // слой — по отпечатку его байтов, а не по размеру файла: правка, не изменившая размер, раньше оставляла в ролике старый рисунок
 const OTP={},razm=n=>{const b=SL.osn(n);return n+(OTP[b]??=SL.otpechatok(b))},put_=f=>path.resolve(dir,f);
 // отпечаток движка: только те файлы, которые ролик загрузил; из rend.js — только рисование кадра, без команд. OV — отпечаток осмотра
 const chast=(f,s)=>/rend\.js$/.test(f)?s.slice(s.indexOf('function rolik'),s.indexOf('// ---------- рабочий')):s,OSM=/[\\/](zamer|srez|strazh)\.js$/;
 const DV=(PER.length&&require('./perehody.js'),sha(Object.keys(require.cache).filter(f=>f.startsWith(__dirname+path.sep)&&!/node_modules|render\.js$/.test(f)&&!OSM.test(f)).sort().map(f=>chast(f,chit(f))).join('')+['pozy','zrachki','lapy'].map(n=>chit(__dirname+'/../library/nabor/'+n+'.json')).join(''))),OV=sha(['zamer','srez','strazh'].map(n=>chit(`${__dirname}/${n}.js`)).join(''));
-const kod=n=>S[n]._k||(S[n]._k=sha(tekst(put_(S[n].f[0]),S[n].fn.toString()+zapis(put_(S[n].f[0]),n))+S[n].f.slice(1).map(f=>chit(put_(f))).join('')+S[n].sl.map(razm).join()));
+// сдвинутые надписи (mesta.json) и задуманное (kray, nadpisi в rolik.json): у этой сцены и у тех, которые она берёт внутрь себя
+const {SDV}=V.E,sdv=(n,t)=>[...Object.keys(SDV.M).filter(k=>k===n||RegExp(`\\b${k}\\b`).test(t)).map(k=>k+JSON.stringify(SDV.M[k])),SDV.kray[n]?'kray':'',...Object.keys(SDV.nadp).filter(k=>t.includes(k))].join('');
+const kod=n=>S[n]._k||(S[n]._k=sha(tekst(put_(S[n].f[0]),S[n].fn.toString()+zapis(put_(S[n].f[0]),n))+S[n].f.slice(1).map(f=>chit(put_(f))).join('')+S[n].sl.map(razm).join()+sdv(n,zapis(put_(S[n].f[0]),n))));
 // надпись поверх сцен: её код и помощники; если функция собрана с параметрами — ещё и строки NAD, где они записаны
 const nk=q=>{const t=q[2].toString()+(q[4]||''),f=put_(q.f),B=kuski(f).B.filter(b=>/\bNAD\b/.test(b));return[q[0],q[1],sha(tekst(f,t+(B.some(b=>b.includes(q[2].toString()))?'':B.join('')))+(q[3]||[]).map(razm).join())]},nsc=i=>NAD.filter(q=>q.v===i).flatMap(nk);
 const SLEDI=est('sledi'),PH=PER.length?require('./perehody.js'):null,plan=PL.map(([,n],i)=>{const [a,b]=V.kadry(i,OT,DO),ta=a/FPS,tb=b/FPS;if(b<=a)return null;const k=[a,b,KV,kod(n)];let zhd=S[n].fn.cher;

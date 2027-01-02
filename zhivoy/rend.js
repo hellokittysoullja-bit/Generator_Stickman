@@ -16,25 +16,32 @@
 // поверх сцен [[с, до, function(c,T), [слои]], …] (надпись внутри одной сцены едет вместе с ней на переходе); PER — переходы [[секунда склейки, вид, {…}], …] (perehody.js).
 // Если в папке есть rolik.js, он сам отдаёт {PL, NAD, PER}: так собирают ролик из готовых сцен другого ролика. Пятое поле сцены —
 // файл, где она написана, и файлы, от которых зависит: по ним render.js понимает, что пересчитать. {ot: [файлы]} — написана здесь, а зависит ещё и от них.
-const fs=require('fs'),path=require('path'),{spawn}=require('child_process'),SL=require('./sloy.js');
+const fs=require('fs'),path=require('path'),{spawn}=require('child_process'),SL=require('./sloy.js'),TX=require('./tekst.js');
 function rolik(dir){dir=path.resolve(dir);if(fs.existsSync(dir+'/sloi'))SL.gde(dir+'/sloi');if(process.env.SLOI)SL.gde(path.resolve(process.env.SLOI),true);
- const E=require('./mir.js'),{createCanvas,W,H,FPS,cx}=E,S={},PL=[],NAD=[],PER=[],est=fs.existsSync(dir+'/rolik.js'),F=est?['rolik.js']:fs.readdirSync(dir).filter(f=>/^sceny_\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)));
+ const E=require('./mir.js'),{createCanvas,W,H,FPS,cx}=E,S={},PL=[],NAD=[],PER=[],est=fs.existsSync(dir+'/rolik.js'),mj=dir+'/mesta.json',F=est?['rolik.js']:fs.readdirSync(dir).filter(f=>/^sceny_\d+\.js$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)));
+ // сдвиги надписей — только от своего ролика: сцены, взятые из L05, читают и его папку
+ const rj=dir+'/rolik.json',cfg=fs.existsSync(rj)?JSON.parse(fs.readFileSync(rj)):{},svoy=!E.SDV.d;if(svoy)Object.assign(E.SDV,{d:dir,M:fs.existsSync(mj)?require(mj):{},kray:cfg.kray||{},nadp:cfg.nadpisi||{}});
  for(const f of F){const M=require(dir+'/'+f);for(const [t,n,fn,sl,ot] of M.PL||[]){if(S[n])throw Error('две сцены с именем '+n);PL.push([t,n]);S[n]={fn,sl:sl||[],f:ot&&ot.ot?[f,...ot.ot]:[].concat(ot||f)}}for(const q of M.NAD||[]){q.f=f;NAD.push(q)}PER.push(...M.PER||[])}
  PL.sort((a,b)=>a[0]-b[0]);PER.sort((a,b)=>a[0]-b[0]);
+ // слои из кода сцены и её помощников подключаются сами; сцена, которая зависит от всего файла, называет свои
+ const POM={...E,...require('./priemy.js'),...require('./detali.js')};
+ for(const [,n] of PL){const q=S[n],f=path.resolve(dir,q.f[0]),z=TX.zapis(f,n);if(z.length<TX.chit(f).length){const N=TX.sloi_koda(TX.tekst(f,q.fn.toString()+z),POM,SL.est).flatMap(SL.semya).filter(x=>!q.sl.includes(x));if(N.length)q.sl=[...new Set([...q.sl,...N])]}}
  // надпись принадлежит сцене, если не выходит за её время: q.v — номер сцены, q.kon — стоит до самого конца сцены
  for(const q of NAD){q.v=-1;for(let i=0;i<PL.length;i++){const a=PL[i][0],b=i+1<PL.length?PL[i+1][0]:1e9;if(q[0]>=a-.3&&q[0]<b&&q[1]<=b+.05&&(q[0]>=a-1e-6||q[1]>a+.3)){q.v=i;q.kon=q[1]>=b-.05;break}}}
  const nom=T=>{let i=0;while(i<PL.length-1&&T>=PL[i+1][0]-1e-6)i++;return i},PH=PER.length?require('./perehody.js'):null;
+ // до какой секунды сцена видна целиком: дальше её уводит переход. По ней надпись успевает дописаться
+ if(svoy)for(const p of PER){const j=nom(p[0]);if(j)E.SDV.kon[PL[j-1][1]]=Math.min(PH.okno(p)[0],p[0])}
  // переход, внутри которого момент T
  const per=T=>PER.find(p=>{const [a,b]=PH.okno(p);return T>=a-1e-6&&T<b-1e-6});
  const slo=T=>{const i=nom(T),L=[...S[PL[i][1]].sl],p=PH&&per(T);if(p){const j=nom(p[0]);L.push(...S[PL[j][1]].sl,...(j?S[PL[j-1][1]].sl:[]),...PH.SLOI[p[1]]||[],...NAD.filter(q=>q.v>=0&&(q.v==j||q.v==j-1)).flatMap(q=>q[3]||[]))}for(const q of NAD)if(T>=q[0]-1e-6&&T<q[1])L.push(...q[3]||[]);return[...new Set(L)]};
  const zagr=async T=>{const L=[...new Set(T.flatMap(slo))];SL.zabyt(L);for(const s of L)await SL.load(s)};
  const chist=c=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.filter='none';c.shadowColor='transparent'};
  // snova: кадр рисуется второй раз — записи проверки от первого раза убрать
- const risuy=(F,i,T)=>{const c=cx(F),U=E.UCH,D=Object.keys(U).filter(k=>Array.isArray(U[k])).map(k=>[k,U[k].length]);E.tochno(()=>{chist(c);c.save();c.fillStyle='#fff';c.fillRect(0,0,W,H);S[PL[i][1]].fn(c,T);c.restore();for(const q of NAD)if(q.v==i&&T>=q[0]-1e-6&&(T<q[1]||q.kon)){chist(c);c.save();q[2](c,T);c.restore()}},()=>D.forEach(([k,n])=>{U[k].length=n}));return F},K=createCanvas(W,H);
+ const risuy=(F,i,T)=>{const c=cx(F),U=E.UCH,D=Object.keys(U).filter(k=>Array.isArray(U[k])).map(k=>[k,U[k].length]);E.SDV.im=PL[i][1];E.tochno(()=>{chist(c);c.save();c.fillStyle='#fff';c.fillRect(0,0,W,H);S[PL[i][1]].fn(c,T);c.restore();for(const q of NAD)if(q.v==i&&T>=q[0]-1e-6&&(T<q[1]||q.kon)){chist(c);c.save();q[2](c,T);c.restore()}},()=>D.forEach(([k,n])=>{U[k].length=n}));E.SDV.im=null;return F},K=createCanvas(W,H);
  function kadr(T,X=K){const p=PH&&per(T);if(p){const j=nom(p[0]);PH.kadr(X,p,T,(F,vtoraya)=>risuy(F,vtoraya?j:j-1,T))}else risuy(X,nom(T),T);
   for(const q of NAD)if(q.v<0&&T>=q[0]-1e-6&&T<q[1]){const c=cx(X);chist(c);c.save();q[2](c,T);c.restore()}return X}
  kadr.K=K;
- const rj=dir+'/rolik.json',dlina=+process.env.DO||(fs.existsSync(rj)&&JSON.parse(fs.readFileSync(rj)).dlina)||PL[PL.length-1][0]+5;
+ const dlina=+process.env.DO||cfg.dlina||PL[PL.length-1][0]+5;
  // первый кадр не раньше секунды t; сцена i — от какого кадра и до какого
  const nomer=t=>Math.ceil((t-1e-6)*FPS-1e-9),kadry=(i,ot=0,do_=dlina)=>[Math.max(nomer(PL[i][0]),nomer(ot)),nomer(Math.min(do_,i+1<PL.length?PL[i+1][0]:do_))];
  return{dir,PL,S,NAD,PER,E,per:T=>PH&&per(T),nom,slo,zagr,kadr,kadry,dlina,W,H,FPS}}
